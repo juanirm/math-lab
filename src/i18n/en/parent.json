@@ -1,0 +1,74 @@
+{
+  "title": "Grown-ups area",
+  "lock": "Exit",
+  "pin": {
+    "enter": "Enter the parent PIN",
+    "create": "Create a 4-digit PIN",
+    "createHint": "You'll use this PIN to enter the grown-ups area. Kids shouldn't know it.",
+    "confirm": "Repeat the PIN",
+    "wrong": "Wrong PIN",
+    "mismatch": "The two PINs don't match. Start again.",
+    "forgot": "I forgot the PIN",
+    "resetQuestion": "To create a new PIN, solve: {{a}} × {{b}}",
+    "resetWrong": "That's not right",
+    "digit": "Digit {{digit}}",
+    "erase": "Delete digit"
+  },
+  "profiles": {
+    "title": "Profiles",
+    "add": "Add profile",
+    "edit": "Edit",
+    "new": "New profile",
+    "nickname": "Nickname",
+    "nicknameHint": "A nickname is better than a real name. It's only stored on this tablet.",
+    "avatar": "Avatar",
+    "language": "Language",
+    "dailyTime": "Daily play time",
+    "minutes": "{{count}} min",
+    "playDays": "Play days",
+    "weekdays": "Monday to Friday",
+    "everyday": "Every day",
+    "picturePassword": "Picture password",
+    "picturePasswordHint": "Optional. Stops a sibling playing on this profile by accident.",
+    "picturePasswordSet": "On",
+    "picturePasswordOff": "No password",
+    "picturePasswordChoose": "Pick 3 pictures together with your child",
+    "picturePasswordRemove": "Remove password",
+    "deleteConfirm": "Delete the profile “{{name}}” and all its progress? This can't be undone.",
+    "nicknameRequired": "Type a nickname"
+  },
+  "device": {
+    "title": "This tablet",
+    "language": "Tablet language",
+    "theme": "Appearance",
+    "themeSystem": "Automatic",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "reduceMotion": "Less motion",
+    "reduceMotionSystem": "Follow system",
+    "reduceMotionOn": "Always",
+    "sound": "Sounds",
+    "speech": "Voice",
+    "storage": "Storage",
+    "storagePersisted": "Protected: the browser won't clear the data",
+    "storageNotPersisted": "Not protected: install the app on the home screen and keep backups"
+  },
+  "backup": {
+    "title": "Backup",
+    "hint": "All data lives only on this tablet. Save a backup now and then.",
+    "export": "Download backup",
+    "import": "Restore backup",
+    "importConfirm": "This replaces ALL data on this tablet with the backup. Continue?",
+    "imported": "Backup restored",
+    "errors": {
+      "notJson": "The file is not a valid backup.",
+      "notMathLab": "The file is not a Math Lab backup.",
+      "tooNew": "The backup is from a newer version. Update the app first.",
+      "invalid": "The backup is damaged."
+    }
+  },
+  "languages": {
+    "es-ES": "Español",
+    "en": "English"
+  }
+}
