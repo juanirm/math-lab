@@ -59,9 +59,10 @@ export async function updateProfile(profile: Profile): Promise<Profile> {
 export async function deleteProfile(id: string): Promise<void> {
   const db = await getDb();
   const scoped = ['assignments', 'attempts', 'rewards', 'quests'] as const;
-  const tx = db.transaction(['profiles', 'settings', ...scoped], 'readwrite');
+  const tx = db.transaction(['profiles', 'settings', 'cache', ...scoped], 'readwrite');
   await tx.objectStore('profiles').delete(id);
   await tx.objectStore('settings').delete(`kid:${id}`);
+  await tx.objectStore('cache').delete(IDBKeyRange.bound(`${id}:`, `${id}:\uffff`));
   for (const name of scoped) {
     const index = tx.objectStore(name).index('profileId');
     let cursor = await index.openCursor(IDBKeyRange.only(id));

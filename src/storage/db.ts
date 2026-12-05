@@ -1,4 +1,4 @@
-import { openDB, type IDBPDatabase } from 'idb';
+import { openDB, type IDBPDatabase, type IDBPTransaction } from 'idb';
 import { migrateRecord } from './migrations';
 import { DB_NAME, DB_VERSION, STORES, STORE_NAMES } from './schema';
 
@@ -10,13 +10,21 @@ let dbPromise: Promise<Db> | null = null;
  * Structural upgrades, one block per DB_VERSION. Never edit a released block;
  * add a new `if (oldVersion < N)` block instead.
  */
-function upgrade(db: Db, oldVersion: number): void {
+function upgrade(
+  db: Db,
+  oldVersion: number,
+  tx: IDBPTransaction<unknown, string[], 'versionchange'>,
+): void {
   if (oldVersion < 1) {
     for (const name of STORE_NAMES) {
       const def = STORES[name];
       const store = db.createObjectStore(name, { keyPath: def.keyPath });
       if (def.byProfile) store.createIndex('profileId', 'profileId');
     }
+  }
+  if (oldVersion < 2) {
+    // Per kid and skill, for mastery (Phase 1).
+    tx.objectStore('attempts').createIndex('profileSkill', ['profileId', 'skill']);
   }
 }
 
@@ -25,7 +33,7 @@ export function getDb(name: string = DB_NAME): Promise<Db> {
   if (!dbPromise) {
     dbPromise = (async () => {
       const db = await openDB(name, DB_VERSION, {
-        upgrade: (database, oldVersion) => upgrade(database, oldVersion),
+        upgrade: (database, oldVersion, _newVersion, tx) => upgrade(database, oldVersion, tx),
         blocking: () => {
           // A newer tab wants to upgrade: let it.
           db.close();
