@@ -32,12 +32,16 @@ export function pickVoice(
   const norm = (l: string) => l.replace('_', '-').toLowerCase();
   const want = norm(locale);
   const lang = want.split('-')[0]!;
-  const score = (v: Pick<SpeechSynthesisVoice, 'lang' | 'name'>) => {
+  const score = (v: Pick<SpeechSynthesisVoice, 'lang' | 'name' | 'localService'>) => {
     const l = norm(v.lang);
     let s = l === want ? 100 : l.split('-')[0] === lang ? 50 : 0;
-    if (s && /google/i.test(v.name)) s += 10;
+    if (!s) return 0;
+    // On-device voices are the reliable ones. Desktop Chrome's "Google …"
+    // voices are online and often fail silently; on Android they are local.
+    if (v.localService) s += 20;
+    if (/google/i.test(v.name)) s += 5;
     // es-ES over Latin American voices when only the language matches
-    if (lang === 'es' && l === 'es-es') s += 5;
+    if (lang === 'es' && l === 'es-es') s += 3;
     return s;
   };
   let best = -1;
@@ -60,7 +64,11 @@ export interface SpeechStatus {
   voice: string | null;
   /** Last error reported by the engine (e.g. "not-allowed", "synthesis-failed"). */
   lastError: string | null;
+  /** Did the last utterance actually start? */
+  started: boolean;
 }
+
+let started = false;
 
 let lastError: string | null = null;
 /** Chrome can garbage-collect an utterance mid-speech; keep a reference until it ends. */
@@ -75,8 +83,12 @@ export function speechStatus(locale: string): SpeechStatus {
     supported: !!s && typeof SpeechSynthesisUtterance !== 'undefined',
     enabled,
     voices: list.length,
-    voice: i >= 0 ? `${list[i]!.name} (${list[i]!.lang})` : null,
+    voice:
+      i >= 0
+        ? `${list[i]!.name} (${list[i]!.lang}${list[i]!.localService ? '' : ', online'})`
+        : null,
     lastError,
+    started,
   };
 }
 
@@ -124,8 +136,10 @@ export async function speak(text: string, locale: string): Promise<void> {
       if (current === u) current = null;
       resolve();
     };
+    started = false;
     u.onstart = () => {
       lastError = null;
+      started = true;
     };
     u.onend = done;
     u.onerror = (e) => {

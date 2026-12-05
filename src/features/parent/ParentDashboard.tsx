@@ -150,10 +150,12 @@ function VoiceTest({ locale }: { locale: string }) {
         : !s.enabled
           ? t('device.voiceOff')
           : !s.voice
-            ? t('device.voiceNone')
+            ? t('device.voiceNone', { count: s.voices })
             : s.lastError
-              ? `${t('device.voiceOk', { voice: s.voice })} · ${t('device.voiceError', { error: s.lastError })}`
-              : t('device.voiceOk', { voice: s.voice }),
+              ? `${t('device.voiceOk', { voice: s.voice, count: s.voices })} · ${t('device.voiceError', { error: s.lastError })}`
+              : !s.started
+                ? `${t('device.voiceOk', { voice: s.voice, count: s.voices })} · ${t('device.voiceSilent')}`
+                : t('device.voiceOk', { voice: s.voice, count: s.voices }),
     );
   };
   return (
