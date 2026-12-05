@@ -3,6 +3,7 @@ import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
+import { LanguageSwitch } from '../../ui/LanguageSwitch';
 import { Screen } from '../../ui/Screen';
 
 export function ProfilePicker() {
@@ -42,7 +43,8 @@ export function ProfilePicker() {
           ))}
         </ul>
       )}
-      <footer className="picker__footer">
+      <footer className="picker__footer picker__footer--split">
+        <LanguageSwitch />
         <Button variant="ghost" icon="🔐" onClick={() => navigate('/parent')}>
           {t('grownUps')}
         </Button>

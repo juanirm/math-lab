@@ -8,10 +8,14 @@ import { resetDbForTests } from '../src/storage/db';
 import {
   createProfile,
   getKidSettings,
+  getProgress,
   hashSecret,
+  listAttempts,
   listProfiles,
+  listRewards,
   picturePasswordSecret,
 } from '../src/storage';
+import { balance } from '../src/core/rewards';
 
 vi.mock('virtual:pwa-register/react', () => ({
   useRegisterSW: () => ({ needRefresh: [false], updateServiceWorker: vi.fn() }),
@@ -78,7 +82,7 @@ describe('app (es-ES)', () => {
 
     for (const name of ['Luna', 'Estrella', 'Pez'])
       await user.click(screen.getByRole('button', { name }));
-    expect(await screen.findByText('¡Hola, Kid A!')).toBeTruthy();
+    expect(await screen.findByText('¡Toca el huevo!')).toBeTruthy();
   });
 
   it('a kid route without unlocking goes back to the picker', async () => {
@@ -101,5 +105,38 @@ describe('PIN pad', () => {
     expect(await screen.findByText('Repite el PIN')).toBeTruthy();
     await user.keyboard('9753');
     expect(await screen.findByRole('button', { name: /Añadir perfil/ })).toBeTruthy();
+  });
+});
+
+describe('play session', () => {
+  it('an answer in Amigos del 10 is logged, adapts nothing yet, and pays gems', async () => {
+    const p = await createProfile({
+      nickname: 'Kid C',
+      avatar: 'frog',
+      locale: 'es-ES',
+      companion: { name: 'Lumi', hatchedAt: '2026-12-05T00:00:00Z' },
+    });
+    useApp.setState({ activeProfileId: p.id });
+    window.location.hash = `/play/${p.id}/game/amigos/ten`;
+    const user = userEvent.setup();
+    render(<App />);
+    useApp.setState({ activeProfileId: p.id });
+    const eq = await screen.findByText(
+      (_, el) => el?.classList.contains('equation') ?? false,
+      {},
+      { timeout: 3000 },
+    );
+    const [, known, total] = eq.textContent!.match(/(\d+)\s*\+\s*\?\s*=\s*(\d+)/)!;
+    await user.click(screen.getByRole('button', { name: String(Number(total) - Number(known)) }));
+    await waitFor(async () => expect(await listAttempts(p.id, 'A4')).toHaveLength(1));
+    const [a] = await listAttempts(p.id, 'A4');
+    expect(a).toMatchObject({
+      correct: true,
+      support: 'objects',
+      game: 'amigos',
+      source: 'adventure',
+    });
+    await waitFor(async () => expect(balance(await listRewards(p.id), 'gems')).toBe(2));
+    expect((await getProgress(p.id)).support.A4).toBe('objects');
   });
 });

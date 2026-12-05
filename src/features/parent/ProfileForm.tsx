@@ -8,6 +8,8 @@ import {
   DEFAULT_KID_SETTINGS,
   deleteProfile,
   getKidSettings,
+  getProgress,
+  saveProgress,
   hashSecret,
   LOCALES,
   picturePasswordSecret,
@@ -24,6 +26,9 @@ import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
 import { Segmented } from '../../ui/Segmented';
+import { Toggle } from '../../ui/Toggle';
+import { FLAGS } from '../../ui/flags';
+import { ISLANDS } from '../adventure/world';
 import { PictureGrid } from '../profiles/PictureGrid';
 
 const MAX_NICKNAME = 20;
@@ -44,6 +49,7 @@ export function ProfileForm({ id }: { id: string }) {
   const [newPictures, setNewPictures] = useState<PictureId[] | null>(null);
   const [choosing, setChoosing] = useState(false);
   const [error, setError] = useState(false);
+  const [allIslands, setAllIslands] = useState(false);
 
   useEffect(() => {
     if (isNew) return;
@@ -51,6 +57,7 @@ export function ProfileForm({ id }: { id: string }) {
       setDailyMinutes(s.dailyMinutes);
       setPlayDays(s.playDays);
     });
+    void getProgress(id).then((p) => setAllIslands((p.unlockedIslands?.length ?? 0) > 0));
   }, [id, isNew]);
 
   if (!isNew && !existing) {
@@ -81,6 +88,11 @@ export function ProfileForm({ id }: { id: string }) {
       profileId = (await createProfile(fields)).id;
     }
     await saveKidSettings(profileId, { dailyMinutes, playDays });
+    const progress = await getProgress(profileId);
+    await saveProgress({
+      ...progress,
+      unlockedIslands: allIslands ? ISLANDS.map((i) => i.id) : [],
+    });
     await refresh();
     back();
   };
@@ -136,7 +148,7 @@ export function ProfileForm({ id }: { id: string }) {
         <Segmented
           label={t('profiles.language')}
           value={locale}
-          options={LOCALES.map((l) => ({ value: l, label: t(`languages.${l}`) }))}
+          options={LOCALES.map((l) => ({ value: l, label: `${FLAGS[l]} ${t(`languages.${l}`)}` }))}
           onChange={setLocale}
         />
         <Segmented
@@ -154,6 +166,11 @@ export function ProfileForm({ id }: { id: string }) {
           options={PLAY_DAYS.map((d) => ({ value: d, label: t(`profiles.${d}`) }))}
           onChange={setPlayDays}
         />
+
+        <div className="field">
+          <Toggle label={t('profiles.unlockAll')} checked={allIslands} onChange={setAllIslands} />
+          <span className="muted">{t('profiles.unlockAllHint')}</span>
+        </div>
 
         <fieldset className="field">
           <legend className="field__label">{t('profiles.picturePassword')}</legend>

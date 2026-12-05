@@ -1,6 +1,9 @@
 import { Component, useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KidHome } from '../features/profiles/KidHome';
+import { IslandScreen } from '../features/adventure/IslandScreen';
+import { WorldMap } from '../features/adventure/WorldMap';
+import { PlaySession } from '../features/play/PlaySession';
+import type { GameId } from '../games/types';
 import { PicturePasswordUnlock } from '../features/profiles/PicturePasswordUnlock';
 import { ProfilePicker } from '../features/profiles/ProfilePicker';
 import { ParentDashboard } from '../features/parent/ParentDashboard';
@@ -8,6 +11,8 @@ import { ParentGate } from '../features/parent/ParentGate';
 import { ProfileForm } from '../features/parent/ProfileForm';
 import { VisualsGallery } from '../visuals/VisualsGallery';
 import { setLocale } from '../i18n';
+import { setSoundEnabled } from '../juice/sound';
+import { setSpeechEnabled } from '../juice/speech';
 import { Button } from '../ui/Button';
 import { UpdatePrompt } from './UpdatePrompt';
 import { matchRoute, navigate, useRoute } from './router';
@@ -53,10 +58,16 @@ function Routes() {
   const unlock = matchRoute('/unlock/:id', path);
   if (unlock) return <PicturePasswordUnlock profileId={unlock.id!} />;
 
-  const play = matchRoute('/play/:id', path);
-  if (play) {
-    if (play.id !== activeProfileId) return <Redirect to="/" />;
-    return <KidHome />;
+  const kidId = path.match(/^\/play\/([^/]+)/)?.[1];
+  if (kidId) {
+    if (decodeURIComponent(kidId) !== activeProfileId) return <Redirect to="/" />;
+    const island = matchRoute('/play/:id/island/:island', path);
+    if (island) return <IslandScreen islandId={island.island!} />;
+    const game = matchRoute('/play/:id/game/:game/:level', path);
+    if (game && (game.game === 'amigos' || game.game === 'puente')) {
+      return <PlaySession key={path} gameId={game.game as GameId} levelId={game.level!} />;
+    }
+    return <WorldMap />;
   }
 
   return <ProfilePicker />;
@@ -77,6 +88,8 @@ function useDeviceAppearance() {
     const root = document.documentElement;
     if (device.theme === 'system') delete root.dataset.theme;
     else root.dataset.theme = device.theme;
+    setSoundEnabled(device.sound);
+    setSpeechEnabled(device.speech);
     if (device.reduceMotion === 'on') root.dataset.motion = 'reduce';
     else delete root.dataset.motion;
     // Kid screens speak the kid's language; everything else uses the tablet's.
