@@ -1,0 +1,152 @@
+/*
+ * Math Lab design tokens (DESIGN §5, GAMIFICATION §7).
+ *
+ * Colour: based on the Okabe–Ito palette, which stays distinguishable with the
+ * common colour-vision deficiencies. Meaning never rests on colour alone: the
+ * two 5-group colours also differ in shape (filled circle vs. ringed square),
+ * and success/attention use icons and words too.
+ *
+ * Touch: every interactive target is at least --touch-min (56 px) for 8-year-olds.
+ * Motion: durations collapse to ~0 under reduced motion (system or app setting).
+ */
+
+:root {
+  /* --- counters / manipulatives (the two 5-groups) --- */
+  --model-a: #0072b2; /* blue  — first five, drawn as filled circles */
+  --model-a-ink: #ffffff;
+  --model-b: #e69f00; /* orange — second five, drawn as ringed squares */
+  --model-b-ink: #1a1a1a;
+  --model-empty: #d9d4cb;
+  --model-frame: #3b3f4a;
+
+  /* --- brand + semantic --- */
+  --c-primary: #1f5fad;
+  --c-primary-ink: #ffffff;
+  --c-primary-soft: #dce8f7;
+  --c-accent: #cc79a7; /* reddish purple: companion, highlights */
+  --c-success: #009e73; /* bluish green, always paired with a ✓ shape */
+  --c-attention: #d55e00; /* vermillion, used sparingly, never as a "wrong" X */
+  --c-gem: #56b4e9; /* sky blue */
+  --c-xp: #f0e442; /* yellow */
+  --c-star: #e69f00;
+
+  /* --- surfaces (light) --- */
+  --c-bg: #fff8ee;
+  --c-surface: #ffffff;
+  --c-surface-2: #f4ede1;
+  --c-text: #1d2330;
+  --c-text-muted: #545b6a;
+  --c-border: #d6cfc2;
+  --c-focus: #1f5fad;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 2px 8px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.12);
+
+  /* --- avatar tile backgrounds (paired with an animal, never alone) --- */
+  --tile-1: #dce8f7;
+  --tile-2: #fde9c4;
+  --tile-3: #d3f0e6;
+  --tile-4: #f3dcea;
+  --tile-5: #e3f2fb;
+  --tile-6: #faf6c8;
+
+  /* --- type (Atkinson Hyperlegible: clear digits, bundled locally) --- */
+  --font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-sm: 1rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.625rem;
+  --fs-xl: 2.25rem;
+  --fs-2xl: 3rem;
+  --fs-num: 3.5rem; /* numbers in problems */
+  --lh: 1.35;
+
+  /* --- space, size, shape --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --touch-min: 56px;
+  --touch-lg: 72px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* --- motion --- */
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+  --dur-slow: 520ms;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* --- dark: system preference unless the parent forced light --- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --c-bg: #14171d;
+    --c-surface: #1e232c;
+    --c-surface-2: #282e39;
+    --c-text: #f1ede6;
+    --c-text-muted: #b4b9c4;
+    --c-border: #3b4250;
+    --c-primary: #5aa0e6;
+    --c-primary-ink: #0b1220;
+    --c-primary-soft: #243650;
+    --c-focus: #8cc4ff;
+    --model-a: #3d9ee0;
+    --model-empty: #3b4250;
+    --model-frame: #c9ced8;
+    --tile-1: #243650;
+    --tile-2: #4a3a1c;
+    --tile-3: #1c4237;
+    --tile-4: #45283a;
+    --tile-5: #1f3c4d;
+    --tile-6: #46431d;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --c-bg: #14171d;
+  --c-surface: #1e232c;
+  --c-surface-2: #282e39;
+  --c-text: #f1ede6;
+  --c-text-muted: #b4b9c4;
+  --c-border: #3b4250;
+  --c-primary: #5aa0e6;
+  --c-primary-ink: #0b1220;
+  --c-primary-soft: #243650;
+  --c-focus: #8cc4ff;
+  --model-a: #3d9ee0;
+  --model-empty: #3b4250;
+  --model-frame: #c9ced8;
+  --tile-1: #243650;
+  --tile-2: #4a3a1c;
+  --tile-3: #1c4237;
+  --tile-4: #45283a;
+  --tile-5: #1f3c4d;
+  --tile-6: #46431d;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+/* --- reduced motion: system preference or the parent's "always" --- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-med: 1ms;
+    --dur-slow: 1ms;
+  }
+}
+:root[data-motion='reduce'] {
+  --dur-fast: 1ms;
+  --dur-med: 1ms;
+  --dur-slow: 1ms;
+}
