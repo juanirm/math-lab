@@ -19,9 +19,22 @@ export function UpdatePrompt() {
   return (
     <div className="toast" role="status">
       <span>{t('update.available')}</span>
-      <Button variant="primary" onClick={() => void updateServiceWorker(true)}>
+      <Button variant="primary" onClick={() => applyUpdate(updateServiceWorker)}>
         {t('update.reload')}
       </Button>
     </div>
+  );
+}
+
+/**
+ * Activates the waiting service worker and reloads. If no worker controls the
+ * page yet (the very first visit), the takeover event never fires, so reload
+ * directly after a short wait.
+ */
+function applyUpdate(updateServiceWorker: (reload?: boolean) => Promise<void>) {
+  void updateServiceWorker(true);
+  window.setTimeout(
+    () => window.location.reload(),
+    navigator.serviceWorker?.controller ? 3000 : 300,
   );
 }

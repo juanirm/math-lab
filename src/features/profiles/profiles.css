@@ -12,7 +12,7 @@
 }
 .picker__grid {
   list-style: none;
-  margin: 0 auto;
+  margin: auto; /* centred vertically in the free space, in both orientations */
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
@@ -56,7 +56,6 @@
   font-size: var(--fs-lg);
 }
 .picker__footer {
-  margin-top: auto;
   padding-top: var(--sp-6);
   display: flex;
   justify-content: flex-end;
@@ -139,6 +138,7 @@
 /* ---------- kid home ---------- */
 .kidhome__hero {
   margin: auto;
+  padding-bottom: var(--sp-6);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -152,4 +152,20 @@
 .kidhome__hero p {
   font-size: var(--fs-lg);
   color: var(--c-text-muted);
+}
+
+/* Landscape tablets: avatar + title on the left, pictures on the right, so nothing scrolls. */
+@media (orientation: landscape) and (max-height: 900px) {
+  .unlock .screen__main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: var(--sp-6);
+  }
+  .unlock__head {
+    margin-top: 0;
+  }
+  .unlock .picker__footer {
+    grid-column: 1 / -1;
+  }
 }

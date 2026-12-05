@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface Props {
@@ -15,34 +15,48 @@ const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'] as co
 /** Big numeric keypad for the parent PIN. Also accepts a physical keyboard. */
 export function PinPad({ title, hint, error, length = 4, onComplete }: Props) {
   const { t } = useTranslation('parent');
-  const [pin, setPin] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [pin, setPinState] = useState('');
   const [shake, setShake] = useState(0);
+  // Refs, not state, so fast taps or typing never read a stale value.
+  const pinRef = useRef('');
+  const busyRef = useRef(false);
+  const completeRef = useRef(onComplete);
+
+  const setPin = (next: string) => {
+    pinRef.current = next;
+    setPinState(next);
+  };
 
   const press = (key: string) => {
-    if (busy) return;
-    if (key === '⌫') return setPin((p) => p.slice(0, -1));
-    if (!/^\d$/.test(key) || pin.length >= length) return;
-    const next = pin + key;
+    if (busyRef.current) return;
+    const current = pinRef.current;
+    if (key === '⌫') return setPin(current.slice(0, -1));
+    if (!/^\d$/.test(key) || current.length >= length) return;
+    const next = current + key;
     setPin(next);
     if (next.length === length) {
-      setBusy(true);
-      void Promise.resolve(onComplete(next)).then((ok) => {
-        setBusy(false);
+      busyRef.current = true;
+      void Promise.resolve(completeRef.current(next)).then((ok) => {
+        busyRef.current = false;
         setPin('');
         if (ok === false) setShake((s) => s + 1);
       });
     }
   };
+  const pressRef = useRef(press);
+  useLayoutEffect(() => {
+    completeRef.current = onComplete;
+    pressRef.current = press;
+  });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (/^\d$/.test(e.key)) press(e.key);
-      else if (e.key === 'Backspace') press('⌫');
+      if (/^\d$/.test(e.key)) pressRef.current(e.key);
+      else if (e.key === 'Backspace') pressRef.current('⌫');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, []);
 
   return (
     <div className="pinpad">

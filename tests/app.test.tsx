@@ -90,3 +90,16 @@ describe('app (es-ES)', () => {
     expect(screen.getByText('¿Quién juega?')).toBeTruthy();
   });
 });
+
+describe('PIN pad', () => {
+  it('accepts a PIN typed quickly on a keyboard', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    window.location.hash = '/parent';
+    expect(await screen.findByText('Crea un PIN de 4 cifras')).toBeTruthy();
+    await user.keyboard('9753');
+    expect(await screen.findByText('Repite el PIN')).toBeTruthy();
+    await user.keyboard('9753');
+    expect(await screen.findByRole('button', { name: /Añadir perfil/ })).toBeTruthy();
+  });
+});
