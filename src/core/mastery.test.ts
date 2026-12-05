@@ -129,6 +129,14 @@ describe('support adaptation', () => {
     );
   });
 
+  it('adapts on the level offered, not the help used', () => {
+    // Offered "picture", but answered before the help appeared: still counts at picture.
+    const early = Array.from({ length: 5 }, () =>
+      attempt({ support: 'numbers', offered: 'picture', latencyMs: 900 }),
+    );
+    expect(nextSupport('picture', early, 'A4')).toBe('numbers');
+  });
+
   it('five fast correct in a row → less support', () => {
     const five = Array.from({ length: 5 }, () => at('objects', true));
     expect(nextSupport('objects', five, 'A4')).toBe('picture');
@@ -172,6 +180,24 @@ describe('rewards engine', () => {
     }
     expect(bonus).toBe(1);
     expect(combo).toEqual({ meter: 0, combos: 1 });
+  });
+
+  it('a right answer before any help earns the no-help bonus', () => {
+    const base = recorded(true);
+    const independent = {
+      ...base,
+      attempt: { ...base.attempt, support: 'numbers' as const, peeked: false },
+    };
+    const withHelp = {
+      ...base,
+      attempt: { ...base.attempt, support: 'picture' as const, peeked: false },
+    };
+    expect(balance(applyEvent(independent, NEW_COMBO).rewards, 'gems')).toBe(
+      REWARD_RULES.gems.correct + REWARD_RULES.gems.noHelp,
+    );
+    expect(balance(applyEvent(withHelp, NEW_COMBO).rewards, 'gems')).toBe(
+      REWARD_RULES.gems.correct,
+    );
   });
 
   it('mastered skills pay less, hard skills pay more, never zero', () => {

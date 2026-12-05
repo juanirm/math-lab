@@ -43,7 +43,7 @@ describe('visual models', () => {
         <span>inside</span>
       </Peekable>,
     );
-    fireEvent.click(screen.getByRole('button', { name: /Mirar/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Ver ayuda/ }));
     expect(peek).toHaveBeenCalledTimes(1);
   });
 });

@@ -6,8 +6,11 @@ import { GENERATORS } from '../../core/generators';
 import type { Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
 import { speak } from '../../juice/speech';
-import { BondDiagram, modeFor, Peekable, TenFrame, type CounterKind } from '../../visuals';
-import { Choices } from '../shared/Choices';
+import { BondDiagram, modeFor, TenFrame, type CounterKind } from '../../visuals';
+import { AnswerInput } from '../shared/AnswerInput';
+import { HelpGate } from '../shared/HelpGate';
+import { useAnswerEntry } from '../shared/useAnswerEntry';
+import { useHelp } from '../shared/useHelp';
 import { Feedback } from '../shared/Feedback';
 import { GameShell } from '../shared/GameShell';
 import { Replay, type ReplayStep } from '../shared/Replay';
@@ -43,6 +46,8 @@ function AmigosProblem({
   round,
   rng,
   support,
+  helpDelayMs,
+  answerMode,
   locale,
   onAttempt,
   onReplayWatched,
@@ -56,9 +61,10 @@ function AmigosProblem({
   const [added, setAdded] = useState(0);
   const [flagged, setFlagged] = useState(false);
   const [praise, setPraise] = useState<number | null>(null);
-  const peeked = useRef(false);
   const shownAt = useRef(0);
   const firstTryOk = useRef(true);
+  const help = useHelp(support, helpDelayMs);
+  const pickRef = useRef<(v: number) => void>(() => undefined);
 
   const choices = useMemo(
     () =>
@@ -68,6 +74,11 @@ function AmigosProblem({
       ]),
     [problem, rng],
   );
+  const entry = useAnswerEntry({
+    onSubmit: (v) => pickRef.current(v),
+    enabled: phase === 'ask',
+    ...(answerMode === 'choices' ? { choices } : {}),
+  });
 
   // Say the problem when it appears; latency counts from here.
   useEffect(() => {
@@ -102,8 +113,7 @@ function AmigosProblem({
       correct: result.correct,
       ...(result.misconception ? { misconception: result.misconception } : {}),
       latencyMs: Math.round(performance.now() - shownAt.current),
-      support,
-      peeked: peeked.current,
+      ...help.usage(),
       hints: added > 0 ? 1 : 0,
       flaggedHard: flagged,
       countingGap: problem.countingGap,
@@ -127,6 +137,9 @@ function AmigosProblem({
       window.setTimeout(() => setPhase('replay'), 700);
     }
   };
+
+  // eslint-disable-next-line react-hooks/refs -- latest pick for keyboard entry, read only in handlers
+  pickRef.current = pick;
 
   if (phase === 'replay') {
     return (
@@ -177,20 +190,15 @@ function AmigosProblem({
         <p className="equation" aria-live="polite">
           <span>{fmt(known)}</span> +{' '}
           <span className={`equation__slot ${phase === 'right' ? 'is-filled' : ''}`}>
-            {phase === 'right' ? fmt(answer) : '?'}
+            {phase === 'right' ? fmt(answer) : entry.buffer || '?'}
           </span>{' '}
           = <span>{fmt(total)}</span>
         </p>
         <div className={`amigos__frame ${phase === 'right' ? 'is-complete' : ''}`}>
-          <Peekable
-            mode={phase === 'right' ? 'picture' : mode}
-            onPeek={() => {
-              peeked.current = true;
-            }}
-          >
+          <HelpGate visible={phase === 'right' || help.visible} onReveal={help.reveal}>
             <TenFrame
               cells={cells(shown)}
-              mode={phase === 'ask' ? mode : 'picture'}
+              mode={phase === 'ask' && help.visible ? mode : 'picture'}
               ghost={phase === 'ask' ? partnerCells : []}
               highlight={phase === 'right' ? partnerCells : []}
               popped={
@@ -206,11 +214,21 @@ function AmigosProblem({
               }}
               label={`${known} / ${total}`}
             />
-          </Peekable>
-          {mode === 'objects' && phase === 'ask' && <p className="hint">{t('amigos.tapCells')}</p>}
+          </HelpGate>
+          {mode === 'objects' && phase === 'ask' && help.visible && (
+            <p className="hint">{t('amigos.tapCells')}</p>
+          )}
         </div>
         <Feedback praise={praise} />
-        <Choices values={choices} onPick={pick} disabled={phase !== 'ask'} variant="bubbles" />
+        <AnswerInput
+          mode={answerMode}
+          choices={choices}
+          buffer={entry.buffer}
+          press={entry.press}
+          onPick={pick}
+          disabled={phase !== 'ask'}
+          variant="bubbles"
+        />
       </div>
     </GameShell>
   );

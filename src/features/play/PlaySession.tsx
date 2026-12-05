@@ -23,6 +23,7 @@ import { Burst } from '../../juice/Hud';
 import {
   addAttempt,
   addRewards,
+  getKidSettings,
   getProgress,
   listAttempts,
   listRewards,
@@ -38,6 +39,8 @@ const DEFAULT_SUPPORT: SupportLevel = 'objects'; // error-free start (LEARNING Â
 
 interface Loaded {
   level: GameLevel;
+  helpDelayMs: number | null;
+  answerMode: 'choices' | 'keypad';
   attempts: Attempt[];
   progress: ProgressRecord;
   gems: number;
@@ -81,14 +84,17 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
     void (async () => {
       const mod = await GAME_LOADERS[gameId]();
       const level = mod.levels.find((l) => l.id === levelId) ?? mod.levels[0]!;
-      const [attempts, progress, rewards] = await Promise.all([
+      const [attempts, progress, rewards, kid] = await Promise.all([
         listAttempts(profileId, level.skill),
         getProgress(profileId),
         listRewards(profileId),
+        getKidSettings(profileId),
       ]);
       if (cancelled) return;
       const l: Loaded = {
         level,
+        helpDelayMs: kid.helpDelay === 'ask' ? null : kid.helpDelay * 1000,
+        answerMode: kid.answerMode,
         attempts,
         progress,
         gems: balance(rewards, 'gems'),
@@ -283,6 +289,8 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
           rounds={ROUND}
           hints
           support={support}
+          helpDelayMs={loaded.helpDelayMs}
+          answerMode={loaded.answerMode}
           locale={i18n.language}
           onAttempt={onAttempt}
           onReplayWatched={onReplayWatched}

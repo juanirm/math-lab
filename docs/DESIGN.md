@@ -109,7 +109,7 @@ Tang Math: we use the general teaching ideas (number bonds, making ten, decompos
 | **1: Foundations loop** | Engine (seeded RNG, generators for track A), visual models (ten-frame, bead string, hands, bond, number line), attempt log, mastery stars and counting detection, **Amigos del 10** + **Puente del Diez**, basic gems, XP, companion, map with 3 islands |
 | **2: Placement and free mode** | *Mapa del tesoro*, *Lo que me cuesta*, *Laboratorio* with *¿Cómo se hace?* (addition and subtraction), Flash de Puntos, Separa y Junta, Saltos de Rana |
 | **3: Homework and parent** | Builder, assign on device, links/QR, results, progress report, real-world rewards |
-| **4: More gamification** | Quests, chests, sticker album, shop and home base, bosses, weekly target, family goal |
+| **4: More gamification** | Quests, chests, sticker album, shop and home base, the companion's house and wardrobe (bought with gems), bosses, weekly target, family goal |
 | **5: Track B** | Place value games, Tienda de Bloques, column algorithms (both subtraction methods), ¿Dónde Cae? |
 | **6: Track C** | Multiplication and division games, *casita* division |
 | **Later** | Money, time, fractions, printable worksheets, optional cloud sync |

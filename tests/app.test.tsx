@@ -109,7 +109,7 @@ describe('PIN pad', () => {
 });
 
 describe('play session', () => {
-  it('an answer in Amigos del 10 is logged, adapts nothing yet, and pays gems', async () => {
+  it('an answer before the help appears is logged as independent and pays the no-help bonus', async () => {
     const p = await createProfile({
       nickname: 'Kid C',
       avatar: 'frog',
@@ -132,11 +132,23 @@ describe('play session', () => {
     const [a] = await listAttempts(p.id, 'A4');
     expect(a).toMatchObject({
       correct: true,
-      support: 'objects',
+      support: 'numbers',
+      offered: 'objects',
+      peeked: false,
       game: 'amigos',
       source: 'adventure',
     });
-    await waitFor(async () => expect(balance(await listRewards(p.id), 'gems')).toBe(2));
+    await waitFor(async () => expect(balance(await listRewards(p.id), 'gems')).toBe(3));
     expect((await getProgress(p.id)).support.A4).toBe('objects');
+
+    // Next problem: answer with a physical keyboard.
+    await waitFor(() => expect(document.querySelectorAll('.game__dots .is-done')).toHaveLength(1), {
+      timeout: 3000,
+    });
+    const eq2 = document.querySelector('.equation')!.textContent!;
+    const [, k2, t2] = eq2.match(/(\d+)\s*\+\s*\?\s*=\s*(\d+)/)!;
+    await user.keyboard(String(Number(t2) - Number(k2)));
+    await waitFor(async () => expect(await listAttempts(p.id, 'A4')).toHaveLength(2));
+    expect((await listAttempts(p.id, 'A4'))[1]).toMatchObject({ correct: true });
   });
 });

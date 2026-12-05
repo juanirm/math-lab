@@ -25,6 +25,10 @@ export interface GameProps {
   hints: boolean;
   /** Current support level for this skill; the session updates it after each attempt. */
   support: SupportLevel;
+  /** Time-delay help: ms before the model appears (0 = at once, null = only on request). */
+  helpDelayMs: number | null;
+  /** Tap one of several answers, or type the number. */
+  answerMode: 'choices' | 'keypad';
   locale: string;
   onAttempt(a: AttemptInput): void;
   onReplayWatched(skill: SkillId): void;

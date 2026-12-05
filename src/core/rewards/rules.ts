@@ -5,6 +5,8 @@
 export const REWARD_RULES = {
   gems: {
     correct: 2,
+    /** Bonus for a right answer given before any help appeared (time-delay help). */
+    noHelp: 1,
     /** A wrong answer still earns something: trying is effort. */
     tried: 1,
     /** Watching the "let's see it" replay after a mistake. */

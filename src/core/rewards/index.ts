@@ -9,7 +9,8 @@ export { REWARD_RULES, type RewardRules } from './rules';
 export type DomainEvent =
   | {
       type: 'AttemptRecorded';
-      attempt: Pick<Attempt, 'skill' | 'correct' | 'source'>;
+      attempt: Pick<Attempt, 'skill' | 'correct' | 'source'> &
+        Partial<Pick<Attempt, 'support' | 'peeked'>>;
       /** Best stars for that skill before this attempt. */
       skillStars: Stars;
       /** The kid flagged this skill as hard, or it is a weak skill. */
@@ -21,7 +22,7 @@ export type DomainEvent =
   | { type: 'RoundEnded'; correct: number; total: number };
 
 export type RewardReason =
-  'correct' | 'tried' | 'replay' | 'flagged-hard' | 'combo' | 'star' | 'round';
+  'correct' | 'tried' | 'no-help' | 'replay' | 'flagged-hard' | 'combo' | 'star' | 'round';
 
 export interface RewardEvent {
   kind: 'gems' | 'xp';
@@ -71,6 +72,9 @@ export function applyEvent(
       if (correct) {
         gems(scale(rules.gems.correct), 'correct', skill);
         xp(rules.xp.attempt + rules.xp.correct, 'correct', skill);
+        if (event.attempt.support === 'numbers' && event.attempt.peeked === false) {
+          gems(rules.gems.noHelp, 'no-help', skill);
+        }
         const meter = combo.meter + 1;
         if (meter >= rules.gems.comboEvery) {
           gems(rules.gems.comboBonus, 'combo');

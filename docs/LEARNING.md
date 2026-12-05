@@ -33,6 +33,7 @@ When those three are solid, bridging through ten stops being counting. The ladde
 | **Spaced retrieval** | Mastered skills come back in short reviews after 1, 3, 7, 14 and 30 days. |
 | **Explicit strategy, modelled** | The strategy is *shown* first (an animation), then done together, then by the kid alone ("I do, we do, you do"). |
 | **Low working-memory load** | One problem on screen. Intermediate results stay visible (a bond diagram holds the parts). No multi-step text. |
+| **Try first, help after a pause** (*time delay*) | A problem starts with numbers only. At the picture and objects levels the visual model appears by itself after a few seconds (parent setting: at once, 3, 5 or 8 s, or only on request); the kid can also tap "Ver ayuda". Answering before the help is logged as independent and earns a small bonus. This stops kids from counting the empty cells without reading the problem. |
 | **No time pressure, no shame** | No visible timers, lives or "wrong!" sounds. A mistake triggers a guided replay. Response time is measured **silently**, only to detect counting (§5). |
 | **Error-free starts** | A new skill begins with problems the kid can't get wrong (with full support), to build confidence before it fades. |
 | **Fingers are a tool, not a crime** | Early levels show a "hands" model (5 + 5 fingers) that *links* fingers to the ten-frame. Fingers are then phased out by structure, not banned. |

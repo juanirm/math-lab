@@ -118,21 +118,21 @@ export async function saveParentSettings(
 
 export async function getKidSettings(profileId: string): Promise<KidSettings> {
   const db = await getDb();
-  const stored = (await db.get('settings', `kid:${profileId}`)) as KidSettings | undefined;
-  return (
-    stored ?? {
-      v: 1,
-      key: `kid:${profileId}`,
-      profileId,
-      updatedAt: now(),
-      ...DEFAULT_KID_SETTINGS,
-    }
-  );
+  const stored = (await db.get('settings', `kid:${profileId}`)) as Partial<KidSettings> | undefined;
+  // Defaults first, so fields added after a record was written read as their default.
+  return {
+    v: 1,
+    key: `kid:${profileId}`,
+    profileId,
+    updatedAt: now(),
+    ...DEFAULT_KID_SETTINGS,
+    ...stored,
+  } as KidSettings;
 }
 
 export async function saveKidSettings(
   profileId: string,
-  patch: Partial<Pick<KidSettings, 'dailyMinutes' | 'playDays'>>,
+  patch: Partial<Pick<KidSettings, 'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode'>>,
 ): Promise<KidSettings> {
   const db = await getDb();
   const next: KidSettings = { ...(await getKidSettings(profileId)), ...patch, updatedAt: now() };

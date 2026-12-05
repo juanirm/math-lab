@@ -28,6 +28,24 @@ describe('profiles', () => {
     expect(s).toMatchObject({ dailyMinutes: 30, playDays: 'weekdays', profileId: p.id });
   });
 
+  it('kid settings written before help/answer options existed read with defaults', async () => {
+    const p = await createProfile(kid);
+    const db = await getDb();
+    await db.put('settings', {
+      v: 1,
+      key: `kid:${p.id}`,
+      profileId: p.id,
+      updatedAt: '',
+      dailyMinutes: 15,
+      playDays: 'everyday',
+    });
+    expect(await getKidSettings(p.id)).toMatchObject({
+      dailyMinutes: 15,
+      helpDelay: 5,
+      answerMode: 'choices',
+    });
+  });
+
   it('saves per-kid daily time and play days', async () => {
     const p = await createProfile(kid);
     await saveKidSettings(p.id, { dailyMinutes: 45, playDays: 'everyday' });

@@ -1,5 +1,5 @@
 {
-  "peek": "Peek",
+  "peek": "Show help",
   "hard": "This is hard!",
   "hardThanks": "Thanks for telling me! We'll practise it more.",
   "letsSee": "Let's see it!",
@@ -44,5 +44,8 @@
       "add": "Adding across 10",
       "sub": "Subtracting across 10"
     }
-  }
+  },
+  "typeAnswer": "Type the answer",
+  "erase": "Delete",
+  "ok": "Check"
 }

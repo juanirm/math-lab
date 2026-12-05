@@ -49,6 +49,7 @@ An original world: the **Archipiélago de los Números**. The kid is an explorer
 - **Weekly target** instead of a daily streak: the play days the parent picked (**weekdays** = 5, or **every day** = 7) show as 5 or 7 slots to fill this week. A missed day leaves a slot empty and breaks nothing; filling the week earns a chest.
 - **Companion evolution** at milestones (7, 21, 50 days played).
 - **Home base**: a little island the kid decorates with things bought from the shop.
+- **The companion's house and wardrobe**: gems buy furniture for its house and clothes and accessories for the creature (hats, scarves, glasses…). Cosmetic only; nothing bought changes the maths.
 
 ### Family
 - **Family goal (cooperative)**: both kids' gems/XP add up toward a shared build (a lighthouse, a ship), so they cheer each other on. **No sibling leaderboard**: comparing a kid with dyscalculia to their sibling backfires. Each kid only competes with their own **personal bests**.
