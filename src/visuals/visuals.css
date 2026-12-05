@@ -1,0 +1,232 @@
+/* Visual models. Shape + colour for every distinction; motion respects tokens. */
+.model {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.model.is-interactive [class*='cell'],
+.model.is-interactive .bead,
+.model.is-interactive .hand__finger-hit {
+  cursor: pointer;
+}
+
+/* counters */
+.counter--a circle {
+  fill: var(--model-a);
+  stroke: color-mix(in srgb, var(--model-a) 60%, #000);
+  stroke-width: 2;
+}
+.counter--b rect {
+  fill: var(--model-b);
+  stroke: #7a4f00;
+  stroke-width: 2;
+}
+.counter--b .counter__ring {
+  fill: none;
+  stroke: #7a4f00;
+  stroke-width: 3;
+}
+.counter--pop {
+  animation: pop var(--dur-med) var(--ease-pop) both;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ten-frame */
+.tenframe__bg {
+  fill: var(--c-surface);
+  stroke: var(--model-frame);
+  stroke-width: 4;
+}
+.tenframe__slot {
+  fill: none;
+  stroke: var(--model-empty);
+  stroke-width: 2;
+}
+.tenframe__cell:nth-child(n + 7) .tenframe__slot {
+  /* second row slightly tinted: the 5-structure is visible even when empty */
+  fill: color-mix(in srgb, var(--model-empty) 25%, transparent);
+}
+.tenframe__ghost {
+  fill: none;
+  stroke: var(--c-primary);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+.tenframe__cell.is-highlight .tenframe__slot {
+  fill: color-mix(in srgb, var(--c-xp) 55%, transparent);
+  stroke: var(--c-star);
+  stroke-width: 4;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* bead string */
+.beads__wire {
+  stroke: var(--model-frame);
+  stroke-width: 4;
+}
+.bead__hit {
+  fill: transparent;
+}
+.bead--a circle {
+  fill: var(--model-a);
+  stroke: color-mix(in srgb, var(--model-a) 60%, #000);
+  stroke-width: 2;
+}
+.bead--b rect:not(.bead__hit) {
+  fill: var(--model-b);
+  stroke: #7a4f00;
+  stroke-width: 2;
+}
+.bead circle,
+.bead rect:not(.bead__hit) {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.bead:not(.is-moved) {
+  opacity: 0.55;
+}
+
+/* hands */
+.hand__palm {
+  fill: #f3c9a5;
+  stroke: #9b6b48;
+  stroke-width: 3;
+}
+.hand__finger {
+  fill: #e7b48d;
+  stroke: #9b6b48;
+  stroke-width: 3;
+  transition:
+    y var(--dur-med) var(--ease-out),
+    height var(--dur-med) var(--ease-out);
+}
+.hand__finger.is-up.hand__finger--a {
+  fill: var(--model-a);
+  stroke: color-mix(in srgb, var(--model-a) 60%, #000);
+}
+.hand__finger.is-up.hand__finger--b {
+  fill: var(--model-b);
+  stroke: #7a4f00;
+}
+
+/* bond diagram */
+.bond__line {
+  stroke: var(--model-frame);
+  stroke-width: 4;
+}
+.bond__node circle {
+  fill: var(--c-surface);
+  stroke: var(--model-frame);
+  stroke-width: 4;
+}
+.bond__node text {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 34px;
+  fill: var(--c-text);
+}
+.bond__whole text {
+  font-size: 40px;
+}
+.bond__node.is-unknown circle {
+  stroke: var(--c-primary);
+  stroke-dasharray: 8 6;
+}
+.bond__node.is-unknown text {
+  fill: var(--c-primary);
+}
+.bond__node.is-highlight circle {
+  fill: color-mix(in srgb, var(--c-xp) 50%, var(--c-surface));
+  stroke: var(--c-star);
+}
+
+/* number line */
+.nline__line {
+  stroke: var(--model-frame);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.nline__mark line {
+  stroke: var(--model-frame);
+  stroke-width: 3;
+}
+.nline__mark text {
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--c-text);
+}
+.nline__mark.is-emph line {
+  stroke: var(--c-star);
+  stroke-width: 6;
+}
+.nline__mark.is-emph text {
+  font-size: 30px;
+}
+.nline__jump path {
+  fill: none;
+  stroke: var(--c-primary);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--dur-slow) var(--ease-out) forwards;
+}
+.nline__jump text {
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--c-primary);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* hidden / peek */
+.peek {
+  position: relative;
+  display: inline-block;
+}
+.peek__content {
+  visibility: hidden;
+}
+.peek.is-open .peek__content {
+  visibility: visible;
+}
+.peek__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--touch-min);
+  border: 3px dashed var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface-2);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  align-items: center;
+}

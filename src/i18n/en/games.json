@@ -1,0 +1,48 @@
+{
+  "peek": "Peek",
+  "hard": "This is hard!",
+  "hardThanks": "Thanks for telling me! We'll practise it more.",
+  "letsSee": "Let's see it!",
+  "watchAgain": "Again",
+  "similar": "Try a similar one",
+  "next": "Next",
+  "exit": "Exit",
+  "praise1": "Great!",
+  "praise2": "Well done!",
+  "praise3": "That's it!",
+  "praise4": "You saw it!",
+  "combo": "Combo!",
+  "progress": "Problem {{current}} of {{total}}",
+  "choices": "Pick the answer",
+  "roundDone": "Round complete!",
+  "roundGems": "You earned {{gems}} gems",
+  "roundCorrect": "{{correct}} of {{total}} first time",
+  "newStar": "New star!",
+  "playAgain": "Another round",
+  "toMap": "To the map",
+  "amigos": {
+    "title": "Friends of 10",
+    "prompt": "Who completes {{total}}?",
+    "spoken": "{{known}} and how many make {{total}}?",
+    "tapCells": "Tap the gaps to fill them",
+    "levels": {
+      "five": "Friends of 5",
+      "ten": "Friends of 10",
+      "all": "All the friends"
+    }
+  },
+  "puente": {
+    "title": "Ten Bridge",
+    "gapAdd": "How many to get to 10?",
+    "gapSub": "How many to take away to get down to 10?",
+    "moveHint": "Tap the orange counters to fill the first frame",
+    "removeHint": "Tap the counters to take away {{b}}",
+    "answer": "What is {{expr}}?",
+    "bridge": "Bridge built!",
+    "levels": {
+      "add89": "Adding with 8 and 9",
+      "add": "Adding across 10",
+      "sub": "Subtracting across 10"
+    }
+  }
+}

@@ -6,6 +6,7 @@ import { ProfilePicker } from '../features/profiles/ProfilePicker';
 import { ParentDashboard } from '../features/parent/ParentDashboard';
 import { ParentGate } from '../features/parent/ParentGate';
 import { ProfileForm } from '../features/parent/ProfileForm';
+import { VisualsGallery } from '../visuals/VisualsGallery';
 import { setLocale } from '../i18n';
 import { Button } from '../ui/Button';
 import { UpdatePrompt } from './UpdatePrompt';
@@ -46,6 +47,8 @@ function Routes() {
     if (edit) return <ProfileForm key={edit.id} id={edit.id!} />;
     return <ParentDashboard />;
   }
+
+  if (path === '/dev/visuals') return <VisualsGallery />;
 
   const unlock = matchRoute('/unlock/:id', path);
   if (unlock) return <PicturePasswordUnlock profileId={unlock.id!} />;

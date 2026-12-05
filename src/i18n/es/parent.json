@@ -35,7 +35,9 @@
     "picturePasswordChoose": "Elige 3 dibujos con tu hijo o hija",
     "picturePasswordRemove": "Quitar contraseña",
     "deleteConfirm": "¿Borrar el perfil «{{name}}» y todo su progreso? No se puede deshacer.",
-    "nicknameRequired": "Escribe un apodo"
+    "nicknameRequired": "Escribe un apodo",
+    "unlockAll": "Abrir todas las islas",
+    "unlockAllHint": "Para saltar a lo que tu hijo o hija ya domina. Las estrellas se siguen ganando jugando."
   },
   "device": {
     "title": "Esta tableta",
