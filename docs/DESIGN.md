@@ -1,0 +1,123 @@
+# Math Lab: Product Design
+
+Status: Draft v0.2 (2026-12-05). Nothing is built yet.
+
+Related: [LEARNING.md](LEARNING.md) (dyscalculia-first pedagogy, skill ladder, mastery) · [GAMIFICATION.md](GAMIFICATION.md) (rewards, world, free mode) · [ARCHITECTURE.md](ARCHITECTURE.md) · [../DECISIONS.md](../DECISIONS.md)
+
+## 1. Goal
+
+A free, browser-based math app for two kids in **3º de Primaria (Spain)** who are filling gaps in the foundations, and one or both may have **dyscalculia**. The parent can:
+
+1. let the kids play **visual games** that replace counting on fingers with real number sense (especially **crossing tens**),
+2. give them **homework** made of randomized exercises and see how they did,
+3. watch **progress** that shows whether they *know* something or are still *counting* it.
+
+The kids should find it **really fun**: heavily gamified, but without timers, lives or comparisons ([GAMIFICATION §6](GAMIFICATION.md)).
+
+The teaching follows the visual-strategy approach (number bonds, making ten, decomposition; the ideas Greg Tang's material popularizes) together with dyscalculia intervention practice. All games are original (§4.3).
+
+## 2. Users
+
+| User | Who | Needs |
+|---|---|---|
+| **Kids** (×2) | 3º Primaria, ages 8–9, Spanish. They count on fingers when crossing tens. | Fun, success most of the time, no pressure, visual supports that fade, being able to pick what to practise. |
+| **Parent** | You. | Assign homework, see real progress (knowing vs counting), set real-world rewards, adjust support. |
+
+**Device**: one shared tablet with a profile per kid ([GAMIFICATION §5](GAMIFICATION.md)), installed as a PWA. The parent can also use their own phone or laptop for the parent area and to receive results links.
+
+## 3. Features
+
+### 3.1 First run: placement (*Mapa del tesoro*)
+A short adaptive check per kid that finds where each track's ladder stops being fluent and opens the map from there ([LEARNING §4](LEARNING.md)).
+
+### 3.2 Adventure (main path)
+The world map, where the islands are the skills of the ladder. Each island has 3–4 games and a boss. Islands unlock with stars (mastery). Every session also mixes in spaced reviews of earlier skills.
+
+### 3.3 Free mode: *Explorar*
+The kid tackles what's hard on their own ([GAMIFICATION §4](GAMIFICATION.md)):
+- **Mapa**: replay anything unlocked.
+- **Lo que me cuesta**: one tap for a session built from their weak, dusty and self-flagged skills, with boosted gems.
+- **Laboratorio**: a manipulatives sandbox plus **"¿Cómo se hace?"**: type any calculation and watch the strategy animated and narrated.
+- A **"¡Me cuesta!"** button on every problem.
+
+### 3.4 Homework (*Deberes*)
+- **The parent builds an assignment** from *blocks*: a skill and its settings, a count, a mode, a support level and hints, or a game session at a level.
+  - Modes: `practice` (answer only), `strategy` (fill in the steps), `game`.
+  - **Support level**: `adaptive` (default, follows the kid's current level), or fixed at `objects` / `picture` / `numbers`.
+- **Randomized but reproducible**: the assignment stores settings and a seed, never the problems. "Shuffle" picks a new seed. Each kid gets different numbers.
+- Optional: title, due date, a message, and a reward (gems or a sticker).
+- **Handing it out**: on the shared tablet, "Assign to …" stores it directly in the kid's profile. A link or QR code also works (ARCHITECTURE §5).
+- **The kid does it**: it shows as a quest on the home screen, with a progress bar, pause/resume and replays on mistakes.
+- **Results**: they appear in the parent area on the tablet straight away. A results link sends them to the parent's phone.
+
+### 3.5 Parent area
+Behind a PIN. Profiles (avatar, picture password, fluency thresholds, **daily time: 15/30/45/60 min**, **play days: weekdays or every day**), homework builder and results, **progress report** ([LEARNING §6](LEARNING.md)), real-world rewards, school's subtraction method, export/import and PDF report.
+
+### 3.6 Language
+- **Spanish (es-ES) by default**, English as an option per profile. Vocabulary, decimal comma and division layout follow Spain ([LEARNING §7](LEARNING.md)).
+- Spoken prompts and strategy narration in es-ES.
+
+## 4. Learning content
+
+### 4.1 Skill ladder
+Full detail in [LEARNING §4](LEARNING.md). In short:
+- **Track A, Foundations** (first focus): subitizing with 5-structure → bonds of 5 → **partners of 10** → bonds within 10 → doubles → teen numbers → **bridge through 10** (+ and −) → near doubles → subtraction as distance.
+- **Track B, Place value**: tens and units → decades → number line → **bridge a decade** (38 + 5) → 2-digit splitting → compensation → numbers to 9.999 → column algorithms with carrying (*llevadas*).
+- **Track C, Multiplication and division**: groups → arrays → tables by strategy (×2, ×10, ×5, ×4, ×8, ×3, ×6, ×9, ×7) → splitting arrays → division as a missing factor.
+
+### 4.2 Visual models (shared by all games)
+Hands (5 + 5) · dot patterns · **ten-frames** (5-structured, two colours) · **bead string / rekenrek** (groups of 5 in alternating colours) · bond diagram · base-ten blocks · number line (open and scaled) · arrays.
+
+Each model supports the three CPA levels: **objects** (drag), **picture** (look), **hidden** (tap to peek; peeking is logged).
+
+### 4.3 Games (original designs)
+
+| Game | Skills | Mechanic |
+|---|---|---|
+| **Flash de Puntos** | A1, A2 | Dots or a ten-frame flash for about 1 s, then the kid taps the number. Trains "seeing" instead of counting. |
+| **Amigos del 10** | A3, A4, A5 | A number floats in; the kid catches its partner to complete the frame. The combo meter fills. |
+| **Separa y Junta** | A3, A5 | A bond builder: drag counters into two bins and find every way to split a number. |
+| **Puente del Diez** | A8, A9, B5 | Two ten-frames: drag counters to fill the first ten, and the bridge animates 8 + 5 into 10 + 3. Later it uses decades (38 + 5). |
+| **Gemelos** | A6, A10 | Mirrored frames: find the double hidden in a near double (7 + 8 = 7 + 7 + 1). |
+| **Saltos de Rana** | A11, B2–B5, B7 | A frog crosses an open number line in few, friendly jumps (to the next ten, then on). |
+| **¿Dónde Cae?** | B3 | Drop a number on an empty 0–100 line; a closer drop earns more gems. Builds the mental number line. |
+| **Tienda de Bloques** | B1, B6, B8, B9 | Base-ten blocks: build numbers, trade 10 units for a ten, and carry (*llevadas*) visually in column sums. |
+| **Huerto de Filas** | C1, C2, C6 | Plant arrays, then slice them to split a hard fact into two easy ones. |
+| **Tablas con Truco** | C3–C5 | Each table taught with its trick, then practised; it unlocks its own sticker set. |
+| **Boss: Trol de los Números** | any | Mixed review at the end of an island. You can't lose. |
+
+v1 builds the five most needed for crossing tens: **Flash de Puntos, Amigos del 10, Separa y Junta, Puente del Diez, Saltos de Rana**.
+
+Tang Math: we use the general teaching ideas (number bonds, making ten, decomposition), which are common in elementary math. We don't reuse their game names (*Kakooma*, *NUMTANGA*…), rules, art, text or puzzle sets. Links to his public YouTube material can go in a "For parents" page.
+
+## 5. Experience principles
+1. **Structure over counting**: quantities always appear in 5s and 10s.
+2. **Visual first, then fade**: objects → picture → numbers, adapting per kid.
+3. **Mistakes teach**: a wrong answer leads to a replay and a similar problem. No lives, no red X.
+4. **About 80 % success**: adaptive difficulty keeps them winning.
+5. **Short sessions**: 10–20 minutes, with a gentle nudge at the parent-set limit.
+6. **Touch first**: targets ≥ 56 px for 8-year-olds, tap-to-place alternative to dragging.
+7. **Low reading load**: icons, the companion and spoken prompts.
+8. **Private**: no accounts, no tracking, no ads; data stays on the tablet.
+9. **Accessible**: colourblind-safe with shape cues, reduced motion, sound toggles.
+
+## 6. Phases
+
+| Phase | Includes |
+|---|---|
+| **0: Skeleton** | Repo, Pages deploy, PWA, i18n (es-ES default), routing, profile picker, parent PIN, design tokens |
+| **1: Foundations loop** | Engine (seeded RNG, generators for track A), visual models (ten-frame, bead string, hands, bond, number line), attempt log, mastery stars and counting detection, **Amigos del 10** + **Puente del Diez**, basic gems, XP, companion, map with 3 islands |
+| **2: Placement and free mode** | *Mapa del tesoro*, *Lo que me cuesta*, *Laboratorio* with *¿Cómo se hace?* (addition and subtraction), Flash de Puntos, Separa y Junta, Saltos de Rana |
+| **3: Homework and parent** | Builder, assign on device, links/QR, results, progress report, real-world rewards |
+| **4: More gamification** | Quests, chests, sticker album, shop and home base, bosses, weekly target, family goal |
+| **5: Track B** | Place value games, Tienda de Bloques, column algorithms (both subtraction methods), ¿Dónde Cae? |
+| **6: Track C** | Multiplication and division games, *casita* division |
+| **Later** | Money, time, fractions, printable worksheets, optional cloud sync |
+
+Phase 1 already gives the kids something real to play with on the exact problem (crossing tens), so feedback from actual use shapes everything after.
+
+## 7. Settled questions (2026-12-05)
+- **Column subtraction**: the school teaches both methods, so the app teaches both (LEARNING §7).
+- **Tablet**: Android. Target Chrome on Android: PWA install, Vibration API, Google es-ES TTS voices. Test layouts at common Android tablet sizes (800×1280 and 1200×1920 in both orientations).
+- **Time limits**: the parent picks a daily time per kid from 15, 30, 45 or 60 minutes, and the play days: weekdays or every day (GAMIFICATION §3, §6).
+- Kids' nicknames and avatars are set up on the tablet. They never go in the repo.

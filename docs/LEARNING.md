@@ -1,0 +1,122 @@
+# Math Lab: Learning Design
+
+Status: Draft v0.2 (2026-12-05). Companion to [DESIGN.md](DESIGN.md).
+
+## 1. Who we're teaching
+
+- Two kids in **3º de Primaria** (Spain, LOMLOE; ages 8–9) who share a tablet.
+- They have **gaps in the foundations**. The clearest sign: they **count on their fingers, or one by one in their heads, when crossing a ten** (8 + 5, 32 − 7, 47 + 6).
+- One or both **may have dyscalculia**. The app can't diagnose that. A formal assessment (the school's *orientador/a* or EOEP, or a child neuropsychologist) helps to get classroom adjustments. The parent report in the app (§6) shows concrete evidence to bring to that conversation.
+
+So the app is designed **dyscalculia-first**. Everything that helps a kid with dyscalculia also helps a kid with ordinary gaps; the reverse is not true.
+
+## 2. Why counting by ones gets stuck
+
+Kids who count by ones see a number as a **list** ("one, two, three…"), not as a **quantity made of parts**. Crossing a ten by counting works, but it is slow and uses up working memory, and errors pile up as numbers grow. The aim is to replace counting with **structure**:
+
+> 8 + 5 → "8 needs 2 to make 10" → "5 is 2 and 3" → "10 and 3 is 13"
+
+That chain depends on three skills that must be **automatic**, not counted:
+1. **Seeing quantities in groups of 5 and 10** (subitizing with structure)
+2. **Partners of 10** (*amigos del 10*): 8 ↔ 2, 7 ↔ 3… known instantly
+3. **Splitting small numbers** (5 = 2 + 3) instantly
+
+When those three are solid, bridging through ten stops being counting. The ladder below builds them in that order.
+
+## 3. Teaching principles (from dyscalculia intervention research)
+
+| Principle | What it means in the app |
+|---|---|
+| **Concrete → pictorial → abstract (CPA)** | Every skill has 3 *support levels*: manipulate objects (drag counters/beads) → see a picture → numbers only. The kid moves up one level at a time; the app drops back down when they struggle. |
+| **Structure in 5s and 10s** | Ten-frames and bead strings use two colours in groups of 5 (like the Spanish *ábaco* / rekenrek). There are never 10 loose identical dots to count one by one. |
+| **Small steps, overlearning** | Skills are fine-grained (§4). A skill counts as learned only when it is **fluent** (§5), not when the kid gets one right. |
+| **Spaced retrieval** | Mastered skills come back in short reviews after 1, 3, 7, 14 and 30 days. |
+| **Explicit strategy, modelled** | The strategy is *shown* first (an animation), then done together, then by the kid alone ("I do, we do, you do"). |
+| **Low working-memory load** | One problem on screen. Intermediate results stay visible (a bond diagram holds the parts). No multi-step text. |
+| **No time pressure, no shame** | No visible timers, lives or "wrong!" sounds. A mistake triggers a guided replay. Response time is measured **silently**, only to detect counting (§5). |
+| **Error-free starts** | A new skill begins with problems the kid can't get wrong (with full support), to build confidence before it fades. |
+| **Fingers are a tool, not a crime** | Early levels show a "hands" model (5 + 5 fingers) that *links* fingers to the ten-frame. Fingers are then phased out by structure, not banned. |
+| **Number line magnitude** | Short "where does 47 go?" placement tasks to build the mental number line, which is weak in dyscalculia. |
+| **Talk it through** | Every strategy has a short spoken sentence in es-ES ("8 y 2 hacen 10, y 3 más, 13"). Kids hear it and later say it themselves. |
+
+## 4. Skill ladder (the backbone)
+
+Each node is a **skill** with its own generator, games and mastery. The ladder is a dependency graph; the order below is the usual path.
+
+### Track A: Foundations (the main focus at first)
+| ID | Skill | Example | Main models |
+|---|---|---|---|
+| A1 | Subitize 1–5 (dots, fingers, dice) | flash ●●● → 3 | dots, hands |
+| A2 | Subitize 6–10 with 5-structure | 5 red + 2 blue → 7 | ten-frame, bead string |
+| A3 | Number bonds of 5 | 5 = 4 + ? | bond diagram, hands |
+| A4 | **Partners of 10** (*amigos del 10*) | 7 + ? = 10 | ten-frame, bead string |
+| A5 | All bonds within 10 | 9 = 6 + ? | bond diagram |
+| A6 | Doubles to 10 + 10 and halves | 7 + 7, half of 14 | mirrored ten-frames |
+| A7 | 10 + n and teen numbers as "10 and some" | 10 + 6, 16 = 10 + ? | two ten-frames |
+| A8 | **Bridge through 10: addition** | 8 + 5 = 8 + 2 + 3 | two ten-frames, bond |
+| A9 | **Bridge through 10: subtraction** | 13 − 5 = 13 − 3 − 2 | ten-frames, number line |
+| A10 | Near doubles | 7 + 8 = 7 + 7 + 1 | ten-frames |
+| A11 | Subtraction as "how far" (count up) | 13 − 8 → 8 → 10 → 13 = 5 | number line |
+
+### Track B: Place value and decades
+| ID | Skill | Example |
+|---|---|---|
+| B1 | Tens and units to 100 (*decenas y unidades*) | 47 = 4 tens + 7 units |
+| B2 | Count by 10s from any number | 23, 33, 43… |
+| B3 | Number line 0–100 placement and estimation | where is 68? |
+| B4 | ± 10 / ± a multiple of 10 | 47 + 30 |
+| B5 | **Bridge a decade** (A8/A9 lifted up) | 38 + 5 = 38 + 2 + 3; 42 − 7 = 42 − 2 − 5 |
+| B6 | 2-digit ± 2-digit by splitting | 46 + 27 = 40 + 20 + 6 + 7 |
+| B7 | Compensation | 49 + 26 = 50 + 25 |
+| B8 | Place value to 9.999 (3º curriculum) | 3.405 = 3 *unidades de millar*, 4 *centenas*… |
+| B9 | Column addition and subtraction with carrying (*llevadas*), with blocks shown | 365 + 278 |
+
+### Track C: Multiplication and division (3º curriculum)
+| ID | Skill | Example |
+|---|---|---|
+| C1 | Equal groups, skip counting | 4 groups of 3 |
+| C2 | Arrays: rows × columns | 3 × 5 grid |
+| C3 | ×2, ×10, ×5 (double, tens, half of ×10) | 5 × 7 = 70 ÷ 2 |
+| C4 | ×4, ×8 (double-double), ×3, ×6 (×2 + ×1, double ×3) | 6 × 7 = 2 × (3 × 7) |
+| C5 | ×9 (×10 − ×1), ×7 (×5 + ×2) | 9 × 6 = 60 − 6 |
+| C6 | Splitting arrays (distributive) | 7 × 8 = 5 × 8 + 2 × 8 |
+| C7 | Division as a missing factor / sharing | 24 ÷ 6 → 6 × ? = 24 |
+
+### Track D: Later
+Money (euros and cents, decimal comma), time, measurement, simple fractions.
+
+**Placement test** (*Mapa del tesoro*): a friendly 10–15 minute adaptive check the first time a kid plays. It goes down the ladder until it finds the first non-fluent skill in each track, and opens the map from there. The parent can override it.
+
+## 5. Mastery: correct is not enough
+
+Each attempt records: correct?, **response time**, **support level** used (objects / picture / numbers only), hints used, and whether the kid pressed "this is hard".
+
+A skill has **three stars**:
+
+| ⭐ | Name | Earned when |
+|---|---|---|
+| 1 | **Accuracy** | ≥ 80 % correct over the last 20 problems, at any support level |
+| 2 | **Independence** | ≥ 80 % correct with **numbers only** (no picture) |
+| 3 | **Fluency** | Independence **and** median response time under the skill's threshold (e.g. < 3 s for partners of 10) |
+
+**Counting detection**: a correct answer that is much slower than the kid's own fast answers, and slower as the numbers grow (8 + 5 slower than 8 + 2), suggests counting by ones. The app does not tell the kid off. It keeps more practice at the picture level and flags it to the parent: "Lucía gets bridging-through-10 right, but probably by counting". This is exactly the problem described in §1, now measured.
+
+Thresholds are configurable per kid in the parent area. Some kids with dyscalculia will need wider ones.
+
+**Decay**: a skill with 3 stars that isn't reviewed for a while shows a "dusty" icon and comes back in a review. Stars can be regained but are **never visibly taken away**.
+
+## 6. Parent report (what you'll see)
+
+- The skill ladder per kid, coloured by stars, with "counting suspected" flags.
+- The trend of the median response time per skill, which shows counting turning into knowing.
+- The skills the kid marked as "hard" themselves.
+- Time spent per day and per week.
+- Export as PDF or JSON (useful for the school or an assessment).
+
+## 7. Spain-specific details
+
+- Locale **es-ES** by default (English available). Decimal **comma**, thousands **point** (`3.405`), euros.
+- Vocabulary: *unidades, decenas, centenas, unidades de millar*; *sumar, restar, llevarse*; *tabla del 7*; *amigos del 10*.
+- **Column subtraction method**: many Spanish schools teach the *"me llevo una"* method (add 10 to the top digit and 1 to the bottom number; equal additions), others teach borrowing (*pedir prestado*). Their school teaches **both**, so the app teaches both too: each has its own animated block model, and *¿Cómo se hace?* can show a subtraction either way. In practice the kid picks the method per problem (or the parent sets a default), and both count as correct.
+- **Division layout**: the Spanish *"casita"* (divisor on the right, quotient under it), not the US layout.
+- The 3º LOMLOE content (numbers to 9.999 or beyond, carrying, multiplication tables, intro to division, money) is covered by tracks B and C. The early focus is track A, because everything else rests on it.
