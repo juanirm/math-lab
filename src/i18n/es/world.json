@@ -13,6 +13,7 @@
   "gems": "{{count}} gemas",
   "stars": "{{count}} de {{max}} estrellas",
   "companion": {
+    "tapEgg": "¡Toca el huevo!",
     "hatch": "¡Ha salido algo del huevo! ¿Cómo lo llamamos?",
     "nameLabel": "Nombre",
     "confirm": "¡Ese!",

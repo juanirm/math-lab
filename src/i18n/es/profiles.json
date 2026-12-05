@@ -8,8 +8,6 @@
     "notMe": "No soy yo"
   },
   "home": {
-    "hello": "¡Hola, {{name}}!",
-    "comingSoon": "Tu isla se está construyendo. ¡Muy pronto podrás jugar!",
     "switch": "Cambiar de jugador"
   }
 }

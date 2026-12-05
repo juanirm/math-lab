@@ -1,0 +1,244 @@
+/* "Juice": counters pop, gems bump, stars burst. All calm under reduced motion. */
+.gems {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  border: 2px solid color-mix(in srgb, var(--c-gem) 70%, var(--c-border));
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  min-height: 44px;
+}
+.gems__n {
+  display: inline-block;
+  animation: bump var(--dur-med) var(--ease-pop);
+  font-variant-numeric: tabular-nums;
+}
+.gems__delta {
+  position: absolute;
+  right: 6px;
+  top: -6px;
+  color: var(--c-primary);
+  font-size: var(--fs-md);
+  animation: float-up 1s var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+@keyframes float-up {
+  to {
+    transform: translateY(-36px);
+    opacity: 0;
+  }
+}
+
+.xp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.xp__badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-xp);
+  color: #1d2330;
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  border: 3px solid #b5aa1c;
+}
+.xp__bar {
+  width: 120px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--c-surface-2);
+  border: 2px solid var(--c-border);
+  overflow: hidden;
+}
+.xp__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-xp), var(--c-star));
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.combo {
+  display: inline-flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+}
+.combo__pip {
+  width: 14px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--c-surface-2);
+  border: 2px solid var(--c-border);
+  transition: background var(--dur-fast);
+}
+.combo__pip.is-on {
+  background: var(--c-accent);
+  border-color: color-mix(in srgb, var(--c-accent) 60%, #000);
+}
+.combo.is-pulse {
+  animation: bump var(--dur-slow) var(--ease-pop);
+  border-color: var(--c-accent);
+}
+
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  pointer-events: none;
+}
+.burst__p {
+  position: absolute;
+  font-size: 28px;
+  animation: burst 0.9s var(--ease-out) forwards;
+}
+@keyframes burst {
+  from {
+    transform: rotate(var(--a)) translateY(0) scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}
+:root[data-motion='reduce'] .burst {
+  display: none;
+}
+
+.celebrate {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+}
+.celebrate__star {
+  font-size: 160px;
+  animation: star-in var(--dur-slow) var(--ease-pop) both;
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.25));
+}
+.celebrate__text {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  padding: var(--sp-2) var(--sp-5);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-2);
+}
+@keyframes star-in {
+  from {
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- companion ---------- */
+.companion {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.companion svg {
+  overflow: visible;
+}
+.companion__skin {
+  fill: var(--c-accent);
+  stroke: color-mix(in srgb, var(--c-accent) 55%, #000);
+  stroke-width: 3;
+}
+.companion__fin,
+.companion__foot {
+  fill: color-mix(in srgb, var(--c-accent) 80%, #000);
+}
+.companion__belly {
+  fill: color-mix(in srgb, var(--c-accent) 35%, #fff);
+}
+.companion__sprout {
+  fill: var(--c-success);
+}
+.companion__eye {
+  fill: #1d2330;
+}
+.companion__glint {
+  fill: #fff;
+}
+.companion__eyes-happy path,
+.companion__mouth {
+  fill: none;
+  stroke: #1d2330;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.companion__cheek {
+  fill: #f08aa8;
+  opacity: 0.6;
+}
+.companion__body {
+  transform-origin: 60px 110px;
+  animation: idle-bob 2.8s ease-in-out infinite;
+}
+.companion--cheer .companion__body {
+  animation: cheer 0.6s var(--ease-pop) 2;
+}
+.companion--comfort .companion__body {
+  animation: none;
+  transform: rotate(-6deg);
+}
+.companion__say {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  width: max-content;
+  max-width: 260px;
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  animation: fade-in var(--dur-med) var(--ease-out);
+}
+@keyframes idle-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes cheer {
+  40% {
+    transform: translateY(-18px) scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion__body {
+    animation: none !important;
+  }
+}
+:root[data-motion='reduce'] .companion__body {
+  animation: none !important;
+}
