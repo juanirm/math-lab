@@ -51,6 +51,13 @@
     "reduceMotionOn": "Always",
     "sound": "Sounds",
     "speech": "Voice",
+    "testVoice": "Test the voice",
+    "testSentence": "Eight and two make ten. Well done!",
+    "voiceOk": "Voice: {{voice}}",
+    "voiceNone": "This device has no voice for this language. On Android: Settings → Text-to-speech → Google engine → install the voice data.",
+    "voiceUnsupported": "This browser can't speak.",
+    "voiceOff": "Voice is turned off (the “Voice” switch).",
+    "voiceError": "The browser reported an error while speaking: {{error}}",
     "storage": "Storage",
     "storagePersisted": "Protected: the browser won't clear the data",
     "storageNotPersisted": "Not protected: install the app on the home screen and keep backups"
