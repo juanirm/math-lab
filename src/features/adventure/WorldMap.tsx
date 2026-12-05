@@ -9,6 +9,8 @@ import { Button } from '../../ui/Button';
 import { Companion } from '../companion/Companion';
 import { Hatch } from '../companion/Hatch';
 import { usePlayer } from '../play/usePlayer';
+import { RestScreen, useTimeGate } from '../play/time';
+import { saveProgress } from '../../storage';
 import { ISLANDS, islandStars, openIslands } from './world';
 
 /** The kid's home: the Archipiélago de los Números (GAMIFICATION §2). */
@@ -17,8 +19,10 @@ export function WorldMap() {
   const profile = useActiveProfile();
   const leave = useApp((s) => s.leaveProfile);
   const refresh = useApp((s) => s.refreshProfiles);
-  const { state, level } = usePlayer(profile?.id ?? '');
+  const { state, level, reload } = usePlayer(profile?.id ?? '');
+  const { gate } = useTimeGate();
   if (!profile || !state || !level) return null;
+  if (!gate.canPlay) return <RestScreen />;
 
   const best = state.progress.bestStars as Partial<Record<string, Stars>>;
   const open = openIslands(state.progress, state.playedSkills);
@@ -60,6 +64,31 @@ export function WorldMap() {
         </div>
       </header>
 
+      {!state.progress.placement && !state.progress.placementSkipped && (
+        <div className="placement-ask card" role="dialog">
+          <p>🗺️ {t('placement.prompt')}</p>
+          <div className="row row--center">
+            <Button
+              variant="ghost"
+              onClick={() =>
+                void saveProgress({ ...state.progress, placementSkipped: true }).then(() =>
+                  reload(),
+                )
+              }
+            >
+              {t('placement.later')}
+            </Button>
+            <Button
+              variant="primary"
+              size="lg"
+              icon="🗺️"
+              onClick={() => navigate(`/play/${profile.id}/placement`)}
+            >
+              {t('placement.go')}
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="sea" role="list">
         <svg
           className="sea__waves"
@@ -107,6 +136,19 @@ export function WorldMap() {
             say={t('companion.greet', { name: profile.companion.name })}
           />
         </div>
+      </div>
+      <div className="world__doors">
+        <Button size="lg" icon="💪" onClick={() => navigate(`/play/${profile.id}/hard`)}>
+          {t('doors.hard')}
+        </Button>
+        <Button size="lg" icon="🧪" onClick={() => navigate(`/play/${profile.id}/lab`)}>
+          {t('doors.lab')}
+        </Button>
+        {!state.progress.placement && (
+          <Button size="lg" icon="🗺️" onClick={() => navigate(`/play/${profile.id}/placement`)}>
+            {t('doors.treasure')}
+          </Button>
+        )}
       </div>
     </div>
   );

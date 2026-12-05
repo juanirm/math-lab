@@ -85,5 +85,6 @@
       "far": "How far? (further)",
       "add": "Adding with jumps"
     }
-  }
+  },
+  "dontKnow": "I don't know"
 }

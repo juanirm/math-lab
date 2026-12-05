@@ -45,7 +45,9 @@
     "deleteConfirm": "¿Borrar el perfil «{{name}}» y todo su progreso? No se puede deshacer.",
     "nicknameRequired": "Escribe un apodo",
     "unlockAll": "Abrir todas las islas",
-    "unlockAllHint": "Para saltar a lo que tu hijo o hija ya domina. Las estrellas se siguen ganando jugando."
+    "unlockAllHint": "Para saltar a lo que tu hijo o hija ya domina. Las estrellas se siguen ganando jugando.",
+    "redoPlacement": "Repetir el Mapa del tesoro",
+    "redoPlacementDone": "Lo verá al entrar en el mapa"
   },
   "device": {
     "title": "Esta tableta",

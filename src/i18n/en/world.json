@@ -25,5 +25,42 @@
     "cheer3": "We're a great team!",
     "comfort": "That's OK! Let's look at it together.",
     "levelUp": "We reached level {{level}}!"
+  },
+  "rest": {
+    "timeUp": "Great work today! {{name}} needs a rest. See you tomorrow!",
+    "restDay": "Today is a rest day. {{name}} is waiting for the next play day.",
+    "switch": "Switch player",
+    "more": "More time (grown-ups)",
+    "pin": "Parent PIN for 15 more minutes",
+    "wrongPin": "Wrong PIN",
+    "back": "Back"
+  },
+  "doors": {
+    "hard": "What's hard for me",
+    "lab": "Lab",
+    "treasure": "Treasure map"
+  },
+  "explore": {
+    "done": "You practised the hardest things!"
+  },
+  "placement": {
+    "title": "Treasure map",
+    "prompt": "Shall we do the Treasure map? A few questions to find where to start.",
+    "go": "Let's go!",
+    "later": "Not now",
+    "intro": "Answer what you know. If you don't know, that's fine: tap “I don't know”.",
+    "done": "Map ready!",
+    "opened": "{{count}} islands are open for you:",
+    "toMap": "To the map!"
+  },
+  "lab": {
+    "title": "Lab",
+    "how": "How is it done?",
+    "play": "Play with counters",
+    "frames": "Ten-frames",
+    "beads": "Abacus",
+    "hands": "Hands",
+    "howPrompt": "Type a sum or a subtraction and I'll show you how it's done",
+    "unsupported": "Type something like 38+7 or 52−27 (numbers up to 99)."
   }
 }

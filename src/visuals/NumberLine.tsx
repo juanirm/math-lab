@@ -11,7 +11,7 @@ interface Props {
   marks: readonly number[];
   jumps?: readonly Jump[];
   /** Mark drawn bigger (usually 10, the ten we bridge through). */
-  emphasize?: number;
+  emphasize?: number | undefined;
   label: string;
   format?: (n: number) => string;
   width?: number;

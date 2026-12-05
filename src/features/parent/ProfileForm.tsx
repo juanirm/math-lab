@@ -55,6 +55,7 @@ export function ProfileForm({ id }: { id: string }) {
   const [choosing, setChoosing] = useState(false);
   const [error, setError] = useState(false);
   const [allIslands, setAllIslands] = useState(false);
+  const [redone, setRedone] = useState(false);
 
   useEffect(() => {
     if (isNew) return;
@@ -203,6 +204,22 @@ export function ProfileForm({ id }: { id: string }) {
         <div className="field">
           <Toggle label={t('profiles.unlockAll')} checked={allIslands} onChange={setAllIslands} />
           <span className="muted">{t('profiles.unlockAllHint')}</span>
+          {existing && (
+            <div className="row">
+              <Button
+                icon="🗺️"
+                onClick={async () => {
+                  const p = await getProgress(existing.id);
+                  const { placement: _p, ...rest } = p;
+                  await saveProgress({ ...rest, placementSkipped: false });
+                  setRedone(true);
+                }}
+                disabled={redone}
+              >
+                {redone ? `✓ ${t('profiles.redoPlacementDone')}` : t('profiles.redoPlacement')}
+              </Button>
+            </div>
+          )}
         </div>
 
         <fieldset className="field">
