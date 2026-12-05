@@ -2,7 +2,7 @@
 
 A free math app (Spanish/English) for kids filling gaps in number sense, designed with dyscalculia in mind. It has visual strategy games, heavy (but kind) gamification, a free-practice mode, and parent-assigned homework with randomized exercises. It is hosted on GitHub Pages.
 
-Status: **Phase 0 (skeleton)**. Profiles, parent area, storage, i18n and PWA are in place; games start in Phase 1.
+Status: **Phase 2 (placement and free mode)**. Five games (Flash de Puntos, Amigos del 10, Separa y Junta, Puente del Diez, Saltos de Rana), the world map with five islands, Mapa del tesoro, Lo que me cuesta, Laboratorio with ¿Cómo se hace?, daily time and play days. Next: Phase 3 (homework and parent report).
 
 - [Product design](docs/DESIGN.md): goals, users, features, games, phases
 - [Learning design](docs/LEARNING.md): dyscalculia-first approach, skill ladder, mastery and counting detection, Spain specifics

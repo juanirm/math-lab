@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
+import type { Rng } from '../../core/rng';
+import type { Problem, SkillId } from '../../core/types';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile } from '../../app/store';
@@ -33,18 +35,10 @@ export function Placement() {
   const [n, setN] = useState(0);
   const [result, setResult] = useState<string[] | null>(null);
   const last = useRef({ latency: 0, correct: false });
+  const [problem, setProblem] = useState<Problem | null>(() =>
+    makeProblem(rng, currentSkill(startPlacement()), ''),
+  );
   const skill = currentSkill(state);
-  const lastKey = useRef('');
-  const problem = useMemo(() => {
-    if (!skill) return null;
-    const gen = getGenerator(skill)!;
-    let p = gen.generate(rng, gen.defaults);
-    for (let i = 0; i < 20 && p.key === lastKey.current; i++) p = gen.generate(rng, gen.defaults);
-    lastKey.current = p.key;
-    return p;
-    // a new problem for every answer
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skill, n]);
 
   if (!profile) return null;
   const toMap = () => navigate(`/play/${profile.id}`);
@@ -113,6 +107,8 @@ export function Placement() {
             latencyMs: last.current.latency,
           });
           setState(next);
+          // A fresh problem every time, never the same one twice in a row.
+          setProblem(makeProblem(rng, currentSkill(next), problem.key));
           setN(n + 1);
           if (next.done) void finish(next);
         }}
@@ -120,4 +116,12 @@ export function Placement() {
       {rec.celebrations}
     </PracticeShell>
   );
+}
+
+function makeProblem(rng: Rng, skill: SkillId | null, avoidKey: string): Problem | null {
+  if (!skill) return null;
+  const gen = getGenerator(skill)!;
+  let p = gen.generate(rng, gen.defaults);
+  for (let i = 0; i < 20 && p.key === avoidKey; i++) p = gen.generate(rng, gen.defaults);
+  return p;
 }
