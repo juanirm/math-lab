@@ -4,9 +4,9 @@ import { useActiveProfile } from '../../app/store';
 import type { Stars } from '../../core/mastery';
 import { usePlayer } from '../play/usePlayer';
 import { Screen } from '../../ui/Screen';
-import { ISLANDS, recommendedStage, unlockedIslands } from './world';
+import { ISLANDS, openIslands, recommendedStage } from './world';
 
-const GAME_EMOJI = { amigos: '🫧', puente: '🌉' } as const;
+const GAME_EMOJI = { amigos: '🫧', puente: '🌉', flash: '⚡', separa: '🧺', rana: '🐸' } as const;
 
 /** An island: its games (stages), with the suggested one marked. */
 export function IslandScreen({ islandId }: { islandId: string }) {
@@ -16,7 +16,7 @@ export function IslandScreen({ islandId }: { islandId: string }) {
   const island = ISLANDS.find((i) => i.id === islandId);
   if (!profile || !state) return null;
   const best = state.progress.bestStars as Partial<Record<string, Stars>>;
-  if (!island || !unlockedIslands(best, state.progress.unlockedIslands).has(island.id)) {
+  if (!island || !openIslands(state.progress, state.playedSkills).has(island.id)) {
     navigate(`/play/${profile.id}`, { replace: true });
     return null;
   }

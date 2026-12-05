@@ -138,6 +138,12 @@ export interface ProgressRecord {
   updatedAt: string;
   bestStars: Partial<Record<string, 0 | 1 | 2 | 3>>;
   support: Partial<Record<string, 'objects' | 'picture' | 'numbers'>>;
-  /** Islands the parent opened early (override of star unlocks). */
+  /** Legacy (Phase 1): islands the parent opened; read as `parentOpenedAll`. */
   unlockedIslands?: string[];
+  /** Parent switch "open all islands". */
+  parentOpenedAll?: boolean;
+  /** Result of "Mapa del tesoro", if taken. */
+  placement?: { at: string; fluent: string[]; stoppedAt: string | null };
+  /** The kid chose "not now" for the placement; ask again later from the map. */
+  placementSkipped?: boolean;
 }

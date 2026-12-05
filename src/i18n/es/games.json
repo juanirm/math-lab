@@ -47,5 +47,44 @@
   },
   "typeAnswer": "Escribe la respuesta",
   "erase": "Borrar",
-  "ok": "Comprobar"
+  "ok": "Comprobar",
+  "flash": {
+    "title": "Flash de Puntos",
+    "prompt": "¿Cuántos hay?",
+    "again": "Ver otra vez",
+    "levels": {
+      "small": "Hasta 5",
+      "five": "Del 6 al 10",
+      "mixed": "Dedos, cuentas y marcos"
+    }
+  },
+  "separa": {
+    "title": "Separa y Junta",
+    "prompt": "¿De cuántas formas se separa el {{n}}?",
+    "spoken": "¿De cuántas formas puedes separar el {{n}}?",
+    "toRight": "Pasar una ficha a la derecha",
+    "toLeft": "Pasar una ficha a la izquierda",
+    "thisOne": "¡Esta!",
+    "already": "¡Esa ya la tienes! Busca otra.",
+    "progress": "Has encontrado {{found}} de {{all}}",
+    "allFound": "¡Las has encontrado todas!",
+    "quiz": "¿Cuánto falta?",
+    "levels": {
+      "five": "Separar el 4 y el 5",
+      "ten": "Separar del 6 al 9"
+    }
+  },
+  "rana": {
+    "title": "Saltos de Rana",
+    "prompt": "Piensa cómo saltaría la rana… o responde ya.",
+    "hintDistance": "La rana va del {{from}} al {{to}}. Toca dónde salta. Lleva {{hopped}}.",
+    "hintAdd": "La rana salta {{b}} en total. Toca dónde salta. Lleva {{hopped}}.",
+    "friendly": "¡Salto amigo!",
+    "levels": {
+      "near": "¿Cuánto hay? (cerca)",
+      "far": "¿Cuánto hay? (lejos)",
+      "add": "Sumar saltando"
+    }
+  },
+  "dontKnow": "No lo sé"
 }

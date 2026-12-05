@@ -47,5 +47,44 @@
   },
   "typeAnswer": "Type the answer",
   "erase": "Delete",
-  "ok": "Check"
+  "ok": "Check",
+  "flash": {
+    "title": "Dot Flash",
+    "prompt": "How many?",
+    "again": "Look again",
+    "levels": {
+      "small": "Up to 5",
+      "five": "From 6 to 10",
+      "mixed": "Fingers, beads and frames"
+    }
+  },
+  "separa": {
+    "title": "Split and Join",
+    "prompt": "How many ways can you split {{n}}?",
+    "spoken": "How many ways can you split {{n}}?",
+    "toRight": "Move a counter to the right",
+    "toLeft": "Move a counter to the left",
+    "thisOne": "This one!",
+    "already": "You already have that one! Find another.",
+    "progress": "You've found {{found}} of {{all}}",
+    "allFound": "You found them all!",
+    "quiz": "How many are missing?",
+    "levels": {
+      "five": "Split 4 and 5",
+      "ten": "Split 6 to 9"
+    }
+  },
+  "rana": {
+    "title": "Frog Jumps",
+    "prompt": "Think how the frog would jump… or answer now.",
+    "hintDistance": "The frog goes from {{from}} to {{to}}. Tap where it jumps. So far: {{hopped}}.",
+    "hintAdd": "The frog jumps {{b}} in total. Tap where it jumps. So far: {{hopped}}.",
+    "friendly": "Friendly jump!",
+    "levels": {
+      "near": "How far? (close)",
+      "far": "How far? (further)",
+      "add": "Adding with jumps"
+    }
+  },
+  "dontKnow": "I don't know"
 }

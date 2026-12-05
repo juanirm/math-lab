@@ -1,9 +1,11 @@
 {
   "title": "Archipiélago de los Números",
   "islands": {
+    "fingers": "Isla de los Dedos",
     "bay": "Bahía de los Amigos",
     "cove": "Cala de los Pares",
-    "bridge": "Isla del Puente"
+    "bridge": "Isla del Puente",
+    "pond": "Charca de las Ranas"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -23,5 +25,42 @@
     "cheer3": "¡Somos un gran equipo!",
     "comfort": "¡No pasa nada! Lo vemos juntos.",
     "levelUp": "¡Subimos al nivel {{level}}!"
+  },
+  "rest": {
+    "timeUp": "¡Gran trabajo hoy! {{name}} necesita descansar. ¡Hasta mañana!",
+    "restDay": "Hoy es día de descanso. {{name}} te espera el próximo día de juego.",
+    "switch": "Cambiar de jugador",
+    "more": "Más tiempo (padres)",
+    "pin": "PIN de padres para 15 minutos más",
+    "wrongPin": "PIN incorrecto",
+    "back": "Volver"
+  },
+  "doors": {
+    "hard": "Lo que me cuesta",
+    "lab": "Laboratorio",
+    "treasure": "Mapa del tesoro"
+  },
+  "explore": {
+    "done": "¡Has practicado lo más difícil!"
+  },
+  "placement": {
+    "title": "Mapa del tesoro",
+    "prompt": "¿Hacemos el Mapa del tesoro? Unas preguntas para saber por dónde empezar.",
+    "go": "¡Vamos!",
+    "later": "Ahora no",
+    "intro": "Responde lo que sepas. Si no lo sabes, no pasa nada: toca «No lo sé».",
+    "done": "¡Mapa listo!",
+    "opened": "Se han abierto {{count}} islas para ti:",
+    "toMap": "¡Al mapa!"
+  },
+  "lab": {
+    "title": "Laboratorio",
+    "how": "¿Cómo se hace?",
+    "play": "Jugar con fichas",
+    "frames": "Marcos de diez",
+    "beads": "Ábaco",
+    "hands": "Manos",
+    "howPrompt": "Escribe una suma o una resta y te enseño cómo se hace",
+    "unsupported": "Escribe algo como 38+7 o 52−27 (números hasta 99)."
   }
 }

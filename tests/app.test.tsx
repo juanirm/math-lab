@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../src/i18n';
 import { App } from '../src/app/App';
 import { useApp } from '../src/app/store';
@@ -22,9 +22,16 @@ vi.mock('virtual:pwa-register/react', () => ({
 }));
 
 beforeEach(async () => {
+  // A Monday at 10:00, so the default play days (weekdays) allow play.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 7, 10, 0));
   await resetDbForTests();
   useApp.setState({ ready: false, profiles: [], activeProfileId: null, parentUnlocked: false });
   window.location.hash = '/';
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 async function typePin(user: ReturnType<typeof userEvent.setup>, pin: string) {
@@ -150,5 +157,23 @@ describe('play session', () => {
     await user.keyboard(String(Number(t2) - Number(k2)));
     await waitFor(async () => expect(await listAttempts(p.id, 'A4')).toHaveLength(2));
     expect((await listAttempts(p.id, 'A4'))[1]).toMatchObject({ correct: true });
+  });
+});
+
+describe('play days', () => {
+  it('on a weekend with "weekdays" the companion says it is a rest day', async () => {
+    vi.setSystemTime(new Date(2026, 11, 5, 10, 0)); // Saturday
+    const p = await createProfile({
+      nickname: 'Kid D',
+      avatar: 'lion',
+      locale: 'es-ES',
+      companion: { name: 'Lumi', hatchedAt: '2026-12-01T00:00:00Z' },
+    });
+    useApp.setState({ activeProfileId: p.id });
+    window.location.hash = `/play/${p.id}`;
+    render(<App />);
+    useApp.setState({ activeProfileId: p.id });
+    expect(await screen.findByText(/Hoy es día de descanso/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Más tiempo/ })).toBeTruthy();
   });
 });

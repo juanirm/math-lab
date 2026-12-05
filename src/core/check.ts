@@ -39,15 +39,10 @@ function detect(problem: Problem, r: number): Misconception | undefined {
 }
 
 /**
- * Answer choices for tap-to-answer games: the answer plus plausible distractors
- * (the misconceptions above first), shuffled by the caller's order function.
+ * Plausible wrong answers, most tempting first (the misconceptions above),
+ * within `range`, without the answer.
  */
-export function choicesFor(
-  problem: Problem,
-  count: number,
-  order: <T>(xs: readonly T[]) => T[],
-  range: [number, number] = [0, 20],
-): number[] {
+export function distractors(problem: Problem, range: [number, number] = [0, 20]): number[] {
   const a = problem.answer;
   const p = problem.prompt;
   const candidates = [
@@ -59,11 +54,46 @@ export function choicesFor(
     a - 2,
     a + 3,
     a - 3,
+    a + 4,
+    a - 4,
+    a + 5,
+    a - 5,
+    a + 6,
+    a - 6,
   ];
-  const out = [a];
+  const out: number[] = [];
   for (const c of candidates) {
-    if (out.length >= count) break;
-    if (c >= range[0] && c <= range[1] && !out.includes(c)) out.push(c);
+    if (c >= range[0] && c <= range[1] && c !== a && !out.includes(c)) out.push(c);
   }
-  return order(out);
+  return out;
+}
+
+/**
+ * Answer choices for tap-to-answer games: the answer plus the most plausible
+ * distractors, shuffled by the caller's order function.
+ */
+export function choicesFor(
+  problem: Problem,
+  count: number,
+  order: <T>(xs: readonly T[]) => T[],
+  range: [number, number] = [0, 20],
+): number[] {
+  return order([problem.answer, ...distractors(problem, range).slice(0, count - 1)]);
+}
+
+/**
+ * Two sets of choices that agree: `many` to answer from memory (harder to
+ * guess), and `few`, a subset of `many` with the most tempting distractors,
+ * once the help is on screen. Both keep the same on-screen order.
+ */
+export function choiceSets(
+  problem: Problem,
+  order: <T>(xs: readonly T[]) => T[],
+  range: [number, number] = [0, 20],
+  sizes: { many: number; few: number } = { many: 8, few: 4 },
+): { many: number[]; few: number[] } {
+  const d = distractors(problem, range);
+  const many = order([problem.answer, ...d.slice(0, sizes.many - 1)]);
+  const keep = new Set([problem.answer, ...d.slice(0, sizes.few - 1)]);
+  return { many, few: many.filter((x) => keep.has(x)) };
 }

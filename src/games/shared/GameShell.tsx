@@ -8,7 +8,8 @@ interface Props {
   total: number;
   /** Already pressed for this problem. */
   flagged: boolean;
-  onFlagHard(): void;
+  /** Undefined hides the button. */
+  onFlagHard?: (() => void) | undefined;
   onExit(): void;
   children: ReactNode;
 }
@@ -34,15 +35,17 @@ export function GameShell({ title, current, total, flagged, onFlagHard, onExit, 
           </ol>
         </div>
         <HudBar />
-        <button
-          type="button"
-          className="game__hard"
-          aria-pressed={flagged}
-          onClick={onFlagHard}
-          disabled={flagged}
-        >
-          <span aria-hidden="true">🙋</span> {t('hard')}
-        </button>
+        {onFlagHard && (
+          <button
+            type="button"
+            className="game__hard"
+            aria-pressed={flagged}
+            onClick={onFlagHard}
+            disabled={flagged}
+          >
+            <span aria-hidden="true">🙋</span> {t('hard')}
+          </button>
+        )}
       </header>
       <main className="game__main">{children}</main>
       <HudCompanion />

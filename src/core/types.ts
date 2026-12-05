@@ -23,7 +23,15 @@ export type StrategyId =
   | 'half'
   | 'ten-and'
   | 'make-ten'
-  | 'back-through-ten';
+  | 'back-through-ten'
+  /** a − b as the distance from b up to a, through the ten (A11) */
+  | 'count-up'
+  /** 46 + 27 = 40 + 20 + 6 + 7 */
+  | 'split-tens'
+  /** 52 − 27 = 52 − 20 − 7 */
+  | 'jump-tens'
+  /** one step, nothing to bridge (4 + 3) */
+  | 'simple';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';

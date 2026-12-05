@@ -181,3 +181,51 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** Desktop Chrome's "Google …" voices are online and can fail silently; on Android the Google voices are on-device. Voice choice now prefers local voices. "Probar la voz" reports the voice in use, the number of voices, whether speech actually started, and engine errors.
 **Instead of:** Preferring any voice named Google.
+
+## 2026-12-05-026 Help stays once shown; twice the options before the help
+**Status:** Accepted
+**Deciders:** parent, Claude
+**Context:** The parent asked that the problem show with its options first, and the help appear by itself after the delay and stay; tapping "Ver ayuda" also keeps it on screen (no more 2.5 s peek). The parent picks per kid between "after N seconds" and "only when asked" (the existing "Ayuda visual" setting). At the adaptive `numbers` level help only comes on request. Before the help, 8 options are shown (harder to guess from memory); once the help is on screen they shrink to 4, a subset that keeps the answer and the most tempting distractors.
+**Instead of:** A temporary peek; the same 4 options throughout.
+
+## 2026-12-05-027 Five islands, and islands never close
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Phase 2 adds Isla de los Dedos (Flash de Puntos, A1–A2) before the Bahía, and Charca de las Ranas (Saltos de Rana, A11) after the Isla del Puente; Separa y Junta joins the Bahía (A3) and the Cala (A5), and Saltos de Rana's addition level joins the Puente (A8). Because a new island now comes first, an island stays open once reached: by stars, by having played its skills, by the Mapa del tesoro, or by the parent's "open all" switch (now its own field, so it no longer overwrites placement results).
+**Instead of:** Recomputing unlocks only from stars, which would have locked kids out of islands they were already playing.
+
+## 2026-12-05-028 Separa y Junta: exploring pays gems, the quiz is what counts
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Finding a new way to split a number is exploration, not an answer, so it earns an `Explored` reward (1 gem) instead of an attempt; otherwise accuracy would be 100 % and stars meaningless. After finding them all, three "n = a + ?" questions from memory are recorded as real attempts, with the ladder of found splits as the delayed help.
+**Instead of:** Logging every split as a correct attempt.
+
+## 2026-12-05-029 Mapa del tesoro rules
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Skills in order A1, A2, A3, A4, A5, A8, A9, A11. A skill is fluent after 3 right answers each under twice its fluency time (one slip allowed: 3 of 4); two misses stop the test there. "No lo sé" is always there and counts as a miss without guessing. No help is shown and no stars are given: the result only opens the islands up to the one where it stopped. Offered on the map with "Ahora no"; the parent can ask for it again.
+**Instead of:** A fixed-length test; awarding stars from placement.
+
+## 2026-12-05-030 Lo que me cuesta picks flagged, inaccurate, counting and dusty skills
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Score per skill: flagged "¡Me cuesta!" in the last 30 answers (+3), accuracy under 80 % (+2), counting suspected (+2), 3 stars but not practised for 7 days (+1). The top 3 make an 8-problem mixed session; with no data yet, the open skills with the fewest stars. Every answer counts as a hard skill (gems ×1.5).
+**Instead of:** A random review.
+
+## 2026-12-05-031 "¿Cómo se hace?" explains any a ± b up to 99 ± 99
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Make-ten and back-through-ten now reach the next ten above (38 + 7 → 40 + 5; 42 − 7 → 40 − 5), plus split-tens (46 + 27) and jump-tens (52 − 27). All 20,000 combinations are checked against `verifyTrace` in a test. The replay draws a number line built from the same trace.
+**Instead of:** Hand-written examples.
+
+## 2026-12-05-032 Daily time and play days are enforced
+**Status:** Accepted
+**Deciders:** Claude (settings chosen by the parent since Phase 0)
+**Context:** Play time is counted while a kid screen is visible and never shown. At the limit the current problem finishes, then the companion says goodbye; on a non-play day the map shows a rest screen. The parent PIN adds 15 minutes, and also opens a rest day. Homework (Phase 3) will not count. Note: the default play days are "weekdays", so kids see a rest screen on weekends unless the parent picks "every day".
+**Instead of:** Settings without effect (Phase 1).
+
+## 2026-12-05-033 Flash de Puntos always flashes
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The quantity shows for 3 s, 2 s or 1.1 s by support level (objects, picture, numbers) and then hides; "Ver otra vez" is the help and is logged. A quantity that stays on screen can be counted, which is what the game exists to prevent.
+**Instead of:** Keeping the picture visible at the objects level.

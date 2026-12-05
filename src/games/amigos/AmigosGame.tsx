@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { check, choicesFor } from '../../core/check';
+import { check, choiceSets } from '../../core/check';
 import type { BondParams } from '../../core/generators';
 import { GENERATORS } from '../../core/generators';
 import type { Problem } from '../../core/types';
@@ -66,14 +66,16 @@ function AmigosProblem({
   const help = useHelp(support, helpDelayMs);
   const pickRef = useRef<(v: number) => void>(() => undefined);
 
-  const choices = useMemo(
+  const sets = useMemo(
     () =>
-      choicesFor(problem, 4, rng.shuffle, [
+      choiceSets(problem, rng.shuffle, [
         0,
         problem.prompt.kind === 'missing' ? problem.prompt.total : 10,
       ]),
     [problem, rng],
   );
+  // From memory: twice the options (harder to guess). With the help: fewer.
+  const choices = help.visible ? sets.few : sets.many;
   const entry = useAnswerEntry({
     onSubmit: (v) => pickRef.current(v),
     enabled: phase === 'ask',

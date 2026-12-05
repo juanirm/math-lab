@@ -3,7 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { IslandScreen } from '../features/adventure/IslandScreen';
 import { WorldMap } from '../features/adventure/WorldMap';
 import { PlaySession } from '../features/play/PlaySession';
-import type { GameId } from '../games/types';
+import { TimeProvider } from '../features/play/time';
+import { HardPractice } from '../features/explore/HardPractice';
+import { Placement } from '../features/placement/Placement';
+import { Lab } from '../features/lab/Lab';
+import { GAME_IDS, type GameId } from '../games/types';
 import { PicturePasswordUnlock } from '../features/profiles/PicturePasswordUnlock';
 import { ProfilePicker } from '../features/profiles/ProfilePicker';
 import { ParentDashboard } from '../features/parent/ParentDashboard';
@@ -61,16 +65,23 @@ function Routes() {
   const kidId = path.match(/^\/play\/([^/]+)/)?.[1];
   if (kidId) {
     if (decodeURIComponent(kidId) !== activeProfileId) return <Redirect to="/" />;
-    const island = matchRoute('/play/:id/island/:island', path);
-    if (island) return <IslandScreen islandId={island.island!} />;
-    const game = matchRoute('/play/:id/game/:game/:level', path);
-    if (game && (game.game === 'amigos' || game.game === 'puente')) {
-      return <PlaySession key={path} gameId={game.game as GameId} levelId={game.level!} />;
-    }
-    return <WorldMap />;
+    return <TimeProvider profileId={activeProfileId}>{kidRoute(path)}</TimeProvider>;
   }
 
   return <ProfilePicker />;
+}
+
+function kidRoute(path: string) {
+  const island = matchRoute('/play/:id/island/:island', path);
+  if (island) return <IslandScreen islandId={island.island!} />;
+  const game = matchRoute('/play/:id/game/:game/:level', path);
+  if (game && GAME_IDS.includes(game.game as GameId)) {
+    return <PlaySession key={path} gameId={game.game as GameId} levelId={game.level!} />;
+  }
+  if (matchRoute('/play/:id/hard', path)) return <HardPractice key={path} />;
+  if (matchRoute('/play/:id/placement', path)) return <Placement />;
+  if (matchRoute('/play/:id/lab', path)) return <Lab />;
+  return <WorldMap />;
 }
 
 function Redirect({ to }: { to: string }) {

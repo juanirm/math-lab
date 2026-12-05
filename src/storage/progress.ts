@@ -37,6 +37,9 @@ const progressKey = (profileId: string) => `${profileId}:progress` as const;
 export async function getProgress(profileId: string): Promise<ProgressRecord> {
   const db = await getDb();
   const stored = (await db.get('cache', progressKey(profileId))) as ProgressRecord | undefined;
+  if (stored && stored.parentOpenedAll === undefined && stored.unlockedIslands?.length) {
+    return { ...stored, parentOpenedAll: true };
+  }
   return (
     stored ?? {
       v: 1,
@@ -53,4 +56,36 @@ export async function saveProgress(record: ProgressRecord): Promise<ProgressReco
   const next = { ...record, updatedAt: new Date().toISOString() };
   await (await getDb()).put('cache', next);
   return next;
+}
+
+/** Store `cache`, key `<profileId>:time:<YYYY-MM-DD>`: play time today (GAMIFICATION §6). */
+export interface DayTime {
+  v: 1;
+  key: `${string}:time:${string}`;
+  profileId: string;
+  day: string;
+  usedMs: number;
+  /** Extra time the parent granted today with the PIN. */
+  extraMs: number;
+  updatedAt: string;
+}
+
+export async function getDayTime(profileId: string, day: string): Promise<DayTime> {
+  const key = `${profileId}:time:${day}` as const;
+  const stored = (await (await getDb()).get('cache', key)) as DayTime | undefined;
+  return (
+    stored ?? {
+      v: 1,
+      key,
+      profileId,
+      day,
+      usedMs: 0,
+      extraMs: 0,
+      updatedAt: new Date().toISOString(),
+    }
+  );
+}
+
+export async function saveDayTime(rec: DayTime): Promise<void> {
+  await (await getDb()).put('cache', { ...rec, updatedAt: new Date().toISOString() });
 }

@@ -223,3 +223,34 @@
 .hatch__form .field {
   width: 100%;
 }
+
+.world__doors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+}
+.placement-ask {
+  margin-bottom: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  text-align: center;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.placement__islands {
+  font-weight: 700;
+}
+.rest {
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.rest__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+  max-width: 620px;
+}
