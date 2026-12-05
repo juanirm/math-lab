@@ -1,4 +1,13 @@
-import { backThroughTen, bond, double, fiveAnd, half, makeTen, tenAnd } from '../strategies';
+import {
+  backThroughTen,
+  bond,
+  countUp,
+  double,
+  fiveAnd,
+  half,
+  makeTen,
+  tenAnd,
+} from '../strategies';
 import type { Rng } from '../rng';
 import type { Arrangement, Generator, Problem } from '../types';
 
@@ -316,6 +325,46 @@ export const A9: Generator<A9Params> = {
       [inRange(a, 11, Math.min(18, maxA)), 'minuend 11..maxA'],
       [inRange(b, 2, Math.min(9, maxB)), 'one-digit subtrahend ≤ maxB'],
       [a - b < 10 && a - b >= 1, 'crosses ten (result below 10)'],
+      [p.answer === a - b, 'answer'],
+    );
+  },
+};
+
+// ---------- A11: subtraction as "how far" (count up through ten) ----------
+export interface A11Params {
+  maxA: number;
+  /** Largest difference: counting up is the smart way when the numbers are close. */
+  maxDiff: number;
+}
+export const A11: Generator<A11Params> = {
+  id: 'A11',
+  strategies: ['count-up'],
+  defaults: { maxA: 18, maxDiff: 7 },
+  levels: [
+    { maxA: 13, maxDiff: 5 },
+    { maxA: 16, maxDiff: 6 },
+    { maxA: 18, maxDiff: 7 },
+  ],
+  generate(rng, { maxA, maxDiff }) {
+    // b < 10 < a, so the jumps go through ten; a − b in 2..maxDiff.
+    const a = rng.int(11, Math.max(11, Math.min(18, maxA, 9 + maxDiff)));
+    const b = rng.int(Math.max(a - maxDiff, 2, a - 9), Math.min(9, a - 2));
+    return {
+      key: `${a}-${b}:up`,
+      skill: 'A11',
+      prompt: { kind: 'binary', op: '-', a, b },
+      answer: a - b,
+      strategy: countUp(a, b),
+      countingGap: a - b,
+    };
+  },
+  constraints: (p, { maxA, maxDiff }) => {
+    if (p.prompt.kind !== 'binary' || p.prompt.op !== '-') return ['a subtraction'];
+    const { a, b } = p.prompt;
+    return check(
+      [inRange(a, 11, Math.min(18, maxA)), 'minuend 11..maxA'],
+      [inRange(b, 2, 9), 'one-digit subtrahend'],
+      [inRange(a - b, 2, maxDiff), 'close numbers (difference ≤ maxDiff)'],
       [p.answer === a - b, 'answer'],
     );
   },
