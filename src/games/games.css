@@ -159,17 +159,27 @@
   transform: scale(0.95);
 }
 .choices--bubbles .choice {
+  position: relative;
   width: 112px;
   height: 112px;
   border-radius: 50%;
   border-color: color-mix(in srgb, var(--c-gem) 60%, var(--c-border));
-  background: radial-gradient(
-    circle at 32% 28%,
-    #fff 0 12%,
-    var(--c-primary-soft) 40%,
-    var(--c-surface)
-  );
+  background: var(--c-primary-soft);
+  color: var(--c-text);
   animation: bob 3.2s ease-in-out infinite;
+}
+/* A small glint on the rim, away from the digits, so it reads as a bubble without hiding the number. */
+.choices--bubbles .choice::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  width: 16px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.7);
+  transform: rotate(-35deg);
+  pointer-events: none;
 }
 .choice.is-wobble {
   animation: wobble 0.5s ease-in-out;

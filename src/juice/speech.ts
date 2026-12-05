@@ -52,11 +52,64 @@ export function pickVoice(
   return best;
 }
 
-/** Speaks text; resolves when done (or at once if speech is off or unavailable). */
-export function speak(text: string, locale: string): Promise<void> {
+export interface SpeechStatus {
+  supported: boolean;
+  enabled: boolean;
+  voices: number;
+  /** The voice that will be used for this locale, if any. */
+  voice: string | null;
+  /** Last error reported by the engine (e.g. "not-allowed", "synthesis-failed"). */
+  lastError: string | null;
+}
+
+let lastError: string | null = null;
+/** Chrome can garbage-collect an utterance mid-speech; keep a reference until it ends. */
+let current: SpeechSynthesisUtterance | null = null;
+
+/** What this device can do, for the parent area's "test voice" button. */
+export function speechStatus(locale: string): SpeechStatus {
   const s = synth();
-  if (!enabled || !s || typeof SpeechSynthesisUtterance === 'undefined') return Promise.resolve();
-  s.cancel();
+  const list = voices();
+  const i = pickVoice(locale === 'en' ? 'en-GB' : locale, list);
+  return {
+    supported: !!s && typeof SpeechSynthesisUtterance !== 'undefined',
+    enabled,
+    voices: list.length,
+    voice: i >= 0 ? `${list[i]!.name} (${list[i]!.lang})` : null,
+    lastError,
+  };
+}
+
+/** Voices load asynchronously in Chrome; wait for them briefly the first time. */
+function voicesReady(ms = 1000): Promise<void> {
+  const s = synth();
+  if (!s || voices().length) return Promise.resolve();
+  return new Promise((resolve) => {
+    const t = window.setTimeout(resolve, ms);
+    s.addEventListener?.(
+      'voiceschanged',
+      () => {
+        window.clearTimeout(t);
+        resolve();
+      },
+      { once: true },
+    );
+  });
+}
+
+/** Speaks text; resolves when done (or at once if speech is off or unavailable). */
+export async function speak(text: string, locale: string): Promise<void> {
+  const s = synth();
+  if (!enabled || !s || typeof SpeechSynthesisUtterance === 'undefined') return;
+  await voicesReady();
+  // Chrome drops an utterance spoken right after cancel(); only cancel when
+  // something is playing, and give the engine a moment before speaking.
+  if (s.speaking || s.pending) {
+    s.cancel();
+    await new Promise((r) => window.setTimeout(r, 80));
+  }
+  // Android Chrome can stay paused after the tab was in the background.
+  s.resume();
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = locale === 'en' ? 'en-GB' : locale;
@@ -64,11 +117,25 @@ export function speak(text: string, locale: string): Promise<void> {
     const i = pickVoice(u.lang, list);
     if (i >= 0) u.voice = list[i]!;
     u.rate = 0.92; // a little slower for kids
-    const done = () => resolve();
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      if (current === u) current = null;
+      resolve();
+    };
+    u.onstart = () => {
+      lastError = null;
+    };
     u.onend = done;
-    u.onerror = done;
+    u.onerror = (e) => {
+      // "interrupted"/"canceled" are ours (a newer sentence); anything else is worth showing.
+      if (e.error !== 'interrupted' && e.error !== 'canceled') lastError = e.error;
+      done();
+    };
     // Some engines never fire onend; don't block the game on them.
     window.setTimeout(done, 1500 + text.length * 90);
+    current = u;
     s.speak(u);
   });
 }

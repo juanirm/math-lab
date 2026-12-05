@@ -51,6 +51,13 @@
     "reduceMotionOn": "Siempre",
     "sound": "Sonidos",
     "speech": "Voz",
+    "testVoice": "Probar la voz",
+    "testSentence": "Ocho y dos hacen diez. ¡Muy bien!",
+    "voiceOk": "Voz: {{voice}}",
+    "voiceNone": "Este dispositivo no tiene voz en este idioma. En Android: Ajustes → Texto a voz → Motor de Google → instala «Español (España)».",
+    "voiceUnsupported": "Este navegador no puede hablar.",
+    "voiceOff": "La voz está desactivada (interruptor «Voz»).",
+    "voiceError": "El navegador dio un error al hablar: {{error}}",
     "storage": "Almacenamiento",
     "storagePersisted": "Protegido: el navegador no borrará los datos",
     "storageNotPersisted": "Sin proteger: instala la app en la pantalla de inicio y haz copias"

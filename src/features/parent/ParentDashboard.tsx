@@ -18,6 +18,7 @@ import { Screen } from '../../ui/Screen';
 import { Segmented } from '../../ui/Segmented';
 import { Toggle } from '../../ui/Toggle';
 import { FLAGS } from '../../ui/flags';
+import { speak, speechStatus } from '../../juice/speech';
 
 export function ParentDashboard() {
   const { t } = useTranslation('parent');
@@ -126,11 +127,46 @@ function DeviceCard() {
         checked={device.speech}
         onChange={(speech) => void update({ speech })}
       />
+      <VoiceTest locale={device.locale} />
       <p className="muted">
         {t('device.storage')}:{' '}
         {persisted ? `✓ ${t('device.storagePersisted')}` : `⚠ ${t('device.storageNotPersisted')}`}
       </p>
     </section>
+  );
+}
+
+/** Speaks a test sentence and says which voice the device has (or why it is silent). */
+function VoiceTest({ locale }: { locale: string }) {
+  const { t } = useTranslation('parent');
+  const [status, setStatus] = useState<string | null>(null);
+  const run = async () => {
+    setStatus(null);
+    await speak(t('device.testSentence'), locale);
+    const s = speechStatus(locale);
+    setStatus(
+      !s.supported
+        ? t('device.voiceUnsupported')
+        : !s.enabled
+          ? t('device.voiceOff')
+          : !s.voice
+            ? t('device.voiceNone')
+            : s.lastError
+              ? `${t('device.voiceOk', { voice: s.voice })} · ${t('device.voiceError', { error: s.lastError })}`
+              : t('device.voiceOk', { voice: s.voice }),
+    );
+  };
+  return (
+    <div className="voicetest">
+      <Button icon="🔊" onClick={() => void run()}>
+        {t('device.testVoice')}
+      </Button>
+      {status && (
+        <p className="muted" role="status">
+          {status}
+        </p>
+      )}
+    </div>
   );
 }
 
