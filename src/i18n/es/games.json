@@ -1,5 +1,5 @@
 {
-  "peek": "Mirar",
+  "peek": "Ver ayuda",
   "hard": "¡Me cuesta!",
   "hardThanks": "¡Gracias por decirlo! Lo practicaremos más.",
   "letsSee": "¡Vamos a verlo!",
@@ -44,5 +44,8 @@
       "add": "Sumar cruzando el 10",
       "sub": "Restar cruzando el 10"
     }
-  }
+  },
+  "typeAnswer": "Escribe la respuesta",
+  "erase": "Borrar",
+  "ok": "Comprobar"
 }

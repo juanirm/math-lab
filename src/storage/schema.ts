@@ -69,7 +69,20 @@ export interface KidSettings {
   updatedAt: string;
   dailyMinutes: DailyMinutes;
   playDays: PlayDays;
+  /**
+   * When the visual help appears at the picture/objects levels: 0 = at once,
+   * N = after N seconds (the kid tries from memory first), 'ask' = only when
+   * the kid taps "Ver ayuda". Added after v1; missing values read as the default.
+   */
+  helpDelay: HelpDelay;
+  /** Tap one of several answers, or type the number (keypad / keyboard). */
+  answerMode: AnswerMode;
 }
+
+export type HelpDelay = 0 | 3 | 5 | 8 | 'ask';
+export const HELP_DELAYS: readonly HelpDelay[] = [0, 3, 5, 8, 'ask'];
+export type AnswerMode = 'choices' | 'keypad';
+export const ANSWER_MODES: readonly AnswerMode[] = ['choices', 'keypad'];
 
 export type SettingsRecord = ParentSettings | DeviceSettings | KidSettings;
 
@@ -109,7 +122,9 @@ export const RECORD_VERSION: Record<StoreName, number> = {
 export const DEFAULT_KID_SETTINGS = {
   dailyMinutes: 30,
   playDays: 'weekdays',
-} as const satisfies Pick<KidSettings, 'dailyMinutes' | 'playDays'>;
+  helpDelay: 5,
+  answerMode: 'choices',
+} as const satisfies Pick<KidSettings, 'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode'>;
 
 /**
  * Store `cache`, key `<profileId>:progress`: what is not derivable from the

@@ -366,3 +366,41 @@
 .row--center {
   justify-content: center;
 }
+
+/* ---------- keypad (answer mode "type the number") ---------- */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 84px);
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+}
+.numpad__key {
+  height: 72px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--c-border);
+  background: var(--c-surface);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+}
+.numpad__key:active {
+  transform: scale(0.95);
+}
+.numpad__key--ok {
+  background: var(--c-success);
+  border-color: var(--c-success);
+  color: #fff;
+}
+.numpad__key:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (orientation: landscape) and (max-height: 900px) {
+  .numpad {
+    grid-template-columns: repeat(6, 72px);
+  }
+  .numpad__key {
+    height: 64px;
+  }
+}

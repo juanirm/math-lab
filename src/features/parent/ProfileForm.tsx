@@ -4,7 +4,9 @@ import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
 import {
   createProfile,
+  ANSWER_MODES,
   DAILY_MINUTES,
+  HELP_DELAYS,
   DEFAULT_KID_SETTINGS,
   deleteProfile,
   getKidSettings,
@@ -16,7 +18,9 @@ import {
   PLAY_DAYS,
   saveKidSettings,
   updateProfile,
+  type AnswerMode,
   type DailyMinutes,
+  type HelpDelay,
   type Locale,
   type PlayDays,
   type SecretHash,
@@ -45,6 +49,8 @@ export function ProfileForm({ id }: { id: string }) {
   const [locale, setLocale] = useState<Locale>(existing?.locale ?? 'es-ES');
   const [dailyMinutes, setDailyMinutes] = useState<DailyMinutes>(DEFAULT_KID_SETTINGS.dailyMinutes);
   const [playDays, setPlayDays] = useState<PlayDays>(DEFAULT_KID_SETTINGS.playDays);
+  const [helpDelay, setHelpDelay] = useState<HelpDelay>(DEFAULT_KID_SETTINGS.helpDelay);
+  const [answerMode, setAnswerMode] = useState<AnswerMode>(DEFAULT_KID_SETTINGS.answerMode);
   const [password, setPassword] = useState<SecretHash | undefined>(existing?.picturePassword);
   const [newPictures, setNewPictures] = useState<PictureId[] | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -56,6 +62,8 @@ export function ProfileForm({ id }: { id: string }) {
     void getKidSettings(id).then((s) => {
       setDailyMinutes(s.dailyMinutes);
       setPlayDays(s.playDays);
+      setHelpDelay(s.helpDelay);
+      setAnswerMode(s.answerMode);
     });
     void getProgress(id).then((p) => setAllIslands((p.unlockedIslands?.length ?? 0) > 0));
   }, [id, isNew]);
@@ -87,7 +95,7 @@ export function ProfileForm({ id }: { id: string }) {
     } else {
       profileId = (await createProfile(fields)).id;
     }
-    await saveKidSettings(profileId, { dailyMinutes, playDays });
+    await saveKidSettings(profileId, { dailyMinutes, playDays, helpDelay, answerMode });
     const progress = await getProgress(profileId);
     await saveProgress({
       ...progress,
@@ -165,6 +173,31 @@ export function ProfileForm({ id }: { id: string }) {
           value={playDays}
           options={PLAY_DAYS.map((d) => ({ value: d, label: t(`profiles.${d}`) }))}
           onChange={setPlayDays}
+        />
+
+        <Segmented
+          label={t('profiles.helpDelay')}
+          value={helpDelay}
+          options={HELP_DELAYS.map((d) => ({
+            value: d,
+            label:
+              d === 'ask'
+                ? t('profiles.helpAsk')
+                : d === 0
+                  ? t('profiles.helpNow')
+                  : t('profiles.helpAfter', { s: d }),
+          }))}
+          onChange={setHelpDelay}
+        />
+        <p className="muted pform__hint">{t('profiles.helpDelayHint')}</p>
+        <Segmented
+          label={t('profiles.answerMode')}
+          value={answerMode}
+          options={ANSWER_MODES.map((m) => ({
+            value: m,
+            label: m === 'choices' ? t('profiles.answerChoices') : t('profiles.answerKeypad'),
+          }))}
+          onChange={setAnswerMode}
         />
 
         <div className="field">

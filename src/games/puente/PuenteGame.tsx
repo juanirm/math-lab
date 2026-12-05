@@ -5,8 +5,11 @@ import { GENERATORS, type A8Params, type A9Params } from '../../core/generators'
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
 import { speak } from '../../juice/speech';
-import { BondDiagram, modeFor, NumberLine, Peekable, TenFrame } from '../../visuals';
-import { Choices } from '../shared/Choices';
+import { BondDiagram, modeFor, NumberLine, TenFrame } from '../../visuals';
+import { AnswerInput } from '../shared/AnswerInput';
+import { HelpGate } from '../shared/HelpGate';
+import { useAnswerEntry } from '../shared/useAnswerEntry';
+import { useHelp } from '../shared/useHelp';
 import { Feedback } from '../shared/Feedback';
 import { GameShell } from '../shared/GameShell';
 import { Replay, type ReplayStep } from '../shared/Replay';
@@ -16,8 +19,11 @@ import { useRound, type Round } from '../shared/useRound';
 import type { GameProps } from '../types';
 import { framesAt, setupFor, type BridgeSetup } from './model';
 
-/** build: reach 10 (move/remove or say the gap) · answer · right · replay */
-type Phase = 'build' | 'answer' | 'right' | 'replay';
+/**
+ * try: numbers only, answer from memory · build: help is on screen, reach 10
+ * (move/remove or say the gap) · answer · right · replay
+ */
+type Phase = 'try' | 'build' | 'answer' | 'right' | 'replay';
 
 /**
  * Puente del Diez (DESIGN §4.3, A8–A9): two ten-frames. Fill the first ten
@@ -44,6 +50,8 @@ function PuenteProblem({
   round,
   rng,
   support,
+  helpDelayMs,
+  answerMode,
   locale,
   onAttempt,
   onReplayWatched,
@@ -53,23 +61,26 @@ function PuenteProblem({
   const { t } = useTranslation('games');
   const ts = useTranslation('strategies').t;
   const fmt = useFormat();
-  const [phase, setPhase] = useState<Phase>('build');
+  const [phaseState, setPhase] = useState<Phase>('try');
   const [progress, setProgress] = useState(0);
-  const [hints, setHints] = useState(0);
   const [flagged, setFlagged] = useState(false);
   const [praise, setPraise] = useState<number | null>(null);
-  const peeked = useRef(false);
   const shownAt = useRef(0);
   const firstTryOk = useRef(true);
+  const help = useHelp(support, helpDelayMs);
+  const pickRef = useRef<(v: number) => void>(() => undefined);
+  // Once the help stays on screen, the guided bridge starts.
+  const phase: Phase = phaseState === 'try' && help.stays ? 'build' : phaseState;
 
   const setup = useMemo(() => setupFor(problem), [problem]);
   const mode = modeFor(support);
 
-  const gapChoices = useMemo(() => {
-    const g = setup.gap;
-    return rng.shuffle([g, g + 1, g - 1, g + 2].filter((x) => x >= 1 && x <= 9).slice(0, 3));
-  }, [setup, rng]);
   const answerChoices = useMemo(() => choicesFor(problem, 4, rng.shuffle, [1, 20]), [problem, rng]);
+  const entry = useAnswerEntry({
+    onSubmit: (v) => pickRef.current(v),
+    enabled: phase === 'try' || phase === 'build' || phase === 'answer',
+    ...(answerMode === 'choices' ? { choices: answerChoices } : {}),
+  });
 
   useEffect(() => {
     shownAt.current = performance.now();
@@ -110,13 +121,8 @@ function PuenteProblem({
     if (s.op === '-' && next === s.b) window.setTimeout(() => setPhase('answer'), 700);
   };
 
-  const pickGap = (g: number) => {
-    if (g === s.gap) bridged();
-    else setHints((h) => h + 1);
-  };
-
   const pickAnswer = (value: number) => {
-    if (phase !== 'answer') return;
+    if (phase === 'right' || phase === 'replay') return;
     const result = check(problem, value);
     onAttempt({
       skill: problem.skill,
@@ -126,9 +132,9 @@ function PuenteProblem({
       correct: result.correct,
       ...(result.misconception ? { misconception: result.misconception } : {}),
       latencyMs: Math.round(performance.now() - shownAt.current),
-      support,
-      peeked: peeked.current,
-      hints,
+      ...help.usage(),
+      // moving counters is using the model as a hint
+      hints: progress > 0 ? 1 : 0,
       flaggedHard: flagged,
       countingGap: problem.countingGap,
     });
@@ -150,6 +156,9 @@ function PuenteProblem({
       window.setTimeout(() => setPhase('replay'), 700);
     }
   };
+
+  // eslint-disable-next-line react-hooks/refs -- latest pick for keyboard entry, read only in handlers
+  pickRef.current = pickAnswer;
 
   const shell = (children: ReactNode) => (
     <GameShell
@@ -181,13 +190,20 @@ function PuenteProblem({
     );
   }
 
-  const frames = framesAt(s, phase === 'build' ? progress : s.op === '+' ? s.gap : s.b);
+  // The bridge was built with the frames (vs. answered from memory).
+  const guided = help.stays;
+  const frames = framesAt(
+    s,
+    phase === 'try' ? 0 : phase === 'build' ? progress : guided ? (s.op === '+' ? s.gap : s.b) : 0,
+  );
   const isBridged =
-    s.op === '+'
-      ? phase === 'build'
-        ? progress >= s.gap
-        : true
-      : phase !== 'build' || progress >= s.gap;
+    phase === 'try' || !guided
+      ? false
+      : s.op === '+'
+        ? phase === 'build'
+          ? progress >= s.gap
+          : true
+        : phase !== 'build' || progress >= s.gap;
   const objects = mode === 'objects' && phase === 'build';
   const tens = s.op === '+' ? `10 + ${fmt(s.rest)}` : `10 − ${fmt(s.rest)}`;
 
@@ -197,19 +213,14 @@ function PuenteProblem({
         <span>
           {fmt(a)} {sign} {fmt(b)}
         </span>
-        {phase !== 'build' && <span className="equation__step"> = {tens}</span>}
+        {isBridged && <span className="equation__step"> = {tens}</span>}
         <span> = </span>
         <span className={`equation__slot ${phase === 'right' ? 'is-filled' : ''}`}>
-          {phase === 'right' ? fmt(s.answer) : '?'}
+          {phase === 'right' ? fmt(s.answer) : entry.buffer || '?'}
         </span>
       </p>
 
-      <Peekable
-        mode={phase === 'right' || objects ? 'picture' : mode}
-        onPeek={() => {
-          peeked.current = true;
-        }}
-      >
+      <HelpGate visible={phase !== 'try' || help.visible} onReveal={help.reveal}>
         <div className={`puente__frames ${isBridged ? 'is-bridged' : ''}`}>
           <TenFrame
             cells={frames.f1}
@@ -231,28 +242,29 @@ function PuenteProblem({
             label={`${frames.f2.filter(Boolean).length}`}
           />
         </div>
-      </Peekable>
+      </HelpGate>
 
       {phase === 'build' && objects && (
         <p className="hint">
           {s.op === '+' ? t('puente.moveHint') : t('puente.removeHint', { b: fmt(s.b) })}
         </p>
       )}
-      {phase === 'build' && !objects && (
-        <>
-          <h2 className="game__prompt">{s.op === '+' ? t('puente.gapAdd') : t('puente.gapSub')}</h2>
-          <Choices values={gapChoices} onPick={pickGap} />
-        </>
-      )}
-      {(phase === 'answer' || phase === 'right') && (
+      {
         <>
           <h2 className="game__prompt">
             {t('puente.answer', { expr: `${fmt(a)} ${sign} ${fmt(b)}` })}
           </h2>
           <Feedback praise={praise} />
-          <Choices values={answerChoices} onPick={pickAnswer} disabled={phase !== 'answer'} />
+          <AnswerInput
+            mode={answerMode}
+            choices={answerChoices}
+            buffer={entry.buffer}
+            press={entry.press}
+            onPick={pickAnswer}
+            disabled={phase === 'right'}
+          />
         </>
-      )}
+      }
     </div>,
   );
 }

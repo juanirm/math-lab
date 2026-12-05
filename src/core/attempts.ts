@@ -18,7 +18,13 @@ export interface Attempt {
   misconception?: Misconception;
   /** First input → submit, measured silently; never shown to the kid. */
   latencyMs: number;
+  /**
+   * Support actually used: 'numbers' when the kid answered before any help
+   * appeared, even if the level offered help after a delay.
+   */
   support: SupportLevel;
+  /** Support level offered for this problem (adaptation works on this). */
+  offered?: SupportLevel;
   /** Tapped to reveal the picture while in "numbers" mode. */
   peeked: boolean;
   hints: number;

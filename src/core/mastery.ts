@@ -186,7 +186,7 @@ export function nextSupport(
   thresholdMultiplier = 1,
 ): SupportLevel {
   const i = SUPPORT_LEVELS.indexOf(current);
-  const atLevel = recent.filter((a) => a.support === current);
+  const atLevel = recent.filter((a) => (a.offered ?? a.support) === current);
   const lastMisses = atLevel.slice(-rules.missesDown);
   if (lastMisses.length === rules.missesDown && lastMisses.every((a) => !a.correct) && i > 0) {
     return SUPPORT_LEVELS[i - 1]!;

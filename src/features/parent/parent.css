@@ -74,3 +74,7 @@
   border-color: var(--c-primary);
   background: var(--c-primary-soft);
 }
+
+.pform__hint {
+  margin: calc(-1 * var(--sp-4)) 0 var(--sp-5);
+}

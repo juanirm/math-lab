@@ -14,6 +14,13 @@ describe('voice choice', () => {
     expect(pickVoice('es-ES', [v('Mexico', 'es-MX'), v('Spain', 'es_ES')])).toBe(1);
     expect(pickVoice('es-ES', [v('Mexico', 'es-MX')])).toBe(0);
   });
+  it('prefers an on-device voice over an online one', () => {
+    const list = [
+      { name: 'Google español', lang: 'es-ES', localService: false },
+      { name: 'Microsoft Helena', lang: 'es-ES', localService: true },
+    ];
+    expect(pickVoice('es-ES', list)).toBe(1);
+  });
   it('returns -1 when nothing fits (speech is then skipped)', () => {
     expect(pickVoice('es-ES', [v('English', 'en-GB')])).toBe(-1);
     expect(pickVoice('es-ES', [])).toBe(-1);
@@ -59,7 +66,7 @@ describe('speak with a fake engine', () => {
     expect(spoken[0]!.voice).toBe(voices[0]);
     expect(speechStatus('es-ES')).toMatchObject({
       voices: 1,
-      voice: 'Google español (es-ES)',
+      voice: 'Google español (es-ES, online)',
       lastError: 'synthesis-failed',
     });
   });

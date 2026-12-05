@@ -151,3 +151,33 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** parent (requested), Claude
 **Context:** The parent asked for a language selector with flags on the entry screen. It sets the tablet language (🇪🇸 Español / 🇬🇧 English, name always written next to the flag). Each kid's own language, set in the parent area, still applies inside their games and map.
 **Instead of:** Language only inside the PIN-protected parent area.
+
+## 2026-12-05-021 Try first, visual help after a pause (time delay)
+**Status:** Accepted
+**Deciders:** parent (proposed), Claude
+**Context:** The parent saw the kids counting the empty cells without reading the problem. Every problem now starts with numbers only; at the picture and objects levels the model appears by itself after a delay the parent picks per kid (at once, 3, 5 or 8 s, or only on request; default 5 s). There is no visible countdown. The attempt records the support actually used (`numbers` if answered before the help) and the level offered (`offered`), so stars stay honest and adaptation still works per level. This follows *constant time delay*, an evidence-based practice for math facts with learning difficulties.
+**Instead of:** Showing the model at once (invites counting), or a separate "hard mode".
+
+## 2026-12-05-022 Bonus gem for answering before the help
+**Status:** Accepted
+**Deciders:** parent (asked for "more rewards" for the harder way), Claude
+**Context:** A right answer given before any help appeared earns +1 gem (`no-help`), on top of the usual 2. It rewards trying from memory without punishing anyone who needs the picture: wrong answers and answers with help still earn the same as before.
+**Instead of:** A separate hard mode with its own rewards.
+
+## 2026-12-05-023 Answers by tapping, keypad or keyboard
+**Status:** Accepted
+**Deciders:** parent, Claude
+**Context:** A physical keyboard (tablet cover or laptop) always works: digits fill the answer box, Backspace deletes, Enter checks; with choices on screen, typing a choice that no other choice starts with answers at once. Per kid, the parent can switch from "pick from options" to "type the number" (on-screen keypad), which removes guessing among four options.
+**Instead of:** Taps only.
+
+## 2026-12-05-024 Puente del Diez: help adds the frames, it never takes the answer away
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Browser testing showed that switching to a guided "how many to 10?" step when the help appeared threw away what the kid was typing. Now the help adds the two frames (and, at objects level, optional counter moves that build the bridge) while the answer stays available. The full strategy is still taught in the replay after a mistake, and a right answer shows "8 + 5 = 10 + 3 = 13".
+**Instead of:** The guided gap question at the picture level.
+
+## 2026-12-05-025 Speech prefers on-device voices; the parent area can test the voice
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Desktop Chrome's "Google …" voices are online and can fail silently; on Android the Google voices are on-device. Voice choice now prefers local voices. "Probar la voz" reports the voice in use, the number of voices, whether speech actually started, and engine errors.
+**Instead of:** Preferring any voice named Google.
