@@ -1,0 +1,110 @@
+/**
+ * Stored record shapes (ARCHITECTURE §6).
+ *
+ * Two kinds of versioning:
+ * - DB_VERSION changes the IndexedDB structure (stores, indexes). See db.ts.
+ * - Each record carries `v`, its own schema version. Record migrations in
+ *   migrations.ts upgrade old records at startup and on import, so stored
+ *   progress is never lost when a shape changes.
+ */
+
+export const DB_NAME = 'math-lab';
+export const DB_VERSION = 1;
+
+export type Locale = 'es-ES' | 'en';
+export const LOCALES: readonly Locale[] = ['es-ES', 'en'];
+
+export type DailyMinutes = 15 | 30 | 45 | 60;
+export const DAILY_MINUTES: readonly DailyMinutes[] = [15, 30, 45, 60];
+
+export type PlayDays = 'weekdays' | 'everyday';
+export const PLAY_DAYS: readonly PlayDays[] = ['weekdays', 'everyday'];
+
+export interface SecretHash {
+  /** hex SHA-256 of salt + secret */
+  hash: string;
+  salt: string;
+}
+
+/** Store `profiles`: what the kid sees and picks. */
+export interface Profile {
+  v: 1;
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  nickname: string;
+  avatar: string;
+  locale: Locale;
+  /** Optional picture password: 3 of the 9 pictures, order does not matter. */
+  picturePassword?: SecretHash;
+}
+
+/** Store `settings`, key `parent`. */
+export interface ParentSettings {
+  v: 1;
+  key: 'parent';
+  updatedAt: string;
+  pin?: SecretHash;
+}
+
+/** Store `settings`, key `device`: how this tablet looks and behaves. */
+export interface DeviceSettings {
+  v: 1;
+  key: 'device';
+  updatedAt: string;
+  locale: Locale;
+  theme: 'system' | 'light' | 'dark';
+  reduceMotion: 'system' | 'on';
+  sound: boolean;
+  speech: boolean;
+}
+
+/** Store `settings`, key `kid:<profileId>`: limits the parent sets per kid. */
+export interface KidSettings {
+  v: 1;
+  key: `kid:${string}`;
+  profileId: string;
+  updatedAt: string;
+  dailyMinutes: DailyMinutes;
+  playDays: PlayDays;
+}
+
+export type SettingsRecord = ParentSettings | DeviceSettings | KidSettings;
+
+/**
+ * Every store the app will use (ARCHITECTURE §6). Phase 0 only reads and
+ * writes `profiles` and `settings`; the rest are created now so later phases
+ * don't need a structural upgrade to start storing data.
+ */
+export const STORES = {
+  profiles: { keyPath: 'id', byProfile: false },
+  settings: { keyPath: 'key', byProfile: false },
+  assignments: { keyPath: 'id', byProfile: true },
+  attempts: { keyPath: 'id', byProfile: true },
+  rewards: { keyPath: 'id', byProfile: true },
+  quests: { keyPath: 'id', byProfile: true },
+  parentRewards: { keyPath: 'id', byProfile: false },
+  results: { keyPath: 'id', byProfile: false },
+  cache: { keyPath: 'key', byProfile: false },
+} as const;
+
+export type StoreName = keyof typeof STORES;
+export const STORE_NAMES = Object.keys(STORES) as StoreName[];
+
+/** The current record version per store. Bump it together with a migration. */
+export const RECORD_VERSION: Record<StoreName, number> = {
+  profiles: 1,
+  settings: 1,
+  assignments: 1,
+  attempts: 1,
+  rewards: 1,
+  quests: 1,
+  parentRewards: 1,
+  results: 1,
+  cache: 1,
+};
+
+export const DEFAULT_KID_SETTINGS = {
+  dailyMinutes: 30,
+  playDays: 'weekdays',
+} as const satisfies Pick<KidSettings, 'dailyMinutes' | 'playDays'>;
