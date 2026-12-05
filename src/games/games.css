@@ -139,7 +139,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--sp-5);
+  gap: var(--sp-4) var(--sp-5);
+  max-width: 580px; /* 8 options sit as two rows of 4 */
   padding: var(--sp-3) 0;
 }
 .choice {

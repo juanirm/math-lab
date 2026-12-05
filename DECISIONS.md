@@ -181,3 +181,9 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** Desktop Chrome's "Google …" voices are online and can fail silently; on Android the Google voices are on-device. Voice choice now prefers local voices. "Probar la voz" reports the voice in use, the number of voices, whether speech actually started, and engine errors.
 **Instead of:** Preferring any voice named Google.
+
+## 2026-12-05-026 Help stays once shown; twice the options before the help
+**Status:** Accepted
+**Deciders:** parent, Claude
+**Context:** The parent asked that the problem show with its options first, and the help appear by itself after the delay and stay; tapping "Ver ayuda" also keeps it on screen (no more 2.5 s peek). The parent picks per kid between "after N seconds" and "only when asked" (the existing "Ayuda visual" setting). At the adaptive `numbers` level help only comes on request. Before the help, 8 options are shown (harder to guess from memory); once the help is on screen they shrink to 4, a subset that keeps the answer and the most tempting distractors.
+**Instead of:** A temporary peek; the same 4 options throughout.

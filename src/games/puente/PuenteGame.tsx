@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { check, choicesFor } from '../../core/check';
+import { check, choiceSets } from '../../core/check';
 import { GENERATORS, type A8Params, type A9Params } from '../../core/generators';
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
@@ -75,7 +75,9 @@ function PuenteProblem({
   const setup = useMemo(() => setupFor(problem), [problem]);
   const mode = modeFor(support);
 
-  const answerChoices = useMemo(() => choicesFor(problem, 4, rng.shuffle, [1, 20]), [problem, rng]);
+  const sets = useMemo(() => choiceSets(problem, rng.shuffle, [1, 20]), [problem, rng]);
+  // From memory: twice the options (harder to guess). With the help: fewer.
+  const answerChoices = help.visible ? sets.few : sets.many;
   const entry = useAnswerEntry({
     onSubmit: (v) => pickRef.current(v),
     enabled: phase === 'try' || phase === 'build' || phase === 'answer',

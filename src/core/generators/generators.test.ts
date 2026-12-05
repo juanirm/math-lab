@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { check, choicesFor } from '../check';
+import { check, choiceSets, choicesFor } from '../check';
 import { createRng, deriveSeed } from '../rng';
 import { verifyTrace } from '../strategies';
 import type { Generator, Problem } from '../types';
@@ -131,6 +131,12 @@ describe('check and choices', () => {
         expect(new Set(cs).size).toBe(cs.length);
         expect(cs.length).toBeGreaterThanOrEqual(3);
         cs.forEach((c) => expect(c >= 0 && c <= 20).toBe(true));
+        const sets = choiceSets(p, rng.shuffle);
+        expect(sets.many).toContain(p.answer);
+        expect(sets.few).toContain(p.answer);
+        expect(sets.few.every((x) => sets.many.includes(x))).toBe(true);
+        expect(sets.many.length).toBeGreaterThanOrEqual(6);
+        expect(sets.few.length).toBeLessThanOrEqual(4);
       }
     }
   });
