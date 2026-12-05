@@ -1,0 +1,10 @@
+{
+  "//": "core/ must stay pure TypeScript: no DOM lib, no React, no Node types.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/core"],
+  "exclude": ["src/core/**/*.test.ts"]
+}
