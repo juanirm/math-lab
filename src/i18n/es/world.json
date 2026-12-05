@@ -1,9 +1,11 @@
 {
   "title": "Archipiélago de los Números",
   "islands": {
+    "fingers": "Isla de los Dedos",
     "bay": "Bahía de los Amigos",
     "cove": "Cala de los Pares",
-    "bridge": "Isla del Puente"
+    "bridge": "Isla del Puente",
+    "pond": "Charca de las Ranas"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",

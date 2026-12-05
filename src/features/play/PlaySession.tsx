@@ -224,6 +224,7 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
     say('cheer', t('games:hardThanks'), 2400);
     enqueue(() => reward([{ type: 'FlaggedHard', skill }]));
   };
+  const onExplore = (skill: SkillId) => enqueue(() => reward([{ type: 'Explored', skill }]));
   const onRoundEnd = (r: RoundResult) =>
     enqueue(async () => {
       await reward([{ type: 'RoundEnded', correct: r.correctFirstTry, total: r.total }]);
@@ -295,6 +296,7 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
           onAttempt={onAttempt}
           onReplayWatched={onReplayWatched}
           onFlagHard={onFlagHard}
+          onExplore={onExplore}
           onRoundEnd={onRoundEnd}
           onExit={exit}
         />

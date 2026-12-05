@@ -405,3 +405,133 @@
     height: 64px;
   }
 }
+
+/* ---------- Flash de Puntos ---------- */
+.flash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.flash__stage {
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  min-width: 320px;
+  padding: var(--sp-3);
+  border-radius: var(--radius-lg);
+  border: 3px dashed var(--c-border);
+}
+.flash__stage.is-visible {
+  border-style: solid;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+/* ---------- Separa y Junta ---------- */
+.separa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.separa__baskets {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.separa__basket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--c-border);
+  background: var(--c-surface-2);
+  cursor: pointer;
+}
+.separa__basket .tenframe {
+  width: min(250px, 38vw);
+}
+.separa__n,
+.separa__plus {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+.ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  max-width: 640px;
+}
+.ladder li {
+  min-width: 88px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--c-border);
+  text-align: center;
+  font-weight: 700;
+  color: var(--c-text-muted);
+}
+.ladder li.is-found {
+  border-style: solid;
+  border-color: var(--c-success);
+  color: var(--c-text);
+  background: color-mix(in srgb, var(--c-success) 15%, var(--c-surface));
+}
+
+/* ---------- Saltos de Rana ---------- */
+.rana {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+}
+.rana__line {
+  position: relative;
+  max-width: 100%;
+}
+.rana__line .frogline {
+  width: min(720px, 92vw);
+  height: auto;
+}
+.rana__friendly {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-weight: 700;
+  color: var(--c-star);
+  animation: pop var(--dur-med) var(--ease-pop);
+}
+.frogline__spot line {
+  stroke: var(--model-frame);
+  stroke-width: 3;
+}
+.frogline__spot text {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 24px;
+  fill: var(--c-text);
+}
+.frogline__spot.is-ten line {
+  stroke: var(--c-star);
+  stroke-width: 6;
+}
+.frogline__spot.is-tappable {
+  cursor: pointer;
+}
+.frogline__pad {
+  fill: color-mix(in srgb, var(--c-success) 30%, transparent);
+  stroke: var(--c-success);
+  stroke-width: 2;
+}
+.frogline__spot.is-tappable:hover .frogline__pad {
+  fill: var(--c-success);
+}

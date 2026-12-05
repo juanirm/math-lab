@@ -230,3 +230,9 @@
   gap: var(--sp-5);
   align-items: center;
 }
+
+.dots__card {
+  fill: var(--c-surface);
+  stroke: var(--model-frame);
+  stroke-width: 3;
+}

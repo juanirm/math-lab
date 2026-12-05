@@ -9,7 +9,7 @@ import { Button } from '../../ui/Button';
 import { Companion } from '../companion/Companion';
 import { Hatch } from '../companion/Hatch';
 import { usePlayer } from '../play/usePlayer';
-import { ISLANDS, islandStars, unlockedIslands } from './world';
+import { ISLANDS, islandStars, openIslands } from './world';
 
 /** The kid's home: the Archipiélago de los Números (GAMIFICATION §2). */
 export function WorldMap() {
@@ -21,7 +21,7 @@ export function WorldMap() {
   if (!profile || !state || !level) return null;
 
   const best = state.progress.bestStars as Partial<Record<string, Stars>>;
-  const open = unlockedIslands(best, state.progress.unlockedIslands);
+  const open = openIslands(state.progress, state.playedSkills);
 
   if (!profile.companion) {
     return (

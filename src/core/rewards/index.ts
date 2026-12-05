@@ -18,11 +18,20 @@ export type DomainEvent =
     }
   | { type: 'ReplayWatched'; skill: SkillId }
   | { type: 'FlaggedHard'; skill: SkillId }
+  | { type: 'Explored'; skill: SkillId }
   | { type: 'StarEarned'; skill: SkillId; stars: Stars }
   | { type: 'RoundEnded'; correct: number; total: number };
 
 export type RewardReason =
-  'correct' | 'tried' | 'no-help' | 'replay' | 'flagged-hard' | 'combo' | 'star' | 'round';
+  | 'correct'
+  | 'tried'
+  | 'no-help'
+  | 'replay'
+  | 'flagged-hard'
+  | 'explored'
+  | 'combo'
+  | 'star'
+  | 'round';
 
 export interface RewardEvent {
   kind: 'gems' | 'xp';
@@ -95,6 +104,10 @@ export function applyEvent(
       break;
     case 'FlaggedHard':
       gems(rules.gems.flaggedHard, 'flagged-hard', event.skill);
+      break;
+    case 'Explored':
+      gems(rules.gems.explored, 'explored', event.skill);
+      xp(rules.xp.explored, 'explored', event.skill);
       break;
     case 'StarEarned':
       gems(rules.gems.starEarned[event.stars], 'star', event.skill);

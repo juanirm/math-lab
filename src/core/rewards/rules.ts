@@ -19,6 +19,8 @@ export const REWARD_RULES = {
     /** Indexed by the new star count. */
     starEarned: [0, 10, 15, 25] as const,
     roundComplete: 5,
+    /** Exploring (e.g. each new way found in Separa y Junta). */
+    explored: 1,
   },
   xp: {
     attempt: 5,
@@ -26,6 +28,7 @@ export const REWARD_RULES = {
     replayWatched: 3,
     roundComplete: 20,
     starEarned: 30,
+    explored: 2,
   },
   multipliers: {
     /** Diminishing returns on mastered skills outside reviews (no farming). */

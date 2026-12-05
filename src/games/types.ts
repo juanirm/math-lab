@@ -3,7 +3,8 @@ import type { AttemptInput } from '../core/attempts';
 import type { Rng } from '../core/rng';
 import type { SkillId, StrategyId, SupportLevel } from '../core/types';
 
-export type GameId = 'amigos' | 'puente';
+export const GAME_IDS = ['amigos', 'puente', 'flash', 'separa', 'rana'] as const;
+export type GameId = (typeof GAME_IDS)[number];
 
 export interface GameLevel {
   id: string;
@@ -33,6 +34,8 @@ export interface GameProps {
   onAttempt(a: AttemptInput): void;
   onReplayWatched(skill: SkillId): void;
   onFlagHard(skill: SkillId): void;
+  /** Exploration that isn't an answer (e.g. a new split found): small effort reward. */
+  onExplore?(skill: SkillId): void;
   onRoundEnd(r: RoundResult): void;
   onExit(): void;
 }
@@ -40,7 +43,7 @@ export interface GameProps {
 export interface GameModule {
   id: GameId;
   /** i18n key in the `games` namespace */
-  title: 'amigos.title' | 'puente.title';
+  title: `${GameId}.title`;
   strategies: StrategyId[];
   levels: GameLevel[];
   Component: ComponentType<GameProps>;

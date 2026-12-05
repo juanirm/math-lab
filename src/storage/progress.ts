@@ -37,6 +37,9 @@ const progressKey = (profileId: string) => `${profileId}:progress` as const;
 export async function getProgress(profileId: string): Promise<ProgressRecord> {
   const db = await getDb();
   const stored = (await db.get('cache', progressKey(profileId))) as ProgressRecord | undefined;
+  if (stored && stored.parentOpenedAll === undefined && stored.unlockedIslands?.length) {
+    return { ...stored, parentOpenedAll: true };
+  }
   return (
     stored ?? {
       v: 1,

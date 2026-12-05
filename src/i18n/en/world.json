@@ -1,9 +1,11 @@
 {
   "title": "Number Archipelago",
   "islands": {
+    "fingers": "Finger Island",
     "bay": "Friends' Bay",
     "cove": "Pairs Cove",
-    "bridge": "Bridge Island"
+    "bridge": "Bridge Island",
+    "pond": "Frog Pond"
   },
   "fog": "Islands to discover",
   "locked": "Earn a star in every game on the island before to get here",
