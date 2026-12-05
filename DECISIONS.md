@@ -73,3 +73,39 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** parent
 **Context:** The shared tablet is Android (Chrome, PWA, vibration, Google TTS). The parent picks a daily time per kid from 15/30/45/60 minutes and the play days (weekdays or every day). The weekly target follows the play days. Homework is outside the time budget.
 **Instead of:** Free-form minutes and a "4 days a week" target.
+
+## 2026-12-05-008 IndexedDB through `idb`, with two levels of versioning
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Most stores are queried per kid (`profileId` index), and deleting a profile or importing a backup must touch several stores in one transaction. `idb` (a ~1 kB promise wrapper) gives indexes and multi-store transactions; `idb-keyval` does not. Structure changes bump `DB_VERSION`; each record also carries `v`, and record migrations run at startup and on import, so old backups always restore. All stores from ARCHITECTURE §6 exist from DB v1.
+**Instead of:** `idb-keyval` (no indexes), Dexie (larger, more than needed yet).
+
+## 2026-12-05-009 A small in-house hash router
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The app has a handful of routes and needs hash URLs only (DECISIONS 004). About 40 lines with `useSyncExternalStore` cover it and keep dependencies down.
+**Instead of:** react-router. Revisit if routes need nested layouts or loaders.
+
+## 2026-12-05-010 Okabe–Ito palette with shape cues and a bundled Atkinson Hyperlegible font
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The two 5-group colours are blue `#0072B2` (filled circles) and orange `#E69F00` (ringed squares), so they stay distinct with colour-vision deficiencies and in greyscale. Atkinson Hyperlegible has very distinct digits and is bundled with the app (no font requests at runtime). Light/dark and reduced motion follow the system unless the parent forces them.
+**Instead of:** A brand palette checked only by eye; Google Fonts at runtime.
+
+## 2026-12-05-011 Picture password is 3 of 9 in any order; a forgotten PIN is reset with an adult question
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Order-insensitive is easier for 8-year-olds and is still enough to stop a sibling entering by accident. Without accounts there is no "email me a reset"; a two-digit multiplication (e.g. 23 × 17) lets an adult create a new PIN without losing data. Neither is security against an adult (ARCHITECTURE §6).
+**Instead of:** Ordered sequences; no reset (the parent area would be lost for good).
+
+## 2026-12-05-012 Per-kid limits live in `settings`, language lives in the profile
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Daily time and play days are parent-controlled, so they sit in `settings` under `kid:<profileId>` as ARCHITECTURE §6 lists, apart from what the kid sees. Each profile has its own language for kid screens; the parent area and picker use the tablet's language.
+**Instead of:** Storing limits inside the profile record.
+
+## 2026-12-05-013 App updates wait for a tap and never appear mid-game
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** An automatic service-worker update reloads the page, which would interrupt a kid in a game. The "new version" toast only shows on the profile picker and in the parent area.
+**Instead of:** `registerType: 'autoUpdate'`.
