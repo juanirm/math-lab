@@ -1,0 +1,47 @@
+{
+  "appName": "Math Lab",
+  "back": "Volver",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "saved": "Guardado",
+  "delete": "Borrar",
+  "close": "Cerrar",
+  "done": "Hecho",
+  "ok": "Vale",
+  "yes": "Sí",
+  "no": "No",
+  "loading": "Cargando…",
+  "update": {
+    "available": "Hay una versión nueva de Math Lab",
+    "reload": "Actualizar"
+  },
+  "error": {
+    "title": "Algo ha salido mal",
+    "retry": "Volver a empezar"
+  },
+  "avatars": {
+    "fox": "Zorro",
+    "owl": "Búho",
+    "turtle": "Tortuga",
+    "octopus": "Pulpo",
+    "cat": "Gato",
+    "dog": "Perro",
+    "panda": "Panda",
+    "frog": "Rana",
+    "lion": "León",
+    "unicorn": "Unicornio",
+    "dino": "Dinosaurio",
+    "penguin": "Pingüino"
+  },
+  "pictures": {
+    "apple": "Manzana",
+    "rocket": "Cohete",
+    "star": "Estrella",
+    "fish": "Pez",
+    "flower": "Flor",
+    "bike": "Bici",
+    "balloon": "Globo",
+    "icecream": "Helado",
+    "moon": "Luna"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "whoIsPlaying": "¿Quién juega?",
+  "empty": "Pide a un adulto que cree tu perfil.",
+  "grownUps": "Padres",
+  "picturePassword": {
+    "title": "Toca tus 3 dibujos",
+    "retry": "¡Casi! Prueba otra vez",
+    "notMe": "No soy yo"
+  },
+  "home": {
+    "hello": "¡Hola, {{name}}!",
+    "comingSoon": "Tu isla se está construyendo. ¡Muy pronto podrás jugar!",
+    "switch": "Cambiar de jugador"
+  }
+}

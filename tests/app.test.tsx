@@ -1,0 +1,105 @@
+import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import '../src/i18n';
+import { App } from '../src/app/App';
+import { useApp } from '../src/app/store';
+import { resetDbForTests } from '../src/storage/db';
+import {
+  createProfile,
+  getKidSettings,
+  hashSecret,
+  listProfiles,
+  picturePasswordSecret,
+} from '../src/storage';
+
+vi.mock('virtual:pwa-register/react', () => ({
+  useRegisterSW: () => ({ needRefresh: [false], updateServiceWorker: vi.fn() }),
+}));
+
+beforeEach(async () => {
+  await resetDbForTests();
+  useApp.setState({ ready: false, profiles: [], activeProfileId: null, parentUnlocked: false });
+  window.location.hash = '/';
+});
+
+async function typePin(user: ReturnType<typeof userEvent.setup>, pin: string) {
+  for (const d of pin) await user.click(screen.getByRole('button', { name: `Cifra ${d}` }));
+}
+
+describe('app (es-ES)', () => {
+  it('first run: create PIN, add a profile with limits, see it in the picker', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(await screen.findByText('Pide a un adulto que cree tu perfil.')).toBeTruthy();
+
+    await user.click(screen.getByRole('button', { name: /Padres/ }));
+    expect(await screen.findByText('Crea un PIN de 4 cifras')).toBeTruthy();
+    await typePin(user, '2468');
+    expect(await screen.findByText('Repite el PIN')).toBeTruthy();
+    await typePin(user, '2468');
+
+    await user.click(await screen.findByRole('button', { name: /Añadir perfil/ }));
+    await user.type(screen.getByRole('textbox'), 'Explorer');
+    await user.click(screen.getByRole('radio', { name: 'Búho' }));
+    await user.click(screen.getByRole('radio', { name: '45 min' }));
+    await user.click(screen.getByRole('radio', { name: 'Todos los días' }));
+    await user.click(screen.getByRole('button', { name: /Guardar/ }));
+
+    await screen.findByText('Explorer');
+    const [p] = await listProfiles();
+    expect(p).toMatchObject({ nickname: 'Explorer', avatar: 'owl', locale: 'es-ES' });
+    expect(await getKidSettings(p!.id)).toMatchObject({ dailyMinutes: 45, playDays: 'everyday' });
+
+    // leaving the parent area locks it again
+    await user.click(screen.getByRole('button', { name: /Volver/ }));
+    expect(await screen.findByText('¿Quién juega?')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Padres/ }));
+    expect(await screen.findByText('Escribe el PIN de padres')).toBeTruthy();
+    await typePin(user, '1111');
+    expect(await screen.findByText('PIN incorrecto')).toBeTruthy();
+  });
+
+  it('picture password lets the right kid in and keeps others out', async () => {
+    await createProfile({
+      nickname: 'Kid A',
+      avatar: 'fox',
+      locale: 'es-ES',
+      picturePassword: await hashSecret(picturePasswordSecret(['star', 'fish', 'moon'])),
+    });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: /Kid A/ }));
+    expect(await screen.findByText('Toca tus 3 dibujos')).toBeTruthy();
+
+    for (const name of ['Manzana', 'Cohete', 'Pez'])
+      await user.click(screen.getByRole('button', { name }));
+    expect(await screen.findByText('¡Casi! Prueba otra vez')).toBeTruthy();
+
+    for (const name of ['Luna', 'Estrella', 'Pez'])
+      await user.click(screen.getByRole('button', { name }));
+    expect(await screen.findByText('¡Hola, Kid A!')).toBeTruthy();
+  });
+
+  it('a kid route without unlocking goes back to the picker', async () => {
+    const p = await createProfile({ nickname: 'Kid B', avatar: 'cat', locale: 'en' });
+    window.location.hash = `/play/${p.id}`;
+    render(<App />);
+    await waitFor(() => expect(window.location.hash).toBe('#/'));
+    await act(async () => {});
+    expect(screen.getByText('¿Quién juega?')).toBeTruthy();
+  });
+});
+
+describe('PIN pad', () => {
+  it('accepts a PIN typed quickly on a keyboard', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    window.location.hash = '/parent';
+    expect(await screen.findByText('Crea un PIN de 4 cifras')).toBeTruthy();
+    await user.keyboard('9753');
+    expect(await screen.findByText('Repite el PIN')).toBeTruthy();
+    await user.keyboard('9753');
+    expect(await screen.findByRole('button', { name: /Añadir perfil/ })).toBeTruthy();
+  });
+});

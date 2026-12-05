@@ -1,0 +1,74 @@
+{
+  "title": "Zona de padres",
+  "lock": "Salir",
+  "pin": {
+    "enter": "Escribe el PIN de padres",
+    "create": "Crea un PIN de 4 cifras",
+    "createHint": "Con este PIN entrarás en la zona de padres. Los niños no deberían saberlo.",
+    "confirm": "Repite el PIN",
+    "wrong": "PIN incorrecto",
+    "mismatch": "Los dos PIN no coinciden. Empieza otra vez.",
+    "forgot": "He olvidado el PIN",
+    "resetQuestion": "Para crear un PIN nuevo, resuelve: {{a}} × {{b}}",
+    "resetWrong": "No es correcto",
+    "digit": "Cifra {{digit}}",
+    "erase": "Borrar cifra"
+  },
+  "profiles": {
+    "title": "Perfiles",
+    "add": "Añadir perfil",
+    "edit": "Editar",
+    "new": "Perfil nuevo",
+    "nickname": "Apodo",
+    "nicknameHint": "Mejor un apodo que el nombre real. Solo se guarda en esta tableta.",
+    "avatar": "Avatar",
+    "language": "Idioma",
+    "dailyTime": "Tiempo de juego al día",
+    "minutes": "{{count}} min",
+    "playDays": "Días de juego",
+    "weekdays": "De lunes a viernes",
+    "everyday": "Todos los días",
+    "picturePassword": "Contraseña con dibujos",
+    "picturePasswordHint": "Opcional. Así un hermano no juega en tu perfil sin querer.",
+    "picturePasswordSet": "Activada",
+    "picturePasswordOff": "Sin contraseña",
+    "picturePasswordChoose": "Elige 3 dibujos con tu hijo o hija",
+    "picturePasswordRemove": "Quitar contraseña",
+    "deleteConfirm": "¿Borrar el perfil «{{name}}» y todo su progreso? No se puede deshacer.",
+    "nicknameRequired": "Escribe un apodo"
+  },
+  "device": {
+    "title": "Esta tableta",
+    "language": "Idioma de la tableta",
+    "theme": "Aspecto",
+    "themeSystem": "Automático",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "reduceMotion": "Menos animaciones",
+    "reduceMotionSystem": "Como el sistema",
+    "reduceMotionOn": "Siempre",
+    "sound": "Sonidos",
+    "speech": "Voz",
+    "storage": "Almacenamiento",
+    "storagePersisted": "Protegido: el navegador no borrará los datos",
+    "storageNotPersisted": "Sin proteger: instala la app en la pantalla de inicio y haz copias"
+  },
+  "backup": {
+    "title": "Copia de seguridad",
+    "hint": "Todos los datos viven solo en esta tableta. Guarda una copia de vez en cuando.",
+    "export": "Descargar copia",
+    "import": "Restaurar copia",
+    "importConfirm": "Esto reemplaza TODOS los datos de esta tableta por los de la copia. ¿Seguir?",
+    "imported": "Copia restaurada",
+    "errors": {
+      "notJson": "El archivo no es una copia válida.",
+      "notMathLab": "El archivo no es una copia de Math Lab.",
+      "tooNew": "La copia es de una versión más nueva. Actualiza la app primero.",
+      "invalid": "La copia está dañada."
+    }
+  },
+  "languages": {
+    "es-ES": "Español",
+    "en": "English"
+  }
+}

@@ -1,0 +1,210 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { navigate } from '../../app/router';
+import { useApp } from '../../app/store';
+import {
+  createProfile,
+  DAILY_MINUTES,
+  DEFAULT_KID_SETTINGS,
+  deleteProfile,
+  getKidSettings,
+  hashSecret,
+  LOCALES,
+  picturePasswordSecret,
+  PLAY_DAYS,
+  saveKidSettings,
+  updateProfile,
+  type DailyMinutes,
+  type Locale,
+  type PlayDays,
+  type SecretHash,
+} from '../../storage';
+import { AVATAR_IDS, PICTURES, type PictureId } from '../../ui/art';
+import { Avatar } from '../../ui/Avatar';
+import { Button } from '../../ui/Button';
+import { Screen } from '../../ui/Screen';
+import { Segmented } from '../../ui/Segmented';
+import { PictureGrid } from '../profiles/PictureGrid';
+
+const MAX_NICKNAME = 20;
+
+/** Create (`id === 'new'`) or edit a kid profile and its limits. */
+export function ProfileForm({ id }: { id: string }) {
+  const { t } = useTranslation(['parent', 'common']);
+  const isNew = id === 'new';
+  const existing = useApp((s) => s.profiles.find((p) => p.id === id));
+  const refresh = useApp((s) => s.refreshProfiles);
+
+  const [nickname, setNickname] = useState(existing?.nickname ?? '');
+  const [avatar, setAvatar] = useState(existing?.avatar ?? AVATAR_IDS[0]!);
+  const [locale, setLocale] = useState<Locale>(existing?.locale ?? 'es-ES');
+  const [dailyMinutes, setDailyMinutes] = useState<DailyMinutes>(DEFAULT_KID_SETTINGS.dailyMinutes);
+  const [playDays, setPlayDays] = useState<PlayDays>(DEFAULT_KID_SETTINGS.playDays);
+  const [password, setPassword] = useState<SecretHash | undefined>(existing?.picturePassword);
+  const [newPictures, setNewPictures] = useState<PictureId[] | null>(null);
+  const [choosing, setChoosing] = useState(false);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (isNew) return;
+    void getKidSettings(id).then((s) => {
+      setDailyMinutes(s.dailyMinutes);
+      setPlayDays(s.playDays);
+    });
+  }, [id, isNew]);
+
+  if (!isNew && !existing) {
+    navigate('/parent', { replace: true });
+    return null;
+  }
+
+  const back = () => navigate('/parent');
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    const name = nickname.trim();
+    if (!name) return setError(true);
+    const picturePassword = newPictures
+      ? await hashSecret(picturePasswordSecret(newPictures))
+      : password;
+    const fields = {
+      nickname: name,
+      avatar,
+      locale,
+      ...(picturePassword ? { picturePassword } : {}),
+    };
+    let profileId = id;
+    if (existing) {
+      const { picturePassword: _old, ...rest } = existing;
+      await updateProfile({ ...rest, ...fields });
+    } else {
+      profileId = (await createProfile(fields)).id;
+    }
+    await saveKidSettings(profileId, { dailyMinutes, playDays });
+    await refresh();
+    back();
+  };
+
+  const remove = async () => {
+    if (!existing || !window.confirm(t('profiles.deleteConfirm', { name: existing.nickname })))
+      return;
+    await deleteProfile(existing.id);
+    await refresh();
+    back();
+  };
+
+  const hasPassword = !!newPictures || !!password;
+
+  return (
+    <Screen title={isNew ? t('profiles.new') : existing?.nickname} onBack={back}>
+      <form className="card pform" onSubmit={(e) => void save(e)}>
+        <label className="field">
+          <span className="field__label">{t('profiles.nickname')}</span>
+          <input
+            className="field__input"
+            value={nickname}
+            maxLength={MAX_NICKNAME}
+            autoComplete="off"
+            onChange={(e) => {
+              setNickname(e.target.value);
+              setError(false);
+            }}
+          />
+          <span className="muted">{t('profiles.nicknameHint')}</span>
+          {error && <span className="field__error">{t('profiles.nicknameRequired')}</span>}
+        </label>
+
+        <fieldset className="field">
+          <legend className="field__label">{t('profiles.avatar')}</legend>
+          <div className="pform__avatars" role="radiogroup">
+            {AVATAR_IDS.map((a) => (
+              <button
+                key={a}
+                type="button"
+                role="radio"
+                aria-checked={a === avatar}
+                aria-label={t(`common:avatars.${a}`)}
+                className="pform__avatar"
+                onClick={() => setAvatar(a)}
+              >
+                <Avatar avatar={a} size={72} />
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <Segmented
+          label={t('profiles.language')}
+          value={locale}
+          options={LOCALES.map((l) => ({ value: l, label: t(`languages.${l}`) }))}
+          onChange={setLocale}
+        />
+        <Segmented
+          label={t('profiles.dailyTime')}
+          value={dailyMinutes}
+          options={DAILY_MINUTES.map((m) => ({
+            value: m,
+            label: t('profiles.minutes', { count: m }),
+          }))}
+          onChange={setDailyMinutes}
+        />
+        <Segmented
+          label={t('profiles.playDays')}
+          value={playDays}
+          options={PLAY_DAYS.map((d) => ({ value: d, label: t(`profiles.${d}`) }))}
+          onChange={setPlayDays}
+        />
+
+        <fieldset className="field">
+          <legend className="field__label">{t('profiles.picturePassword')}</legend>
+          <span className="muted">{t('profiles.picturePasswordHint')}</span>
+          <p>
+            {hasPassword
+              ? `🔒 ${t('profiles.picturePasswordSet')}`
+              : t('profiles.picturePasswordOff')}
+            {newPictures && ` ${newPictures.map((p) => PICTURES[p]).join(' ')}`}
+          </p>
+          {choosing ? (
+            <>
+              <p>{t('profiles.picturePasswordChoose')}</p>
+              <PictureGrid
+                onComplete={(pictures) => {
+                  setNewPictures(pictures);
+                  setChoosing(false);
+                }}
+              />
+            </>
+          ) : (
+            <div className="row">
+              <Button icon="🖼️" onClick={() => setChoosing(true)}>
+                {t('profiles.picturePasswordChoose')}
+              </Button>
+              {hasPassword && (
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setNewPictures(null);
+                    setPassword(undefined);
+                  }}
+                >
+                  {t('profiles.picturePasswordRemove')}
+                </Button>
+              )}
+            </div>
+          )}
+        </fieldset>
+
+        <div className="row row--end">
+          {existing && (
+            <Button variant="danger" icon="🗑" onClick={() => void remove()}>
+              {t('common:delete')}
+            </Button>
+          )}
+          <Button type="submit" variant="primary" size="lg" icon="✓">
+            {t('common:save')}
+          </Button>
+        </div>
+      </form>
+    </Screen>
+  );
+}

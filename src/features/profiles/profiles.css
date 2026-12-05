@@ -1,0 +1,171 @@
+/* ---------- profile picker ---------- */
+.picker__title {
+  font-size: var(--fs-2xl);
+  text-align: center;
+  margin: var(--sp-6) 0;
+}
+.picker__empty {
+  text-align: center;
+  font-size: var(--fs-lg);
+  color: var(--c-text-muted);
+  margin: auto;
+}
+.picker__grid {
+  list-style: none;
+  margin: auto; /* centred vertically in the free space, in both orientations */
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  justify-content: center;
+  gap: var(--sp-6);
+  width: 100%;
+}
+.picker__tile {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  background: var(--c-surface);
+  border: 3px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: transform var(--dur-med) var(--ease-pop);
+}
+.picker__tile:active {
+  transform: scale(0.95);
+}
+.picker__tile:hover {
+  border-color: var(--c-primary);
+}
+.picker__name {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker__lock {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  font-size: var(--fs-lg);
+}
+.picker__footer {
+  padding-top: var(--sp-6);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- picture password ---------- */
+.unlock__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  text-align: center;
+  margin-top: var(--sp-5);
+}
+.unlock__retry {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 700;
+  color: var(--c-attention);
+}
+.pictures {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-5);
+  margin: var(--sp-4) auto;
+}
+.pictures__slots {
+  display: flex;
+  gap: var(--sp-3);
+}
+.pictures__slot {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  border: 3px dashed var(--c-border);
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+}
+.pictures__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 112px);
+  gap: var(--sp-4);
+}
+.pictures__btn {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--c-border);
+  background: var(--c-surface);
+  font-size: 60px;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-fast) var(--ease-pop);
+}
+.pictures__btn[aria-pressed='true'] {
+  border-color: var(--c-primary);
+  border-width: 5px;
+  background: var(--c-primary-soft);
+  transform: scale(0.94);
+}
+.pictures__btn[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  color: var(--c-primary-ink);
+  font-size: 20px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- kid home ---------- */
+.kidhome__hero {
+  margin: auto;
+  padding-bottom: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+  max-width: 560px;
+}
+.kidhome__hero h1 {
+  font-size: var(--fs-2xl);
+}
+.kidhome__hero p {
+  font-size: var(--fs-lg);
+  color: var(--c-text-muted);
+}
+
+/* Landscape tablets: avatar + title on the left, pictures on the right, so nothing scrolls. */
+@media (orientation: landscape) and (max-height: 900px) {
+  .unlock .screen__main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: var(--sp-6);
+  }
+  .unlock__head {
+    margin-top: 0;
+  }
+  .unlock .picker__footer {
+    grid-column: 1 / -1;
+  }
+}

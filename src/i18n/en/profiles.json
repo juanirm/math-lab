@@ -1,0 +1,15 @@
+{
+  "whoIsPlaying": "Who's playing?",
+  "empty": "Ask a grown-up to create your profile.",
+  "grownUps": "Grown-ups",
+  "picturePassword": {
+    "title": "Tap your 3 pictures",
+    "retry": "Almost! Try again",
+    "notMe": "Not me"
+  },
+  "home": {
+    "hello": "Hi, {{name}}!",
+    "comingSoon": "Your island is being built. You can play very soon!",
+    "switch": "Switch player"
+  }
+}

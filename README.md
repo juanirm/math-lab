@@ -2,10 +2,30 @@
 
 A free math app (Spanish/English) for kids filling gaps in number sense, designed with dyscalculia in mind. It has visual strategy games, heavy (but kind) gamification, a free-practice mode, and parent-assigned homework with randomized exercises. It is hosted on GitHub Pages.
 
-Status: **design phase**. No code yet.
+Status: **Phase 0 (skeleton)**. Profiles, parent area, storage, i18n and PWA are in place; games start in Phase 1.
 
 - [Product design](docs/DESIGN.md): goals, users, features, games, phases
 - [Learning design](docs/LEARNING.md): dyscalculia-first approach, skill ladder, mastery and counting detection, Spain specifics
 - [Gamification](docs/GAMIFICATION.md): progress tracking, rewards, world, free mode, guardrails
 - [Architecture](docs/ARCHITECTURE.md): stack, problem engine, attempt log, rewards engine, homework links, storage, deploy
 - [Decisions](DECISIONS.md)
+
+## Development
+
+Requires Node 22.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173/math-lab/
+npm run ci         # typecheck, lint, i18n check, tests, build (what CI runs)
+```
+
+| Script | What it does |
+|---|---|
+| `npm run typecheck` | `tsc` for the app, for `src/core` (no DOM, no React), and for config files |
+| `npm run lint` | ESLint + Prettier check |
+| `npm run i18n:check` | Fails if `es` and `en` dictionaries differ in keys or `{{placeholders}}` |
+| `npm test` | Vitest (unit + UI flows with fake IndexedDB) |
+| `npm run build` | Production build with the service worker into `dist/` |
+
+All family data (profiles, progress) stays in the tablet's IndexedDB. Never commit real names or exported backups.
