@@ -1,0 +1,27 @@
+{
+  "title": "Number Archipelago",
+  "islands": {
+    "bay": "Friends' Bay",
+    "cove": "Pairs Cove",
+    "bridge": "Bridge Island"
+  },
+  "fog": "Islands to discover",
+  "locked": "Earn a star in every game on the island before to get here",
+  "play": "Play!",
+  "recommended": "Your turn",
+  "level": "Level {{level}}",
+  "gems": "{{count}} gems",
+  "stars": "{{count}} of {{max}} stars",
+  "companion": {
+    "tapEgg": "Tap the egg!",
+    "hatch": "Something hatched from the egg! What shall we call it?",
+    "nameLabel": "Name",
+    "confirm": "That one!",
+    "greet": "Hi! I'm {{name}}. Shall we explore?",
+    "cheer1": "Well done!",
+    "cheer2": "You see it so well!",
+    "cheer3": "We're a great team!",
+    "comfort": "That's OK! Let's look at it together.",
+    "levelUp": "We reached level {{level}}!"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "group": "{{a}} and {{b}} is {{result}}",
+  "groupOne": "That's {{result}}",
+  "split": "{{whole}} splits into {{x}} and {{y}}",
+  "gapUp_one": "{{from}} needs {{gap}} to get to {{to}}",
+  "gapUp_other": "{{from}} needs {{gap}} to get to {{to}}",
+  "gapDown": "From {{from}} down to {{to}} is {{gap}}",
+  "swap": "Start with the bigger number: {{b}} plus {{a}}",
+  "add": "{{a}} and {{b}} make {{result}}",
+  "sub": "{{a}} take away {{b}} is {{result}}",
+  "double": "Double {{n}} is {{result}}",
+  "half": "Half of {{n}} is {{result}}",
+  "bondSummary": "{{known}} and {{answer}} make {{total}}"
+}

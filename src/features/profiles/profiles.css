@@ -60,6 +60,12 @@
   display: flex;
   justify-content: flex-end;
 }
+.picker__footer--split {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
 
 /* ---------- picture password ---------- */
 .unlock__head {
@@ -133,25 +139,6 @@
   font-weight: 700;
   display: grid;
   place-items: center;
-}
-
-/* ---------- kid home ---------- */
-.kidhome__hero {
-  margin: auto;
-  padding-bottom: var(--sp-6);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-4);
-  text-align: center;
-  max-width: 560px;
-}
-.kidhome__hero h1 {
-  font-size: var(--fs-2xl);
-}
-.kidhome__hero p {
-  font-size: var(--fs-lg);
-  color: var(--c-text-muted);
 }
 
 /* Landscape tablets: avatar + title on the left, pictures on the right, so nothing scrolls. */

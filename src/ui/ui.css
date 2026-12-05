@@ -313,3 +313,30 @@
   box-shadow: var(--shadow-2);
   z-index: 10;
 }
+
+/* ---------- language switch ---------- */
+.langswitch {
+  display: flex;
+  gap: var(--sp-2);
+}
+.langswitch__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--touch-min);
+  padding: 0 var(--sp-4);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--c-border);
+  background: var(--c-surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+.langswitch__opt[aria-checked='true'] {
+  border-color: var(--c-primary);
+  border-width: 3px;
+  background: var(--c-primary-soft);
+}
+.langswitch__flag {
+  font-size: 1.6em;
+  line-height: 1;
+}

@@ -17,6 +17,7 @@ import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
 import { Segmented } from '../../ui/Segmented';
 import { Toggle } from '../../ui/Toggle';
+import { FLAGS } from '../../ui/flags';
 
 export function ParentDashboard() {
   const { t } = useTranslation('parent');
@@ -93,7 +94,7 @@ function DeviceCard() {
       <Segmented
         label={t('device.language')}
         value={device.locale}
-        options={LOCALES.map((l) => ({ value: l, label: t(`languages.${l}`) }))}
+        options={LOCALES.map((l) => ({ value: l, label: `${FLAGS[l]} ${t(`languages.${l}`)}` }))}
         onChange={(locale) => void update({ locale })}
       />
       <Segmented

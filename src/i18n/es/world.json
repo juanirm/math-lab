@@ -1,0 +1,27 @@
+{
+  "title": "Archipiélago de los Números",
+  "islands": {
+    "bay": "Bahía de los Amigos",
+    "cove": "Cala de los Pares",
+    "bridge": "Isla del Puente"
+  },
+  "fog": "Islas por descubrir",
+  "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
+  "play": "¡Jugar!",
+  "recommended": "Te toca",
+  "level": "Nivel {{level}}",
+  "gems": "{{count}} gemas",
+  "stars": "{{count}} de {{max}} estrellas",
+  "companion": {
+    "tapEgg": "¡Toca el huevo!",
+    "hatch": "¡Ha salido algo del huevo! ¿Cómo lo llamamos?",
+    "nameLabel": "Nombre",
+    "confirm": "¡Ese!",
+    "greet": "¡Hola! Soy {{name}}. ¿Vamos a explorar?",
+    "cheer1": "¡Bien hecho!",
+    "cheer2": "¡Qué bien lo ves!",
+    "cheer3": "¡Somos un gran equipo!",
+    "comfort": "¡No pasa nada! Lo vemos juntos.",
+    "levelUp": "¡Subimos al nivel {{level}}!"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "peek": "Mirar",
+  "hard": "¡Me cuesta!",
+  "hardThanks": "¡Gracias por decirlo! Lo practicaremos más.",
+  "letsSee": "¡Vamos a verlo!",
+  "watchAgain": "Otra vez",
+  "similar": "Probar una parecida",
+  "next": "Siguiente",
+  "exit": "Salir",
+  "praise1": "¡Genial!",
+  "praise2": "¡Muy bien!",
+  "praise3": "¡Eso es!",
+  "praise4": "¡Lo has visto!",
+  "combo": "¡Combo!",
+  "progress": "Problema {{current}} de {{total}}",
+  "choices": "Elige la respuesta",
+  "roundDone": "¡Ronda terminada!",
+  "roundGems": "Has ganado {{gems}} gemas",
+  "roundCorrect": "{{correct}} de {{total}} a la primera",
+  "newStar": "¡Nueva estrella!",
+  "playAgain": "Otra ronda",
+  "toMap": "Al mapa",
+  "amigos": {
+    "title": "Amigos del 10",
+    "prompt": "¿Quién completa el {{total}}?",
+    "spoken": "{{known}} y ¿cuántos hacen {{total}}?",
+    "tapCells": "Toca los huecos para llenarlos",
+    "levels": {
+      "five": "Amigos del 5",
+      "ten": "Amigos del 10",
+      "all": "Todos los amigos"
+    }
+  },
+  "puente": {
+    "title": "Puente del Diez",
+    "gapAdd": "¿Cuántos faltan para llegar a 10?",
+    "gapSub": "¿Cuántos quitas para bajar a 10?",
+    "moveHint": "Toca las fichas naranjas para llenar el primer marco",
+    "removeHint": "Toca las fichas para quitar {{b}}",
+    "answer": "¿Cuánto es {{expr}}?",
+    "bridge": "¡Puente hecho!",
+    "levels": {
+      "add89": "Sumar con 8 y 9",
+      "add": "Sumar cruzando el 10",
+      "sub": "Restar cruzando el 10"
+    }
+  }
+}

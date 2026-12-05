@@ -109,3 +109,45 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** An automatic service-worker update reloads the page, which would interrupt a kid in a game. The "new version" toast only shows on the profile picker and in the parent area.
 **Instead of:** `registerType: 'autoUpdate'`.
+
+## 2026-12-05-014 Skill ids follow the ladder (A1…A11); generators carry their constraints as checkers
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The docs name skills by ladder id, and parents and tests read them that way. Each generator exposes `constraints(problem, params)`, which the property tests run over 1,000 seeds per level, so the guarantees ("crosses ten", "no zero parts") are code, not comments. The builder's `paramsSchema` waits for Phase 3.
+**Instead of:** Dotted ids like `add.within20.bridge10`; constraints only inside `generate`.
+
+## 2026-12-05-015 Strategy traces are checked arithmetic, and replays and narration are built only from them
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Every step (`gap`, `split`, `add`, `sub`…) is verified by `verifyTrace`, including that make-ten steps chain (the split uses the gap, the first step reaches 10). The "¡Vamos a verlo!" replay and its spoken sentences are generated from the trace through i18n templates, so what a kid sees and hears is what the engine proved.
+**Instead of:** Hand-written explanation text per game.
+
+## 2026-12-05-016 Mastery and support details for Phase 1
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Stars need at least 10 attempts in the window of 20; ⭐3 uses the median latency of correct, independent answers. A new skill starts at the `objects` level (error-free start) and adapts per skill (two misses down, five fast correct up, "fast" = under 1.5 × the fluency threshold). Counting detection: least-squares slope of latency against the problem's counting gap > 300 ms per count, plus a median over 1.5 × the kid's easy-fact baseline; it needs 8 correct answers over 3 different gaps. All of these are named constants, easy to tune after watching real use.
+**Instead of:** Stars from the first few answers; one global support level.
+
+## 2026-12-05-017 One answer per problem; a mistake leads to the replay and a similar problem
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Letting the kid tap again until right would turn the game into guessing and pollute the attempt log. After a wrong answer the replay plays, then a similar problem (same whole, or same kind) is inserted, at most 5 extra per round so a hard day never feels endless. In Puente del Diez the "how many to 10?" step allows retries (counted as hints), because it is scaffolding, not the answer.
+**Instead of:** Retry until correct; skipping to the next problem.
+
+## 2026-12-05-018 Rewards: rules as data; combo pauses; no "wrong" sound
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Gems: 2 right, 1 tried, 1 for watching a replay, 2 for "¡Me cuesta!", +5 every 5-answer combo, star bonuses. ×0.5 on 3-star skills outside reviews, ×1.5 on skills flagged hard. XP levels grow by 50 per level from 100. All numbers live in `core/rewards/rules.ts`. Sounds are synthesized (no files) and there is no sound for a wrong answer.
+**Instead of:** Hard-coded amounts in the UI; an error buzzer.
+
+## 2026-12-05-019 First three islands and how they open
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** With only two games in Phase 1, the islands are Bahía de los Amigos (A3, A4: Amigos del 10), Cala de los Pares (A5: Amigos del 10) and Isla del Puente (A8, A9: Puente del Diez). An island opens when every skill of the previous one has a star. Isla de los Dedos (A1–A2) waits for Flash de Puntos in Phase 2. Until the placement test exists, the parent can open all islands per kid.
+**Instead of:** Opening everything; making kids grind through skills they already know.
+
+## 2026-12-05-020 Language switch with flags on the profile picker
+**Status:** Accepted
+**Deciders:** parent (requested), Claude
+**Context:** The parent asked for a language selector with flags on the entry screen. It sets the tablet language (🇪🇸 Español / 🇬🇧 English, name always written next to the flag). Each kid's own language, set in the parent area, still applies inside their games and map.
+**Instead of:** Language only inside the PIN-protected parent area.

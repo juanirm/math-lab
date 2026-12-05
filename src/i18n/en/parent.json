@@ -35,7 +35,9 @@
     "picturePasswordChoose": "Pick 3 pictures together with your child",
     "picturePasswordRemove": "Remove password",
     "deleteConfirm": "Delete the profile “{{name}}” and all its progress? This can't be undone.",
-    "nicknameRequired": "Type a nickname"
+    "nicknameRequired": "Type a nickname",
+    "unlockAll": "Open all islands",
+    "unlockAllHint": "To skip what your child already knows. Stars are still earned by playing."
   },
   "device": {
     "title": "This tablet",

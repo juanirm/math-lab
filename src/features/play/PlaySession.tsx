@@ -1,0 +1,310 @@
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { navigate } from '../../app/router';
+import { useActiveProfile } from '../../app/store';
+import type { Attempt, AttemptInput } from '../../core/attempts';
+import { bestStars, nextSupport, skillMastery, type Stars } from '../../core/mastery';
+import {
+  applyEvent,
+  balance,
+  levelForXp,
+  NEW_COMBO,
+  type ComboState,
+  type DomainEvent,
+  type RewardEntry,
+} from '../../core/rewards';
+import { createRng, seedFrom } from '../../core/rng';
+import type { SkillId, SupportLevel } from '../../core/types';
+import { HudContext, type HudState } from '../../games/shared/hudContext';
+import { GAME_LOADERS, LazyGame } from '../../games/registry';
+import type { GameId, GameLevel, RoundResult } from '../../games/types';
+import { buzz, play } from '../../juice/sound';
+import { Burst } from '../../juice/Hud';
+import {
+  addAttempt,
+  addRewards,
+  getProgress,
+  listAttempts,
+  listRewards,
+  newId,
+  saveProgress,
+  type ProgressRecord,
+} from '../../storage';
+import { Button } from '../../ui/Button';
+import { Companion, type Mood } from '../companion/Companion';
+
+const ROUND = 10;
+const DEFAULT_SUPPORT: SupportLevel = 'objects'; // error-free start (LEARNING §3)
+
+interface Loaded {
+  level: GameLevel;
+  attempts: Attempt[];
+  progress: ProgressRecord;
+  gems: number;
+  xp: number;
+}
+
+/**
+ * Runs one game for the active kid: every answer goes to the attempt log,
+ * then mastery, support adaptation and rewards are worked out from it
+ * (ARCHITECTURE §4.4–4.6). The game itself knows none of this.
+ */
+export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: string }) {
+  const profile = useActiveProfile();
+  const { t, i18n } = useTranslation(['games', 'world']);
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [support, setSupport] = useState<SupportLevel>(DEFAULT_SUPPORT);
+  const [roundKey, setRoundKey] = useState(0);
+  const [summary, setSummary] = useState<(RoundResult & { gems: number; stars: SkillId[] }) | null>(
+    null,
+  );
+  const [hud, setHud] = useState<HudState>({
+    gems: 0,
+    comboMeter: 0,
+    comboPulse: 0,
+    companion: null,
+  });
+  const [starToast, setStarToast] = useState<number>(0);
+  const [levelToast, setLevelToast] = useState<number | null>(null);
+
+  const combo = useRef<ComboState>(NEW_COMBO);
+  const roundGems = useRef(0);
+  const roundStars = useRef<SkillId[]>([]);
+  const state = useRef<Loaded | null>(null);
+  const supportRef = useRef<SupportLevel>(DEFAULT_SUPPORT);
+  const queue = useRef(Promise.resolve());
+
+  const profileId = profile?.id;
+  useEffect(() => {
+    if (!profileId) return;
+    let cancelled = false;
+    void (async () => {
+      const mod = await GAME_LOADERS[gameId]();
+      const level = mod.levels.find((l) => l.id === levelId) ?? mod.levels[0]!;
+      const [attempts, progress, rewards] = await Promise.all([
+        listAttempts(profileId, level.skill),
+        getProgress(profileId),
+        listRewards(profileId),
+      ]);
+      if (cancelled) return;
+      const l: Loaded = {
+        level,
+        attempts,
+        progress,
+        gems: balance(rewards, 'gems'),
+        xp: balance(rewards, 'xp'),
+      };
+      state.current = l;
+      const s = progress.support[level.skill] ?? DEFAULT_SUPPORT;
+      supportRef.current = s;
+      setSupport(s);
+      setLoaded(l);
+      setHud((h) => ({ ...h, gems: l.gems }));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [profileId, gameId, levelId]);
+
+  const rng = useMemo(() => createRng(seedFrom(Math.random)), [roundKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!profile) return null;
+  const companionName = profile.companion?.name ?? '';
+
+  const say = (mood: Mood, text: string | null, ms = 1800) => {
+    if (!companionName) return;
+    setHud((h) => ({ ...h, companion: { name: companionName, mood, say: text } }));
+    window.setTimeout(
+      () => setHud((h) => ({ ...h, companion: { name: companionName, mood: 'idle', say: null } })),
+      ms,
+    );
+  };
+
+  /** Applies domain events in order; stores ledger entries; returns the juice to show. */
+  const reward = async (events: DomainEvent[]) => {
+    const s = state.current!;
+    const entries: RewardEntry[] = [];
+    let comboDone = false;
+    for (const e of events) {
+      const out = applyEvent(e, combo.current);
+      combo.current = out.combo;
+      comboDone ||= out.comboCompleted;
+      const at = new Date().toISOString();
+      for (const r of out.rewards)
+        entries.push({ ...r, v: 1, id: newId(), profileId: profile.id, at });
+    }
+    await addRewards(entries);
+    const gems = balance(entries, 'gems');
+    const xpBefore = s.xp;
+    s.gems += gems;
+    s.xp += balance(entries, 'xp');
+    roundGems.current += gems;
+    setHud((h) => ({
+      ...h,
+      gems: s.gems,
+      comboMeter: combo.current.meter,
+      comboPulse: comboDone ? h.comboPulse + 1 : h.comboPulse,
+    }));
+    if (comboDone) {
+      play('combo');
+      buzz(30);
+    }
+    const before = levelForXp(xpBefore).level;
+    const after = levelForXp(s.xp).level;
+    if (after > before) {
+      play('levelUp');
+      setLevelToast(after);
+      window.setTimeout(() => setLevelToast(null), 2600);
+    }
+  };
+
+  // Serialize async work so attempts and rewards are stored in order.
+  const enqueue = (job: () => Promise<void>) => {
+    queue.current = queue.current.then(job).catch((e) => console.error(e));
+  };
+
+  const onAttempt = (input: AttemptInput) =>
+    enqueue(async () => {
+      const s = state.current!;
+      const attempt: Attempt = {
+        ...input,
+        v: 1,
+        id: newId(),
+        profileId: profile.id,
+        at: new Date().toISOString(),
+        source: 'adventure',
+      };
+      await addAttempt(attempt);
+      s.attempts.push(attempt);
+
+      const skill = input.skill;
+      const prevBest = (s.progress.bestStars[skill] ?? 0) as Stars;
+      const best = bestStars(prevBest, skillMastery(skill, s.attempts).current);
+      const nextSup = nextSupport(supportRef.current, s.attempts, skill);
+      const events: DomainEvent[] = [
+        {
+          type: 'AttemptRecorded',
+          attempt,
+          skillStars: prevBest,
+          hardSkill: s.attempts.slice(-20).some((a) => a.flaggedHard),
+        },
+      ];
+      if (best > prevBest) {
+        events.push({ type: 'StarEarned', skill, stars: best });
+        roundStars.current.push(skill);
+        play('star');
+        setStarToast((n) => n + 1);
+        window.setTimeout(() => setStarToast(0), 2600);
+      }
+      s.progress = await saveProgress({
+        ...s.progress,
+        bestStars: { ...s.progress.bestStars, [skill]: best },
+        support: { ...s.progress.support, [skill]: nextSup },
+      });
+      supportRef.current = nextSup;
+      setSupport(nextSup);
+      say(
+        input.correct ? 'cheer' : 'comfort',
+        input.correct
+          ? t(`world:companion.cheer${(s.attempts.length % 3) + 1}` as 'world:companion.cheer1')
+          : t('world:companion.comfort'),
+      );
+      await reward(events);
+    });
+
+  const onReplayWatched = (skill: SkillId) =>
+    enqueue(() => reward([{ type: 'ReplayWatched', skill }]));
+  const onFlagHard = (skill: SkillId) => {
+    say('cheer', t('games:hardThanks'), 2400);
+    enqueue(() => reward([{ type: 'FlaggedHard', skill }]));
+  };
+  const onRoundEnd = (r: RoundResult) =>
+    enqueue(async () => {
+      await reward([{ type: 'RoundEnded', correct: r.correctFirstTry, total: r.total }]);
+      play('star');
+      setSummary({ ...r, gems: roundGems.current, stars: [...roundStars.current] });
+    });
+
+  const exit = () => navigate(`/play/${profile.id}`);
+
+  if (!loaded) return <div className="screen" />;
+  const Game = LazyGame[gameId];
+
+  if (summary) {
+    return (
+      <div className="screen summary">
+        <div className="summary__card card">
+          <Burst emoji={summary.stars.length ? '⭐' : '💎'} count={12} />
+          <h1>{t('games:roundDone')}</h1>
+          {summary.stars.length > 0 && <p className="summary__star">⭐ {t('games:newStar')}</p>}
+          <p className="summary__gems">💎 {t('games:roundGems', { gems: summary.gems })}</p>
+          <p className="muted">
+            {t('games:roundCorrect', { correct: summary.correctFirstTry, total: summary.total })}
+          </p>
+          {companionName && <Companion mood="cheer" name={companionName} size={140} />}
+          <div className="row row--center">
+            <Button size="lg" icon="🗺️" onClick={exit}>
+              {t('games:toMap')}
+            </Button>
+            <Button
+              variant="primary"
+              size="lg"
+              icon="↻"
+              onClick={() => {
+                roundGems.current = 0;
+                roundStars.current = [];
+                combo.current = NEW_COMBO;
+                setHud((h) => ({ ...h, comboMeter: 0 }));
+                setSummary(null);
+                setRoundKey((k) => k + 1);
+              }}
+            >
+              {t('games:playAgain')}
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <HudContext.Provider
+      value={
+        hud.companion || !companionName
+          ? hud
+          : { ...hud, companion: { name: companionName, mood: 'idle', say: null } }
+      }
+    >
+      <Suspense fallback={<div className="screen" />}>
+        <Game
+          key={roundKey}
+          level={loaded.level}
+          rng={rng}
+          rounds={ROUND}
+          hints
+          support={support}
+          locale={i18n.language}
+          onAttempt={onAttempt}
+          onReplayWatched={onReplayWatched}
+          onFlagHard={onFlagHard}
+          onRoundEnd={onRoundEnd}
+          onExit={exit}
+        />
+      </Suspense>
+      {starToast > 0 && (
+        <div className="celebrate" role="status">
+          <Burst emoji="⭐" count={14} />
+          <span className="celebrate__star" aria-hidden="true">
+            ⭐
+          </span>
+          <span className="celebrate__text">{t('games:newStar')}</span>
+        </div>
+      )}
+      {levelToast && (
+        <div className="toast" role="status">
+          🎉 {t('world:companion.levelUp', { level: levelToast })}
+        </div>
+      )}
+    </HudContext.Provider>
+  );
+}

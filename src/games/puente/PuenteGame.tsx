@@ -1,0 +1,333 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { check, choicesFor } from '../../core/check';
+import { GENERATORS, type A8Params, type A9Params } from '../../core/generators';
+import type { Generator, Problem } from '../../core/types';
+import { buzz, play } from '../../juice/sound';
+import { speak } from '../../juice/speech';
+import { BondDiagram, modeFor, NumberLine, Peekable, TenFrame } from '../../visuals';
+import { Choices } from '../shared/Choices';
+import { Feedback } from '../shared/Feedback';
+import { GameShell } from '../shared/GameShell';
+import { Replay, type ReplayStep } from '../shared/Replay';
+import { traceSentences } from '../shared/narration';
+import { useFormat } from '../shared/useFormat';
+import { useRound, type Round } from '../shared/useRound';
+import type { GameProps } from '../types';
+import { framesAt, setupFor, type BridgeSetup } from './model';
+
+/** build: reach 10 (move/remove or say the gap) · answer · right · replay */
+type Phase = 'build' | 'answer' | 'right' | 'replay';
+
+/**
+ * Puente del Diez (DESIGN §4.3, A8–A9): two ten-frames. Fill the first ten
+ * (or come back down to ten), the bridge forms, 8 + 5 becomes 10 + 3.
+ * Original design.
+ */
+export function PuenteGame(props: GameProps) {
+  const gen = (props.level.skill === 'A9' ? GENERATORS.A9 : GENERATORS.A8) as Generator<
+    A8Params | A9Params
+  >;
+  const round = useRound(gen, props.level.params as A8Params | A9Params, props.rng, props.rounds);
+  const { onRoundEnd } = props;
+  useEffect(() => {
+    if (round.done) onRoundEnd({ total: round.total, correctFirstTry: round.correctFirstTry() });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round.done]);
+  if (round.done) return null;
+  return <PuenteProblem key={round.position} {...props} problem={round.problem} round={round} />;
+}
+
+/** One problem; remounted for each new problem, so its state starts fresh. */
+function PuenteProblem({
+  problem,
+  round,
+  rng,
+  support,
+  locale,
+  onAttempt,
+  onReplayWatched,
+  onFlagHard,
+  onExit,
+}: GameProps & { problem: Problem; round: Round }) {
+  const { t } = useTranslation('games');
+  const ts = useTranslation('strategies').t;
+  const fmt = useFormat();
+  const [phase, setPhase] = useState<Phase>('build');
+  const [progress, setProgress] = useState(0);
+  const [hints, setHints] = useState(0);
+  const [flagged, setFlagged] = useState(false);
+  const [praise, setPraise] = useState<number | null>(null);
+  const peeked = useRef(false);
+  const shownAt = useRef(0);
+  const firstTryOk = useRef(true);
+
+  const setup = useMemo(() => setupFor(problem), [problem]);
+  const mode = modeFor(support);
+
+  const gapChoices = useMemo(() => {
+    const g = setup.gap;
+    return rng.shuffle([g, g + 1, g - 1, g + 2].filter((x) => x >= 1 && x <= 9).slice(0, 3));
+  }, [setup, rng]);
+  const answerChoices = useMemo(() => choicesFor(problem, 4, rng.shuffle, [1, 20]), [problem, rng]);
+
+  useEffect(() => {
+    shownAt.current = performance.now();
+    if (problem.prompt.kind !== 'binary') return;
+    const { a, b, op } = problem.prompt;
+    const word =
+      op === '+' ? (locale === 'en' ? 'plus' : 'más') : locale === 'en' ? 'minus' : 'menos';
+    void speak(`${fmt(a)} ${word} ${fmt(b)}`, locale);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (problem.prompt.kind !== 'binary') return null;
+  const s = setup;
+  const { a, b, op } = problem.prompt;
+  const sign = op === '+' ? '+' : '−';
+
+  const bridged = () => {
+    setProgress(s.gap);
+    play('combo');
+    buzz(20);
+    void speak(t('puente.bridge'), locale);
+    window.setTimeout(() => setPhase('answer'), 900);
+  };
+
+  /** Objects level: each tap moves (or removes) one counter, in structured order. */
+  const tapCounter = () => {
+    if (phase !== 'build' || mode !== 'objects') return;
+    const limit = s.op === '+' ? s.gap : s.b;
+    if (progress >= limit) return;
+    const next = progress + 1;
+    setProgress(next);
+    play('pop');
+    if (s.op === '+' && next === s.gap) bridged();
+    if (s.op === '-' && next === s.gap) {
+      play('combo');
+      void speak(t('puente.bridge'), locale);
+    }
+    if (s.op === '-' && next === s.b) window.setTimeout(() => setPhase('answer'), 700);
+  };
+
+  const pickGap = (g: number) => {
+    if (g === s.gap) bridged();
+    else setHints((h) => h + 1);
+  };
+
+  const pickAnswer = (value: number) => {
+    if (phase !== 'answer') return;
+    const result = check(problem, value);
+    onAttempt({
+      skill: problem.skill,
+      problemKey: problem.key,
+      game: 'puente',
+      response: value,
+      correct: result.correct,
+      ...(result.misconception ? { misconception: result.misconception } : {}),
+      latencyMs: Math.round(performance.now() - shownAt.current),
+      support,
+      peeked: peeked.current,
+      hints,
+      flaggedHard: flagged,
+      countingGap: problem.countingGap,
+    });
+    if (result.correct) {
+      if (firstTryOk.current) round.markFirstTry();
+      setPhase('right');
+      setPraise((p) => (p ?? -1) + 1);
+      play('correct');
+      buzz();
+      const last = problem.strategy.steps.at(-1);
+      if (last)
+        void speak(traceSentences({ ...problem.strategy, steps: [last] }, ts, fmt)[0]!, locale);
+      window.setTimeout(() => {
+        setPraise(null);
+        round.next();
+      }, 1800);
+    } else {
+      firstTryOk.current = false;
+      window.setTimeout(() => setPhase('replay'), 700);
+    }
+  };
+
+  const shell = (children: ReactNode) => (
+    <GameShell
+      title={t('puente.title')}
+      current={round.position}
+      total={round.total}
+      flagged={flagged}
+      onFlagHard={() => {
+        setFlagged(true);
+        onFlagHard(problem.skill);
+      }}
+      onExit={onExit}
+    >
+      {children}
+    </GameShell>
+  );
+
+  if (phase === 'replay') {
+    return shell(
+      <Replay
+        steps={replaySteps(problem, s, traceSentences(problem.strategy, ts, fmt), fmt)}
+        locale={locale}
+        onWatched={() => onReplayWatched(problem.skill)}
+        onContinue={() => {
+          round.insertSimilar(problem);
+          round.next();
+        }}
+      />,
+    );
+  }
+
+  const frames = framesAt(s, phase === 'build' ? progress : s.op === '+' ? s.gap : s.b);
+  const isBridged =
+    s.op === '+'
+      ? phase === 'build'
+        ? progress >= s.gap
+        : true
+      : phase !== 'build' || progress >= s.gap;
+  const objects = mode === 'objects' && phase === 'build';
+  const tens = s.op === '+' ? `10 + ${fmt(s.rest)}` : `10 − ${fmt(s.rest)}`;
+
+  return shell(
+    <div className="puente">
+      <p className="equation" aria-live="polite">
+        <span>
+          {fmt(a)} {sign} {fmt(b)}
+        </span>
+        {phase !== 'build' && <span className="equation__step"> = {tens}</span>}
+        <span> = </span>
+        <span className={`equation__slot ${phase === 'right' ? 'is-filled' : ''}`}>
+          {phase === 'right' ? fmt(s.answer) : '?'}
+        </span>
+      </p>
+
+      <Peekable
+        mode={phase === 'right' || objects ? 'picture' : mode}
+        onPeek={() => {
+          peeked.current = true;
+        }}
+      >
+        <div className={`puente__frames ${isBridged ? 'is-bridged' : ''}`}>
+          <TenFrame
+            cells={frames.f1}
+            ghost={frames.ghost1}
+            highlight={isBridged && s.op === '+' ? frames.ghost1 : []}
+            popped={s.op === '+' ? frames.ghost1 : []}
+            mode={objects && s.op === '-' && progress >= s.gap ? 'objects' : 'picture'}
+            onCellTap={tapCounter}
+            label={`${frames.f1.filter(Boolean).length}`}
+          />
+          <svg className="puente__bridge" viewBox="0 0 80 60" aria-hidden="true">
+            <path d="M 4 50 Q 40 0 76 50" />
+          </svg>
+          <TenFrame
+            cells={frames.f2}
+            ghost={frames.ghost2}
+            mode={objects && (s.op === '+' || progress < s.gap) ? 'objects' : 'picture'}
+            onCellTap={(i) => frames.f2[i] && tapCounter()}
+            label={`${frames.f2.filter(Boolean).length}`}
+          />
+        </div>
+      </Peekable>
+
+      {phase === 'build' && objects && (
+        <p className="hint">
+          {s.op === '+' ? t('puente.moveHint') : t('puente.removeHint', { b: fmt(s.b) })}
+        </p>
+      )}
+      {phase === 'build' && !objects && (
+        <>
+          <h2 className="game__prompt">{s.op === '+' ? t('puente.gapAdd') : t('puente.gapSub')}</h2>
+          <Choices values={gapChoices} onPick={pickGap} />
+        </>
+      )}
+      {(phase === 'answer' || phase === 'right') && (
+        <>
+          <h2 className="game__prompt">
+            {t('puente.answer', { expr: `${fmt(a)} ${sign} ${fmt(b)}` })}
+          </h2>
+          <Feedback praise={praise} />
+          <Choices values={answerChoices} onPick={pickAnswer} disabled={phase !== 'answer'} />
+        </>
+      )}
+    </div>,
+  );
+}
+
+function replaySteps(
+  problem: Problem,
+  s: BridgeSetup,
+  sentences: string[],
+  fmt: (n: number) => string,
+): ReplayStep[] {
+  const steps = problem.strategy.steps;
+  const frames = (progress: number, hl1: number[] = [], hl2: number[] = []) => {
+    const f = framesAt(s, progress);
+    return (
+      <div className="puente__frames is-small">
+        <TenFrame cells={f.f1} ghost={f.ghost1} highlight={hl1} popped={hl1} label="1" cell={48} />
+        <TenFrame cells={f.f2} ghost={f.ghost2} highlight={hl2} label="2" cell={48} />
+      </div>
+    );
+  };
+  const line = () => {
+    const lo = s.op === '+' ? s.a : s.answer;
+    const hi = s.op === '+' ? s.answer : s.a;
+    const jumps =
+      s.op === '+'
+        ? [
+            { from: s.a, to: 10, label: `+${fmt(s.gap)}` },
+            { from: 10, to: s.answer, label: `+${fmt(s.rest)}` },
+          ]
+        : [
+            { from: s.a, to: 10, label: `−${fmt(s.gap)}` },
+            { from: 10, to: s.answer, label: `−${fmt(s.rest)}` },
+          ];
+    return (
+      <NumberLine
+        min={lo - 1}
+        max={hi + 1}
+        marks={[...new Set([s.a, 10, s.answer])]}
+        emphasize={10}
+        jumps={jumps}
+        label={sentences.at(-1) ?? ''}
+        format={fmt}
+        width={480}
+      />
+    );
+  };
+  const gapCells1 = Array.from({ length: s.gap }, (_, k) => s.a + k);
+  const gapCells2 = Array.from({ length: s.gap }, (_, k) => k);
+  return steps.map((step, i) => {
+    const sentence = sentences[i]!;
+    let visual;
+    if (step.t === 'swap') visual = frames(0);
+    else if (step.t === 'gap')
+      visual = s.op === '+' ? frames(0, gapCells1) : frames(0, [], gapCells2);
+    else if (step.t === 'split')
+      visual = (
+        <div className="replay__row">
+          {frames(0, [], s.op === '+' ? Array.from({ length: s.gap }, (_, k) => k) : gapCells2)}
+          <BondDiagram
+            whole={s.b}
+            parts={[s.gap, s.rest]}
+            highlight={0}
+            label={sentence}
+            format={fmt}
+          />
+        </div>
+      );
+    else if (i === steps.length - 1)
+      visual = (
+        <div className="replay__col">
+          {frames(s.op === '+' ? s.gap : s.b)}
+          {line()}
+        </div>
+      );
+    else visual = frames(s.gap, s.op === '+' ? gapCells1 : []);
+    return { sentence, visual };
+  });
+}

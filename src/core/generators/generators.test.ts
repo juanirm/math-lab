@@ -1,0 +1,137 @@
+import { describe, expect, it } from 'vitest';
+import { check, choicesFor } from '../check';
+import { createRng, deriveSeed } from '../rng';
+import { verifyTrace } from '../strategies';
+import type { Generator, Problem } from '../types';
+import { generateBlock, GENERATORS } from './index';
+
+const SEEDS = 1000;
+
+/** Evaluates a prompt independently of the generator, to check its answer. */
+function evaluate(p: Problem): number {
+  const e = p.prompt;
+  switch (e.kind) {
+    case 'count':
+      return e.n;
+    case 'missing':
+      return e.total - e.known;
+    case 'binary':
+      return e.op === '+' ? e.a + e.b : e.a - e.b;
+    case 'half':
+      return e.n / 2;
+  }
+}
+
+describe.each(Object.values(GENERATORS) as Generator<unknown>[])('generator $id', (gen) => {
+  const levels = [gen.defaults, ...gen.levels];
+
+  it.each(levels.map((params, i) => [i === 0 ? 'defaults' : `level ${i}`, params] as const))(
+    '%s: 1,000 seeds keep constraints, correct answers and consistent traces',
+    (_name, params) => {
+      for (let s = 0; s < SEEDS; s++) {
+        const p = gen.generate(createRng(`seed-${s}`), params);
+        const where = `seed-${s} ${p.key}`;
+        expect(gen.constraints(p, params), where).toEqual([]);
+        expect(p.skill, where).toBe(gen.id);
+        expect(p.answer, where).toBe(evaluate(p));
+        expect(Number.isInteger(p.answer) && p.answer >= 0, where).toBe(true);
+        expect(verifyTrace(p.strategy), where).toEqual([]);
+        expect(p.strategy.result, where).toBe(p.answer);
+        expect(gen.strategies, where).toContain(
+          p.strategy.strategy === 'subitize' ? 'subitize' : p.strategy.strategy,
+        );
+        expect(check(p, p.answer).correct, where).toBe(true);
+        expect(check(p, p.answer + 1).correct, where).toBe(false);
+      }
+    },
+  );
+
+  it.each(levels.map((params, i) => [i, params] as const))(
+    'level %i: a block has no duplicates while distinct problems last',
+    (_i, params) => {
+      const distinct = new Set<string>();
+      for (let s = 0; s < SEEDS; s++) distinct.add(gen.generate(createRng(`d-${s}`), params).key);
+      for (let s = 0; s < 50; s++) {
+        const count = Math.min(10, distinct.size);
+        const keys = generateBlock(gen, `block-${s}`, params, count).map((p) => p.key);
+        expect(new Set(keys).size, `block-${s}`).toBe(count);
+      }
+      // Longer than the space: no back-to-back repeats.
+      const long = generateBlock(gen, 'long', params, distinct.size + 5).map((p) => p.key);
+      long.forEach((k, i) => i > 0 && expect(k).not.toBe(long[i - 1]));
+    },
+  );
+
+  it('is reproducible: same seed, same block', () => {
+    const a = generateBlock(gen, 'same', gen.defaults, 10);
+    const b = generateBlock(gen, 'same', gen.defaults, 10);
+    expect(a).toEqual(b);
+  });
+});
+
+describe('strategies', () => {
+  it('8 + 5 makes ten: 8 needs 2, 5 = 2 + 3, 10 + 3', () => {
+    const p = GENERATORS.A8.generate(createRng('x'), GENERATORS.A8.defaults);
+    expect(verifyTrace(p.strategy)).toEqual([]);
+    expect(
+      GENERATORS.A8.constraints(
+        { ...p, prompt: { kind: 'binary', op: '+', a: 8, b: 2 }, answer: 10 },
+        GENERATORS.A8.defaults,
+      ),
+    ).toContain('crosses ten (sum > 10)');
+  });
+
+  it('A8 covers every crossing pair from the easiest level up', () => {
+    const keys = new Set<string>();
+    for (let s = 0; s < 3000; s++)
+      keys.add(GENERATORS.A8.generate(createRng(`c${s}`), GENERATORS.A8.levels[2]!).key);
+    // pairs a,b in 1..9 with a+b > 10: 36 ordered pairs (both orders allowed)
+    expect(keys.size).toBe(36);
+  });
+
+  it('A9 covers every crossing subtraction up to 18 − 9', () => {
+    const keys = new Set<string>();
+    for (let s = 0; s < 3000; s++)
+      keys.add(GENERATORS.A9.generate(createRng(`c${s}`), GENERATORS.A9.defaults).key);
+    expect(keys.size).toBe(36);
+  });
+
+  it('broken traces are caught', () => {
+    expect(
+      verifyTrace({
+        strategy: 'make-ten',
+        steps: [
+          { t: 'gap', from: 8, to: 10, gap: 2 },
+          { t: 'split', whole: 5, parts: [3, 2] },
+          { t: 'add', a: 8, b: 2, result: 10 },
+          { t: 'add', a: 10, b: 3, result: 13 },
+        ],
+        result: 13,
+      }),
+    ).not.toEqual([]);
+  });
+});
+
+describe('check and choices', () => {
+  const p8plus5: Problem = GENERATORS.A8.generate(createRng('x'), GENERATORS.A8.defaults);
+  it('names likely misconceptions', () => {
+    const p: Problem = { ...p8plus5, prompt: { kind: 'binary', op: '+', a: 8, b: 5 }, answer: 13 };
+    expect(check(p, 12).misconception).toBe('off-by-one');
+    expect(check(p, 3).misconception).toBe('wrong-operation');
+    expect(check(p, 23).misconception).toBe('off-by-ten');
+    expect(check(p, 8).misconception).toBe('echoed-number');
+  });
+  it('choices include the answer, are distinct and in range', () => {
+    for (let s = 0; s < SEEDS; s++) {
+      const rng = createRng(deriveSeed('choices', s));
+      for (const gen of Object.values(GENERATORS) as Generator<unknown>[]) {
+        const p = gen.generate(rng, gen.defaults);
+        const cs = choicesFor(p, 4, rng.shuffle);
+        expect(cs).toContain(p.answer);
+        expect(new Set(cs).size).toBe(cs.length);
+        expect(cs.length).toBeGreaterThanOrEqual(3);
+        cs.forEach((c) => expect(c >= 0 && c <= 20).toBe(true));
+      }
+    }
+  });
+});

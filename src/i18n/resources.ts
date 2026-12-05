@@ -4,10 +4,30 @@ import esParent from './es/parent.json';
 import enCommon from './en/common.json';
 import enProfiles from './en/profiles.json';
 import enParent from './en/parent.json';
+import esGames from './es/games.json';
+import enGames from './en/games.json';
+import esStrategies from './es/strategies.json';
+import enStrategies from './en/strategies.json';
+import esWorld from './es/world.json';
+import enWorld from './en/world.json';
 
 /** Spanish is the source of truth; scripts/check-i18n.mjs keeps English in sync. */
-export const es = { common: esCommon, profiles: esProfiles, parent: esParent };
-export const en: typeof es = { common: enCommon, profiles: enProfiles, parent: enParent };
+export const es = {
+  common: esCommon,
+  profiles: esProfiles,
+  parent: esParent,
+  games: esGames,
+  strategies: esStrategies,
+  world: esWorld,
+};
+export const en: typeof es = {
+  common: enCommon,
+  profiles: enProfiles,
+  parent: enParent,
+  games: enGames,
+  strategies: enStrategies,
+  world: enWorld,
+};
 
 export const resources = { 'es-ES': es, en } as const;
 export const namespaces = Object.keys(es) as (keyof typeof es)[];

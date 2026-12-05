@@ -1,0 +1,14 @@
+{
+  "group": "{{a}} y {{b}} son {{result}}",
+  "groupOne": "Son {{result}}",
+  "split": "El {{whole}} se separa en {{x}} y {{y}}",
+  "gapUp_one": "Al {{from}} le falta {{gap}} para llegar a {{to}}",
+  "gapUp_other": "Al {{from}} le faltan {{gap}} para llegar a {{to}}",
+  "gapDown": "Del {{from}} al {{to}} hay {{gap}}",
+  "swap": "Empezamos por el más grande: {{b}} más {{a}}",
+  "add": "{{a}} y {{b}} hacen {{result}}",
+  "sub": "{{a}} menos {{b}} son {{result}}",
+  "double": "El doble de {{n}} es {{result}}",
+  "half": "La mitad de {{n}} es {{result}}",
+  "bondSummary": "{{known}} y {{answer}} hacen {{total}}"
+}

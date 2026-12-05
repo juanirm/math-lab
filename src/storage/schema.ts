@@ -9,7 +9,7 @@
  */
 
 export const DB_NAME = 'math-lab';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export type Locale = 'es-ES' | 'en';
 export const LOCALES: readonly Locale[] = ['es-ES', 'en'];
@@ -37,6 +37,8 @@ export interface Profile {
   locale: Locale;
   /** Optional picture password: 3 of the 9 pictures, order does not matter. */
   picturePassword?: SecretHash;
+  /** The companion creature (GAMIFICATION §2); named by the kid on first visit. */
+  companion?: { name: string; hatchedAt: string };
 }
 
 /** Store `settings`, key `parent`. */
@@ -108,3 +110,19 @@ export const DEFAULT_KID_SETTINGS = {
   dailyMinutes: 30,
   playDays: 'weekdays',
 } as const satisfies Pick<KidSettings, 'dailyMinutes' | 'playDays'>;
+
+/**
+ * Store `cache`, key `<profileId>:progress`: what is not derivable from the
+ * attempt log alone. Best stars (stars never go down) and the current support
+ * level per skill.
+ */
+export interface ProgressRecord {
+  v: 1;
+  key: `${string}:progress`;
+  profileId: string;
+  updatedAt: string;
+  bestStars: Partial<Record<string, 0 | 1 | 2 | 3>>;
+  support: Partial<Record<string, 'objects' | 'picture' | 'numbers'>>;
+  /** Islands the parent opened early (override of star unlocks). */
+  unlockedIslands?: string[];
+}

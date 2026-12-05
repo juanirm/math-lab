@@ -10,3 +10,4 @@ export {
   type Backup,
 } from './backup';
 export { getDb, requestPersistentStorage } from './db';
+export * from './progress';
