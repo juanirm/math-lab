@@ -69,7 +69,7 @@ function PuenteProblem({
     const g = setup.gap;
     return rng.shuffle([g, g + 1, g - 1, g + 2].filter((x) => x >= 1 && x <= 9).slice(0, 3));
   }, [setup, rng]);
-  const answerChoices = useMemo(() => choicesFor(problem, 4, rng.shuffle, [0, 20]), [problem, rng]);
+  const answerChoices = useMemo(() => choicesFor(problem, 4, rng.shuffle, [1, 20]), [problem, rng]);
 
   useEffect(() => {
     shownAt.current = performance.now();
