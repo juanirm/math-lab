@@ -229,3 +229,39 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** The quantity shows for 3 s, 2 s or 1.1 s by support level (objects, picture, numbers) and then hides; "Ver otra vez" is the help and is logged. A quantity that stays on screen can be counted, which is what the game exists to prevent.
 **Instead of:** Keeping the picture visible at the objects level.
+
+## 2026-12-06-001 Phones get their own layout (Pixel 9, ~412 px wide)
+**Status:** Accepted
+**Deciders:** User (asked for it), Claude (how)
+**Context:** On a phone the tablet layout overflowed (the map header alone was 525 px wide), so everything looked too big. Under 600 px wide (or 500 px tall) `ui/phone.css` shrinks type, spacing, bubbles (72 px) and keys; targets stay ≥ 48 px. An upright phone gets a top-to-bottom map (x and y swap), a two-row game bar, Puente's frames stacked, and a narrower frog line drawing. Avatars and the companion scale through `--ui-scale`. The map greeting now fades after 5 s on every size so it never hides an island.
+**Instead of:** A plain zoom-out (tiny targets) or a separate phone app.
+
+## 2026-12-06-002 Homework blocks are answer-only exercises or a game round
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** A block is N problems of one skill (5/10/15/20) or one map stage played for 5 or 10 rounds, each with a support level (adaptive or fixed) and help on or off. Help off means numbers only, no picture. The "strategy" mode (fill in the steps) from DESIGN §3.4 is left out for now: after a mistake the replay already shows the steps. The parent's extra reward is gems (0/10/20/50) on top of a 10-gem homework bonus; stickers wait for the album.
+**Instead of:** Building strategy mode and stickers before the kids have used homework at all.
+
+## 2026-12-06-003 Each kid gets their own seed; links carry a checksum
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Assigning (on the tablet or by opening the link) stores a copy keyed `<assignmentId>:<profileId>`, so doing it twice changes nothing, with the seed mixed with the kid's id so siblings get different numbers. Links are `JSON → lz-string (URL-safe)` plus a 4-character checksum and are fully validated before use; a typical homework link is about 460 characters and a results link about 610, both fine for a QR code. Results include the blocks and the kid's seed, so the parent's phone can rebuild every missed problem without having the assignment.
+**Instead of:** One shared seed per assignment; trusting incoming links.
+
+## 2026-12-06-004 Homework never uses play time and is open on rest days
+**Status:** Accepted
+**Deciders:** Claude (GAMIFICATION §6 already said homework doesn't count)
+**Context:** The time counter pauses on the homework route, and pending homework shows as a quest on the map and on the rest screen.
+**Instead of:** Blocking homework at the time limit.
+
+## 2026-12-06-005 Real rewards: requests hold gems, the PIN spends them
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The parent creates rewards with a gem price. The kid taps "¡Lo quiero!" if the spendable gems (balance minus pending requests) cover it; a grown-up approves at once with the PIN or later in the parent area. Approval writes one negative ledger entry (`redeemed`, idempotent by request id); declining spends nothing. Gems still never go down as a penalty: only the kid's own purchase spends them. Requests live in a new `redemptions` store (DB version 3).
+**Instead of:** Deducting at request time and refunding on decline.
+
+## 2026-12-06-006 The parent report shows evidence, printable as a PDF
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Per kid: play minutes for the last 14 days, then each practised skill in ladder order with best stars, accuracy and "no picture" share over the last 20, typical time, an 8-week trend of the median time for correct answers without help (with "getting faster/slower" at ±15 %), the counting flag and the "¡Me cuesta!" count, plus homework results. "Imprimir o PDF" uses the browser's print dialog with print styles; "Descargar datos" saves the same data as JSON. It states that it is not a diagnosis.
+**Instead of:** Generating a PDF in the app (a large library for the same result).
