@@ -18,6 +18,10 @@ import { useHelp } from '../shared/useHelp';
 import { useRound, type Round } from '../shared/useRound';
 import type { GameProps } from '../types';
 import { FrogLine } from './FrogLine';
+import { friendlyHops } from './hops';
+
+/** Time between the frog's hops when it shows the way after an answer. */
+const HOP_MS = 600;
 
 /**
  * Saltos de Rana (DESIGN §4.3, A11 and A8): a frog crosses an open number
@@ -126,10 +130,24 @@ function RanaProblem({
       setPraise((p) => (p ?? -1) + 1);
       play('correct');
       buzz();
-      window.setTimeout(() => {
-        setPraise(null);
-        round.next();
-      }, 1600);
+      // The frog finishes the trip the friendly way, one arch per hop.
+      const rest = friendlyHops(frog, end);
+      rest.forEach((hop, i) =>
+        window.setTimeout(
+          () => {
+            setJumps((js) => [...js, hop]);
+            play('pop');
+          },
+          300 + i * HOP_MS,
+        ),
+      );
+      window.setTimeout(
+        () => {
+          setPraise(null);
+          round.next();
+        },
+        1600 + rest.length * HOP_MS,
+      );
     } else {
       firstTryOk.current = false;
       window.setTimeout(() => setPhase('replay'), 700);
