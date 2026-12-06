@@ -10,6 +10,7 @@ import './games/games.css';
 import './juice/juice.css';
 import './features/adventure/world.css';
 import './features/homework/homework.css';
+import './features/collection/collection.css';
 import './ui/phone.css';
 import { App } from './app/App';
 

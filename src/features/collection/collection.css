@@ -1,0 +1,576 @@
+/* Phase 4: quests, chests, album, home island, shop, bosses, family goal. */
+
+/* ---------- map strip ---------- */
+.world__strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-4);
+  width: 100%;
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  min-height: var(--touch-min, 48px);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.world__strip.has-chest {
+  border-color: var(--c-star);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-star) 30%, transparent);
+}
+.world__strip-week {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.world__strip-chest {
+  color: var(--c-star);
+  animation: pop var(--dur-med) var(--ease-pop);
+}
+
+/* ---------- week slots ---------- */
+.week-slots {
+  display: inline-flex;
+  gap: 6px;
+}
+.week-slots__slot {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px dashed var(--c-border);
+  font-size: 16px;
+  line-height: 1;
+}
+.world__strip .week-slots__slot {
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+}
+.week-slots__slot.is-on {
+  border-style: solid;
+  border-color: var(--c-star);
+  background: color-mix(in srgb, var(--c-star) 20%, transparent);
+}
+.collection .week-slots {
+  margin: var(--sp-3) 0;
+}
+
+/* ---------- quests ---------- */
+.qlist {
+  list-style: none;
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  display: grid;
+  gap: var(--sp-3);
+}
+.qlist__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.qlist__icon {
+  font-size: 32px;
+}
+.qlist__text {
+  flex: 1;
+  display: grid;
+  gap: var(--sp-1);
+}
+.qlist__done {
+  color: var(--c-success);
+  font-weight: 700;
+}
+.qlist__row.is-claimed .qlist__text strong {
+  opacity: 0.7;
+}
+
+/* ---------- overlays and chests ---------- */
+.chest-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  background: rgb(0 0 0 / 0.45);
+  animation: fade-in var(--dur-med) var(--ease-out);
+}
+.chest-overlay__card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+}
+.chest-overlay__card h2 {
+  margin: 0;
+}
+.chest-overlay__hint {
+  font-weight: 700;
+}
+.chest-overlay__loot {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+}
+.chest-overlay__gems {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  margin: 0;
+}
+.chest-overlay__sticker {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+  font-weight: 700;
+  margin: 0;
+}
+.chest {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-top: var(--sp-6); /* room for the lid to swing up */
+  cursor: pointer;
+  animation: chest-wiggle 1.6s ease-in-out infinite;
+}
+.chest.is-open {
+  animation: none;
+  cursor: default;
+}
+.chest__art {
+  width: 180px;
+  height: auto;
+  overflow: visible;
+}
+.chest__art--small {
+  width: 36px;
+  vertical-align: middle;
+}
+.chest__base {
+  fill: #9a5b2c;
+  stroke: #5e3518;
+  stroke-width: 3;
+}
+.chest__band,
+.chest__lock {
+  fill: var(--c-star);
+}
+.chest__lid {
+  transform-origin: 14px 48px;
+  transition: transform var(--dur-slow) var(--ease-pop);
+}
+.chest.is-open .chest__lid {
+  transform: rotate(-38deg) translateY(-6px);
+}
+@keyframes chest-wiggle {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  78% {
+    transform: rotate(-5deg);
+  }
+  86% {
+    transform: rotate(5deg);
+  }
+}
+
+/* ---------- stickers and album ---------- */
+.sticker {
+  display: inline-grid;
+  place-items: center;
+  font-size: 40px;
+  line-height: 1;
+}
+.sticker--big {
+  font-size: 72px;
+  animation: pop var(--dur-slow) var(--ease-pop);
+}
+.album__count {
+  text-align: center;
+  font-size: var(--fs-md);
+}
+.album__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--sp-3);
+}
+.album__slot {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-2);
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  min-height: 120px;
+}
+.album__slot:not(.is-owned) .sticker {
+  color: var(--c-text-muted);
+  opacity: 0.6;
+}
+.album__slot.is-owned {
+  border-style: solid;
+  background: var(--c-surface-2);
+}
+.album__slot.is-rare.is-owned {
+  border-color: var(--c-star);
+}
+.album__name {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.album__slot:not(.is-owned) .album__name {
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+.album__rare {
+  font-size: 0.8rem;
+  color: var(--c-star);
+  font-weight: 700;
+}
+
+/* ---------- home island ---------- */
+.home-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--c-border);
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+}
+.home-scene + .home-scene,
+.home__growth + .home-scene {
+  margin-top: var(--sp-4);
+}
+.home-scene--garden {
+  background: linear-gradient(180deg, #bfe6fb 0 45%, #4fa7d9 45%);
+}
+.home-scene__island {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 34%;
+  bottom: 6%;
+  border-radius: 50% 46% 42% 48% / 60% 58% 40% 42%;
+  background: radial-gradient(ellipse at 50% 35%, #8fcf6a 0 55%, #e9cf8f 56%);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.08);
+}
+.home-scene--house {
+  aspect-ratio: 16 / 7;
+  min-height: 200px;
+  background: linear-gradient(180deg, #f6e7c8 0 66%, #c98f5a 66%);
+}
+.home-scene--house .home-scene__item {
+  font-size: clamp(44px, 9vw, 80px);
+}
+.home-scene__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66%;
+  height: 6px;
+  background: #a8703f;
+}
+.home-scene__label {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-3);
+  margin: 0;
+  font-size: var(--fs-md);
+  color: #3a2a17;
+}
+.home-scene__empty {
+  position: absolute;
+  inset: 30% 10% auto;
+  text-align: center;
+  color: #5e4a33;
+  font-weight: 700;
+}
+.home-scene__item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(32px, 7vw, 56px);
+  line-height: 1;
+  animation: pop var(--dur-slow) var(--ease-pop);
+}
+.home-scene__companion {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+}
+.home__growth {
+  margin: var(--sp-3) 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+.wardrobe__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.wardrobe__pick {
+  min-width: 64px;
+  min-height: 64px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: 34px;
+  cursor: pointer;
+}
+.wardrobe__pick:first-child {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.wardrobe__pick[aria-checked='true'] {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px var(--c-primary-soft);
+}
+
+/* ---------- shop ---------- */
+.shop__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sp-3);
+}
+.shop__item {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.shop__item.is-owned {
+  background: var(--c-surface-2);
+}
+.shop__item.is-locked {
+  opacity: 0.7;
+}
+.shop__emoji {
+  font-size: 48px;
+  line-height: 1;
+}
+.shop__emoji--big {
+  font-size: 88px;
+}
+.shop__owned {
+  color: var(--c-success);
+  font-weight: 700;
+}
+
+/* ---------- bosses ---------- */
+.boss-door {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  width: min(720px, 100%);
+  margin: var(--sp-5) auto 0;
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  border: 3px solid color-mix(in srgb, var(--c-accent) 60%, var(--c-border));
+  background: color-mix(in srgb, var(--c-accent) 10%, var(--c-surface));
+}
+.boss-door.is-locked {
+  border-style: dashed;
+  border-color: var(--c-border);
+  background: var(--c-surface);
+}
+.boss-door__icon {
+  font-size: 44px;
+}
+.boss-door__text {
+  flex: 1;
+  min-width: 200px;
+  display: grid;
+  gap: var(--sp-1);
+}
+.boss {
+  width: 180px;
+  height: auto;
+  overflow: visible;
+}
+.boss--small {
+  width: 104px;
+}
+.boss__block rect {
+  fill: color-mix(in srgb, var(--c-accent) 70%, #6b4f8a);
+  stroke: color-mix(in srgb, var(--c-accent) 50%, #000);
+  stroke-width: 3;
+}
+.boss__block text {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 20px;
+  fill: #fff;
+}
+.boss__block {
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.boss__block.is-off {
+  opacity: 0;
+  transform: translate(40px, -60px) rotate(60deg) scale(0.4);
+}
+.boss__face circle {
+  fill: #fff;
+}
+.boss__face path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.boss--away {
+  opacity: 0.6;
+  transform: translateX(20px);
+}
+.boss__mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+.boss__say {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+/* ---------- family goal ---------- */
+.family__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.family__tower {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-1);
+}
+.family__emoji {
+  font-size: 44px;
+  line-height: 1;
+}
+.family__blocks {
+  /* builds from the bottom up */
+  display: flex;
+  flex-wrap: wrap-reverse;
+  width: 47px;
+  gap: 3px;
+}
+.family__blocks span {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--c-border);
+}
+.family__blocks span.is-on {
+  background: var(--c-star);
+  border-color: color-mix(in srgb, var(--c-star) 60%, #000);
+}
+.family__done {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chest,
+  .sticker--big,
+  .home-scene__item {
+    animation: none !important;
+  }
+}
+:root[data-motion='reduce'] .chest,
+:root[data-motion='reduce'] .sticker--big,
+:root[data-motion='reduce'] .home-scene__item {
+  animation: none !important;
+}
+.boss__horns {
+  fill: var(--c-star);
+  stroke: color-mix(in srgb, var(--c-star) 50%, #000);
+  stroke-width: 2;
+}
+
+/* ---------- phones (same breakpoint as ui/phone.css) ---------- */
+@media (max-width: 599px), (max-height: 499px) {
+  .album__grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--sp-2);
+  }
+  .album__slot {
+    min-height: 96px;
+    padding: var(--sp-2) var(--sp-1);
+  }
+  .album__name {
+    font-size: 0.8125rem;
+  }
+  .sticker {
+    font-size: 32px;
+  }
+  .shop__grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: var(--sp-2);
+  }
+  .shop__item {
+    padding: var(--sp-2);
+  }
+  .shop__emoji {
+    font-size: 40px;
+  }
+  .shop__name {
+    font-size: 0.875rem;
+  }
+  .home-scene {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+  .home-scene--house {
+    aspect-ratio: 16 / 10;
+  }
+  .world__strip {
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-1) var(--sp-3);
+  }
+  .chest__art {
+    width: 140px;
+  }
+  .boss {
+    width: 140px;
+  }
+  .boss--small {
+    width: 84px;
+  }
+  .wardrobe__pick {
+    min-width: 56px;
+    min-height: 56px;
+    font-size: 28px;
+  }
+}
