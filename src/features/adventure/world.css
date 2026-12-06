@@ -117,6 +117,16 @@
   position: absolute;
   right: var(--sp-4);
   bottom: var(--sp-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+}
+.world__companion:focus-visible {
+  outline: 3px solid var(--c-focus);
 }
 .world__companion .companion__say {
   left: auto;
@@ -124,7 +134,7 @@
   /* The greeting says hello, then gets out of the way of the islands. */
   animation:
     fade-in var(--dur-med) var(--ease-out),
-    say-out 400ms ease-in 5s forwards;
+    say-out 400ms ease-in var(--say-ms, 5s) forwards;
 }
 @keyframes say-out {
   to {
