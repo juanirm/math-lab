@@ -4,6 +4,9 @@ import { DB_NAME, DB_VERSION, STORES, STORE_NAMES } from './schema';
 
 export type Db = IDBPDatabase;
 
+/** The stores version 1 created; later stores have their own upgrade block. */
+const V1_STORES = STORE_NAMES.filter((n) => n !== 'redemptions');
+
 let dbPromise: Promise<Db> | null = null;
 
 /**
@@ -16,7 +19,7 @@ function upgrade(
   tx: IDBPTransaction<unknown, string[], 'versionchange'>,
 ): void {
   if (oldVersion < 1) {
-    for (const name of STORE_NAMES) {
+    for (const name of V1_STORES) {
       const def = STORES[name];
       const store = db.createObjectStore(name, { keyPath: def.keyPath });
       if (def.byProfile) store.createIndex('profileId', 'profileId');
@@ -25,6 +28,11 @@ function upgrade(
   if (oldVersion < 2) {
     // Per kid and skill, for mastery (Phase 1).
     tx.objectStore('attempts').createIndex('profileSkill', ['profileId', 'skill']);
+  }
+  if (oldVersion < 3) {
+    // Real-world reward requests (Phase 3).
+    const store = db.createObjectStore('redemptions', { keyPath: 'id' });
+    store.createIndex('profileId', 'profileId');
   }
 }
 

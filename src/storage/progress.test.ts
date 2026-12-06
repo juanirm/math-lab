@@ -60,7 +60,7 @@ describe('attempt log and ledger', () => {
     expect((await getProgress(a.id)).bestStars).toEqual({});
   });
 
-  it('upgrades a v1 database to v2 without losing data', async () => {
+  it('upgrades a v1 database to the current version without losing data', async () => {
     await closeDb();
     // Build a v1 database by hand, as Phase 0 left it.
     await new Promise<void>((resolve, reject) => {
@@ -87,7 +87,8 @@ describe('attempt log and ledger', () => {
       req.onerror = () => reject(req.error);
     });
     const db = await getDb();
-    expect(db.version).toBe(2);
+    expect(db.version).toBe(3);
     expect(await listAttempts('p1', 'A8')).toHaveLength(1);
+    expect(db.objectStoreNames.contains('redemptions')).toBe(true);
   });
 });

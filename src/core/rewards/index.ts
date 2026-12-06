@@ -20,7 +20,9 @@ export type DomainEvent =
   | { type: 'FlaggedHard'; skill: SkillId }
   | { type: 'Explored'; skill: SkillId }
   | { type: 'StarEarned'; skill: SkillId; stars: Stars }
-  | { type: 'RoundEnded'; correct: number; total: number };
+  | { type: 'RoundEnded'; correct: number; total: number }
+  /** `bonus`: the extra gems the parent put on this assignment. */
+  | { type: 'HomeworkCompleted'; bonus: number };
 
 export type RewardReason =
   | 'correct'
@@ -31,7 +33,10 @@ export type RewardReason =
   | 'explored'
   | 'combo'
   | 'star'
-  | 'round';
+  | 'round'
+  | 'homework'
+  /** Gems spent on a real-world reward the parent approved (negative amount). */
+  | 'redeemed';
 
 export interface RewardEvent {
   kind: 'gems' | 'xp';
@@ -119,11 +124,23 @@ export function applyEvent(
         xp(rules.xp.roundComplete, 'round');
       }
       break;
+    case 'HomeworkCompleted':
+      gems(rules.gems.homework + Math.max(0, event.bonus), 'homework');
+      xp(rules.xp.homework, 'homework');
+      break;
   }
   return { rewards: out, combo: next, comboCompleted };
 }
 
 // ---------- ledger ----------
+
+/**
+ * Spending gems on a real-world reward (GAMIFICATION §3). Rewards never take
+ * gems away; only the kid's own choice to buy something does.
+ */
+export function canAfford(balanceGems: number, price: number): boolean {
+  return price > 0 && balanceGems >= price;
+}
 
 /** Append-only ledger entry (ARCHITECTURE §4.6). The balance is the sum. */
 export interface RewardEntry extends RewardEvent {

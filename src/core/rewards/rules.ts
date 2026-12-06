@@ -21,6 +21,8 @@ export const REWARD_RULES = {
     roundComplete: 5,
     /** Exploring (e.g. each new way found in Separa y Junta). */
     explored: 1,
+    /** Finishing a homework; the parent can add more per assignment. */
+    homework: 10,
   },
   xp: {
     attempt: 5,
@@ -29,6 +31,7 @@ export const REWARD_RULES = {
     roundComplete: 20,
     starEarned: 30,
     explored: 2,
+    homework: 50,
   },
   multipliers: {
     /** Diminishing returns on mastered skills outside reviews (no farming). */

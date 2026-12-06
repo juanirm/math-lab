@@ -9,7 +9,7 @@
  */
 
 export const DB_NAME = 'math-lab';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 
 export type Locale = 'es-ES' | 'en';
 export const LOCALES: readonly Locale[] = ['es-ES', 'en'];
@@ -101,6 +101,8 @@ export const STORES = {
   parentRewards: { keyPath: 'id', byProfile: false },
   results: { keyPath: 'id', byProfile: false },
   cache: { keyPath: 'key', byProfile: false },
+  /** Real-world reward requests (Phase 3, DB v3). */
+  redemptions: { keyPath: 'id', byProfile: true },
 } as const;
 
 export type StoreName = keyof typeof STORES;
@@ -117,6 +119,7 @@ export const RECORD_VERSION: Record<StoreName, number> = {
   parentRewards: 1,
   results: 1,
   cache: 1,
+  redemptions: 1,
 };
 
 export const DEFAULT_KID_SETTINGS = {
