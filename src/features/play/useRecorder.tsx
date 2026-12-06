@@ -205,8 +205,8 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
         events.push({ type: 'StarEarned', skill, stars: best });
         round.current.stars.push(skill);
         play('star');
+        // It stays until the kid taps it, so it never hangs over the next problem.
         setStarToast((n) => n + 1);
-        window.setTimeout(() => setStarToast(0), readMs(t('games:newStar'), 3200));
       }
       s.progress = await saveProgress({
         ...s.progress,
@@ -262,7 +262,16 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
       combo.current = NEW_COMBO;
       setHud((h) => ({ ...h, comboMeter: 0 }));
     },
-    celebrations: <Celebrations starToast={starToast} levelToast={levelToast} />,
+    celebrations: (
+      <Celebrations
+        starToast={starToast}
+        levelToast={levelToast}
+        onStarTap={() => {
+          play('tap');
+          setStarToast(0);
+        }}
+      />
+    ),
   };
 }
 
@@ -273,17 +282,32 @@ export interface RoundSummaryData {
   stars: SkillId[];
 }
 
-function Celebrations({ starToast, levelToast }: { starToast: number; levelToast: number | null }) {
+function Celebrations({
+  starToast,
+  levelToast,
+  onStarTap,
+}: {
+  starToast: number;
+  levelToast: number | null;
+  onStarTap(): void;
+}) {
   const { t } = useTranslation(['games', 'world']);
   return (
     <>
       {starToast > 0 && (
-        <div className="celebrate" role="status">
+        <div className="celebrate celebrate--modal" role="dialog" aria-label={t('games:newStar')}>
           <Burst emoji="⭐" count={14} />
-          <span className="celebrate__star" aria-hidden="true">
-            ⭐
-          </span>
           <span className="celebrate__text">{t('games:newStar')}</span>
+          <button
+            type="button"
+            className="celebrate__star celebrate__tap"
+            onClick={onStarTap}
+            aria-label={t('games:tapStar')}
+            autoFocus
+          >
+            ⭐
+          </button>
+          <span className="celebrate__hint">{t('games:tapStar')}</span>
         </div>
       )}
       {levelToast && (
