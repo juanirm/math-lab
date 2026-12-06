@@ -16,6 +16,7 @@ import { saveProgress } from '../../storage';
 import { HomeworkQuests } from '../homework/HomeworkQuests';
 import { useKidHomework } from '../homework/useKidHomework';
 import { ISLANDS, islandStars, openIslands } from './world';
+import { IslandLand, SeaDecor } from './SeaArt';
 import { setSeenStage } from '../../storage';
 import { Burst } from '../../juice/Hud';
 import { play } from '../../juice/sound';
@@ -164,7 +165,8 @@ export function WorldMap() {
             className="sea__route"
           />
         </svg>
-        {ISLANDS.map((island) => {
+        <SeaDecor at={at} />
+        {ISLANDS.map((island, i) => {
           const unlocked = open.has(island.id);
           const stars = islandStars(island, best);
           return (
@@ -181,6 +183,7 @@ export function WorldMap() {
                 onClick={() => navigate(`/play/${profile.id}/island/${island.id}`)}
                 aria-label={`${t(`islands.${island.id}`)}. ${t('stars', { count: stars.got, max: stars.max })}`}
               >
+                <IslandLand variant={i} />
                 <span className="island__emoji" aria-hidden="true">
                   {unlocked ? island.emoji : '☁️'}
                 </span>
