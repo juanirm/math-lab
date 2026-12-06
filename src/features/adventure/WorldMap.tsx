@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile, useApp } from '../../app/store';
@@ -16,9 +16,12 @@ import { saveProgress } from '../../storage';
 import { HomeworkQuests } from '../homework/HomeworkQuests';
 import { useKidHomework } from '../homework/useKidHomework';
 import { ISLANDS, islandStars, openIslands } from './world';
+import { IslandLand, SeaDecor } from './SeaArt';
 import { setSeenStage } from '../../storage';
 import { Burst } from '../../juice/Hud';
 import { play } from '../../juice/sound';
+import { speak } from '../../juice/speech';
+import { readMs } from '../../juice/timing';
 import { WeekSlots } from '../collection/QuestsScreen';
 import { useKidWorld } from '../collection/useKidWorld';
 
@@ -67,10 +70,11 @@ export function WorldMap() {
     return (
       <div className="screen world">
         <Hatch
-          onNamed={async (name) => {
+          profileId={profile.id}
+          onNamed={async (name, kind) => {
             await updateProfile({
               ...profile,
-              companion: { name, hatchedAt: new Date().toISOString() },
+              companion: { name, kind, hatchedAt: new Date().toISOString() },
             });
             await refresh();
           }}
@@ -161,7 +165,8 @@ export function WorldMap() {
             className="sea__route"
           />
         </svg>
-        {ISLANDS.map((island) => {
+        <SeaDecor at={at} />
+        {ISLANDS.map((island, i) => {
           const unlocked = open.has(island.id);
           const stars = islandStars(island, best);
           return (
@@ -178,6 +183,7 @@ export function WorldMap() {
                 onClick={() => navigate(`/play/${profile.id}/island/${island.id}`)}
                 aria-label={`${t(`islands.${island.id}`)}. ${t('stars', { count: stars.got, max: stars.max })}`}
               >
+                <IslandLand variant={i} />
                 <span className="island__emoji" aria-hidden="true">
                   {unlocked ? island.emoji : '☁️'}
                 </span>
@@ -193,12 +199,7 @@ export function WorldMap() {
           ☁️☁️
           <span>{t('fog')}</span>
         </div>
-        <div className="world__companion">
-          <Companion
-            name={profile.companion.name}
-            say={t('companion.greet', { name: profile.companion.name })}
-          />
-        </div>
+        <CompanionTalk name={profile.companion.name} />
       </div>
       <div className="world__doors">
         <Button size="lg" icon="💪" onClick={() => navigate(`/play/${profile.id}/hard`)}>
@@ -241,4 +242,40 @@ export function WorldMap() {
 
 function pathThrough(points: [number, number][]): string {
   return points.map(([x, y], i) => `${i ? 'L' : 'M'} ${x} ${y}`).join(' ');
+}
+
+const TIPS = 12;
+
+/**
+ * The companion on the map: it says hello, and each tap gives a tip or some
+ * encouragement, spoken out loud (backlog item 5). The bubble stays long
+ * enough to read, then gets out of the way of the islands.
+ */
+function CompanionTalk({ name }: { name: string }) {
+  const { t, i18n } = useTranslation('world');
+  const [said, setSaid] = useState<{ text: string; n: number }>(() => ({
+    text: t('companion.greet', { name }),
+    n: 0,
+  }));
+  const last = useRef(0);
+  const talk = () => {
+    let k = 1 + Math.floor(Math.random() * TIPS);
+    if (k === last.current) k = (k % TIPS) + 1;
+    last.current = k;
+    const text = t(`companion.tips.${k}` as 'companion.tips.1');
+    setSaid((s) => ({ text, n: s.n + 1 }));
+    play('tap');
+    void speak(text, i18n.language);
+  };
+  return (
+    <button
+      type="button"
+      className="world__companion"
+      aria-label={t('companion.talk', { name })}
+      onClick={talk}
+      style={{ ['--say-ms' as string]: `${readMs(said.text)}ms` }}
+    >
+      <Companion key={said.n} name={name} say={said.text} mood={said.n ? 'cheer' : 'idle'} />
+    </button>
+  );
 }

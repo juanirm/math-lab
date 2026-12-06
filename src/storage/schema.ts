@@ -38,7 +38,12 @@ export interface Profile {
   /** Optional picture password: 3 of the 9 pictures, order does not matter. */
   picturePassword?: SecretHash;
   /** The companion creature (GAMIFICATION §2); named by the kid on first visit. */
-  companion?: { name: string; hatchedAt: string };
+  companion?: {
+    name: string;
+    hatchedAt: string;
+    /** Which creature hatched (core/creatures); missing means the first one, Lumi. */
+    kind?: string;
+  };
 }
 
 /** Store `settings`, key `parent`. */

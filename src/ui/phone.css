@@ -244,6 +244,22 @@
     height: 52px;
     font-size: 32px;
   }
+  /* three eggs side by side */
+  .hatch__eggs {
+    gap: var(--sp-2);
+    flex-wrap: nowrap;
+  }
+  .hatch__pick {
+    padding: var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+  .hatch__pick svg {
+    width: 84px;
+    height: 105px;
+  }
+  .hatch__pick span {
+    max-width: 6em;
+  }
 }
 
 /* Upright phone: the map is a tall column (WorldMap swaps x and y). */

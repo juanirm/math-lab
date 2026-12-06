@@ -16,6 +16,7 @@ import type { SkillId, SupportLevel } from '../../core/types';
 import type { HudState } from '../../games/shared/hudContext';
 import { Burst } from '../../juice/Hud';
 import { buzz, play } from '../../juice/sound';
+import { readMs } from '../../juice/timing';
 import {
   addAttempt,
   addRewards,
@@ -108,7 +109,8 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
 
   const companionName = profile?.companion?.name ?? '';
 
-  const say = (mood: Mood, text: string | null, ms = 1800) => {
+  // Each bubble stays long enough to read (timing pass).
+  const say = (mood: Mood, text: string | null, ms = text ? readMs(text) : 1800) => {
     if (!companionName) return;
     setHud((h) => ({ ...h, companion: { name: companionName, mood, say: text } }));
     window.setTimeout(
@@ -149,7 +151,10 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
     if (after > levelForXp(xpBefore).level) {
       play('levelUp');
       setLevelToast(after);
-      window.setTimeout(() => setLevelToast(null), 2600);
+      window.setTimeout(
+        () => setLevelToast(null),
+        readMs(t('world:companion.levelUp', { level: after }), 3500),
+      );
     }
   };
 
@@ -201,7 +206,7 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
         round.current.stars.push(skill);
         play('star');
         setStarToast((n) => n + 1);
-        window.setTimeout(() => setStarToast(0), 2600);
+        window.setTimeout(() => setStarToast(0), readMs(t('games:newStar'), 3200));
       }
       s.progress = await saveProgress({
         ...s.progress,
@@ -234,7 +239,7 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
     onAttempt,
     onReplayWatched: (skill: SkillId) => enqueue(() => reward([{ type: 'ReplayWatched', skill }])),
     onFlagHard: (skill: SkillId) => {
-      say('cheer', t('games:hardThanks'), 2400);
+      say('cheer', t('games:hardThanks'));
       enqueue(() => reward([{ type: 'FlaggedHard', skill }]));
     },
     onExplore: (skill: SkillId) => enqueue(() => reward([{ type: 'Explored', skill }])),

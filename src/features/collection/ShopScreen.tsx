@@ -5,6 +5,7 @@ import { useActiveProfile, useApp } from '../../app/store';
 import { isWearSlot, SHOP, type ShopItem } from '../../core/collection';
 import { Burst, GemCounter } from '../../juice/Hud';
 import { play } from '../../juice/sound';
+import { readMs } from '../../juice/timing';
 import { buyItem } from '../../storage';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
@@ -39,7 +40,7 @@ export function ShopScreen() {
       if (r === 'ok') {
         play('levelUp');
         setYay(item);
-        window.setTimeout(() => setYay(null), 2400);
+        window.setTimeout(() => setYay(null), readMs(t('shop.bought'), 3000));
         void loadLook(pid);
       }
       reload();

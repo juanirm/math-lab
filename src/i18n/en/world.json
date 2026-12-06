@@ -16,7 +16,8 @@
   "stars": "{{count}} of {{max}} stars",
   "companion": {
     "tapEgg": "Tap the egg!",
-    "hatch": "Something hatched from the egg! What shall we call it?",
+    "hatched": "Out came {{creature}}!",
+    "nameIt": "What shall we call it?",
     "nameLabel": "Name",
     "confirm": "That one!",
     "greet": "Hi! I'm {{name}}. Shall we explore?",
@@ -24,7 +25,22 @@
     "cheer2": "You see it so well!",
     "cheer3": "We're a great team!",
     "comfort": "That's OK! Let's look at it together.",
-    "levelUp": "We reached level {{level}}!"
+    "levelUp": "We reached level {{level}}!",
+    "talk": "Talk to {{name}}",
+    "tips": {
+      "1": "Every day you play, your brain gets stronger!",
+      "2": "To add 9, add 10 and take away 1.",
+      "3": "Look for the 10: 8 + 5 is 8 + 2 + 3.",
+      "4": "Doubles help: if 6 + 6 is 12, then 6 + 7 is 13.",
+      "5": "Mistakes are part of learning. Let's look at it together!",
+      "6": "If something is hard, tap “It's hard!”. I love it when you tell me!",
+      "7": "Friends of 10: 7 and 3, 6 and 4, 8 and 2.",
+      "8": "To take away, you can jump to the 10 and then keep going.",
+      "9": "Slow and steady gets there too. No rush!",
+      "10": "Have you looked at today's quests?",
+      "11": "Five and five make ten, like the fingers on both hands.",
+      "12": "I love exploring with you!"
+    }
   },
   "rest": {
     "timeUp": "Great work today! {{name}} needs a rest. See you tomorrow!",
@@ -63,6 +79,25 @@
     "beads": "Abacus",
     "hands": "Hands",
     "howPrompt": "Type a sum or a subtraction and I'll show you how it's done",
-    "unsupported": "Type something like 38+7 or 52−27 (numbers up to 99)."
+    "unsupported": "Type something like 38+7 or 52−27 (numbers up to 99).",
+    "another": "Another one"
+  },
+  "eggs": {
+    "pick": "Pick an egg",
+    "sea": "Sea egg",
+    "forest": "Forest egg",
+    "sky": "Sky egg"
+  },
+  "creatures": {
+    "lumi": "a little sea critter",
+    "axo": "an axolotl",
+    "whale": "a baby whale",
+    "octo": "a little octopus",
+    "fox": "a fox cub",
+    "bear": "a bear cub",
+    "hedgehog": "a hedgehog",
+    "chick": "a chick",
+    "owlet": "an owlet",
+    "dragon": "a baby dragon"
   }
 }

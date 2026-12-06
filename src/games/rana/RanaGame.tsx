@@ -4,6 +4,7 @@ import { check, choiceSets } from '../../core/check';
 import { GENERATORS, type A11Params, type A8Params } from '../../core/generators';
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
+import { PACE, readMs } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { NumberLine } from '../../visuals';
 import { AnswerInput } from '../shared/AnswerInput';
@@ -104,7 +105,7 @@ function RanaProblem({
       setFriendly(true);
       play('combo');
       void speak(t('rana.friendly'), locale);
-      window.setTimeout(() => setFriendly(false), 1400);
+      window.setTimeout(() => setFriendly(false), readMs(t('rana.friendly')));
     }
   };
 
@@ -146,11 +147,11 @@ function RanaProblem({
           setPraise(null);
           round.next();
         },
-        1600 + rest.length * HOP_MS,
+        PACE.nextAfterRight + rest.length * HOP_MS,
       );
     } else {
       firstTryOk.current = false;
-      window.setTimeout(() => setPhase('replay'), 700);
+      window.setTimeout(() => setPhase('replay'), PACE.toReplay);
     }
   };
   // eslint-disable-next-line react-hooks/refs -- latest pick for keyboard entry, read only in handlers

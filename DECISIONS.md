@@ -301,3 +301,34 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** The companion grows at 7, 21 and 50 days played (any day with an answer): a bit bigger, a second leaf, spots, then a glow and a star; each stage is celebrated once on the map. The family goal adds every kid's XP together (300 XP per piece) to build a lighthouse, a ship and a castle; it only ever shows the total.
 **Instead of:** Growth that depends on gems spent, or showing which kid added more.
+
+## 2026-12-06-013 Three eggs, ten creatures, one shared body
+**Status:** Accepted
+**Deciders:** user (3 eggs, 10 creatures), Claude (how)
+**Context:** On day one the kid picks a sea, forest or sky egg; the sea egg holds 4 creatures and the others 3 each (10 in all, original designs). Which one hatches is seeded by kid and egg, so it can't be re-rolled by reloading. Every creature shares the same round body, face and feet and adds its own parts and colours, so moods, growth stages and worn clothes work the same for all. The creature is saved as `companion.kind`; kids who hatched before keep the original sea critter.
+**Instead of:** Ten separate drawings (clothes and growth would need placing ten times), or letting the kid pick the creature directly (the surprise is the fun).
+
+## 2026-12-06-014 "¿Cómo se hace?" moves on only when the kid taps
+**Status:** Accepted
+**Deciders:** user
+**Context:** The step-by-step replay shows and reads one step, then waits for "Siguiente paso"; 🔊 reads the step again. The last step offers "Otra vez" and the continue button.
+**Instead of:** Timed steps, which ran ahead of slower readers.
+
+## 2026-12-06-015 Messages stay up long enough to read
+**Status:** Accepted
+**Deciders:** user (the problem), Claude (the rule)
+**Context:** One rule in `src/juice/timing.ts`: a message stays at least 1 s + 90 ms per character (2.5 s minimum), and after a right answer the next problem waits for the spoken sentence to finish as well. The pace constants live in one place for tuning with the kids.
+**Instead of:** A fixed time per screen, which was too short for long sentences.
+
+## 2026-12-06-016 Tapping the companion on the map gives a spoken tip
+**Status:** Accepted
+**Deciders:** user
+**Context:** Each tap picks one of 12 short tips or encouragements (strategies such as "+9 is +10 −1", or "slowly is fine") and reads it aloud; the bubble stays for its reading time. On wide maps the companion now sits in open water so it doesn't cover an island.
+**Instead of:** A fixed greeting.
+
+## 2026-12-06-017 Map art stays calm
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Islands get irregular coastlines, shallows, beach and a green hill; the sea gets two layers of slowly drifting waves, rocks, a boat and gulls. Nothing flashes or moves fast, and the drift stops when reduced motion is on, so the map doesn't pull attention from the islands.
+**Instead of:** Animated fish or splashing, which would distract.
+

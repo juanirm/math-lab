@@ -5,6 +5,7 @@ import type { BondParams } from '../../core/generators';
 import { GENERATORS } from '../../core/generators';
 import type { Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
+import { afterBoth, PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { BondDiagram, modeFor, TenFrame, type CounterKind } from '../../visuals';
 import { AnswerInput } from '../shared/AnswerInput';
@@ -126,17 +127,20 @@ function AmigosProblem({
       setPraise((p) => (p ?? -1) + 1);
       play('correct');
       buzz();
-      void speak(
-        ts('bondSummary', { known: fmt(known), answer: fmt(answer), total: fmt(total) }),
-        locale,
-      );
-      window.setTimeout(() => {
+      // The next problem waits for the spoken sentence (timing pass).
+      void afterBoth(
+        speak(
+          ts('bondSummary', { known: fmt(known), answer: fmt(answer), total: fmt(total) }),
+          locale,
+        ),
+        PACE.nextAfterRight,
+      ).then(() => {
         setPraise(null);
         round.next();
-      }, 1600);
+      });
     } else {
       firstTryOk.current = false;
-      window.setTimeout(() => setPhase('replay'), 700);
+      window.setTimeout(() => setPhase('replay'), PACE.toReplay);
     }
   };
 

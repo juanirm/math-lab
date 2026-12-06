@@ -172,20 +172,67 @@
   width: 100%;
   height: auto;
 }
-.companion__skin {
-  fill: var(--c-accent);
-  stroke: color-mix(in srgb, var(--c-accent) 55%, #000);
+.companion__skin,
+.companion__skin-part {
+  fill: var(--cr-skin, var(--c-accent));
+  stroke: color-mix(in srgb, var(--cr-skin, var(--c-accent)) 55%, #000);
   stroke-width: 3;
+  stroke-linejoin: round;
 }
 .companion__fin,
 .companion__foot {
-  fill: color-mix(in srgb, var(--c-accent) 80%, #000);
+  fill: color-mix(in srgb, var(--cr-skin, var(--c-accent)) 80%, #000);
 }
 .companion__belly {
-  fill: color-mix(in srgb, var(--c-accent) 35%, #fff);
+  fill: var(--cr-belly, color-mix(in srgb, var(--c-accent) 35%, #fff));
+}
+/* creature parts (backlog: egg choice) */
+.companion__part {
+  fill: var(--cr-accent);
+  stroke: color-mix(in srgb, var(--cr-accent) 60%, #000);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.companion__spots-fixed circle {
+  fill: var(--cr-accent);
+  opacity: 0.8;
+}
+.companion__water circle {
+  fill: #8fd0f0;
+}
+.companion__water path {
+  fill: none;
+  stroke: #8fd0f0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.companion__tuft path {
+  fill: none;
+  stroke: var(--cr-accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.companion__beak {
+  fill: #e69f00;
+  stroke: #8a5a00;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.companion__tentacles path,
+.companion__tail {
+  fill: none;
+  stroke: color-mix(in srgb, var(--cr-skin, var(--c-accent)) 85%, #000);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.companion__wing {
+  fill: color-mix(in srgb, var(--cr-skin) 70%, #000);
+  stroke: color-mix(in srgb, var(--cr-skin) 40%, #000);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 .companion__sprout {
-  fill: var(--c-success);
+  fill: var(--cr-accent, var(--c-success));
 }
 .companion__eye {
   fill: #1d2330;
@@ -255,7 +302,7 @@
   fill: color-mix(in srgb, var(--c-star) 22%, transparent);
 }
 .companion__spots circle {
-  fill: color-mix(in srgb, var(--c-accent) 40%, #fff);
+  fill: color-mix(in srgb, var(--cr-skin, var(--c-accent)) 40%, #fff);
   opacity: 0.8;
 }
 .companion__star {
