@@ -42,10 +42,10 @@ The kid tackles what's hard on their own ([GAMIFICATION §4](GAMIFICATION.md)):
 
 ### 3.4 Homework (*Deberes*)
 - **The parent builds an assignment** from *blocks*: a skill and its settings, a count, a mode, a support level and hints, or a game session at a level.
-  - Modes: `practice` (answer only), `strategy` (fill in the steps), `game`.
+  - Modes: `practice` (answer only), `strategy` (fill in the steps, later: the replay after a mistake already shows the steps), `game`.
   - **Support level**: `adaptive` (default, follows the kid's current level), or fixed at `objects` / `picture` / `numbers`.
 - **Randomized but reproducible**: the assignment stores settings and a seed, never the problems. "Shuffle" picks a new seed. Each kid gets different numbers.
-- Optional: title, due date, a message, and a reward (gems or a sticker).
+- Optional: title, due date, a message, and a reward (extra gems; stickers come with the album in Phase 4).
 - **Handing it out**: on the shared tablet, "Assign to …" stores it directly in the kid's profile. A link or QR code also works (ARCHITECTURE §5).
 - **The kid does it**: it shows as a quest on the home screen, with a progress bar, pause/resume and replays on mistakes.
 - **Results**: they appear in the parent area on the tablet straight away. A results link sends them to the parent's phone.
@@ -119,5 +119,6 @@ Phase 1 already gives the kids something real to play with on the exact problem 
 ## 7. Settled questions (2026-12-05)
 - **Column subtraction**: the school teaches both methods, so the app teaches both (LEARNING §7).
 - **Tablet**: Android. Target Chrome on Android: PWA install, Vibration API, Google es-ES TTS voices. Test layouts at common Android tablet sizes (800×1280 and 1200×1920 in both orientations).
+- **Phone** (added 2026-12-06): it must also be playable on a phone such as a Pixel 9 (about 412×923 CSS px). Below 600 px wide the layout compacts and the map runs top to bottom (DECISIONS 2026-12-06-001).
 - **Time limits**: the parent picks a daily time per kid from 15, 30, 45 or 60 minutes, and the play days: weekdays or every day (GAMIFICATION §3, §6).
 - Kids' nicknames and avatars are set up on the tablet. They never go in the repo.

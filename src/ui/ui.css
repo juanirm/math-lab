@@ -92,6 +92,10 @@
 
 /* ---------- avatar ---------- */
 .avatar {
+  /* --size comes from the component; --ui-scale shrinks it on phones. */
+  width: calc(var(--size, 120px) * var(--ui-scale));
+  height: calc(var(--size, 120px) * var(--ui-scale));
+  font-size: calc(var(--size, 120px) * var(--ui-scale) * 0.58);
   display: inline-grid;
   place-items: center;
   border-radius: 50%;

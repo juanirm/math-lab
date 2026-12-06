@@ -28,6 +28,8 @@ interface Props {
   game: string;
   /** Placement: no help, no replay, and an "I don't know" button. */
   placement?: boolean;
+  /** Homework with the help switched off: numbers only, no picture. */
+  noHelp?: boolean;
   flagged: boolean;
   onAttempt(a: AttemptInput): void;
   onReplayWatched(): void;
@@ -42,7 +44,8 @@ export function ProblemCard(props: Props) {
   const { t } = useTranslation('games');
   const ts = useTranslation('strategies').t;
   const fmt = useFormat();
-  const help = useHelp(placement ? 'numbers' : support, placement ? null : helpDelayMs);
+  const bare = placement || props.noHelp;
+  const help = useHelp(bare ? 'numbers' : support, bare ? null : helpDelayMs);
   const [phase, setPhase] = useState<'ask' | 'right' | 'replay'>('ask');
   const [flashOn, setFlashOn] = useState(problem.prompt.kind === 'count');
   const shownAt = useRef(0);
@@ -133,7 +136,7 @@ export function ProblemCard(props: Props) {
               filled={phase === 'right'}
             />
           </p>
-          {!placement && (
+          {!bare && (
             <HelpGate visible={help.visible || phase === 'right'} onReveal={help.reveal}>
               <ProblemPicture problem={problem} />
             </HelpGate>

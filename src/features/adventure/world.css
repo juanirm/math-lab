@@ -121,6 +121,16 @@
 .world__companion .companion__say {
   left: auto;
   right: 40px;
+  /* The greeting says hello, then gets out of the way of the islands. */
+  animation:
+    fade-in var(--dur-med) var(--ease-out),
+    say-out 400ms ease-in 5s forwards;
+}
+@keyframes say-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 /* island screen */

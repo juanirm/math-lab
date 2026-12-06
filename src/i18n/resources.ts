@@ -10,6 +10,8 @@ import esStrategies from './es/strategies.json';
 import enStrategies from './en/strategies.json';
 import esWorld from './es/world.json';
 import enWorld from './en/world.json';
+import esHomework from './es/homework.json';
+import enHomework from './en/homework.json';
 
 /** Spanish is the source of truth; scripts/check-i18n.mjs keeps English in sync. */
 export const es = {
@@ -19,6 +21,7 @@ export const es = {
   games: esGames,
   strategies: esStrategies,
   world: esWorld,
+  homework: esHomework,
 };
 export const en: typeof es = {
   common: enCommon,
@@ -27,6 +30,7 @@ export const en: typeof es = {
   games: enGames,
   strategies: enStrategies,
   world: enWorld,
+  homework: enHomework,
 };
 
 export const resources = { 'es-ES': es, en } as const;

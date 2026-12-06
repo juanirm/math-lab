@@ -15,13 +15,13 @@ interface Props {
 export function Companion({ mood = 'idle', size = 120, say, name }: Props) {
   const happyEyes = mood === 'cheer';
   return (
-    <div className={`companion companion--${mood}`} style={{ width: size }}>
+    <div className={`companion companion--${mood}`} style={{ ['--size' as string]: `${size}px` }}>
       {say && (
         <p className="companion__say" role="status">
           {say}
         </p>
       )}
-      <svg viewBox="0 0 120 120" width={size} height={size} role="img" aria-label={name ?? ''}>
+      <svg viewBox="0 0 120 120" className="companion__svg" role="img" aria-label={name ?? ''}>
         <g className="companion__body">
           <path
             className="companion__sprout"

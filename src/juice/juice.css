@@ -162,8 +162,15 @@
   flex-direction: column;
   align-items: center;
 }
+.companion {
+  width: calc(var(--size, 120px) * var(--ui-scale));
+}
 .companion svg {
   overflow: visible;
+}
+.companion__svg {
+  width: 100%;
+  height: auto;
 }
 .companion__skin {
   fill: var(--c-accent);

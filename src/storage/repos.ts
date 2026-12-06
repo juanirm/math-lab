@@ -58,7 +58,7 @@ export async function updateProfile(profile: Profile): Promise<Profile> {
 /** Deletes a profile and every record that belongs to it. */
 export async function deleteProfile(id: string): Promise<void> {
   const db = await getDb();
-  const scoped = ['assignments', 'attempts', 'rewards', 'quests'] as const;
+  const scoped = ['assignments', 'attempts', 'rewards', 'quests', 'redemptions'] as const;
   const tx = db.transaction(['profiles', 'settings', 'cache', ...scoped], 'readwrite');
   await tx.objectStore('profiles').delete(id);
   await tx.objectStore('settings').delete(`kid:${id}`);
