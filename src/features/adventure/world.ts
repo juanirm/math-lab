@@ -1,6 +1,7 @@
 import type { Stars } from '../../core/mastery';
 import type { SkillId } from '../../core/types';
 import type { GameId } from '../../games/types';
+import type { IslandId } from '../../core/collection';
 
 /**
  * The first islands of the Archipiélago (GAMIFICATION §2). Each stage is a
@@ -13,7 +14,9 @@ export interface Stage {
 }
 
 export interface Island {
-  id: 'fingers' | 'bay' | 'cove' | 'bridge' | 'pond';
+  id: IslandId;
+  /** Track A islands sit in the first sea, Track B in the second. */
+  sea: 'A' | 'B';
   emoji: string;
   /** Position on the map, in % of the map box. */
   x: number;
@@ -24,6 +27,7 @@ export interface Island {
 export const ISLANDS: Island[] = [
   {
     id: 'fingers',
+    sea: 'A',
     emoji: '🖐️',
     x: 13,
     y: 70,
@@ -35,6 +39,7 @@ export const ISLANDS: Island[] = [
   },
   {
     id: 'bay',
+    sea: 'A',
     emoji: '🏝️',
     x: 32,
     y: 40,
@@ -46,6 +51,7 @@ export const ISLANDS: Island[] = [
   },
   {
     id: 'cove',
+    sea: 'A',
     emoji: '🐚',
     x: 52,
     y: 68,
@@ -56,6 +62,7 @@ export const ISLANDS: Island[] = [
   },
   {
     id: 'bridge',
+    sea: 'A',
     emoji: '🌉',
     x: 70,
     y: 36,
@@ -68,6 +75,7 @@ export const ISLANDS: Island[] = [
   },
   {
     id: 'pond',
+    sea: 'A',
     emoji: '🐸',
     x: 86,
     y: 66,
@@ -76,7 +84,70 @@ export const ISLANDS: Island[] = [
       { game: 'rana', level: 'far', skill: 'A11' },
     ],
   },
+  // Track B (Phase 5): place value and decades, in the second sea.
+  {
+    id: 'blocks',
+    sea: 'B',
+    emoji: '🧱',
+    x: 13,
+    y: 66,
+    stages: [
+      { game: 'tienda', level: 'tens', skill: 'B1' },
+      { game: 'tienda', level: 'trade', skill: 'B1' },
+      { game: 'rana', level: 'count10', skill: 'B2' },
+    ],
+  },
+  {
+    id: 'line',
+    sea: 'B',
+    emoji: '📍',
+    x: 31,
+    y: 36,
+    stages: [
+      { game: 'donde', level: 'fives', skill: 'B3' },
+      { game: 'donde', level: 'any', skill: 'B3' },
+      { game: 'rana', level: 'tens', skill: 'B4' },
+    ],
+  },
+  {
+    id: 'decades',
+    sea: 'B',
+    emoji: '🪜',
+    x: 50,
+    y: 68,
+    stages: [
+      { game: 'puente', level: 'decAdd', skill: 'B5' },
+      { game: 'rana', level: 'decAdd', skill: 'B5' },
+      { game: 'puente', level: 'decSub', skill: 'B5' },
+    ],
+  },
+  {
+    id: 'market',
+    sea: 'B',
+    emoji: '🧺',
+    x: 69,
+    y: 36,
+    stages: [
+      { game: 'tienda', level: 'sum', skill: 'B6' },
+      { game: 'tienda', level: 'take', skill: 'B6' },
+      { game: 'rana', level: 'round', skill: 'B7' },
+    ],
+  },
+  {
+    id: 'thousands',
+    sea: 'B',
+    emoji: '🏰',
+    x: 86,
+    y: 64,
+    stages: [
+      { game: 'tienda', level: 'big', skill: 'B8' },
+      { game: 'tienda', level: 'colAdd', skill: 'B9' },
+      { game: 'tienda', level: 'colSub', skill: 'B9' },
+    ],
+  },
 ];
+
+export const islandsOfSea = (sea: Island['sea']) => ISLANDS.filter((i) => i.sea === sea);
 
 export const islandSkills = (island: Island): SkillId[] => [
   ...new Set(island.stages.map((s) => s.skill)),
@@ -104,18 +175,27 @@ export function unlockedIslands(
   return open;
 }
 
-/** Islands up to and including the one where placement stopped. */
+/**
+ * Islands up to and including the one where placement stopped, in each sea.
+ * `stoppedAtB` undefined means Track B wasn't tested (a test taken before
+ * Phase 5): then the second sea stays as it is.
+ */
 export function islandsForPlacement(
   fluent: readonly string[],
   stoppedAt: string | null,
+  stoppedAtB?: string | null,
 ): Island['id'][] {
   const out: Island['id'][] = [];
-  for (const island of ISLANDS) {
-    out.push(island.id);
-    const skills: string[] = islandSkills(island);
-    if (stoppedAt && skills.includes(stoppedAt)) break;
-    if (!skills.every((s) => fluent.includes(s))) break;
-  }
+  const walk = (sea: Island['sea'], stop: string | null) => {
+    for (const island of islandsOfSea(sea)) {
+      out.push(island.id);
+      const skills: string[] = islandSkills(island);
+      if (stop && skills.includes(stop)) break;
+      if (!skills.every((s) => fluent.includes(s))) break;
+    }
+  };
+  walk('A', stoppedAt);
+  if (stoppedAtB !== undefined) walk('B', stoppedAtB);
   return out;
 }
 
@@ -139,14 +219,20 @@ export function openIslands(
   progress: {
     bestStars: Partial<Record<string, Stars>>;
     parentOpenedAll?: boolean;
-    placement?: { fluent: string[]; stoppedAt: string | null };
+    placement?: { fluent: string[]; stoppedAt: string | null; stoppedAtB?: string | null };
   },
   playedSkills: readonly string[] = [],
 ): Set<Island['id']> {
   if (progress.parentOpenedAll) return new Set(ISLANDS.map((i) => i.id));
   const opened: string[] = [];
   if (progress.placement)
-    opened.push(...islandsForPlacement(progress.placement.fluent, progress.placement.stoppedAt));
+    opened.push(
+      ...islandsForPlacement(
+        progress.placement.fluent,
+        progress.placement.stoppedAt,
+        progress.placement.stoppedAtB,
+      ),
+    );
   for (const island of ISLANDS) {
     if (islandSkills(island).some((s) => playedSkills.includes(s))) opened.push(island.id);
   }
