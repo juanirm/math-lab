@@ -183,6 +183,7 @@ function HowIsItDone() {
           )}
           locale={i18n.language}
           onWatched={() => undefined}
+          continueLabel={t('lab.another')}
           onContinue={() => {
             setShown(null);
             setText('');
