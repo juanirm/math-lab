@@ -311,6 +311,32 @@
   line-height: 1;
   animation: pop var(--dur-slow) var(--ease-pop);
 }
+/* Things the kid can drag (button reset, big enough to grab). */
+.home-scene__item--movable {
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-md, 12px);
+  background: none;
+  font-family: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 2;
+}
+.home-scene__item--movable:focus-visible {
+  outline: 3px solid var(--c-focus);
+}
+.home-scene__item--movable.is-dragging {
+  cursor: grabbing;
+  z-index: 5;
+  filter: drop-shadow(0 8px 6px rgb(0 0 0 / 0.3));
+  transform: translate(-50%, -50%) scale(1.15);
+  animation: none;
+}
+.home__drag {
+  margin: 0;
+  text-align: center;
+}
 .home-scene__companion {
   position: absolute;
   left: 50%;
