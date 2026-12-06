@@ -21,6 +21,7 @@
   "roundGems": "Has ganado {{gems}} gemas",
   "roundCorrect": "{{correct}} de {{total}} a la primera",
   "newStar": "¡Nueva estrella!",
+  "tapStar": "Toca la estrella para seguir",
   "playAgain": "Otra ronda",
   "toMap": "Al mapa",
   "amigos": {

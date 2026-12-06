@@ -140,6 +140,34 @@
   animation: star-in var(--dur-slow) var(--ease-pop) both;
   filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.25));
 }
+/* A new star waits for the kid's tap (it used to hang over the next problem). */
+.celebrate--modal {
+  pointer-events: auto;
+  gap: var(--sp-3);
+  background: rgb(0 0 0 / 0.45);
+  z-index: 40;
+}
+.celebrate__tap {
+  border: 0;
+  background: none;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.celebrate__tap:focus-visible {
+  outline: 4px solid var(--c-focus);
+}
+.celebrate__tap:active {
+  transform: scale(0.92);
+}
+.celebrate__hint {
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+  animation: fade-in var(--dur-med) var(--ease-out) 1.2s both;
+}
 .celebrate__text {
   font-size: var(--fs-2xl);
   font-weight: 700;

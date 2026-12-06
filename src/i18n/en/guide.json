@@ -1,0 +1,57 @@
+{
+  "open": "Parent guide",
+  "read": "Read the guide",
+  "openHint": "How everything works, in 5 minutes.",
+  "title": "Parent guide",
+  "intro": "Math Lab helps your kids see numbers, not just memorise them. It's made for 8-year-olds who find maths hard. Here is everything it does, section by section.",
+  "sections": {
+    "start": {
+      "title": "🚀 Getting started",
+      "text": "Make one profile per kid under «Profiles». A nickname is better than the real name.\nWith more than one kid, you can add a picture password so a sibling doesn't play on the wrong profile by mistake.\nEverything is stored only on this tablet, with no accounts and no internet. Install the app on the home screen so the browser doesn't clear the data (you'll see it under «This tablet»)."
+    },
+    "map": {
+      "title": "🗺️ The map and the islands",
+      "text": "Each island works on one idea (counting on fingers, friends of 10, doubles, bridging ten, the number line) through several games.\nEach game gives up to 3 stars. An island opens once every game on the one before has at least one star. The «Your turn» label marks what's best to play now.\nOn day one, the «Treasure map» asks a few questions to find where to start. You can repeat it or open every island from the kid's profile."
+    },
+    "help": {
+      "title": "🧮 Help that adapts",
+      "text": "Each problem starts with what the kid needs: counters, then pictures, then numbers only. The app moves up or down by itself as the kid goes.\n«Visual help» (in the profile) sets when the picture appears: at once, after a few seconds, or only when asked. Answering without help earns more gems.\nMistakes never take anything away. After a mistake, «Let's see it!» shows the strategy step by step; the kid moves on by tapping «Next step» and can hear it again."
+    },
+    "places": {
+      "title": "💪 What's hard for me, and the Lab",
+      "text": "«What's hard for me» gathers the problems the kid tapped «This is hard!» or missed most. It pays more gems, so practising the hard things is worth it.\nIn the «Lab», under «How is it done?», the kid (or you) types any sum, such as one from school homework, and the app explains it step by step. «Play with counters» is free play."
+    },
+    "companion": {
+      "title": "🥚 The companion",
+      "text": "On day one the kid picks one of three eggs (sea, forest or sky), taps it open and names the creature. There are ten creatures.\nThe companion cheers and comforts; it never gets sad or sick. It grows with days played (7, 21 and 50), not with spending.\nOn the map, tapping it reads a tip or a few words of encouragement aloud."
+    },
+    "rewards": {
+      "title": "💎 Gems, quests and collecting",
+      "text": "Every answer gives gems and XP. New or hard skills pay more gems; skills the kid already masters pay less. XP raises the level, and new things appear in the shop.\nEach day has 3 short quests. Finishing them opens a chest with gems and a sticker for the album. A full week opens another chest.\nThe weekly target replaces streaks: a day without play leaves a slot empty but breaks nothing.\nGems buy clothes for the companion and things for its house and island. The kid can drag them around to decorate. It's all cosmetic and never changes the maths.\nAt the end of each island waits a troll made of numbers. You can't lose: if it doesn't fall, it goes off to rest and comes back later.\nThe family goal adds up every kid's XP to build a lighthouse, a ship and a castle. Only the total shows, never who added more."
+    },
+    "real": {
+      "title": "🎁 Real rewards",
+      "text": "Under «Real rewards» you can add real treats with a price in gems (for example 30 extra minutes of tablet, or picking dinner).\nThe kid asks for one from the map, and you approve it with your PIN, then or later from this area. Gems held by a pending request can't be spent in the shop."
+    },
+    "homework": {
+      "title": "📚 Homework",
+      "text": "Make homework from specific exercises or from games. Give it to the kid on this tablet, or send it by link or QR code to another device.\nHomework doesn't use play time and works on rest days. The kid can pause and carry on another day, and finishing earns a rare sticker.\nResults show every mistake. Homework done on another device sends its results back by link."
+    },
+    "report": {
+      "title": "📊 Report",
+      "text": "Each profile has a report: time played, stars, progress, and flags if the kid still counts one by one or marks many things as hard.\nYou can print it or save it as PDF. It shows hints, not a diagnosis; it can help in a talk with the school or a specialist."
+    },
+    "time": {
+      "title": "⏰ Time and rest",
+      "text": "In the profile you pick the minutes per day (15, 30, 45 or 60) and the play days. At the limit, the current problem finishes and the companion says goodbye.\nWith your PIN you can give extra time from the rest screen."
+    },
+    "device": {
+      "title": "🔊 This tablet",
+      "text": "The app reads problems and explanations aloud. Use «Test the voice»; if it's silent, on Android go to Settings → Text-to-speech → Google engine and install the voice for your language.\nYou can also turn off sounds, reduce motion, or pick a light or dark look."
+    },
+    "backup": {
+      "title": "💾 Backups",
+      "text": "Since everything lives on this tablet, download a backup now and then. «Restore backup» moves it to another tablet or brings data back."
+    }
+  }
+}

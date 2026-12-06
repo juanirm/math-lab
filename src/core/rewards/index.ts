@@ -86,14 +86,16 @@ export function applyEvent(
     case 'AttemptRecorded': {
       const { skill, correct, source } = event.attempt;
       let factor = 1;
-      if (event.skillStars === 3 && source !== 'review') factor *= rules.multipliers.mastered;
+      if (source !== 'review') factor *= rules.multipliers.easy[event.skillStars] ?? 1;
       if (event.hardSkill) factor *= rules.multipliers.hard;
       const scale = (n: number) => Math.max(1, Math.round(n * factor));
       if (correct) {
         gems(scale(rules.gems.correct), 'correct', skill);
         xp(rules.xp.attempt + rules.xp.correct, 'correct', skill);
         if (event.attempt.support === 'numbers' && event.attempt.peeked === false) {
-          gems(rules.gems.noHelp, 'no-help', skill);
+          // Scale the total, then pay the difference, so rounding never hides the easy discount.
+          const total = scale(rules.gems.correct + rules.gems.noHelp);
+          gems(total - scale(rules.gems.correct), 'no-help', skill);
         }
         const meter = combo.meter + 1;
         if (meter >= rules.gems.comboEvery) {

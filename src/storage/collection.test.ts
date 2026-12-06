@@ -9,6 +9,7 @@ import {
   getCollection,
   grantSticker,
   openChest,
+  placeItem,
   setWorn,
   toggleShown,
 } from './collection';
@@ -66,6 +67,10 @@ describe('collection storage', () => {
     col = await toggleShown(id, 'tree');
     expect(col.hidden).toEqual(['tree']);
     expect((await toggleShown(id, 'tree')).hidden).toEqual([]);
+    expect((await placeItem(id, 'tree', { x: 30.04, y: 120 })).placed.tree).toEqual({
+      x: 30,
+      y: 94,
+    });
   });
 
   it('bosses and homework stickers are added once', async () => {

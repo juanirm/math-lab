@@ -21,6 +21,7 @@
   "roundGems": "You earned {{gems}} gems",
   "roundCorrect": "{{correct}} of {{total}} first time",
   "newStar": "New star!",
+  "tapStar": "Tap the star to go on",
   "playAgain": "Another round",
   "toMap": "To the map",
   "amigos": {

@@ -214,6 +214,20 @@ describe('rewards engine', () => {
     expect(hard).toBeGreaterThan(REWARD_RULES.gems.correct);
   });
 
+  it('answering without help pays more than 2; an easy skill pays less than a new one', () => {
+    const pay = (o: Parameters<typeof recorded>[1], support = 'numbers' as const) => {
+      const e = recorded(true, o);
+      return balance(
+        applyEvent({ ...e, attempt: { ...e.attempt, support, peeked: false } }, NEW_COMBO).rewards,
+        'gems',
+      );
+    };
+    expect(pay({ skillStars: 0 })).toBeGreaterThan(2);
+    expect(pay({ skillStars: 2 })).toBeLessThan(pay({ skillStars: 0 }));
+    expect(pay({ skillStars: 3 })).toBeLessThan(pay({ skillStars: 2 }));
+    expect(pay({ skillStars: 3 })).toBeGreaterThanOrEqual(1);
+  });
+
   it('replays, honesty, stars and rounds pay; nothing is ever negative', () => {
     const events = [
       { type: 'ReplayWatched', skill: 'A8' },

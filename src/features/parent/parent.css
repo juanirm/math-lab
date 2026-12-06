@@ -78,3 +78,35 @@
 .pform__hint {
   margin: calc(-1 * var(--sp-4)) 0 var(--sp-5);
 }
+
+/* parent guide */
+.guide-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.guide-card h2,
+.guide-card p {
+  margin: 0;
+}
+.guide__intro {
+  max-width: 70ch;
+  font-size: var(--fs-md);
+}
+.guide__section {
+  max-width: 820px;
+}
+.guide__section summary {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: var(--touch-min, 48px);
+  display: flex;
+  align-items: center;
+}
+.guide__section p {
+  max-width: 70ch;
+  line-height: 1.5;
+}

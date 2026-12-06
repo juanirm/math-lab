@@ -33,12 +33,28 @@ export function ParentDashboard() {
         navigate('/');
       }}
     >
+      <GuideCard />
       <ProfilesCard />
       <HomeworkCard />
       <RewardsCard />
       <DeviceCard />
       <BackupCard />
     </Screen>
+  );
+}
+
+function GuideCard() {
+  const { t } = useTranslation('guide');
+  return (
+    <section className="card guide-card">
+      <div>
+        <h2>📖 {t('open')}</h2>
+        <p className="muted">{t('openHint')}</p>
+      </div>
+      <Button icon="📖" onClick={() => navigate('/parent/guide')}>
+        {t('read')}
+      </Button>
+    </section>
   );
 }
 

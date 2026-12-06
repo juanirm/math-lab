@@ -122,7 +122,9 @@
     "nothing": "Nada",
     "growth": "{{name}} ha jugado contigo {{days}} días.",
     "nextGrowth": "Crecerá cuando lleguéis a {{next}} días.",
-    "grown": "¡{{name}} ya es mayor!"
+    "grown": "¡{{name}} ya es mayor!",
+    "move": "Mover {{item}}",
+    "drag": "Arrastra las cosas para colocarlas donde quieras."
   },
   "shop": {
     "title": "Tienda",

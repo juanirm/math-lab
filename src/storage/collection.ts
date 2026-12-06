@@ -29,6 +29,8 @@ export interface Collection {
   worn: Partial<Record<WearSlot, string>>;
   /** House and garden items the kid put away. */
   hidden: string[];
+  /** Where the kid moved house and garden items, in % of the scene; else their default spot. */
+  placed: Record<string, { x: number; y: number }>;
   /** Chest ids opened (`day:…`, `week:…`, `boss:…`). */
   chests: string[];
   /** Islands whose troll was beaten at least once. */
@@ -49,6 +51,7 @@ const empty = (profileId: string): Collection => ({
   items: [],
   worn: {},
   hidden: [],
+  placed: {},
   chests: [],
   bosses: [],
   seenStage: 0,
@@ -234,6 +237,19 @@ export async function toggleShown(profileId: string, itemId: string): Promise<Co
     hidden: c.hidden.includes(itemId)
       ? c.hidden.filter((i) => i !== itemId)
       : [...c.hidden, itemId],
+  }));
+}
+
+/** Moves a house or garden item; kept inside the scene. */
+export async function placeItem(
+  profileId: string,
+  itemId: string,
+  at: { x: number; y: number },
+): Promise<Collection> {
+  const clamp = (n: number) => Math.round(Math.min(94, Math.max(6, n)) * 10) / 10;
+  return update(profileId, (c) => ({
+    ...c,
+    placed: { ...c.placed, [itemId]: { x: clamp(at.x), y: clamp(at.y) } },
   }));
 }
 

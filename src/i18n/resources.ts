@@ -14,6 +14,8 @@ import esHomework from './es/homework.json';
 import enHomework from './en/homework.json';
 import esCollection from './es/collection.json';
 import enCollection from './en/collection.json';
+import esGuide from './es/guide.json';
+import enGuide from './en/guide.json';
 
 /** Spanish is the source of truth; scripts/check-i18n.mjs keeps English in sync. */
 export const es = {
@@ -25,6 +27,7 @@ export const es = {
   world: esWorld,
   homework: esHomework,
   collection: esCollection,
+  guide: esGuide,
 };
 export const en: typeof es = {
   common: enCommon,
@@ -35,6 +38,7 @@ export const en: typeof es = {
   world: enWorld,
   homework: enHomework,
   collection: enCollection,
+  guide: enGuide,
 };
 
 export const resources = { 'es-ES': es, en } as const;

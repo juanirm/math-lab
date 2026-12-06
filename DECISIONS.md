@@ -332,3 +332,27 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Context:** Islands get irregular coastlines, shallows, beach and a green hill; the sea gets two layers of slowly drifting waves, rocks, a boat and gulls. Nothing flashes or moves fast, and the drift stops when reduced motion is on, so the map doesn't pull attention from the islands.
 **Instead of:** Animated fish or splashing, which would distract.
 
+## 2026-12-06-018 A new star waits for the kid's tap
+**Status:** Accepted
+**Deciders:** user
+**Context:** The new-star celebration covers the screen, dimmed, until the kid taps the big star ("Toca la estrella para seguir"). Before, it stayed up for its reading time and lingered over the next problem.
+**Instead of:** A timed toast.
+
+## 2026-12-06-019 Answer gems: more without help, less as the skill gets easy
+**Status:** Accepted
+**Deciders:** user (the rule), Claude (the numbers)
+**Context:** A right answer pays 2 gems, plus 2 more when the kid answered before any help appeared (was +1). The answer's pay is scaled by how easy the skill already is, from its best stars: ×1 at 0–1 stars, ×0.75 at 2, ×0.5 at 3 (reviews always ×1), and ×1.5 for skills flagged hard. The total is rounded once, never below 1. So a new skill without help pays 4, a mastered one 2.
+**Instead of:** Only halving pay at 3 stars, which made most answers look the same (2 gems) to the kid.
+
+## 2026-12-06-020 A parent guide inside the app
+**Status:** Accepted
+**Deciders:** user
+**Context:** "Guía para padres" at the top of the parent area: one short section per feature (start, map, adaptive help, hard skills and the Lab, the companion, gems and collecting, real rewards, homework, report, time, the tablet, backups). Its text lives in the `guide` i18n namespace, so it changes with the features.
+**Instead of:** A separate document outside the app.
+
+## 2026-12-06-021 House and garden things can be moved
+**Status:** Accepted
+**Deciders:** user
+**Context:** The kid drags things (touch or mouse) or moves them with the arrow keys; each item's spot is saved in the kid's collection record (`placed`), in % of the scene, kept inside its edges. Items without a saved spot use their default.
+**Instead of:** Fixed spots.
+

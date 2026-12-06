@@ -29,7 +29,7 @@
     "weekdays": "De lunes a viernes",
     "everyday": "Todos los días",
     "helpDelay": "Ayuda visual",
-    "helpDelayHint": "Primero intenta de memoria; si tarda, el dibujo aparece solo. Responder antes de la ayuda da una gema extra.",
+    "helpDelayHint": "Primero intenta de memoria; si tarda, el dibujo aparece solo. Responder antes de la ayuda da gemas extra.",
     "helpNow": "Al momento",
     "helpAfter": "Tras {{s}} s",
     "helpAsk": "Solo si la pide",
