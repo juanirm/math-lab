@@ -249,3 +249,18 @@
 :root[data-motion='reduce'] .companion__body {
   animation: none !important;
 }
+
+/* ---------- companion growth and wardrobe (Phase 4) ---------- */
+.companion__glow {
+  fill: color-mix(in srgb, var(--c-star) 22%, transparent);
+}
+.companion__spots circle {
+  fill: color-mix(in srgb, var(--c-accent) 40%, #fff);
+  opacity: 0.8;
+}
+.companion__star {
+  fill: var(--c-star);
+}
+.companion__wear {
+  pointer-events: none;
+}
