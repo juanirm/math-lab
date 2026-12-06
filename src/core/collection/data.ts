@@ -1,0 +1,151 @@
+/**
+ * Phase 4 content as data (ARCHITECTURE §4.6): stickers, shop items, bosses
+ * and family builds. Names live in the `collection` i18n namespace under the
+ * same ids. Emoji are placeholders; art packs can replace them later.
+ */
+
+export const ISLAND_IDS = ['fingers', 'bay', 'cove', 'bridge', 'pond'] as const;
+export type IslandId = (typeof ISLAND_IDS)[number];
+
+export type StickerSet = IslandId | 'homework';
+export const STICKER_SETS: readonly StickerSet[] = [...ISLAND_IDS, 'homework'];
+
+export interface Sticker {
+  id: string;
+  set: StickerSet;
+  emoji: string;
+  /** Rare stickers only come from bosses and homework (GAMIFICATION §3). */
+  rare: boolean;
+}
+
+const common = (set: IslandId, list: [string, string][]): Sticker[] =>
+  list.map(([id, emoji]) => ({ id: `${set}-${id}`, set, emoji, rare: false }));
+
+export const STICKERS: readonly Sticker[] = [
+  ...common('fingers', [
+    ['crab', '🦀'],
+    ['octopus', '🐙'],
+    ['palm', '🌴'],
+    ['coconut', '🥥'],
+    ['turtle', '🐢'],
+  ]),
+  ...common('bay', [
+    ['dolphin', '🐬'],
+    ['clownfish', '🐠'],
+    ['boat', '⛵'],
+    ['coral', '🪸'],
+    ['seal', '🦭'],
+  ]),
+  ...common('cove', [
+    ['shell', '🐚'],
+    ['lobster', '🦞'],
+    ['jelly', '🪼'],
+    ['puffer', '🐡'],
+    ['parasol', '🏖️'],
+  ]),
+  ...common('bridge', [
+    ['flamingo', '🦩'],
+    ['parrot', '🦜'],
+    ['rainbow', '🌈'],
+    ['balloon', '🎈'],
+    ['otter', '🦦'],
+  ]),
+  ...common('pond', [
+    ['frog', '🐸'],
+    ['duck', '🦆'],
+    ['lotus', '🪷'],
+    ['snail', '🐌'],
+    ['ladybug', '🐞'],
+  ]),
+  // One rare sticker per island: its boss, now a friend.
+  ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),
+  ...(
+    [
+      ['unicorn', '🦄'],
+      ['dragon', '🐉'],
+      ['owl', '🦉'],
+      ['rocket', '🚀'],
+      ['castle', '🏰'],
+      ['comet', '☄️'],
+    ] as const
+  ).map(([id, emoji]) => ({ id: `homework-${id}`, set: 'homework' as const, emoji, rare: true })),
+];
+
+export const stickerById = (id: string) => STICKERS.find((s) => s.id === id);
+
+// ---------- shop ----------
+
+/** Where an item goes: worn by the companion, inside its house, or in the garden. */
+export type ItemSlot = 'head' | 'face' | 'neck' | 'house' | 'garden';
+export const WEAR_SLOTS = ['head', 'face', 'neck'] as const;
+export type WearSlot = (typeof WEAR_SLOTS)[number];
+
+export interface ShopItem {
+  id: string;
+  emoji: string;
+  slot: ItemSlot;
+  price: number;
+  /** Shown from this kid level on (a level-up brings new things to the shop). */
+  level: number;
+  /** Place in the home scene, in % (house and garden items). */
+  at?: { x: number; y: number };
+}
+
+export const SHOP: readonly ShopItem[] = [
+  // wardrobe (cosmetic only)
+  { id: 'flower', emoji: '🌸', slot: 'head', price: 20, level: 1 },
+  { id: 'bow', emoji: '🎀', slot: 'head', price: 25, level: 1 },
+  { id: 'cap', emoji: '🧢', slot: 'head', price: 30, level: 2 },
+  { id: 'tophat', emoji: '🎩', slot: 'head', price: 45, level: 3 },
+  { id: 'gradcap', emoji: '🎓', slot: 'head', price: 70, level: 4 },
+  { id: 'crown', emoji: '👑', slot: 'head', price: 120, level: 6 },
+  { id: 'glasses', emoji: '👓', slot: 'face', price: 30, level: 1 },
+  { id: 'sunglasses', emoji: '🕶️', slot: 'face', price: 50, level: 3 },
+  { id: 'scarf', emoji: '🧣', slot: 'neck', price: 35, level: 2 },
+  { id: 'medal', emoji: '🏅', slot: 'neck', price: 60, level: 4 },
+  // the companion's house
+  { id: 'bed', emoji: '🛏️', slot: 'house', price: 30, level: 1, at: { x: 22, y: 72 } },
+  { id: 'chair', emoji: '🪑', slot: 'house', price: 15, level: 1, at: { x: 60, y: 74 } },
+  { id: 'teddy', emoji: '🧸', slot: 'house', price: 25, level: 2, at: { x: 40, y: 78 } },
+  { id: 'painting', emoji: '🖼️', slot: 'house', price: 30, level: 2, at: { x: 30, y: 40 } },
+  { id: 'lamp', emoji: '🪔', slot: 'house', price: 20, level: 3, at: { x: 78, y: 70 } },
+  { id: 'books', emoji: '📚', slot: 'house', price: 35, level: 3, at: { x: 70, y: 42 } },
+  { id: 'plant', emoji: '🪴', slot: 'house', price: 25, level: 4, at: { x: 86, y: 74 } },
+  // the garden on the home island
+  { id: 'sunflower', emoji: '🌻', slot: 'garden', price: 15, level: 1, at: { x: 14, y: 70 } },
+  { id: 'tree', emoji: '🌳', slot: 'garden', price: 25, level: 1, at: { x: 84, y: 52 } },
+  { id: 'kite', emoji: '🪁', slot: 'garden', price: 25, level: 2, at: { x: 70, y: 16 } },
+  { id: 'umbrella', emoji: '⛱️', slot: 'garden', price: 30, level: 2, at: { x: 30, y: 82 } },
+  { id: 'canoe', emoji: '🛶', slot: 'garden', price: 45, level: 3, at: { x: 90, y: 86 } },
+  { id: 'slide', emoji: '🛝', slot: 'garden', price: 50, level: 4, at: { x: 62, y: 78 } },
+  { id: 'fountain', emoji: '⛲', slot: 'garden', price: 70, level: 5, at: { x: 46, y: 86 } },
+  { id: 'carousel', emoji: '🎠', slot: 'garden', price: 90, level: 6, at: { x: 12, y: 46 } },
+];
+
+export const itemById = (id: string) => SHOP.find((i) => i.id === id);
+export const isWearSlot = (slot: ItemSlot): slot is WearSlot =>
+  (WEAR_SLOTS as readonly string[]).includes(slot);
+
+// ---------- bosses ----------
+
+/** A friendly troll made of numbers at the end of each island (DESIGN §4, GAMIFICATION §3). */
+export const BOSS = {
+  /** Pieces to knock off; each right answer knocks one off. */
+  pieces: 6,
+  /** Extra problems before the troll "retreats" (it comes back later). */
+  spare: 4,
+} as const;
+
+// ---------- family goal ----------
+
+export interface FamilyBuild {
+  id: 'lighthouse' | 'ship' | 'castle';
+  emoji: string;
+  pieces: number;
+}
+
+export const FAMILY_BUILDS: readonly FamilyBuild[] = [
+  { id: 'lighthouse', emoji: '🗼', pieces: 8 },
+  { id: 'ship', emoji: '🚢', pieces: 10 },
+  { id: 'castle', emoji: '🏰', pieces: 12 },
+];

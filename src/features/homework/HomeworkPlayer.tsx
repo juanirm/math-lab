@@ -18,8 +18,11 @@ import { GAME_LOADERS, LazyGame } from '../../games/registry';
 import { HudContext } from '../../games/shared/hudContext';
 import type { GameId, GameLevel } from '../../games/types';
 import { Burst } from '../../juice/Hud';
+import { homeworkSticker, stickerById } from '../../core/collection';
 import {
+  getCollection,
   getKidAssignment,
+  grantSticker,
   saveKidAssignment,
   saveResult,
   type HomeworkProgress,
@@ -42,12 +45,16 @@ const EMPTY: Current = { correct: 0, total: 0, ms: 0, helped: 0 };
  * resume, replays on mistakes, and no play-time limit (GAMIFICATION §6).
  */
 export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
-  const { t, i18n } = useTranslation(['homework', 'games']);
+  const { t, i18n } = useTranslation(['homework', 'games', 'collection']);
   const profile = useActiveProfile();
   const rec = useRecorder({ source: 'homework' });
   const [hw, setHw] = useState<KidAssignment | null | undefined>(undefined);
   const [going, setGoing] = useState(false);
-  const [finished, setFinished] = useState<{ result: HomeworkResult; gems: number } | null>(null);
+  const [finished, setFinished] = useState<{
+    result: HomeworkResult;
+    gems: number;
+    sticker: string | null;
+  } | null>(null);
   const [sharing, setSharing] = useState(false);
   const itemStart = useRef(0);
   const last = useRef<{ correct: boolean; helped: boolean; response: number } | null>(null);
@@ -99,6 +106,18 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
           <h1>{t('kid.finished')}</h1>
           {finished && (
             <p className="summary__gems">💎 {t('games:roundGems', { gems: finished.gems })}</p>
+          )}
+          {finished?.sticker && (
+            <p className="summary__star">
+              <span className="sticker sticker--big" aria-hidden="true">
+                {stickerById(finished.sticker)?.emoji}
+              </span>{' '}
+              {t('collection:homework.sticker', {
+                name: t(
+                  `collection:stickers.${finished.sticker}` as 'collection:stickers.homework-owl',
+                ),
+              })}
+            </p>
           )}
           <p className="muted">{t('kid.score', sum)}</p>
           {name && <Companion mood="cheer" name={name} size={140} />}
@@ -196,7 +215,16 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
     save(p);
     const result = buildResult(p);
     void saveResult(result);
-    rec.homeworkDone(a.reward, (gems) => setFinished({ result, gems }));
+    // A rare homework sticker for the album (GAMIFICATION §3), seeded by the assignment.
+    const pid = profile.id;
+    rec.homeworkDone(a.reward, (gems) => {
+      void getCollection(pid)
+        .then(async (c) => {
+          const id = homeworkSticker(a.id, new Set(Object.keys(c.stickers)));
+          return id && (await grantSticker(pid, id)) ? id : null;
+        })
+        .then((sticker) => setFinished({ result, gems, sticker }));
+    });
   };
 
   const title = `📚 ${a.title}`;

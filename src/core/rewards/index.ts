@@ -36,7 +36,13 @@ export type RewardReason =
   | 'round'
   | 'homework'
   /** Gems spent on a real-world reward the parent approved (negative amount). */
-  | 'redeemed';
+  | 'redeemed'
+  /** A daily quest claimed. */
+  | 'quest'
+  /** Gems found in a chest. */
+  | 'chest'
+  /** Gems the kid spent in the shop (negative amount). */
+  | 'shop';
 
 export interface RewardEvent {
   kind: 'gems' | 'xp';

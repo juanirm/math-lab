@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile, useApp } from '../../app/store';
@@ -15,13 +16,38 @@ import { saveProgress } from '../../storage';
 import { HomeworkQuests } from '../homework/HomeworkQuests';
 import { useKidHomework } from '../homework/useKidHomework';
 import { ISLANDS, islandStars, openIslands } from './world';
+import { setSeenStage } from '../../storage';
+import { Burst } from '../../juice/Hud';
+import { play } from '../../juice/sound';
+import { WeekSlots } from '../collection/QuestsScreen';
+import { useKidWorld } from '../collection/useKidWorld';
 
 /** The kid's home: the Archipiélago de los Números (GAMIFICATION §2). */
 export function WorldMap() {
-  const { t } = useTranslation(['world', 'profiles']);
+  const { t } = useTranslation(['world', 'profiles', 'collection']);
   const profile = useActiveProfile();
   const leave = useApp((s) => s.leaveProfile);
   const refresh = useApp((s) => s.refreshProfiles);
+  const loadLook = useApp((s) => s.loadLook);
+  const look = useApp((s) => s.look);
+  const { world } = useKidWorld(profile?.id);
+  const [grew, setGrew] = useState(false);
+  const pid = profile?.id;
+  // Each growth stage is celebrated once, on the map.
+  useEffect(() => {
+    if (!pid) return;
+    let cancelled = false;
+    void loadLook(pid).then((l) => {
+      if (!cancelled && l.stage > l.seenStage) {
+        setGrew(true);
+        play('levelUp');
+        void setSeenStage(pid, l.stage);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [pid, loadLook]);
   const { state, level, reload } = usePlayer(profile?.id ?? '');
   const { gate } = useTimeGate();
   // On an upright phone the route runs top to bottom (x and y swap).
@@ -75,6 +101,27 @@ export function WorldMap() {
       </header>
 
       <HomeworkQuests profileId={profile.id} list={homework} />
+      {world && (
+        <button
+          type="button"
+          className={`world__strip ${world.chestsReady ? 'has-chest' : ''}`}
+          onClick={() => navigate(`/play/${profile.id}/quests`)}
+        >
+          <span>
+            📜{' '}
+            {t('collection:strip.quests', {
+              done: world.quests.filter((q) => q.done).length,
+              total: world.quests.length,
+            })}
+          </span>
+          <span className="world__strip-week">
+            🗓️ <WeekSlots filled={world.week.filled} slots={world.week.slots} />
+          </span>
+          {world.chestsReady > 0 && (
+            <span className="world__strip-chest">🎁 {t('collection:strip.chest')}</span>
+          )}
+        </button>
+      )}
       {!state.progress.placement && !state.progress.placementSkipped && (
         <div className="placement-ask card" role="dialog">
           <p>🗺️ {t('placement.prompt')}</p>
@@ -160,6 +207,12 @@ export function WorldMap() {
         <Button size="lg" icon="🧪" onClick={() => navigate(`/play/${profile.id}/lab`)}>
           {t('doors.lab')}
         </Button>
+        <Button size="lg" icon="🏠" onClick={() => navigate(`/play/${profile.id}/home`)}>
+          {t('collection:doors.home')}
+        </Button>
+        <Button size="lg" icon="📒" onClick={() => navigate(`/play/${profile.id}/album`)}>
+          {t('collection:doors.album')}
+        </Button>
         <Button size="lg" icon="🎁" onClick={() => navigate(`/play/${profile.id}/rewards`)}>
           {t('doors.rewards')}
         </Button>
@@ -169,6 +222,19 @@ export function WorldMap() {
           </Button>
         )}
       </div>
+      {grew && look && (
+        <div className="chest-overlay" role="dialog" aria-modal="true">
+          <div className="chest-overlay__card card">
+            <Burst emoji="🌱" count={14} />
+            <h2>{t('collection:growth.title', { name: profile.companion.name })}</h2>
+            <Companion name={profile.companion.name} mood="cheer" size={180} />
+            <p>{t('collection:growth.text', { days: look.days })}</p>
+            <Button variant="primary" size="lg" onClick={() => setGrew(false)}>
+              {t('collection:growth.ok')}
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

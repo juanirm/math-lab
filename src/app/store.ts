@@ -1,12 +1,25 @@
 import { create } from 'zustand';
+import { companionGrowth, playedDays, type WearSlot } from '../core/collection';
 import {
+  getCollection,
   getDeviceSettings,
+  listAttempts,
   listProfiles,
   requestPersistentStorage,
   saveDeviceSettings,
   type DeviceSettings,
   type Profile,
 } from '../storage';
+
+/** How the active kid's companion looks: its growth stage and what it wears. */
+export interface CompanionLook {
+  profileId: string;
+  stage: number;
+  days: number;
+  worn: Partial<Record<WearSlot, string>>;
+  /** Growth stage already celebrated. */
+  seenStage: number;
+}
 
 interface AppState {
   ready: boolean;
@@ -18,8 +31,11 @@ interface AppState {
   activeProfileId: string | null;
   /** Parent area unlock; kept in memory only, cleared when leaving the area. */
   parentUnlocked: boolean;
+  look: CompanionLook | null;
 
   load(): Promise<void>;
+  /** Re-reads the active kid's companion look (after shopping, playing…). */
+  loadLook(profileId: string): Promise<CompanionLook>;
   refreshProfiles(): Promise<void>;
   updateDevice(patch: Partial<Omit<DeviceSettings, 'v' | 'key'>>): Promise<void>;
   enterProfile(id: string): void;
@@ -35,6 +51,7 @@ export const useApp = create<AppState>((set) => ({
   persisted: false,
   activeProfileId: null,
   parentUnlocked: false,
+  look: null,
 
   async load() {
     const [profiles, device, persisted] = await Promise.all([
@@ -44,6 +61,22 @@ export const useApp = create<AppState>((set) => ({
     ]);
     set({ profiles, device, persisted, ready: true });
   },
+  async loadLook(profileId) {
+    const [attempts, collection] = await Promise.all([
+      listAttempts(profileId),
+      getCollection(profileId),
+    ]);
+    const growth = companionGrowth(playedDays(attempts).size);
+    const look: CompanionLook = {
+      profileId,
+      stage: growth.stage,
+      days: growth.days,
+      worn: collection.worn,
+      seenStage: collection.seenStage,
+    };
+    set({ look });
+    return look;
+  },
   async refreshProfiles() {
     set({ profiles: await listProfiles() });
   },
@@ -51,7 +84,7 @@ export const useApp = create<AppState>((set) => ({
     set({ device: await saveDeviceSettings(patch) });
   },
   enterProfile: (id) => set({ activeProfileId: id }),
-  leaveProfile: () => set({ activeProfileId: null }),
+  leaveProfile: () => set({ activeProfileId: null, look: null }),
   unlockParent: () => set({ parentUnlocked: true }),
   lockParent: () => set({ parentUnlocked: false }),
 }));

@@ -46,7 +46,7 @@ export function Hatch({ onNamed }: { onNamed(name: string): void }) {
         </>
       ) : (
         <form className="hatch__form" onSubmit={submit}>
-          <Companion mood="cheer" size={180} />
+          <Companion mood="cheer" size={180} look={null} />
           <h2>{t('companion.hatch')}</h2>
           <div className="row">
             {SUGGESTIONS.map((s) => (

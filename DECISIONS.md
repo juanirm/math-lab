@@ -271,3 +271,33 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** user
 **Context:** Arches only appeared when the kid tapped lily pads, so a kid who answered straight away never saw the jumps. Now, after a right answer, the frog finishes the trip the friendly way from wherever it is (to the next ten, then on), one arch with "+n" per hop, 600 ms apart, before the next problem.
 **Instead of:** One small arch per number crossed (nudges towards counting by ones, LEARNING §2), or only making the existing arches bigger.
+
+## 2026-12-06-008 Phase 4 is derived from the attempt log and the ledger, with one collection record per kid
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Daily quests, quest progress, the weekly target, companion growth and the family goal are all computed from the attempt log and the gem/XP ledger, so nothing can drift or be lost. What can't be derived (stickers, items bought, what the companion wears, chests opened, trolls beaten, the growth stage already celebrated) lives in one record per kid in the `cache` store (`<profileId>:collection`), which is deleted with the profile and kept in backups. Gem payments use stable ledger ids (`quest:…`, `chest:…`, `shop:…`), so a double tap or a reload never pays twice. No database version change.
+**Instead of:** A new store per feature, or using the unused `quests` store for state that is really a collection.
+
+## 2026-12-06-009 Quests, chests and stickers: small, seeded, no duplicates
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Three quests a day from five kinds (right answers, rounds, before the help, "Lo que me cuesta", a game on an open island), seeded by kid and day; each pays 5 gems and 10 XP when the kid taps "Recoger". All three done opens the day's chest; a full week (5 or 7 slots, from the play days) opens the week's chest, and last week's stays claimable. Chests hold seeded gems plus one sticker the kid doesn't have yet from the open islands; when none are left they hold more gems. Album: 5 common stickers per island, a rare troll sticker per island, and 6 rare homework stickers (one per finished homework). Emoji are placeholders.
+**Instead of:** Random duplicates and trading, or quests that need reading long text.
+
+## 2026-12-06-010 The shop is the kid's own choice; the home island and the house share one screen
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Clothes (head, face, neck) for the companion and things for its house and garden, bought with gems and no PIN (only cosmetic, and gems held by pending real-reward requests can't be spent). Some items appear from a kid level, so level-ups bring new things. "Mi isla" shows the garden island with the companion and the house below, with a wardrobe and a list to put things out or away. Items sit at fixed spots for now.
+**Instead of:** Drag-and-drop placement, or asking the parent to approve every purchase.
+
+## 2026-12-06-011 Trolls: six blocks, ten problems, you can't lose
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Each island's troll opens when every skill on it has a star. It's a mixed review of the island's skills (source `review`): each right answer knocks a numbered block off; after ten problems with blocks left it "goes off to rest" and comes back later. The first win puts its rare sticker in the album and gives a troll chest; later wins pay the normal round gems.
+**Instead of:** Lives, a timer, or a lose screen.
+
+## 2026-12-06-012 Companion growth and the family goal
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The companion grows at 7, 21 and 50 days played (any day with an answer): a bit bigger, a second leaf, spots, then a glow and a star; each stage is celebrated once on the map. The family goal adds every kid's XP together (300 XP per piece) to build a lighthouse, a ship and a castle; it only ever shows the total.
+**Instead of:** Growth that depends on gems spent, or showing which kid added more.
