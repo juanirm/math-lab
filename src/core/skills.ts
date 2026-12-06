@@ -4,9 +4,11 @@ import type { SkillId } from './types';
  * The skill graph (LEARNING §4): prerequisites decide map unlocks and the
  * placement order; thresholds feed the fluency star (LEARNING §5).
  */
+export type Track = 'A' | 'B';
+
 export interface SkillDef {
   id: SkillId;
-  track: 'A';
+  track: Track;
   prereqs: SkillId[];
   /** Median response time for ⭐3, before the kid's own multiplier. */
   fluencyMs: number;
@@ -24,9 +26,22 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   A9: { id: 'A9', track: 'A', prereqs: ['A8'], fluencyMs: 5000 },
   A10: { id: 'A10', track: 'A', prereqs: ['A6', 'A8'], fluencyMs: 4000 },
   A11: { id: 'A11', track: 'A', prereqs: ['A9'], fluencyMs: 5000 },
+  // Track B: place value and decades. Bigger numbers take longer to read.
+  B1: { id: 'B1', track: 'B', prereqs: ['A7'], fluencyMs: 4000 },
+  B2: { id: 'B2', track: 'B', prereqs: ['B1'], fluencyMs: 4000 },
+  B3: { id: 'B3', track: 'B', prereqs: ['B1'], fluencyMs: 6000 },
+  B4: { id: 'B4', track: 'B', prereqs: ['B2'], fluencyMs: 5000 },
+  B5: { id: 'B5', track: 'B', prereqs: ['A8', 'A9', 'B1'], fluencyMs: 5000 },
+  B6: { id: 'B6', track: 'B', prereqs: ['B4', 'B5'], fluencyMs: 9000 },
+  B7: { id: 'B7', track: 'B', prereqs: ['B6'], fluencyMs: 9000 },
+  B8: { id: 'B8', track: 'B', prereqs: ['B1'], fluencyMs: 6000 },
+  B9: { id: 'B9', track: 'B', prereqs: ['B6', 'B8'], fluencyMs: 20000 },
 };
 
 export const SKILL_IDS = Object.keys(SKILLS) as SkillId[];
+
+export const skillsOfTrack = (track: Track): SkillId[] =>
+  SKILL_IDS.filter((s) => SKILLS[s].track === track);
 
 /** Skills in an order where every prerequisite comes first (placement, map). */
 export function topoOrder(skills: Record<SkillId, SkillDef> = SKILLS): SkillId[] {

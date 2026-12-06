@@ -4,7 +4,19 @@
  * same ids. Emoji are placeholders; art packs can replace them later.
  */
 
-export const ISLAND_IDS = ['fingers', 'bay', 'cove', 'bridge', 'pond'] as const;
+export const ISLAND_IDS = [
+  'fingers',
+  'bay',
+  'cove',
+  'bridge',
+  'pond',
+  // Track B (Phase 5)
+  'blocks',
+  'line',
+  'decades',
+  'market',
+  'thousands',
+] as const;
 export type IslandId = (typeof ISLAND_IDS)[number];
 
 export type StickerSet = IslandId | 'homework';
@@ -56,6 +68,41 @@ export const STICKERS: readonly Sticker[] = [
     ['lotus', '🪷'],
     ['snail', '🐌'],
     ['ladybug', '🐞'],
+  ]),
+  ...common('blocks', [
+    ['beaver', '🦫'],
+    ['bricks', '🧱'],
+    ['crane', '🏗️'],
+    ['hedgehog', '🦔'],
+    ['toolbox', '🧰'],
+  ]),
+  ...common('line', [
+    ['whale', '🐋'],
+    ['anchor', '⚓'],
+    ['compass', '🧭'],
+    ['ruler', '📏'],
+    ['shark', '🦈'],
+  ]),
+  ...common('decades', [
+    ['ladder', '🪜'],
+    ['squirrel', '🐿️'],
+    ['mushroom', '🍄'],
+    ['fox', '🦊'],
+    ['butterfly', '🦋'],
+  ]),
+  ...common('market', [
+    ['basket', '🧺'],
+    ['apple', '🍎'],
+    ['cheese', '🧀'],
+    ['scale', '⚖️'],
+    ['mouse', '🐭'],
+  ]),
+  ...common('thousands', [
+    ['key', '🗝️'],
+    ['shield', '🛡️'],
+    ['bat', '🦇'],
+    ['candle', '🕯️'],
+    ['diamond', '💠'],
   ]),
   // One rare sticker per island: its boss, now a friend.
   ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),

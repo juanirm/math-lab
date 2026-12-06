@@ -13,7 +13,40 @@ export const SUPPORT_LEVELS: readonly SupportLevel[] = ['objects', 'picture', 'n
 export type Seed = string;
 
 /** Skill ids follow the ladder in LEARNING §4. */
-export type SkillId = 'A1' | 'A2' | 'A3' | 'A4' | 'A5' | 'A6' | 'A7' | 'A8' | 'A9' | 'A10' | 'A11';
+export type SkillId =
+  | 'A1'
+  | 'A2'
+  | 'A3'
+  | 'A4'
+  | 'A5'
+  | 'A6'
+  | 'A7'
+  | 'A8'
+  | 'A9'
+  | 'A10'
+  | 'A11'
+  | 'B1'
+  | 'B2'
+  | 'B3'
+  | 'B4'
+  | 'B5'
+  | 'B6'
+  | 'B7'
+  | 'B8'
+  | 'B9';
+
+/**
+ * A place in a number, counted from the units: 0 units, 1 tens
+ * (*decenas*), 2 hundreds (*centenas*), 3 thousands (*unidades de millar*).
+ */
+export type Place = 0 | 1 | 2 | 3;
+
+/** How a column subtraction is done (LEARNING §7): both are right. */
+export type SubtractionMethod =
+  /** *pedir prestado*: change 1 ten for 10 units in the top number */
+  | 'borrow'
+  /** *me llevo una* (equal additions): 10 more on top, 1 more below */
+  | 'equal';
 
 export type StrategyId =
   | 'subitize'
@@ -31,7 +64,21 @@ export type StrategyId =
   /** 52 − 27 = 52 − 20 − 7 */
   | 'jump-tens'
   /** one step, nothing to bridge (4 + 3) */
-  | 'simple';
+  | 'simple'
+  /** 347 = 3 hundreds, 4 tens, 7 units (B1, B8) */
+  | 'place-value'
+  /** jumps of ten: 47 + 30 = 57, 67, 77 (B2, B4) */
+  | 'tens-jumps'
+  /** where a number goes on the line: between which tens (B3) */
+  | 'locate'
+  /** round, then fix: 49 + 26 = 50 + 26 − 1 (B7) */
+  | 'compensation'
+  /** column addition with carrying, *llevadas* (B9) */
+  | 'column-add'
+  /** column subtraction, borrowing (*pedir prestado*) */
+  | 'column-sub-borrow'
+  /** column subtraction, equal additions (*me llevo una*) */
+  | 'column-sub-equal';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';
@@ -48,7 +95,20 @@ export type Expression =
   /** a + b or a − b */
   | { kind: 'binary'; op: '+' | '-'; a: number; b: number }
   /** half of n */
-  | { kind: 'half'; n: number };
+  | { kind: 'half'; n: number }
+  /**
+   * "4 tens and 7 units is?" Counts per place, highest first. A count can be
+   * 10 or more ("3 tens and 17 units"): then a trade is needed (B1).
+   */
+  | { kind: 'build'; counts: { place: Place; count: number }[] }
+  /** "In 347, which digit is in the tens?" */
+  | { kind: 'digit'; n: number; place: Place }
+  /** "23, 33, 43, ?" (counting by tens from any number) */
+  | { kind: 'sequence'; terms: number[] }
+  /** "Where does 68 go?" on an empty line from min to max (B3) */
+  | { kind: 'locate'; n: number; min: number; max: number }
+  /** a + b or a − b written in columns (B9) */
+  | { kind: 'column'; op: '+' | '-'; a: number; b: number };
 
 /**
  * One step of a strategy. Every step is checkable arithmetic, so tests can
@@ -66,7 +126,45 @@ export type StrategyStep =
   | { t: 'add'; a: number; b: number; result: number }
   | { t: 'sub'; a: number; b: number; result: number }
   | { t: 'double'; n: number; result: number }
-  | { t: 'half'; n: number; result: number };
+  | { t: 'half'; n: number; result: number }
+  /** "3.405 is 3 thousands, 4 hundreds, 0 tens and 5 units"; digits highest first. */
+  | { t: 'place'; n: number; digits: number[] }
+  /** "In 347 the tens digit is 4" */
+  | { t: 'digit'; n: number; place: Place; digit: number }
+  /** "10 units make 1 ten": `place` is where the ten units come from. */
+  | { t: 'trade'; place: Place }
+  /** "68 is between 60 and 70" */
+  | { t: 'between'; n: number; lo: number; hi: number }
+  /**
+   * Compensation's fix at the end: "we added 1 too many: 76 − 1 = 75"
+   * (op '−'), or "we took 1 too many: 32 + 1 = 33" (op '+').
+   */
+  | { t: 'adjust'; op: '+' | '-'; a: number; b: number; result: number }
+  /**
+   * One column of a column sum or subtraction, at `place`. `extra` is what
+   * came from the column before (the 1 *que me llevaba*): added to the sum,
+   * or, in an equal-additions subtraction, added to the bottom digit.
+   * `carry` goes to the next column. Addition: value = top + bottom + extra,
+   * digit = value mod 10, carry = value div 10. Subtraction: value =
+   * top + 10·carry − bottom − extra, with value a single digit.
+   */
+  | {
+      t: 'col';
+      op: '+' | '-';
+      place: Place;
+      top: number;
+      bottom: number;
+      extra: number;
+      value: number;
+      digit: number;
+      carry: number;
+    }
+  /**
+   * Borrowing: change 1 from `place + 1` into 10 at `place`. The top digit
+   * there goes from `top` to `top + 10`, the next one from `nextTop` to
+   * `nextTop − 1`.
+   */
+  | { t: 'borrow'; place: Place; top: number; nextTop: number };
 
 export interface StrategyTrace {
   strategy: StrategyId;
@@ -87,6 +185,11 @@ export interface Problem {
    * (LEARNING §5) looks for latency that grows with this.
    */
   countingGap: number;
+  /**
+   * How far from the answer still counts as right (B3: a drop on the line
+   * close enough). Missing = exact.
+   */
+  tolerance?: number;
 }
 
 export interface Generator<P> {
