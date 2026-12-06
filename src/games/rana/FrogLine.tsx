@@ -1,3 +1,5 @@
+import { PHONE_PORTRAIT, useMediaQuery } from '../../ui/useMediaQuery';
+
 interface Jump {
   from: number;
   to: number;
@@ -19,8 +21,10 @@ interface Props {
 
 /** Open number line with a frog; every spot ahead is a big tap target. */
 export function FrogLine({ lo, hi, frog, jumps, target, onLand, maxTo, label, format }: Props) {
-  const width = 720;
-  const pad = 36;
+  // On an upright phone a narrower drawing keeps the numbers and pads big.
+  const phone = useMediaQuery(PHONE_PORTRAIT);
+  const width = phone ? 420 : 720;
+  const pad = phone ? 24 : 36;
   const y = 150;
   const step = (width - pad * 2) / (hi - lo);
   const x = (n: number) => pad + (n - lo) * step;
@@ -61,7 +65,7 @@ export function FrogLine({ lo, hi, frog, jumps, target, onLand, maxTo, label, fo
             <text x={x(n)} y={y + 40} textAnchor="middle">
               {format(n)}
             </text>
-            {ahead && <circle className="frogline__pad" cx={x(n)} cy={y} r={14} />}
+            {ahead && <circle className="frogline__pad" cx={x(n)} cy={y} r={phone ? 17 : 14} />}
           </g>
         );
       })}

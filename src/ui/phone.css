@@ -1,0 +1,267 @@
+/*
+ * Phones (e.g. a Pixel 9: about 412 × 923 CSS px). Imported last, so these
+ * rules win over the tablet-first defaults. Targets stay ≥ 48 px, the usual
+ * minimum for touch, which an 8-year-old's finger still hits on a phone.
+ */
+@media (max-width: 599px), (max-height: 499px) {
+  :root {
+    --fs-sm: 0.9375rem;
+    --fs-md: 1.0625rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.625rem;
+    --fs-2xl: 2rem;
+    --fs-num: 2.5rem;
+    --sp-5: 16px;
+    --sp-6: 24px;
+    --sp-7: 32px;
+    --touch-min: 48px;
+    --touch-lg: 60px;
+    --radius-lg: 20px;
+    --ui-scale: 0.7;
+  }
+
+  .screen {
+    padding: max(var(--sp-3), env(safe-area-inset-top)) max(var(--sp-3), env(safe-area-inset-right))
+      max(var(--sp-3), env(safe-area-inset-bottom)) max(var(--sp-3), env(safe-area-inset-left));
+  }
+  .screen__header {
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-3);
+  }
+  .btn {
+    padding: var(--sp-2) var(--sp-4);
+  }
+  .segmented__opt {
+    min-width: 64px;
+  }
+
+  /* map */
+  .world__bar {
+    gap: var(--sp-2);
+  }
+  .world__title {
+    font-size: var(--fs-md);
+  }
+  .world__stats {
+    gap: var(--sp-2);
+  }
+  .xp__bar {
+    width: 56px;
+  }
+  .xp__badge {
+    width: 36px;
+    height: 36px;
+  }
+  .gems {
+    min-height: 36px;
+    font-size: var(--fs-md);
+  }
+  .island {
+    min-width: 104px;
+    min-height: 104px;
+    padding: var(--sp-2);
+  }
+  .island__emoji {
+    font-size: 38px;
+  }
+  .island__name {
+    max-width: 104px;
+    font-size: 0.8125rem;
+  }
+  .sea__fog {
+    font-size: 30px;
+  }
+  .stage {
+    min-height: 88px;
+    padding: var(--sp-3);
+  }
+  .stage__emoji {
+    font-size: 40px;
+  }
+  .stage__stars {
+    font-size: 26px;
+  }
+
+  /* games */
+  .game {
+    padding: max(var(--sp-2), env(safe-area-inset-top)) var(--sp-3) var(--sp-3);
+  }
+  .game__main {
+    gap: var(--sp-3);
+    padding: var(--sp-2) 0;
+  }
+  /* Row 1: exit, HUD, "¡Me cuesta!"; row 2: title and progress dots. */
+  .game__bar {
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+  .game__bar .hud {
+    flex: 1;
+    justify-content: center;
+  }
+  .game__title {
+    order: 10;
+    flex-basis: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--sp-3);
+  }
+  .game__hard {
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+  .game__dots li {
+    width: 10px;
+    height: 10px;
+  }
+  .equation__slot {
+    border-width: 3px;
+  }
+  .choices {
+    gap: var(--sp-3);
+    max-width: 340px;
+    padding: var(--sp-2) 0;
+  }
+  .choice {
+    min-width: 72px;
+    min-height: 64px;
+    padding: 0 var(--sp-3);
+  }
+  .choices--bubbles .choice {
+    width: 72px;
+    height: 72px;
+  }
+  .choices--bubbles .choice::after {
+    top: 8px;
+    left: 13px;
+    width: 11px;
+    height: 6px;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  .numpad {
+    grid-template-columns: repeat(3, 72px);
+    gap: var(--sp-2);
+  }
+  .lab__keys {
+    grid-template-columns: repeat(4, 72px);
+    gap: var(--sp-2);
+  }
+  .numpad__key {
+    height: 56px;
+  }
+  .amigos__frame .tenframe {
+    width: min(340px, 86vw);
+  }
+  /* Side by side the counters get too small to tap: stack the frames. */
+  .puente__frames {
+    flex-direction: column;
+    gap: 0;
+  }
+  .puente__frames .tenframe,
+  .puente__frames.is-small .tenframe {
+    width: min(300px, 76vw);
+  }
+  .puente__bridge {
+    width: 40px;
+    transform: rotate(90deg);
+  }
+  .replay {
+    padding: var(--sp-3);
+    gap: var(--sp-3);
+  }
+  .replay__row {
+    gap: var(--sp-3);
+  }
+  .replay__row .tenframe {
+    width: min(280px, 80vw);
+  }
+  .replay__lines {
+    font-size: var(--fs-md);
+  }
+  .flash__stage {
+    min-width: 0;
+    width: 100%;
+    min-height: 180px;
+  }
+  .separa__basket .tenframe {
+    width: 34vw;
+  }
+  .ladder li {
+    min-width: 64px;
+    padding: var(--sp-1) var(--sp-2);
+  }
+  .lab__display {
+    min-width: 200px;
+  }
+  .summary__card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* juice */
+  .celebrate__star {
+    font-size: 110px;
+  }
+  .companion__say {
+    max-width: 200px;
+    font-size: var(--fs-sm);
+  }
+
+  /* profiles */
+  .picker__title {
+    margin: var(--sp-4) 0;
+  }
+  .picker__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
+  .picker__tile {
+    padding: var(--sp-3) var(--sp-2);
+  }
+  .pictures__grid {
+    grid-template-columns: repeat(3, 84px);
+  }
+  .pictures__btn {
+    width: 84px;
+    height: 84px;
+    font-size: 44px;
+  }
+  .pictures__slot {
+    width: 52px;
+    height: 52px;
+    font-size: 32px;
+  }
+}
+
+/* Upright phone: the map is a tall column (WorldMap swaps x and y). */
+.sea--tall {
+  min-height: 640px;
+}
+/* The top-left corner is open water there: the companion sits in it, the bubble below. */
+.sea--tall .world__companion {
+  top: var(--sp-3);
+  left: var(--sp-3);
+  right: auto;
+  bottom: auto;
+}
+.sea--tall .world__companion .companion__say {
+  top: 100%;
+  bottom: auto;
+  left: 0;
+  right: auto;
+  margin: var(--sp-1) 0 0;
+}
+
+/* A phone on its side: little height, so the keypad goes in one wide block. */
+@media (max-height: 499px) {
+  .numpad {
+    grid-template-columns: repeat(6, 64px);
+  }
+  .numpad__key {
+    height: 48px;
+  }
+}

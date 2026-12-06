@@ -9,6 +9,7 @@ import './visuals/visuals.css';
 import './games/games.css';
 import './juice/juice.css';
 import './features/adventure/world.css';
+import './ui/phone.css';
 import { App } from './app/App';
 
 createRoot(document.getElementById('root')!).render(

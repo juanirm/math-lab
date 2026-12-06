@@ -13,7 +13,7 @@ export function Avatar({ avatar, size = 120, label }: Props) {
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      style={{ width: size, height: size, fontSize: size * 0.58, background: avatarTile(avatar) }}
+      style={{ ['--size' as string]: `${size}px`, background: avatarTile(avatar) }}
     >
       {avatarEmoji(avatar)}
     </span>

@@ -73,6 +73,7 @@
   --radius-md: 16px;
   --radius-lg: 28px;
   --radius-pill: 999px;
+  --ui-scale: 1; /* avatars and the companion; smaller on phones */
 
   /* --- motion --- */
   --dur-fast: 140ms;

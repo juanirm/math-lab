@@ -6,6 +6,7 @@ import { GemCounter, XpBar } from '../../juice/Hud';
 import { updateProfile } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
+import { PHONE_PORTRAIT, useMediaQuery } from '../../ui/useMediaQuery';
 import { Companion } from '../companion/Companion';
 import { Hatch } from '../companion/Hatch';
 import { usePlayer } from '../play/usePlayer';
@@ -21,6 +22,12 @@ export function WorldMap() {
   const refresh = useApp((s) => s.refreshProfiles);
   const { state, level, reload } = usePlayer(profile?.id ?? '');
   const { gate } = useTimeGate();
+  // On an upright phone the route runs top to bottom (x and y swap).
+  const tall = useMediaQuery(PHONE_PORTRAIT);
+  // The top band is left free for the companion and its bubble.
+  const tallTop = (x: number) => 10 + x * 0.9;
+  const at = (x: number, y: number) =>
+    tall ? { left: `${y}%`, top: `${tallTop(x)}%` } : { left: `${x}%`, top: `${y}%` };
   if (!profile || !state || !level) return null;
   if (!gate.canPlay) return <RestScreen />;
 
@@ -89,14 +96,19 @@ export function WorldMap() {
           </div>
         </div>
       )}
-      <div className="sea" role="list">
+      <div className={`sea ${tall ? 'sea--tall' : ''}`} role="list">
         <svg
           className="sea__waves"
-          viewBox="0 0 100 60"
+          viewBox={tall ? '0 0 60 100' : '0 0 100 60'}
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d={pathThrough(ISLANDS.map((i) => [i.x, i.y * 0.6]))} className="sea__route" />
+          <path
+            d={pathThrough(
+              ISLANDS.map((i) => (tall ? [i.y * 0.6, tallTop(i.x)] : [i.x, i.y * 0.6])),
+            )}
+            className="sea__route"
+          />
         </svg>
         {ISLANDS.map((island) => {
           const unlocked = open.has(island.id);
@@ -106,7 +118,7 @@ export function WorldMap() {
               key={island.id}
               role="listitem"
               className="sea__slot"
-              style={{ left: `${island.x}%`, top: `${island.y}%` }}
+              style={at(island.x, island.y)}
             >
               <button
                 type="button"
@@ -126,7 +138,7 @@ export function WorldMap() {
             </div>
           );
         })}
-        <div className="sea__fog" style={{ left: '88%', top: '18%' }} aria-label={t('fog')}>
+        <div className="sea__fog" style={at(88, 18)} aria-label={t('fog')}>
           ☁️☁️
           <span>{t('fog')}</span>
         </div>
