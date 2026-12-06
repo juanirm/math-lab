@@ -265,3 +265,9 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** Per kid: play minutes for the last 14 days, then each practised skill in ladder order with best stars, accuracy and "no picture" share over the last 20, typical time, an 8-week trend of the median time for correct answers without help (with "getting faster/slower" at ±15 %), the counting flag and the "¡Me cuesta!" count, plus homework results. "Imprimir o PDF" uses the browser's print dialog with print styles; "Descargar datos" saves the same data as JSON. It states that it is not a diagnosis.
 **Instead of:** Generating a PDF in the app (a large library for the same result).
+
+## 2026-12-06-007 Saltos de Rana shows the friendly hops after every right answer
+**Status:** Accepted
+**Deciders:** user
+**Context:** Arches only appeared when the kid tapped lily pads, so a kid who answered straight away never saw the jumps. Now, after a right answer, the frog finishes the trip the friendly way from wherever it is (to the next ten, then on), one arch with "+n" per hop, 600 ms apart, before the next problem.
+**Instead of:** One small arch per number crossed (nudges towards counting by ones, LEARNING §2), or only making the existing arches bigger.
