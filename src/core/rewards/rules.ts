@@ -23,6 +23,8 @@ export const REWARD_RULES = {
     explored: 1,
     /** Finishing a homework; the parent can add more per assignment. */
     homework: 10,
+    /** Claiming one finished daily quest. */
+    quest: 5,
   },
   xp: {
     attempt: 5,
@@ -32,7 +34,20 @@ export const REWARD_RULES = {
     starEarned: 30,
     explored: 2,
     homework: 50,
+    quest: 10,
   },
+  /** Gems inside a chest, [min, max], seeded per kid and chest (ARCHITECTURE §4.6). */
+  chests: {
+    day: [10, 20],
+    week: [25, 40],
+    boss: [15, 25],
+    /** Paid instead of a sticker when the album has none left to give. */
+    noSticker: 10,
+  },
+  /** Days played at which the companion grows (GAMIFICATION §3). */
+  growth: [7, 21, 50],
+  /** Combined family XP per piece of the shared build. */
+  family: { xpPerPiece: 300 },
   multipliers: {
     /** Diminishing returns on mastered skills outside reviews (no farming). */
     mastered: 0.5,
