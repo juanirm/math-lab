@@ -91,7 +91,7 @@ export function Hatch({
                 play('tap');
               }}
             >
-              <EggArt egg={id} taps={0} size={120} />
+              <EggArt egg={id} taps={0} size={150} />
               <span>{t(`eggs.${id}`)}</span>
             </button>
           ))}
