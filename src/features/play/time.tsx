@@ -14,6 +14,8 @@ import { PinPad } from '../../ui/PinPad';
 import { Companion } from '../companion/Companion';
 import { navigate } from '../../app/router';
 import { useActiveProfile, useApp } from '../../app/store';
+import { HomeworkQuests } from '../homework/HomeworkQuests';
+import { useKidHomework } from '../homework/useKidHomework';
 
 const TICK_MS = 5000;
 const EXTRA_MS = 15 * 60_000;
@@ -33,9 +35,22 @@ export const useTimeGate = () => useContext(TimeContext);
  * Counts play time while a kid screen is visible (never shown as a countdown)
  * and decides whether play is allowed today (GAMIFICATION §6).
  */
-export function TimeProvider({ profileId, children }: { profileId: string; children: ReactNode }) {
+export function TimeProvider({
+  profileId,
+  counting = true,
+  children,
+}: {
+  profileId: string;
+  /** False on homework: it doesn't use up play time. */
+  counting?: boolean;
+  children: ReactNode;
+}) {
   const [gate, setGate] = useState<PlayGate>({ canPlay: true, reason: 'ok' });
   const rec = useRef<DayTime | null>(null);
+  const countingRef = useRef(counting);
+  useEffect(() => {
+    countingRef.current = counting;
+  }, [counting]);
   const limits = useRef<{ minutes: number; days: 'weekdays' | 'everyday' }>({
     minutes: 30,
     days: 'weekdays',
@@ -64,7 +79,7 @@ export function TimeProvider({ profileId, children }: { profileId: string; child
     const id = window.setInterval(() => {
       const now = Date.now();
       const r = rec.current;
-      if (r && document.visibilityState === 'visible') {
+      if (r && countingRef.current && document.visibilityState === 'visible') {
         const day = dayKey(new Date());
         if (r.day !== day)
           rec.current = { ...r, key: `${profileId}:time:${day}`, day, usedMs: 0, extraMs: 0 };
@@ -99,6 +114,7 @@ export function RestScreen() {
   const { gate, addExtra } = useTimeGate();
   const [askPin, setAskPin] = useState(false);
   const [error, setError] = useState<string>();
+  const homework = useKidHomework(profile?.id);
   const name = profile?.companion?.name ?? '';
 
   if (askPin) {
@@ -131,6 +147,8 @@ export function RestScreen() {
         <h1>
           {gate.reason === 'rest-day' ? t('rest.restDay', { name }) : t('rest.timeUp', { name })}
         </h1>
+        {/* Homework is still there: it doesn't use up play time. */}
+        {profile && <HomeworkQuests profileId={profile.id} list={homework} />}
         <div className="row row--center">
           <Button
             icon="👥"

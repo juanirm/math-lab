@@ -38,7 +38,9 @@
   "doors": {
     "hard": "Lo que me cuesta",
     "lab": "Laboratorio",
-    "treasure": "Mapa del tesoro"
+    "treasure": "Mapa del tesoro",
+    "rewards": "Premios",
+    "homework": "Deberes"
   },
   "explore": {
     "done": "¡Has practicado lo más difícil!"

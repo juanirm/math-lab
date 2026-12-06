@@ -16,6 +16,8 @@ export interface HomeworkProgress {
   block: number;
   item: number;
   results: BlockResult[];
+  /** The block in progress, so a pause mid-block keeps its answers. */
+  current?: Omit<BlockResult, 'blockId'>;
   startedAt?: string;
   finishedAt?: string;
 }

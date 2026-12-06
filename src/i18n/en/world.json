@@ -38,7 +38,9 @@
   "doors": {
     "hard": "What's hard for me",
     "lab": "Lab",
-    "treasure": "Treasure map"
+    "treasure": "Treasure map",
+    "rewards": "Rewards",
+    "homework": "Homework"
   },
   "explore": {
     "done": "You practised the hardest things!"

@@ -12,6 +12,8 @@ import { Hatch } from '../companion/Hatch';
 import { usePlayer } from '../play/usePlayer';
 import { RestScreen, useTimeGate } from '../play/time';
 import { saveProgress } from '../../storage';
+import { HomeworkQuests } from '../homework/HomeworkQuests';
+import { useKidHomework } from '../homework/useKidHomework';
 import { ISLANDS, islandStars, openIslands } from './world';
 
 /** The kid's home: the Archipiélago de los Números (GAMIFICATION §2). */
@@ -24,6 +26,7 @@ export function WorldMap() {
   const { gate } = useTimeGate();
   // On an upright phone the route runs top to bottom (x and y swap).
   const tall = useMediaQuery(PHONE_PORTRAIT);
+  const homework = useKidHomework(profile?.id);
   // The top band is left free for the companion and its bubble.
   const tallTop = (x: number) => 10 + x * 0.9;
   const at = (x: number, y: number) =>
@@ -71,6 +74,7 @@ export function WorldMap() {
         </div>
       </header>
 
+      <HomeworkQuests profileId={profile.id} list={homework} />
       {!state.progress.placement && !state.progress.placementSkipped && (
         <div className="placement-ask card" role="dialog">
           <p>🗺️ {t('placement.prompt')}</p>
@@ -155,6 +159,9 @@ export function WorldMap() {
         </Button>
         <Button size="lg" icon="🧪" onClick={() => navigate(`/play/${profile.id}/lab`)}>
           {t('doors.lab')}
+        </Button>
+        <Button size="lg" icon="🎁" onClick={() => navigate(`/play/${profile.id}/rewards`)}>
+          {t('doors.rewards')}
         </Button>
         {!state.progress.placement && (
           <Button size="lg" icon="🗺️" onClick={() => navigate(`/play/${profile.id}/placement`)}>

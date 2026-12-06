@@ -245,6 +245,13 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
         play('star');
         then({ total, correctFirstTry, gems: round.current.gems, stars: [...round.current.stars] });
       }),
+    /** Homework finished: pays the bonus, then gives the gems earned in this sitting. */
+    homeworkDone: (bonus: number, then: (gems: number) => void) =>
+      enqueue(async () => {
+        await reward([{ type: 'HomeworkCompleted', bonus }]);
+        play('star');
+        then(round.current.gems);
+      }),
     newRound: () => {
       round.current = { gems: 0, stars: [] };
       combo.current = NEW_COMBO;

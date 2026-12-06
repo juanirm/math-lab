@@ -16,6 +16,8 @@ import {
   picturePasswordSecret,
 } from '../src/storage';
 import { balance } from '../src/core/rewards';
+import { encode, type Assignment } from '../src/core/homework';
+import { assignToKid, listKidAssignments } from '../src/storage';
 
 vi.mock('virtual:pwa-register/react', () => ({
   useRegisterSW: () => ({ needRefresh: [false], updateServiceWorker: vi.fn() }),
@@ -175,5 +177,55 @@ describe('play days', () => {
     useApp.setState({ activeProfileId: p.id });
     expect(await screen.findByText(/Hoy es día de descanso/)).toBeTruthy();
     expect(screen.getByRole('button', { name: /Más tiempo/ })).toBeTruthy();
+  });
+});
+
+const homework: Assignment = {
+  v: 1,
+  id: 'hw-test',
+  title: 'Semana 1',
+  message: '¡Ánimo!',
+  seed: 'seed1',
+  reward: 10,
+  createdAt: '2026-12-06T10:00:00Z',
+  blocks: [{ id: 'b1', kind: 'exercise', skill: 'A4', count: 5, support: 'adaptive', hints: true }],
+};
+
+describe('homework', () => {
+  it('a homework link is given to the kid the adult picks', async () => {
+    const p = await createProfile({ nickname: 'Kid E', avatar: 'fox', locale: 'es-ES' });
+    window.location.hash = `/hw/${encode(homework)}`;
+    const user = userEvent.setup();
+    render(<App />);
+    expect(await screen.findByText('¿Para quién son?')).toBeTruthy();
+    expect(screen.getByText('“¡Ánimo!”')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Kid E/ }));
+    expect(await screen.findByText(/Kid E los verá en su mapa/)).toBeTruthy();
+    const [k] = await listKidAssignments(p.id);
+    expect(k).toMatchObject({ kind: 'kid', profileId: p.id, assignment: { id: 'hw-test' } });
+  });
+
+  it('a broken link says so', async () => {
+    window.location.hash = '/hw/not-a-real-code.0000';
+    render(<App />);
+    expect(await screen.findByText(/Este enlace no funciona/)).toBeTruthy();
+  });
+
+  it('assigned homework shows as a quest on the map, even on a rest day', async () => {
+    vi.setSystemTime(new Date(2026, 11, 5, 10, 0)); // Saturday, default play days: weekdays
+    const p = await createProfile({
+      nickname: 'Kid F',
+      avatar: 'owl',
+      locale: 'es-ES',
+      companion: { name: 'Lumi', hatchedAt: '2026-12-01T00:00:00Z' },
+    });
+    await assignToKid(homework, p.id);
+    useApp.setState({ activeProfileId: p.id });
+    window.location.hash = `/play/${p.id}`;
+    render(<App />);
+    useApp.setState({ activeProfileId: p.id });
+    expect(await screen.findByText(/Hoy es día de descanso/)).toBeTruthy();
+    expect(await screen.findByText('Deberes: Semana 1')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Empezar/ })).toBeTruthy();
   });
 });

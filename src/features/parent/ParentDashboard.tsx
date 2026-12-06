@@ -19,6 +19,8 @@ import { Segmented } from '../../ui/Segmented';
 import { Toggle } from '../../ui/Toggle';
 import { FLAGS } from '../../ui/flags';
 import { speak, speechStatus } from '../../juice/speech';
+import { HomeworkCard } from '../homework/HomeworkCard';
+import { RewardsCard } from '../rewards/RewardsCard';
 
 export function ParentDashboard() {
   const { t } = useTranslation('parent');
@@ -32,6 +34,8 @@ export function ParentDashboard() {
       }}
     >
       <ProfilesCard />
+      <HomeworkCard />
+      <RewardsCard />
       <DeviceCard />
       <BackupCard />
     </Screen>
@@ -39,7 +43,7 @@ export function ParentDashboard() {
 }
 
 function ProfilesCard() {
-  const { t } = useTranslation('parent');
+  const { t } = useTranslation(['parent', 'homework']);
   const profiles = useApp((s) => s.profiles);
   const [kidSettings, setKidSettings] = useState<Record<string, KidSettings>>({});
 
@@ -56,7 +60,7 @@ function ProfilesCard() {
         {profiles.map((p) => {
           const s = kidSettings[p.id];
           return (
-            <li key={p.id} className="plist__row">
+            <li key={p.id} className="plist__row plist__row--wrap">
               <Avatar avatar={p.avatar} size={64} />
               <div className="plist__info">
                 <strong>{p.nickname}</strong>
@@ -68,9 +72,14 @@ function ProfilesCard() {
                   </span>
                 )}
               </div>
-              <Button icon="✏️" onClick={() => navigate(`/parent/profile/${p.id}`)}>
-                {t('profiles.edit')}
-              </Button>
+              <div className="row">
+                <Button icon="📊" onClick={() => navigate(`/parent/report/${p.id}`)}>
+                  {t('homework:report.open')}
+                </Button>
+                <Button icon="✏️" onClick={() => navigate(`/parent/profile/${p.id}`)}>
+                  {t('profiles.edit')}
+                </Button>
+              </div>
             </li>
           );
         })}

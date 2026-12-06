@@ -7,6 +7,12 @@ import { TimeProvider } from '../features/play/time';
 import { HardPractice } from '../features/explore/HardPractice';
 import { Placement } from '../features/placement/Placement';
 import { Lab } from '../features/lab/Lab';
+import { Builder } from '../features/homework/Builder';
+import { HomeworkPlayer } from '../features/homework/HomeworkPlayer';
+import { ImportHomework, ImportResult } from '../features/homework/ImportLink';
+import { ResultView } from '../features/homework/ResultView';
+import { Report } from '../features/report/Report';
+import { RewardShop } from '../features/rewards/RewardShop';
 import { GAME_IDS, type GameId } from '../games/types';
 import { PicturePasswordUnlock } from '../features/profiles/PicturePasswordUnlock';
 import { ProfilePicker } from '../features/profiles/ProfilePicker';
@@ -54,10 +60,22 @@ function Routes() {
     if (!parentUnlocked) return <ParentGate />;
     const edit = matchRoute('/parent/profile/:id', path);
     if (edit) return <ProfileForm key={edit.id} id={edit.id!} />;
+    const hw = matchRoute('/parent/homework/:id', path);
+    if (hw) return <Builder key={hw.id} id={hw.id === 'new' ? null : hw.id!} />;
+    const result = matchRoute('/parent/results/:id', path);
+    if (result) return <ResultView key={result.id} id={result.id!} />;
+    const report = matchRoute('/parent/report/:id', path);
+    if (report) return <Report key={report.id} profileId={report.id!} />;
     return <ParentDashboard />;
   }
 
   if (path === '/dev/visuals') return <VisualsGallery />;
+
+  // Links from another device (ARCHITECTURE §5.2–5.3).
+  const hwLink = matchRoute('/hw/:code', path);
+  if (hwLink) return <ImportHomework code={hwLink.code!} />;
+  const resultLink = matchRoute('/results/:code', path);
+  if (resultLink) return <ImportResult code={resultLink.code!} />;
 
   const unlock = matchRoute('/unlock/:id', path);
   if (unlock) return <PicturePasswordUnlock profileId={unlock.id!} />;
@@ -65,7 +83,13 @@ function Routes() {
   const kidId = path.match(/^\/play\/([^/]+)/)?.[1];
   if (kidId) {
     if (decodeURIComponent(kidId) !== activeProfileId) return <Redirect to="/" />;
-    return <TimeProvider profileId={activeProfileId}>{kidRoute(path)}</TimeProvider>;
+    // Homework doesn't use up play time and works on rest days (GAMIFICATION §6).
+    const homework = !!matchRoute('/play/:id/hw/:hw', path);
+    return (
+      <TimeProvider profileId={activeProfileId} counting={!homework}>
+        {kidRoute(path)}
+      </TimeProvider>
+    );
   }
 
   return <ProfilePicker />;
@@ -81,6 +105,9 @@ function kidRoute(path: string) {
   if (matchRoute('/play/:id/hard', path)) return <HardPractice key={path} />;
   if (matchRoute('/play/:id/placement', path)) return <Placement />;
   if (matchRoute('/play/:id/lab', path)) return <Lab />;
+  if (matchRoute('/play/:id/rewards', path)) return <RewardShop />;
+  const hw = matchRoute('/play/:id/hw/:hw', path);
+  if (hw) return <HomeworkPlayer key={hw.hw} assignmentId={hw.hw!} />;
   return <WorldMap />;
 }
 
