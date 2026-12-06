@@ -25,7 +25,7 @@ Keeping them **separate** is the key design choice: the kid who struggles more s
 
 ## 2. The world
 
-An original world: the **Archipiélago de los Números**. The kid is an explorer with a **companion creature** that hatches from an egg on day one; the kid names it.
+An original world: the **Archipiélago de los Números**. The kid is an explorer with a **companion creature** that hatches from an egg on day one: the kid picks one of three eggs (sea, forest, sky), taps it open, meets one of ten creatures and names it. Tapping it on the map gives a spoken tip or encouragement.
 
 - **Map = skill ladder.** Each track is a chain of islands (Track A: *Isla de los Dedos* → *Bahía de los Amigos del 10* → *Puente del Diez*…). Each island is one or two skills, with 3–4 games and a boss.
 - **Islands unlock with stars**, not gems: you can't buy your way past a skill.
