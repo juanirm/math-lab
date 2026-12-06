@@ -16,7 +16,8 @@
   "stars": "{{count}} de {{max}} estrellas",
   "companion": {
     "tapEgg": "¡Toca el huevo!",
-    "hatch": "¡Ha salido algo del huevo! ¿Cómo lo llamamos?",
+    "hatched": "¡Ha salido {{creature}}!",
+    "nameIt": "¿Cómo lo llamamos?",
     "nameLabel": "Nombre",
     "confirm": "¡Ese!",
     "greet": "¡Hola! Soy {{name}}. ¿Vamos a explorar?",
@@ -80,5 +81,23 @@
     "howPrompt": "Escribe una suma o una resta y te enseño cómo se hace",
     "unsupported": "Escribe algo como 38+7 o 52−27 (números hasta 99).",
     "another": "Otra cuenta"
+  },
+  "eggs": {
+    "pick": "Elige un huevo",
+    "sea": "Huevo del mar",
+    "forest": "Huevo del bosque",
+    "sky": "Huevo del cielo"
+  },
+  "creatures": {
+    "lumi": "un bichito de mar",
+    "axo": "un ajolote",
+    "whale": "una ballenita",
+    "octo": "un pulpito",
+    "fox": "un zorrito",
+    "bear": "un osito",
+    "hedgehog": "un erizo",
+    "chick": "un pollito",
+    "owlet": "un búho",
+    "dragon": "un dragoncito"
   }
 }

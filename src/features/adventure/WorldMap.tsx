@@ -69,10 +69,11 @@ export function WorldMap() {
     return (
       <div className="screen world">
         <Hatch
-          onNamed={async (name) => {
+          profileId={profile.id}
+          onNamed={async (name, kind) => {
             await updateProfile({
               ...profile,
-              companion: { name, hatchedAt: new Date().toISOString() },
+              companion: { name, kind, hatchedAt: new Date().toISOString() },
             });
             await refresh();
           }}

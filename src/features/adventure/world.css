@@ -218,14 +218,62 @@
   cursor: pointer;
   animation: wobble 1.6s ease-in-out infinite;
 }
-.hatch__shell {
-  fill: #fff6e0;
-  stroke: #c9a86a;
+.hatch__eggs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-4);
+}
+.hatch__pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border: 3px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+}
+.hatch__pick:hover svg,
+.hatch__pick:focus-visible svg {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+.egg__shell {
   stroke-width: 4;
 }
-.hatch__spot {
-  fill: var(--c-gem);
-  opacity: 0.6;
+.egg--sea .egg__shell {
+  fill: #e3f3fc;
+  stroke: #56b4e9;
+}
+.egg--forest .egg__shell {
+  fill: #e6f5ec;
+  stroke: #3f9a6b;
+}
+.egg--sky .egg__shell {
+  fill: #fdf7d8;
+  stroke: #d1a800;
+}
+.egg__mark {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.egg--sea .egg__mark {
+  stroke: #56b4e9;
+}
+.egg__mark--fill {
+  stroke: none;
+}
+.egg--forest .egg__mark {
+  fill: #6cbf8f;
+}
+.egg--sky .egg__mark {
+  fill: #f0c419;
 }
 .hatch__crack {
   fill: none;

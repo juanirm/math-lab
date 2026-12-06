@@ -91,7 +91,7 @@ describe('app (es-ES)', () => {
 
     for (const name of ['Luna', 'Estrella', 'Pez'])
       await user.click(screen.getByRole('button', { name }));
-    expect(await screen.findByText('¡Toca el huevo!')).toBeTruthy();
+    expect(await screen.findByText('Elige un huevo')).toBeTruthy();
   });
 
   it('a kid route without unlocking goes back to the picker', async () => {

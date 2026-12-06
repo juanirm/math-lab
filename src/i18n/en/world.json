@@ -16,7 +16,8 @@
   "stars": "{{count}} of {{max}} stars",
   "companion": {
     "tapEgg": "Tap the egg!",
-    "hatch": "Something hatched from the egg! What shall we call it?",
+    "hatched": "Out came {{creature}}!",
+    "nameIt": "What shall we call it?",
     "nameLabel": "Name",
     "confirm": "That one!",
     "greet": "Hi! I'm {{name}}. Shall we explore?",
@@ -80,5 +81,23 @@
     "howPrompt": "Type a sum or a subtraction and I'll show you how it's done",
     "unsupported": "Type something like 38+7 or 52−27 (numbers up to 99).",
     "another": "Another one"
+  },
+  "eggs": {
+    "pick": "Pick an egg",
+    "sea": "Sea egg",
+    "forest": "Forest egg",
+    "sky": "Sky egg"
+  },
+  "creatures": {
+    "lumi": "a little sea critter",
+    "axo": "an axolotl",
+    "whale": "a baby whale",
+    "octo": "a little octopus",
+    "fox": "a fox cub",
+    "bear": "a bear cub",
+    "hedgehog": "a hedgehog",
+    "chick": "a chick",
+    "owlet": "an owlet",
+    "dragon": "a baby dragon"
   }
 }
