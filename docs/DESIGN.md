@@ -45,7 +45,7 @@ The kid tackles what's hard on their own ([GAMIFICATION §4](GAMIFICATION.md)):
   - Modes: `practice` (answer only), `strategy` (fill in the steps, later: the replay after a mistake already shows the steps), `game`.
   - **Support level**: `adaptive` (default, follows the kid's current level), or fixed at `objects` / `picture` / `numbers`.
 - **Randomized but reproducible**: the assignment stores settings and a seed, never the problems. "Shuffle" picks a new seed. Each kid gets different numbers.
-- Optional: title, due date, a message, and a reward (extra gems; stickers come with the album in Phase 4).
+- Optional: title, due date, a message, and a reward (extra gems). Every finished homework also gives a rare homework sticker for the album (Phase 4).
 - **Handing it out**: on the shared tablet, "Assign to …" stores it directly in the kid's profile. A link or QR code also works (ARCHITECTURE §5).
 - **The kid does it**: it shows as a quest on the home screen, with a progress bar, pause/resume and replays on mistakes.
 - **Results**: they appear in the parent area on the tablet straight away. A results link sends them to the parent's phone.
