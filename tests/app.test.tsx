@@ -147,7 +147,7 @@ describe('play session', () => {
       game: 'amigos',
       source: 'adventure',
     });
-    await waitFor(async () => expect(balance(await listRewards(p.id), 'gems')).toBe(3));
+    await waitFor(async () => expect(balance(await listRewards(p.id), 'gems')).toBe(4));
     expect((await getProgress(p.id)).support.A4).toBe('objects');
 
     // Next problem: answer with a physical keyboard.

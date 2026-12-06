@@ -29,7 +29,7 @@
     "weekdays": "Monday to Friday",
     "everyday": "Every day",
     "helpDelay": "Visual help",
-    "helpDelayHint": "They try from memory first; if it takes a while, the picture appears by itself. Answering before the help earns an extra gem.",
+    "helpDelayHint": "They try from memory first; if it takes a while, the picture appears by itself. Answering before the help earns extra gems.",
     "helpNow": "At once",
     "helpAfter": "After {{s}} s",
     "helpAsk": "Only when asked",

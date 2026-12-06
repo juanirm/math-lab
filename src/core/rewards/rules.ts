@@ -6,7 +6,7 @@ export const REWARD_RULES = {
   gems: {
     correct: 2,
     /** Bonus for a right answer given before any help appeared (time-delay help). */
-    noHelp: 1,
+    noHelp: 2,
     /** A wrong answer still earns something: trying is effort. */
     tried: 1,
     /** Watching the "let's see it" replay after a mistake. */
@@ -49,8 +49,12 @@ export const REWARD_RULES = {
   /** Combined family XP per piece of the shared build. */
   family: { xpPerPiece: 300 },
   multipliers: {
-    /** Diminishing returns on mastered skills outside reviews (no farming). */
-    mastered: 0.5,
+    /**
+     * Answer gems by how easy the skill already is for the kid, indexed by
+     * its best stars (0–3): full pay while it's new, less as it gets easy,
+     * half once mastered. Reviews always pay in full. No farming easy skills.
+     */
+    easy: [1, 1, 0.75, 0.5] as const,
     /** Boost for skills the kid flagged as hard or that are weak. */
     hard: 1.5,
   },
