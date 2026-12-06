@@ -12,3 +12,4 @@ export {
 export { getDb, requestPersistentStorage } from './db';
 export * from './progress';
 export * from './homework';
+export * from './collection';
