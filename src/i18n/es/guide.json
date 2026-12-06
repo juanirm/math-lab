@@ -1,5 +1,6 @@
 {
   "open": "Guía para padres",
+  "read": "Leer la guía",
   "openHint": "Cómo funciona todo, en 5 minutos.",
   "title": "Guía para padres",
   "intro": "Math Lab ayuda a tus hijos a ver los números, no solo a memorizarlos. Está pensado para niños de 3º de Primaria a los que las mates les cuestan. Aquí tienes todo lo que hace, sección por sección.",
@@ -26,7 +27,7 @@
     },
     "rewards": {
       "title": "💎 Gemas, misiones y colección",
-      "text": "Cada respuesta da gemas y experiencia (XP). Con XP se sube de nivel y aparecen cosas nuevas en la tienda.\nCada día hay 3 misiones cortas. Al completarlas se abre un cofre con gemas y un cromo para el álbum. Una semana completa abre otro cofre.\nEl objetivo semanal sustituye a las rachas: un día sin jugar deja una casilla vacía, pero no rompe nada.\nCon las gemas se compran ropa para el compañero y cosas para su casa e isla. El niño puede moverlas con el dedo para decorar a su gusto. Todo es decorativo; no cambia las mates.\nAl final de cada isla espera un trol hecho de números. No se puede perder: si no cae, se va a descansar y vuelve más tarde.\nEl objetivo familiar suma la XP de todos los niños para construir un faro, un barco y un castillo. Solo se ve el total, nunca quién aportó más."
+      "text": "Cada respuesta da gemas y experiencia (XP). Lo nuevo o difícil da más gemas; lo que ya domina, menos. Con XP se sube de nivel y aparecen cosas nuevas en la tienda.\nCada día hay 3 misiones cortas. Al completarlas se abre un cofre con gemas y un cromo para el álbum. Una semana completa abre otro cofre.\nEl objetivo semanal sustituye a las rachas: un día sin jugar deja una casilla vacía, pero no rompe nada.\nCon las gemas se compran ropa para el compañero y cosas para su casa e isla. El niño puede moverlas con el dedo para decorar a su gusto. Todo es decorativo; no cambia las mates.\nAl final de cada isla espera un trol hecho de números. No se puede perder: si no cae, se va a descansar y vuelve más tarde.\nEl objetivo familiar suma la XP de todos los niños para construir un faro, un barco y un castillo. Solo se ve el total, nunca quién aportó más."
     },
     "real": {
       "title": "🎁 Premios de verdad",

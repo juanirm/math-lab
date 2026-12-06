@@ -1,5 +1,6 @@
 {
   "open": "Parent guide",
+  "read": "Read the guide",
   "openHint": "How everything works, in 5 minutes.",
   "title": "Parent guide",
   "intro": "Math Lab helps your kids see numbers, not just memorise them. It's made for 8-year-olds who find maths hard. Here is everything it does, section by section.",
@@ -26,7 +27,7 @@
     },
     "rewards": {
       "title": "💎 Gems, quests and collecting",
-      "text": "Every answer gives gems and XP. XP raises the level, and new things appear in the shop.\nEach day has 3 short quests. Finishing them opens a chest with gems and a sticker for the album. A full week opens another chest.\nThe weekly target replaces streaks: a day without play leaves a slot empty but breaks nothing.\nGems buy clothes for the companion and things for its house and island. The kid can drag them around to decorate. It's all cosmetic and never changes the maths.\nAt the end of each island waits a troll made of numbers. You can't lose: if it doesn't fall, it goes off to rest and comes back later.\nThe family goal adds up every kid's XP to build a lighthouse, a ship and a castle. Only the total shows, never who added more."
+      "text": "Every answer gives gems and XP. New or hard skills pay more gems; skills the kid already masters pay less. XP raises the level, and new things appear in the shop.\nEach day has 3 short quests. Finishing them opens a chest with gems and a sticker for the album. A full week opens another chest.\nThe weekly target replaces streaks: a day without play leaves a slot empty but breaks nothing.\nGems buy clothes for the companion and things for its house and island. The kid can drag them around to decorate. It's all cosmetic and never changes the maths.\nAt the end of each island waits a troll made of numbers. You can't lose: if it doesn't fall, it goes off to rest and comes back later.\nThe family goal adds up every kid's XP to build a lighthouse, a ship and a castle. Only the total shows, never who added more."
     },
     "real": {
       "title": "🎁 Real rewards",

@@ -52,7 +52,7 @@ function GuideCard() {
         <p className="muted">{t('openHint')}</p>
       </div>
       <Button icon="📖" onClick={() => navigate('/parent/guide')}>
-        {t('open')}
+        {t('read')}
       </Button>
     </section>
   );
