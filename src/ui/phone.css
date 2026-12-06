@@ -24,9 +24,18 @@
     padding: max(var(--sp-3), env(safe-area-inset-top)) max(var(--sp-3), env(safe-area-inset-right))
       max(var(--sp-3), env(safe-area-inset-bottom)) max(var(--sp-3), env(safe-area-inset-left));
   }
+  /* Back button and title side by side; long titles wrap instead of colliding. */
   .screen__header {
+    grid-template-columns: auto 1fr;
     gap: var(--sp-2);
     margin-bottom: var(--sp-3);
+  }
+  .screen__title {
+    font-size: var(--fs-lg);
+    text-align: left;
+  }
+  .screen__actions:empty {
+    display: none;
   }
   .btn {
     padding: var(--sp-2) var(--sp-4);
