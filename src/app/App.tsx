@@ -21,6 +21,7 @@ import { ShopScreen } from '../features/collection/ShopScreen';
 import { GAME_IDS, type GameId } from '../games/types';
 import { PicturePasswordUnlock } from '../features/profiles/PicturePasswordUnlock';
 import { ProfilePicker } from '../features/profiles/ProfilePicker';
+import { ParentGuide } from '../features/parent/ParentGuide';
 import { ParentDashboard } from '../features/parent/ParentDashboard';
 import { ParentGate } from '../features/parent/ParentGate';
 import { ProfileForm } from '../features/parent/ProfileForm';
@@ -71,6 +72,7 @@ function Routes() {
     if (result) return <ResultView key={result.id} id={result.id!} />;
     const report = matchRoute('/parent/report/:id', path);
     if (report) return <Report key={report.id} profileId={report.id!} />;
+    if (path === '/parent/guide') return <ParentGuide />;
     return <ParentDashboard />;
   }
 

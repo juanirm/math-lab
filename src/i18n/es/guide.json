@@ -1,0 +1,56 @@
+{
+  "open": "Guía para padres",
+  "openHint": "Cómo funciona todo, en 5 minutos.",
+  "title": "Guía para padres",
+  "intro": "Math Lab ayuda a tus hijos a ver los números, no solo a memorizarlos. Está pensado para niños de 3º de Primaria a los que las mates les cuestan. Aquí tienes todo lo que hace, sección por sección.",
+  "sections": {
+    "start": {
+      "title": "🚀 Para empezar",
+      "text": "Crea un perfil por niño desde «Perfiles». Mejor un apodo que el nombre real.\nSi tienes varios niños, puedes poner una contraseña con dibujos: así un hermano no juega en el perfil del otro sin querer.\nTodo se guarda solo en esta tableta, sin cuentas ni internet. Instala la app en la pantalla de inicio para que el navegador no borre los datos (lo verás en «Esta tableta»)."
+    },
+    "map": {
+      "title": "🗺️ El mapa y las islas",
+      "text": "Cada isla trabaja una idea (contar con los dedos, los amigos del 10, los dobles, pasar la decena, la recta numérica) con varios juegos.\nCada juego da hasta 3 estrellas. Una isla se abre cuando hay al menos una estrella en todos los juegos de la anterior. La etiqueta «Te toca» marca lo que conviene jugar ahora.\nEl primer día, el «Mapa del tesoro» hace unas preguntas para saber por dónde empezar. Puedes repetirlo o abrir todas las islas desde el perfil del niño."
+    },
+    "help": {
+      "title": "🧮 Ayuda que se adapta",
+      "text": "Cada problema empieza con lo que el niño necesita: fichas, luego dibujos, luego solo números. La app sube o baja el nivel según cómo va, sin que tengas que tocar nada.\n«Ayuda visual» (en el perfil) decide cuándo aparece el dibujo: al momento, tras unos segundos o solo si lo pide. Responder sin ayuda da más gemas.\nLos errores nunca restan. Tras un error, «¡Vamos a verlo!» enseña la estrategia paso a paso; el niño avanza tocando «Siguiente paso» y puede volver a oírlo."
+    },
+    "places": {
+      "title": "💪 Lo que me cuesta y el Laboratorio",
+      "text": "«Lo que me cuesta» junta los problemas en los que el niño tocó «¡Me cuesta!» o falló más. Da más gemas, para que practicar lo difícil compense.\nEn el «Laboratorio», con «¿Cómo se hace?», el niño (o tú) escribe cualquier cuenta, por ejemplo la de los deberes del cole, y la app la explica paso a paso. Con «Jugar con fichas» juega libremente."
+    },
+    "companion": {
+      "title": "🥚 El compañero",
+      "text": "El primer día el niño elige uno de tres huevos (mar, bosque o cielo), lo abre a toques y le pone nombre. Hay diez criaturas.\nEl compañero anima y consuela; nunca se pone triste ni enferma. Crece con los días jugados (7, 21 y 50), no con lo que se gasta.\nEn el mapa, si el niño lo toca, le dice en voz alta un truco o unas palabras de ánimo."
+    },
+    "rewards": {
+      "title": "💎 Gemas, misiones y colección",
+      "text": "Cada respuesta da gemas y experiencia (XP). Con XP se sube de nivel y aparecen cosas nuevas en la tienda.\nCada día hay 3 misiones cortas. Al completarlas se abre un cofre con gemas y un cromo para el álbum. Una semana completa abre otro cofre.\nEl objetivo semanal sustituye a las rachas: un día sin jugar deja una casilla vacía, pero no rompe nada.\nCon las gemas se compran ropa para el compañero y cosas para su casa e isla. El niño puede moverlas con el dedo para decorar a su gusto. Todo es decorativo; no cambia las mates.\nAl final de cada isla espera un trol hecho de números. No se puede perder: si no cae, se va a descansar y vuelve más tarde.\nEl objetivo familiar suma la XP de todos los niños para construir un faro, un barco y un castillo. Solo se ve el total, nunca quién aportó más."
+    },
+    "real": {
+      "title": "🎁 Premios de verdad",
+      "text": "En «Premios de verdad» puedes añadir premios reales con su precio en gemas (por ejemplo, 30 minutos extra de tablet o elegir la cena).\nEl niño los pide desde su mapa y tú los apruebas con tu PIN, en ese momento o más tarde desde esta zona. Las gemas de un pedido pendiente no se pueden gastar en la tienda."
+    },
+    "homework": {
+      "title": "📚 Deberes",
+      "text": "Crea deberes con ejercicios concretos o con juegos. Puedes dárselos al niño en esta tableta o mandarlos por enlace o código QR a otro dispositivo.\nLos deberes no gastan tiempo de juego y se pueden hacer en días de descanso. El niño puede pausar y seguir otro día. Al terminar gana un cromo raro.\nLos resultados muestran los fallos uno a uno. Si se hicieron en otro dispositivo, llegan por un enlace."
+    },
+    "report": {
+      "title": "📊 Informe",
+      "text": "Cada perfil tiene un informe: tiempo jugado, estrellas, evolución, y avisos si el niño sigue contando de uno en uno o marca muchas cosas como difíciles.\nSe puede imprimir o guardar en PDF. Muestra pistas, no un diagnóstico; puede ayudar en una conversación con el colegio o con un especialista."
+    },
+    "time": {
+      "title": "⏰ Tiempo y descanso",
+      "text": "En el perfil eliges los minutos al día (15, 30, 45 o 60) y los días de juego. Al llegar al límite, el problema en curso termina y el compañero se despide.\nCon tu PIN puedes dar tiempo extra desde la pantalla de descanso."
+    },
+    "device": {
+      "title": "🔊 Esta tableta",
+      "text": "La app lee en voz alta los problemas y las explicaciones. Usa «Probar la voz»; si no suena, en Android ve a Ajustes → Texto a voz → Motor de Google e instala «Español (España)».\nTambién puedes quitar sonidos, reducir animaciones o elegir aspecto claro u oscuro."
+    },
+    "backup": {
+      "title": "💾 Copias de seguridad",
+      "text": "Como todo vive en esta tableta, descarga una copia de vez en cuando. Con «Restaurar copia» la pasas a otra tableta o recuperas los datos."
+    }
+  }
+}
