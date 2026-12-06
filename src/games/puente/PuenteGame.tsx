@@ -4,6 +4,7 @@ import { check, choiceSets } from '../../core/check';
 import { GENERATORS, type A8Params, type A9Params } from '../../core/generators';
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
+import { afterBoth, PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { BondDiagram, modeFor, NumberLine, TenFrame } from '../../visuals';
 import { AnswerInput } from '../shared/AnswerInput';
@@ -147,15 +148,16 @@ function PuenteProblem({
       play('correct');
       buzz();
       const last = problem.strategy.steps.at(-1);
-      if (last)
-        void speak(traceSentences({ ...problem.strategy, steps: [last] }, ts, fmt)[0]!, locale);
-      window.setTimeout(() => {
+      const spoken = last
+        ? speak(traceSentences({ ...problem.strategy, steps: [last] }, ts, fmt)[0]!, locale)
+        : Promise.resolve();
+      void afterBoth(spoken, PACE.nextAfterRight).then(() => {
         setPraise(null);
         round.next();
-      }, 1800);
+      });
     } else {
       firstTryOk.current = false;
-      window.setTimeout(() => setPhase('replay'), 700);
+      window.setTimeout(() => setPhase('replay'), PACE.toReplay);
     }
   };
 

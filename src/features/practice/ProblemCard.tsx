@@ -14,6 +14,7 @@ import { useAnswerEntry } from '../../games/shared/useAnswerEntry';
 import { useFormat } from '../../games/shared/useFormat';
 import { useHelp } from '../../games/shared/useHelp';
 import { buzz, play } from '../../juice/sound';
+import { PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
 import { addendsFill, BondDiagram, fivesFill, NumberLine, TenFrame } from '../../visuals';
@@ -95,11 +96,11 @@ export function ProblemCard(props: Props) {
       setPhase('right');
       play('correct');
       buzz();
-      window.setTimeout(() => onDone(true), placement ? 700 : 1500);
+      window.setTimeout(() => onDone(true), placement ? PACE.placementNext : PACE.nextAfterRight);
     } else if (placement) {
-      window.setTimeout(() => onDone(false), 400);
+      window.setTimeout(() => onDone(false), PACE.placementWrong);
     } else {
-      window.setTimeout(() => setPhase('replay'), 700);
+      window.setTimeout(() => setPhase('replay'), PACE.toReplay);
     }
   };
   // eslint-disable-next-line react-hooks/refs -- latest submit for keyboard entry, read only in handlers

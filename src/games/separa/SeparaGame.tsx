@@ -4,6 +4,7 @@ import { check, choiceSets } from '../../core/check';
 import { GENERATORS, type BondParams } from '../../core/generators';
 import type { Problem, SkillId } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
+import { afterBoth, PACE, readMs } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
 import { BondDiagram, TenFrame, type CounterKind } from '../../visuals';
@@ -149,8 +150,10 @@ function SeparaWhole(
     void speak(`${fmt(left)} y ${fmt(right)}`, locale);
     if (next.length === all) {
       play('star');
-      void speak(t('separa.allFound'), locale);
-      window.setTimeout(() => setQuiz(0), 1400);
+      // The quiz waits until "you found them all" has been said and read.
+      void afterBoth(speak(t('separa.allFound'), locale), readMs(t('separa.allFound'))).then(() =>
+        setQuiz(0),
+      );
     }
   };
 
@@ -313,8 +316,8 @@ function QuizProblem({
       setPhase('right');
       setPraise(0);
       play('correct');
-      window.setTimeout(() => onNext(true), 1300);
-    } else window.setTimeout(() => setPhase('replay'), 700);
+      window.setTimeout(() => onNext(true), PACE.nextAfterRight);
+    } else window.setTimeout(() => setPhase('replay'), PACE.toReplay);
   };
   // eslint-disable-next-line react-hooks/refs -- latest pick for keyboard entry, read only in handlers
   pickRef.current = pick;

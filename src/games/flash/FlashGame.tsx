@@ -4,6 +4,7 @@ import { check, choiceSets } from '../../core/check';
 import { GENERATORS, type A1Params, type A2Params } from '../../core/generators';
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
+import { afterBoth, PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
 import { AnswerInput } from '../shared/AnswerInput';
@@ -115,14 +116,16 @@ function FlashProblem({
       setPraise((p) => (p ?? -1) + 1);
       play('correct');
       buzz();
-      void speak(traceSentences(problem.strategy, ts, fmt)[0]!, locale);
-      window.setTimeout(() => {
+      void afterBoth(
+        speak(traceSentences(problem.strategy, ts, fmt)[0]!, locale),
+        PACE.nextAfterRight,
+      ).then(() => {
         setPraise(null);
         round.next();
-      }, 1600);
+      });
     } else {
       firstTryOk.current = false;
-      window.setTimeout(() => setPhase('replay'), 700);
+      window.setTimeout(() => setPhase('replay'), PACE.toReplay);
     }
   };
   // eslint-disable-next-line react-hooks/refs -- latest pick for keyboard entry, read only in handlers
