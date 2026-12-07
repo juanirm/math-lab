@@ -127,7 +127,11 @@
     "next": "Next column",
     "add": "Add {{name}}",
     "remove": "Remove {{name}}",
-    "shelf": "Blocks"
+    "shelf": "Blocks",
+    "make": "Build {{n}}",
+    "total": "That is {{n}}",
+    "takeAway": "Take away {{n}}",
+    "join": "Put together"
   },
   "donde": {
     "title": "Where Does It Go?",

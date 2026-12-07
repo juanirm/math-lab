@@ -69,6 +69,7 @@ export function ProblemCard(props: Props) {
   const entry = useAnswerEntry({
     onSubmit: (v) => pickRef.current(v),
     enabled: phase === 'ask',
+    maxDigits: Math.max(2, String(problem.answer).length),
     ...(answerMode === 'choices' ? { choices } : {}),
   });
 

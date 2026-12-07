@@ -127,7 +127,11 @@
     "next": "Siguiente columna",
     "add": "Añadir {{name}}",
     "remove": "Quitar {{name}}",
-    "shelf": "Bloques"
+    "shelf": "Bloques",
+    "make": "Construye el {{n}}",
+    "total": "Hay {{n}}",
+    "takeAway": "Quitar {{n}}",
+    "join": "Juntar"
   },
   "donde": {
     "title": "¿Dónde Cae?",
