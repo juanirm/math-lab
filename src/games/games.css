@@ -761,3 +761,105 @@
   font-weight: 700;
   text-align: center;
 }
+
+/* Track D: El Mercadillo and La Vuelta */
+.moneygame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.moneygame__help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 100%;
+}
+.moneygame__help .nline {
+  max-width: 100%;
+  height: auto;
+}
+.moneygame__deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+.moneygame__with {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--c-text-muted);
+}
+.pricetag {
+  margin: 0;
+  padding: var(--sp-1) var(--sp-4);
+  border: 3px solid var(--c-border);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+  background: var(--c-surface);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pricetag.is-answer {
+  border-color: var(--c-success);
+}
+.paytray {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: min(100%, 640px);
+}
+.paytray__tray {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 84px;
+  padding: var(--sp-2);
+  border: 3px dashed var(--c-border);
+  border-radius: var(--radius-md);
+}
+.paytray__empty {
+  margin: 0;
+  text-align: center;
+}
+.paytray__total {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+@media (max-width: 599px), (max-height: 820px) {
+  .moneygame {
+    gap: var(--sp-2);
+  }
+  .moneygame .game__prompt {
+    margin: 0;
+  }
+  .pricetag {
+    font-size: var(--fs-lg);
+  }
+  .paytray__tray {
+    min-height: 60px;
+    padding: var(--sp-1);
+  }
+  .paytray .wallet {
+    padding: var(--sp-1) var(--sp-2);
+    gap: var(--sp-1);
+  }
+  .moneygame__help .nline {
+    max-height: 120px;
+  }
+  .moneygame .times__caption {
+    min-height: 1.8em;
+  }
+  .moneygame .times__next {
+    min-height: 48px;
+  }
+  .moneygame .feedback {
+    font-size: var(--fs-lg);
+  }
+}

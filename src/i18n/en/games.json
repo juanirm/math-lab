@@ -193,5 +193,44 @@
       "factorAll": "All the tables",
       "casita": "The little house"
     }
+  },
+  "mercadillo": {
+    "title": "Market Stall",
+    "countQ": "How much money is there?",
+    "payQ": "It costs {{price}}. Pay the exact amount.",
+    "tapHint": "We count from the biggest: tap \"Next step\"",
+    "levels": {
+      "coins": "€1 and €2 coins",
+      "notes": "€5 and €10 notes",
+      "notesBig": "Big notes",
+      "pay10": "Pay up to €10",
+      "pay50": "Pay up to €50",
+      "pay100": "Pay up to €100",
+      "cents": "Cents up to €1",
+      "centsAll": "All the cents",
+      "eurosCents": "Euros and cents",
+      "payCents": "Pay with cents"
+    }
+  },
+  "vuelta": {
+    "title": "The Change",
+    "changeQ": "It costs {{price}} and you pay with {{paid}}. How much change?",
+    "with": "you pay with",
+    "tapHint": "Count up from the price: tap \"Next step\"",
+    "levels": {
+      "euros": "Change in euros",
+      "cents": "Change from €1 and €2",
+      "notes": "Change from a note",
+      "big": "Big notes"
+    }
+  },
+  "money": {
+    "trayTotal": "On the tray: {{total}}",
+    "countUp": "{{from}} and {{tray}} make {{sum}}",
+    "trayEmpty": "Tap coins and notes to put them here",
+    "takeBack": "Take {{piece}} off the tray",
+    "put": "Put {{piece}} on the tray",
+    "pay": "Pay",
+    "give": "Give the change"
   }
 }

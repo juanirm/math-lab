@@ -507,3 +507,8 @@
   --sea-top: #86d8c9;
   --sea-bottom: #3fa797;
 }
+/* The market sea: warm water near the harbour. */
+.sea--D {
+  --sea-top: #9ccbe0;
+  --sea-bottom: #4c7fa8;
+}

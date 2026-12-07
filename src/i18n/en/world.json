@@ -15,7 +15,11 @@
     "easy": "Easy Tables Island",
     "doubles": "Mirror Island",
     "tricks": "Tower of Tricks",
-    "sharing": "Sharing Picnic"
+    "sharing": "Sharing Picnic",
+    "purse": "Purse Island",
+    "stall": "Fruit Stall",
+    "piggy": "Piggy Bank Cove",
+    "till": "Till Lighthouse"
   },
   "fog": "Islands to discover",
   "locked": "Earn a star in every game on the island before to get here",
@@ -119,6 +123,7 @@
     "A": "Sea of Ten",
     "B": "Sea of Tens",
     "label": "Pick a sea",
-    "C": "Sea of Tables"
+    "C": "Sea of Tables",
+    "D": "Market Sea"
   }
 }

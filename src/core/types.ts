@@ -40,7 +40,11 @@ export type SkillId =
   | 'C4'
   | 'C5'
   | 'C6'
-  | 'C7';
+  | 'C7'
+  | 'D1'
+  | 'D2'
+  | 'D3'
+  | 'D4';
 
 /**
  * A place in a number, counted from the units: 0 units, 1 tens
@@ -101,7 +105,13 @@ export type StrategyId =
   /** 7 × 8 = 5 × 8 + 2 × 8 (C6) */
   | 'split-array'
   /** 24 ÷ 6 → 6 × ? = 24 (C7) */
-  | 'missing-factor';
+  | 'missing-factor'
+  /** coins and notes, biggest first, keeping a running total (D1, D3) */
+  | 'count-money'
+  /** pay a price exactly, biggest coin or note that still fits first (D2, D3) */
+  | 'pay-biggest'
+  /** change by counting up from the price: to the next 10 cents, euro, note (D4) */
+  | 'change-up';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';
@@ -143,9 +153,23 @@ export type Expression =
    * a ÷ b, exact (C7). `share`: a things into b plates, how many each?
    * `factor`: b × ? = a. `casita`: the Spanish division layout.
    */
-  | { kind: 'divide'; a: number; b: number; form: DivideForm };
+  | { kind: 'divide'; a: number; b: number; form: DivideForm }
+  /** "How much money is there?" Coins and notes in cents, in the order shown (D1, D3). */
+  | { kind: 'money'; items: number[] }
+  /** "Pay exactly {price}" with coins and notes (D2, D3). Cents. */
+  | { kind: 'pay'; price: number }
+  /** "It costs {price}, you pay with {paid}: the change?" (D4). Cents. */
+  | { kind: 'change'; price: number; paid: number };
 
 export type DivideForm = 'share' | 'factor' | 'casita';
+
+/**
+ * Money is counted in cents everywhere (LEARNING §7: euros and *céntimos*,
+ * decimal comma). Coins and notes of the euro, in cents.
+ */
+export const EURO_PIECES = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000] as const;
+/** Notes from 5 € up; the rest are coins. */
+export const isNote = (cents: number) => cents >= 500;
 
 /**
  * One step of a strategy. Every step is checkable arithmetic, so tests can
@@ -207,7 +231,11 @@ export type StrategyStep =
   /** "5 × 7 = 35" (a fact the trick builds on) */
   | { t: 'mul'; a: number; b: number; result: number }
   /** "24 ÷ 6 = 4" */
-  | { t: 'div'; a: number; b: number; result: number };
+  | { t: 'div'; a: number; b: number; result: number }
+  /** "With 5 € that's 25 €": one coin or note taken, and the running total (cents). */
+  | { t: 'take'; value: number; total: number }
+  /** "0,10 € + 0,50 € + 1 € make 1,60 €": the jumps of the change, put together. */
+  | { t: 'total'; parts: number[]; result: number };
 
 export interface StrategyTrace {
   strategy: StrategyId;

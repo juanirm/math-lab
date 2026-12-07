@@ -22,6 +22,11 @@ export const ISLAND_IDS = [
   'doubles',
   'tricks',
   'sharing',
+  // Track D (Phase 7)
+  'purse',
+  'stall',
+  'piggy',
+  'till',
 ] as const;
 export type IslandId = (typeof ISLAND_IDS)[number];
 
@@ -145,6 +150,35 @@ export const STICKERS: readonly Sticker[] = [
     ['plate', '🍽️'],
     ['cookie', '🍪'],
     ['house', '🏠'],
+  ]),
+  // Track D: the market's stalls and the things they sell.
+  ...common('purse', [
+    ['purse', '👛'],
+    ['coin', '🪙'],
+    ['key', '🔑'],
+    ['ticket', '🎟️'],
+    ['balloon', '🎈'],
+  ]),
+  ...common('stall', [
+    ['apple', '🍎'],
+    ['bread', '🥖'],
+    ['cheese', '🧀'],
+    ['flower', '🌻'],
+    ['basket', '🧺'],
+  ]),
+  ...common('piggy', [
+    ['piggy', '🐷'],
+    ['jar', '🫙'],
+    ['button', '🔘'],
+    ['shell', '🐚'],
+    ['marble', '🔮'],
+  ]),
+  ...common('till', [
+    ['receipt', '🧾'],
+    ['scale', '⚖️'],
+    ['bag', '🛍️'],
+    ['handshake', '🤝'],
+    ['icecream', '🍦'],
   ]),
   // One rare sticker per island: its boss, now a friend.
   ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),

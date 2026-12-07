@@ -458,3 +458,33 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** user (too fast), Claude (how)
 **Context:** At the picture level the Track C pictures and Puente's bridge played by themselves, and the steps of a trick went by before the kid could read them. Now the help waits on every step for "Siguiente paso" at every level, like the replay after a mistake. The button keeps its place on screen, and arrays keep their natural cell size, so the picture doesn't grow or shrink between steps and nothing moves under the kid's finger. This replaces the auto-play part of 2026-12-07-009 and 2026-12-07-015.
 **Instead of:** Slower auto-play, which is still too fast for one kid and too slow for another.
+
+## 2026-12-07-018 Phase 7 is money (Track D), the first item of "Later"
+**Status:** Accepted
+**Deciders:** Claude (the user asked for "the next phase")
+**Context:** DESIGN §6 ended at Phase 6. Its "Later" row lists money, time, fractions, worksheets and cloud sync. Money comes first: it is in the 3º curriculum, it reuses place value (B1) and subtraction as distance (A11), and it is everyday maths the kids already meet. Track D gets four skills (D1 count, D2 pay exactly, D3 cents, D4 change), two original games (El Mercadillo, La Vuelta) and a fourth sea of four islands with five stickers and a troll each, like 2026-12-07-014. The parent can still ask for time or fractions next.
+**Instead of:** Time or fractions first, or printable worksheets.
+
+## 2026-12-07-019 Money is counted in cents and written as Spain writes it
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Every amount in the core is a whole number of cents, so the engine, the checks and the traces stay integer arithmetic. The UI writes amounts through Intl with the euro: 2,50 €, 3 € (whole euros without ",00"). The strategies are: count biggest first with a running total; pay with the biggest piece that still fits (with the euro's 1-2-5 pieces this is also the fewest pieces, tested for every price to 100 €); and give change by counting up to the next euro, 5 € and 10 € (3,40 € → 4 € → 5 €).
+**Instead of:** Decimals in the core, or change by column subtraction.
+
+## 2026-12-07-020 The placement test does not ask about money
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Money is new at this age, so the test would only add questions that stop at the first island. The Mar del Mercado opens, like the other seas, after the Frog Pond, and starts at its first island. The parent can open islands by hand as before.
+**Instead of:** A money track in Mapa del tesoro.
+
+## 2026-12-07-021 Amounts with a comma are chosen or paid with coins, never typed
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Typing 2,50 € on the number pad is a separate skill (where the comma goes). Counting a purse is answered by choosing an amount; paying and giving change are answered by putting coins and notes on the tray. In bosses, homework and practice the keypad setting falls back to choices for money problems. The purse offers the level's pieces up to the price and the next one up, so the kid has to see that it is too much; for change it offers pieces down to the smallest step of the price.
+**Instead of:** A comma key on the number pad.
+
+## 2026-12-07-022 Two money slips for the parent
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The report names two new slips when they happen at least twice: "Se deja una moneda" (a total one piece off, counting or paying) and "El cambio le sale un euro de más o de menos" (5 € − 3,40 € as 2,60 €: euros and cents done apart). Change answered as price + paid is the wrong operation, as for subtraction.
+**Instead of:** Only right or wrong for money.

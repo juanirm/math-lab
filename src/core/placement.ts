@@ -12,6 +12,8 @@ export const PLACEMENT_TRACKS: Record<Track, SkillId[]> = {
   B: ['B1', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'],
   // C1 (groups) is implied by C2 (arrays).
   C: ['C2', 'C3', 'C4', 'C5', 'C6', 'C7'],
+  // Money is new at this age: its sea starts at its first island (DECISIONS 2026-12-07-020).
+  D: [],
 };
 
 /** Skills not asked, counted as fluent when the skill named here is. */

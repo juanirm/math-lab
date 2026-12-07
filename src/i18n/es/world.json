@@ -15,7 +15,11 @@
     "easy": "Isla de las Tablas Fáciles",
     "doubles": "Isla de los Espejos",
     "tricks": "Torre de los Trucos",
-    "sharing": "Merienda del Reparto"
+    "sharing": "Merienda del Reparto",
+    "purse": "Isla del Monedero",
+    "stall": "Puesto de la Fruta",
+    "piggy": "Cala de la Hucha",
+    "till": "Faro de la Caja"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -119,6 +123,7 @@
     "A": "Mar del Diez",
     "B": "Mar de las Decenas",
     "label": "Elige el mar",
-    "C": "Mar de las Tablas"
+    "C": "Mar de las Tablas",
+    "D": "Mar del Mercado"
   }
 }

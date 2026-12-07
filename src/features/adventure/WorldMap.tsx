@@ -67,7 +67,7 @@ export function WorldMap() {
 
   const best = state.progress.bestStars as Partial<Record<string, Stars>>;
   const open = openIslands(state.progress, state.playedSkills);
-  // A sea (Track B, Track C) appears once one of its islands is open.
+  // A sea (Tracks B to D) appears once one of its islands is open.
   const seas = SEAS.filter((x) => x.id === 'A' || islandsOfSea(x.id).some((i) => open.has(i.id)));
   const shownSea: Island['sea'] =
     seas.length > 1 ? (sea && seas.some((x) => x.id === sea) ? sea : lastOpenSea(open)) : 'A';
@@ -266,6 +266,7 @@ const SEAS: { id: Island['sea']; emoji: string }[] = [
   { id: 'A', emoji: '🖐️' },
   { id: 'B', emoji: '🧱' },
   { id: 'C', emoji: '🌱' },
+  { id: 'D', emoji: '🪙' },
 ];
 
 /** The sea of the newest open island (where the kid is heading). */

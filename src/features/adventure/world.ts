@@ -15,8 +15,8 @@ export interface Stage {
 
 export interface Island {
   id: IslandId;
-  /** One sea per track: A (to 20), B (place value), C (× and ÷). */
-  sea: 'A' | 'B' | 'C';
+  /** One sea per track: A (to 20), B (place value), C (× and ÷), D (money). */
+  sea: 'A' | 'B' | 'C' | 'D';
   emoji: string;
   /** Position on the map, in % of the map box. */
   x: number;
@@ -205,6 +205,57 @@ export const ISLANDS: Island[] = [
       { game: 'reparto', level: 'share', skill: 'C7' },
       { game: 'reparto', level: 'factor', skill: 'C7' },
       { game: 'reparto', level: 'casita', skill: 'C7' },
+    ],
+  },
+  // Track D (Phase 7): money, in the fourth sea.
+  {
+    id: 'purse',
+    sea: 'D',
+    emoji: '👛',
+    x: 15,
+    y: 62,
+    stages: [
+      { game: 'mercadillo', level: 'coins', skill: 'D1' },
+      { game: 'mercadillo', level: 'notes', skill: 'D1' },
+      { game: 'mercadillo', level: 'notesBig', skill: 'D1' },
+    ],
+  },
+  {
+    id: 'stall',
+    sea: 'D',
+    emoji: '🍎',
+    x: 38,
+    y: 34,
+    stages: [
+      { game: 'mercadillo', level: 'pay10', skill: 'D2' },
+      { game: 'mercadillo', level: 'pay50', skill: 'D2' },
+      { game: 'mercadillo', level: 'pay100', skill: 'D2' },
+    ],
+  },
+  {
+    id: 'piggy',
+    sea: 'D',
+    emoji: '🐷',
+    x: 62,
+    y: 66,
+    stages: [
+      { game: 'mercadillo', level: 'cents', skill: 'D3' },
+      { game: 'mercadillo', level: 'centsAll', skill: 'D3' },
+      { game: 'mercadillo', level: 'eurosCents', skill: 'D3' },
+      { game: 'mercadillo', level: 'payCents', skill: 'D3' },
+    ],
+  },
+  {
+    id: 'till',
+    sea: 'D',
+    emoji: '🧾',
+    x: 85,
+    y: 38,
+    stages: [
+      { game: 'vuelta', level: 'euros', skill: 'D4' },
+      { game: 'vuelta', level: 'cents', skill: 'D4' },
+      { game: 'vuelta', level: 'notes', skill: 'D4' },
+      { game: 'vuelta', level: 'big', skill: 'D4' },
     ],
   },
 ];

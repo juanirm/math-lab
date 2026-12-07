@@ -11,7 +11,10 @@ import { Quantity } from '../../games/shared/Quantity';
 import { Replay, type ReplayStep } from '../../games/shared/Replay';
 import { stepSentence, traceSentences } from '../../games/shared/narration';
 import { useAnswerEntry } from '../../games/shared/useAnswerEntry';
-import { useFormat } from '../../games/shared/useFormat';
+import { useFormat, useMoney } from '../../games/shared/useFormat';
+import { isMoneyPrompt, walletFor } from '../../games/money/model';
+import { MoneyPicture } from '../../games/money/MoneyPicture';
+import { PayTray } from '../../games/money/PayTray';
 import { useHelp } from '../../games/shared/useHelp';
 import { beatOfStep, isTimes } from '../../games/times/model';
 import { TimesPicture } from '../../games/times/TimesPicture';
@@ -19,6 +22,7 @@ import { buzz, play } from '../../juice/sound';
 import { PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
+import { MoneyPiece, MoneyRow, useMoneyScale } from '../../visuals';
 import {
   addendsFill,
   BaseTenBlocks,
@@ -58,6 +62,11 @@ export function ProblemCard(props: Props) {
   const { t } = useTranslation('games');
   const ts = useTranslation('strategies').t;
   const fmt = useFormat();
+  const money = useMoney();
+  const size = useMoneyScale();
+  const isMoney = isMoneyPrompt(problem.prompt);
+  // Amounts with a comma are chosen, not typed (DECISIONS 2026-12-07-021).
+  const mode = isMoney ? 'choices' : answerMode;
   const bare = placement || props.noHelp;
   const help = useHelp(bare ? 'numbers' : support, bare ? null : helpDelayMs);
   const [phase, setPhase] = useState<'ask' | 'right' | 'replay'>('ask');
@@ -72,7 +81,7 @@ export function ProblemCard(props: Props) {
     onSubmit: (v) => pickRef.current(v),
     enabled: phase === 'ask',
     maxDigits: Math.max(2, String(problem.answer).length),
-    ...(answerMode === 'choices' ? { choices } : {}),
+    ...(mode === 'choices' ? { choices } : {}),
   });
 
   useEffect(() => {
@@ -87,6 +96,7 @@ export function ProblemCard(props: Props) {
       void speak(`${fmt(q.a)} ${words[q.op]} ${fmt(q.b)}`, locale);
     }
     if (q.kind === 'locate') void speak(t('donde.spoken', { n: fmt(q.n) }), locale);
+    if (isMoneyPrompt(q)) void speak(moneyQuestion(q, t, money), locale);
     if (problem.prompt.kind === 'count') {
       const id = window.setTimeout(() => setFlashOn(false), 2000);
       return () => window.clearTimeout(id);
@@ -128,7 +138,7 @@ export function ProblemCard(props: Props) {
   if (phase === 'replay') {
     return (
       <Replay
-        steps={traceReplay(problem, ts, fmt)}
+        steps={traceReplay(problem, ts, fmt, money)}
         locale={locale}
         onWatched={props.onReplayWatched}
         onContinue={() => onDone(false)}
@@ -171,6 +181,32 @@ export function ProblemCard(props: Props) {
             </Button>
           )}
         </>
+      ) : isMoneyPrompt(p) ? (
+        <>
+          <h2 className="game__prompt">{moneyQuestion(p, t, money)}</h2>
+          {p.kind === 'money' && (
+            <MoneyRow pieces={p.items} label={moneyQuestion(p, t, money)} scale={size.purse} />
+          )}
+          {p.kind === 'pay' && <p className="pricetag">{money(p.price)}</p>}
+          {p.kind === 'change' && (
+            <div className="moneygame__deal">
+              <p className="pricetag">{money(p.price)}</p>
+              <span className="moneygame__with">{t('vuelta.with')}</span>
+              <MoneyPiece cents={p.paid} scale={size.purse} />
+            </div>
+          )}
+          {!bare && (
+            <HelpGate visible={help.visible || phase === 'right'} onReveal={help.reveal}>
+              <MoneyPicture
+                problem={problem}
+                beat={problem.strategy.steps.length}
+                label=""
+                money={money}
+              />
+            </HelpGate>
+          )}
+          {phase === 'right' && <p className="pricetag is-answer">{money(problem.answer)}</p>}
+        </>
       ) : (
         <>
           {p.kind === 'column' && <ColumnBoard op={p.op} a={p.a} b={p.b} steps={[]} label="" />}
@@ -189,15 +225,28 @@ export function ProblemCard(props: Props) {
         </>
       )}
       <Feedback praise={phase === 'right' ? 0 : null} />
-      {p.kind !== 'locate' && (
-        <AnswerInput
-          mode={answerMode}
-          choices={choices}
-          buffer={entry.buffer}
-          press={entry.press}
-          onPick={submit}
+      {p.kind === 'pay' ? (
+        <PayTray
+          pieces={walletFor(problem)}
+          money={money}
+          showTotal={!bare && support !== 'numbers'}
           disabled={phase !== 'ask'}
+          submitLabel={t('money.pay')}
+          submitIcon="🛒"
+          onSubmit={submit}
         />
+      ) : (
+        p.kind !== 'locate' && (
+          <AnswerInput
+            mode={mode}
+            choices={choices}
+            buffer={entry.buffer}
+            press={entry.press}
+            onPick={submit}
+            disabled={phase !== 'ask'}
+            {...(isMoney ? { format: money } : {})}
+          />
+        )
       )}
       {placement && phase === 'ask' && (
         <Button variant="ghost" icon="🤷" onClick={() => submit(null)}>
@@ -387,9 +436,20 @@ export function traceReplay(
   problem: Pick<Problem, 'strategy' | 'prompt'>,
   ts: Parameters<typeof traceSentences>[1],
   fmt: (n: number) => string,
+  money: (cents: number) => string = (c) => `${fmt(c / 100)} €`,
 ): ReplayStep[] {
   const steps = problem.strategy.steps;
   const p = problem.prompt;
+  if (isMoneyPrompt(p)) {
+    // Money steps are in cents: they are read with the money formatter.
+    return steps.map((s, i) => {
+      const sentence = stepSentence(s, ts, money);
+      return {
+        sentence,
+        visual: <MoneyPicture problem={problem} beat={i + 1} label={sentence} money={money} />,
+      };
+    });
+  }
   if (p.kind === 'count') {
     return steps.map((s) => ({
       sentence: stepSentence(s, ts, fmt),
@@ -539,4 +599,15 @@ export function traceReplay(
       ),
     };
   });
+}
+
+/** The question of a money problem, as said and shown. */
+function moneyQuestion(
+  p: Extract<Problem['prompt'], { kind: 'money' | 'pay' | 'change' }>,
+  t: ReturnType<typeof useTranslation<'games'>>['t'],
+  money: (cents: number) => string,
+): string {
+  if (p.kind === 'money') return t('mercadillo.countQ');
+  if (p.kind === 'pay') return t('mercadillo.payQ', { price: money(p.price) });
+  return t('vuelta.changeQ', { price: money(p.price), paid: money(p.paid) });
 }

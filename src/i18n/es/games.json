@@ -193,5 +193,44 @@
       "factorAll": "Todas las tablas",
       "casita": "La casita"
     }
+  },
+  "mercadillo": {
+    "title": "El Mercadillo",
+    "countQ": "¿Cuánto dinero hay?",
+    "payQ": "Cuesta {{price}}. Paga justo.",
+    "tapHint": "Contamos de mayor a menor: toca «Siguiente paso»",
+    "levels": {
+      "coins": "Monedas de 1 € y 2 €",
+      "notes": "Billetes de 5 € y 10 €",
+      "notesBig": "Billetes grandes",
+      "pay10": "Pagar hasta 10 €",
+      "pay50": "Pagar hasta 50 €",
+      "pay100": "Pagar hasta 100 €",
+      "cents": "Céntimos hasta 1 €",
+      "centsAll": "Todos los céntimos",
+      "eurosCents": "Euros y céntimos",
+      "payCents": "Pagar con céntimos"
+    }
+  },
+  "vuelta": {
+    "title": "La Vuelta",
+    "changeQ": "Cuesta {{price}} y pagas con {{paid}}. ¿Cuánto te devuelven?",
+    "with": "pagas con",
+    "tapHint": "Cuenta hacia arriba desde el precio: toca «Siguiente paso»",
+    "levels": {
+      "euros": "Vuelta en euros",
+      "cents": "Vuelta de 1 € y 2 €",
+      "notes": "Vuelta de un billete",
+      "big": "Billetes grandes"
+    }
+  },
+  "money": {
+    "trayTotal": "En la bandeja: {{total}}",
+    "countUp": "{{from}} y {{tray}} hacen {{sum}}",
+    "trayEmpty": "Toca monedas y billetes para ponerlos aquí",
+    "takeBack": "Quitar {{piece}} de la bandeja",
+    "put": "Poner {{piece}} en la bandeja",
+    "pay": "Pagar",
+    "give": "Dar la vuelta"
   }
 }

@@ -14,6 +14,8 @@ export const GAME_IDS = [
   'huerto',
   'tablas',
   'reparto',
+  'mercadillo',
+  'vuelta',
 ] as const;
 export type GameId = (typeof GAME_IDS)[number];
 

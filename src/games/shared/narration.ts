@@ -74,6 +74,11 @@ export function stepSentence(
       return t('mul', { a: fmt(step.a), b: fmt(step.b), result: fmt(step.result) });
     case 'div':
       return t('div', { a: fmt(step.a), b: fmt(step.b), result: fmt(step.result) });
+    // Money steps are in cents: the caller passes a money formatter as `fmt`.
+    case 'take':
+      return t('take', { value: fmt(step.value), total: fmt(step.total) });
+    case 'total':
+      return t('total', { parts: step.parts.map(fmt).join(' + '), result: fmt(step.result) });
   }
 }
 

@@ -77,7 +77,11 @@
       "easy": "Easy Tables Island",
       "doubles": "Mirror Island",
       "tricks": "Tower of Tricks",
-      "sharing": "Sharing Picnic"
+      "sharing": "Sharing Picnic",
+      "purse": "Purse Island",
+      "stall": "Fruit Stall",
+      "piggy": "Piggy Bank Cove",
+      "till": "Till Lighthouse"
     }
   },
   "stickers": {
@@ -176,7 +180,31 @@
     "sharing-plate": "Plate",
     "sharing-cookie": "Cookie",
     "sharing-house": "Little house",
-    "sharing-boss": "Picnic Troll"
+    "sharing-boss": "Picnic Troll",
+    "purse-purse": "Purse",
+    "purse-coin": "Coin",
+    "purse-key": "Key",
+    "purse-ticket": "Ticket",
+    "purse-balloon": "Balloon",
+    "purse-boss": "Purse Troll",
+    "stall-apple": "Apple",
+    "stall-bread": "Baguette",
+    "stall-cheese": "Cheese",
+    "stall-flower": "Sunflower",
+    "stall-basket": "Basket",
+    "stall-boss": "Fruit Troll",
+    "piggy-piggy": "Piggy bank",
+    "piggy-jar": "Jar",
+    "piggy-button": "Button",
+    "piggy-shell": "Shell",
+    "piggy-marble": "Marble",
+    "piggy-boss": "Cents Troll",
+    "till-receipt": "Receipt",
+    "till-scale": "Scales",
+    "till-bag": "Bag",
+    "till-handshake": "Deal",
+    "till-icecream": "Ice cream",
+    "till-boss": "Till Troll"
   },
   "home": {
     "title": "My island",

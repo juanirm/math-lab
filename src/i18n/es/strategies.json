@@ -57,5 +57,7 @@
   "colEqual": "De {{need}} a {{top}} van {{value}}: escribo {{value}}.",
   "skip": "Saltos de {{step}}: {{terms}}",
   "mul": "{{a}} por {{b}} son {{result}}",
-  "div": "{{a}} entre {{b}} son {{result}}"
+  "div": "{{a}} entre {{b}} son {{result}}",
+  "take": "Con {{value}}, van {{total}}",
+  "total": "{{parts}} hacen {{result}}"
 }

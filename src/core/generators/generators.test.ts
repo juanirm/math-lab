@@ -35,6 +35,12 @@ function evaluate(p: Problem): number {
       return e.a * e.b;
     case 'divide':
       return e.a / e.b;
+    case 'money':
+      return e.items.reduce((a, b) => a + b, 0);
+    case 'pay':
+      return e.price;
+    case 'change':
+      return e.paid - e.price;
   }
 }
 
