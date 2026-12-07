@@ -92,8 +92,17 @@ Amounts are kept in cents and written the Spanish way, with the decimal comma (2
 | D3 | Euros and cents: 1 € = 100 *céntimos*; count and pay with cents | 1,60 € = 1 € + 50 + 10 |
 | D4 | The change, counting up from the price (A11 with money) | 3,40 € paid with 5 € → 4 € → 5 €: 0,60 + 1 = 1,60 € |
 
+### Track E: Time (reading the clock and how long, Phase 8)
+Times are kept as minutes (3:15 is 3 × 60 + 15) on a 12-hour clock, and said the Spanish way: *las 3 y cuarto*, *las 4 menos cuarto*. Digital times are written 3:15.
+| ID | Skill | Example |
+|---|---|---|
+| E1 | O'clock and half past (*en punto*, *y media*) | short hand at 3, long hand at 6: *las 3 y media* |
+| E2 | Quarter past and quarter to (*y cuarto*, *menos cuarto*) | 2:45 is *las 3 menos cuarto*: the short hand is almost at 3 |
+| E3 | Every five minutes, and the digital clock | long hand at 4: 5, 10, 15, 20 → *las 7 y 20*, 7:20 |
+| E4 | How long? Count up to the o'clock, then the hours, then the minutes (A11 with time) | 3:40 → 4:00 → 5:15: 20 min + 1 h 15 min = 1 h 35 min |
+
 ### Later
-Time, measurement, simple fractions.
+Measurement (Phase 9), simple fractions (Phase 10), the 24-hour clock.
 
 **Placement test** (*Mapa del tesoro*): a friendly 10–15 minute adaptive check the first time a kid plays. It goes down the ladder until it finds the first non-fluent skill in each track, and opens the map from there. The parent can override it.
 
