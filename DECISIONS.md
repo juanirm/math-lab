@@ -356,3 +356,45 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Context:** The kid drags things (touch or mouse) or moves them with the arrow keys; each item's spot is saved in the kid's collection record (`placed`), in % of the scene, kept inside its edges. Items without a saved spot use their default.
 **Instead of:** Fixed spots.
 
+
+## 2026-12-07-001 Track B lives in a second sea of five islands
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Track B (B1–B9, place value) gets its own sea on the map, "Mar de las Decenas", after the Frog Pond: Isla de los Bloques (B1, B2), Faro de la Recta (B3, B4), Escalera de las Decenas (B5), Mercado del Cambio (B6, B7) and Castillo de los Miles (B8, B9). Each island has its troll and five stickers plus the troll's. A two-button switch above the map picks the sea once any Track B island is open; the map opens on the sea of the newest open island. Fog stays in sea A only.
+**Instead of:** One long route with 10 islands, which doesn't fit a phone and mixes two ladders that a kid climbs in parallel.
+
+## 2026-12-07-002 Column subtraction defaults to borrowing; the parent and the kid can switch
+**Status:** Accepted
+**Deciders:** Claude (pending the parent's confirmation)
+**Context:** Both methods from DESIGN are built: *pedir prestado* (break 1 ten into 10 units, crossing out; borrowing through zeros works) and *me llevo una* (equal addition: 10 more on top, 1 more below in the next column). The default is borrowing, because it is the same move as the Tienda's "Romper 1 decena" trade, so the blocks and the notebook tell one story. The parent sets the kid's method in the profile ("Restas en columna"). The kid can change it on the first column of each subtraction in the Tienda, and in the Lab; that choice lasts for that problem.
+**Instead of:** Only one method (many Spanish schools teach *me llevo una*, so a kid could be taught the other one at school), or asking every time.
+
+## 2026-12-07-003 ¿Dónde Cae? pays closeness on top of the answer's gems
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** A drop on the empty 0–100 line counts as right within 5 (the problem's tolerance). On top of the normal answer gems, `REWARD_RULES.gems.drop` adds 4 for an exact drop, 3 within 2, 2 within 5 and 1 within 10; farther pays only the usual "tried" gem. There is no timer: the kid taps or drags, then presses Comprobar.
+**Instead of:** Right/wrong only, which hides that 47 for 45 is a much better guess than 80.
+
+## 2026-12-07-004 Placement climbs both tracks
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Mapa del tesoro asks Track A first, then Track B from its bottom: B1, B3, B4, B5, B6, B7, B8, B9. Same rule per skill (3 right under twice the fluency time; 2 misses stop that track). B2 (counting by tens) is not asked: it counts as fluent when B4 (± tens) is. Islands open up to each track's first non-fluent skill. Kids placed before Phase 5 have no Track B result and keep sea B closed until they open it by playing, or the parent re-runs the placement.
+**Instead of:** A separate Track B test, or opening all of sea B for fluent Track A kids.
+
+## 2026-12-07-005 Rana and Puente grow to two digits
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Bridging a decade (B5) reuses the Puente's frames with the tens drawn as rods on their own row above them (38 + 5 = 30 + 8 + 2 + 3), and the Rana's number line around the decade. B2, B4 and B7 are Rana levels on a line that jumps by tens; B7's compensation shows the round jump and the dashed fix-up jump back (47 + 29 → +30, −1).
+**Instead of:** New games for every skill, when the same pictures already teach the move.
+
+## 2026-12-07-006 Tienda column work: one digit at a time, one attempt per problem
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** In B6 and B9 column work the kid writes the answer column by column from the units; the carry or the borrow appears as a mark above the next column, and the blocks below follow each borrow. A wrong digit ends the problem with that answer (logged as one attempt, so mastery and the "lost-carry" or "place-slip" slip read the same as anywhere else), then the replay shows the whole column method.
+**Instead of:** Logging every digit as its own attempt, which would inflate counts and confuse mastery.
+
+## 2026-12-07-007 The Lab explains 2-digit sums with blocks, and any sum in columns
+**Status:** Accepted
+**Deciders:** user (the bug), Claude (the fix)
+**Context:** "¿Cómo se hace?" used a number line for split-tens (38 + 27), which put 8 and 15 to the left of 30. Splitting into tens and units is now shown with base-ten blocks (tens together, units together, then 50 + 15). "En columna" shows any sum or subtraction up to 9.999 step by step on the notebook board, with the kid's subtraction method. Sums of ± a multiple of ten up to 50 use tens jumps on the line.
+**Instead of:** Keeping the line and only fixing positions, which still doesn't show why tens go with tens.
