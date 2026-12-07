@@ -66,6 +66,7 @@ Full detail in [LEARNING §4](LEARNING.md). In short:
 - **Track C, Multiplication and division**: groups → arrays → tables by strategy (×2, ×10, ×5, ×4, ×8, ×3, ×6, ×9, ×7) → splitting arrays → division as a missing factor.
 - **Track D, Money**: count coins and notes biggest first → pay exactly → euros and cents → the change by counting up.
 - **Track E, Time**: o'clock and half past → quarter past and quarter to → every five minutes and the digital clock → how long, counting up to the o'clock.
+- **Track F, Geometry**: kinds of line (straight, curved, broken, mixed; line, ray, segment) → parallel, secant and perpendicular → acute, right, obtuse and flat angles → polygons by their sides → triangles by sides and by angles → quadrilaterals (square, rectangle, rhombus, rhomboid, trapezium, trapezoid).
 
 ### 4.2 Visual models (shared by all games)
 Hands (5 + 5) · dot patterns · **ten-frames** (5-structured, two colours) · **bead string / rekenrek** (groups of 5 in alternating colours) · bond diagram · base-ten blocks · number line (open and scaled) · arrays.
@@ -91,6 +92,8 @@ Each model supports the three CPA levels: **objects** (drag), **picture** (look)
 | **La Vuelta** | D4 | Mind the till: give the change, counting up from the price to the money paid (3,40 € → 4 € → 5 €) on an open line. |
 | **La Torre del Reloj** | E1–E3 | A clock tower with a sleepy clock: read the time on it (choose how it is said), or turn its knob to set it. The short hand moves with the long one, like a real clock. |
 | **¿Cuánto Falta?** | E4 | Plans for the day on an open time line: how long from 4:40 to 6:15, counting up to 5:00, then the hours, then the minutes; or what time it will be after a while. |
+| **El Lápiz Mágico** | F1–F3 | A pencil draws lines and angles: say what kind of line it is, how two lines sit (the help stretches them until they meet or not), and what kind of angle (the help puts the corner of a sheet of paper on it). Later levels turn the drawing, and "find" levels ask the kid to tap the right picture. |
+| **La Ciudad de las Formas** | F4–F6 | A town of shapes: is it a polygon, how many sides and corners, what triangle (equal sides marked, then lengths in cm, then the angles) and what quadrilateral (parallel sides coloured, equal sides marked, right corners shown). Shapes come turned, so a turned square is still a square. |
 | **Boss: Trol de los Números** | any | Mixed review at the end of an island. You can't lose. |
 
 v1 builds the five most needed for crossing tens: **Flash de Puntos, Amigos del 10, Separa y Junta, Puente del Diez, Saltos de Rana**.
@@ -121,9 +124,10 @@ Tang Math: we use the general teaching ideas (number bonds, making ten, decompos
 | **6: Track C** | Multiplication and division games, *casita* division |
 | **7: Track D** | Money: euros and cents, paying exactly, the change (El Mercadillo, La Vuelta) |
 | **8: Track E** | Time: reading and setting the clock to five minutes, and how long things take (La Torre del Reloj, ¿Cuánto Falta?) |
-| **9: Track F** | Measurement: length, weight and capacity, with everyday units (cm and m, g and kg, L) |
-| **10: Track G** | Simple fractions: halves, thirds and quarters, of a shape and of a quantity |
-| **11: Worksheets** | Printable worksheets from the homework builder |
+| **9: Track F** | Geometry: kinds of line, parallel and perpendicular lines, angles, polygons, triangles and quadrilaterals (El Lápiz Mágico, La Ciudad de las Formas) |
+| **10: Track G** | Measurement: length, weight and capacity, with everyday units (cm and m, g and kg, L) |
+| **11: Track H** | Simple fractions: halves, thirds and quarters, of a shape and of a quantity |
+| **12: Worksheets** | Printable worksheets from the homework builder |
 | **Later** | The 24-hour clock, optional cloud sync |
 
 Phase 1 already gives the kids something real to play with on the exact problem (crossing tens), so feedback from actual use shapes everything after.
