@@ -1,3 +1,4 @@
+import type { BirthMonth, HelpPercentile } from '../core/helpTiming';
 import type { SubtractionMethod } from '../core/types';
 
 /**
@@ -79,9 +80,17 @@ export interface KidSettings {
   /**
    * When the visual help appears at the picture/objects levels: 0 = at once,
    * N = after N seconds (the kid tries from memory first), 'ask' = only when
-   * the kid taps "Ver ayuda". Added after v1; missing values read as the default.
+   * the kid taps "Ver ayuda", 'auto' = by the kid's own pace (core/helpTiming.ts,
+   * DECISIONS 2026-12-07-027). Added after v1; missing values read as the default.
    */
   helpDelay: HelpDelay;
+  /** With 'auto': the help comes when the kid takes longer than in P % of their answers. */
+  helpPercentile: HelpPercentile;
+  /**
+   * Birth month and year, never the day: only to estimate times for the
+   * kid's age. Stays on this device (not in homework or result links).
+   */
+  birth?: BirthMonth;
   /** Tap one of several answers, or type the number (keypad / keyboard). */
   answerMode: AnswerMode;
   /**
@@ -91,8 +100,8 @@ export interface KidSettings {
   subtractionMethod: SubtractionMethod;
 }
 
-export type HelpDelay = 0 | 3 | 5 | 8 | 'ask';
-export const HELP_DELAYS: readonly HelpDelay[] = [0, 3, 5, 8, 'ask'];
+export type HelpDelay = 'auto' | 0 | 3 | 5 | 8 | 'ask';
+export const HELP_DELAYS: readonly HelpDelay[] = ['auto', 0, 3, 5, 8, 'ask'];
 export type AnswerMode = 'choices' | 'keypad';
 export const ANSWER_MODES: readonly AnswerMode[] = ['choices', 'keypad'];
 
@@ -137,12 +146,13 @@ export const RECORD_VERSION: Record<StoreName, number> = {
 export const DEFAULT_KID_SETTINGS = {
   dailyMinutes: 30,
   playDays: 'weekdays',
-  helpDelay: 5,
+  helpDelay: 'auto',
+  helpPercentile: 75,
   answerMode: 'choices',
   subtractionMethod: 'borrow',
 } as const satisfies Pick<
   KidSettings,
-  'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode' | 'subtractionMethod'
+  'dailyMinutes' | 'playDays' | 'helpDelay' | 'helpPercentile' | 'answerMode' | 'subtractionMethod'
 >;
 
 /**

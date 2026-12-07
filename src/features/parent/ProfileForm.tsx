@@ -1,3 +1,4 @@
+import { HELP_PERCENTILES, type BirthMonth, type HelpPercentile } from '../../core/helpTiming';
 import type { SubtractionMethod } from '../../core/types';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,10 +37,12 @@ import { FLAGS } from '../../ui/flags';
 import { PictureGrid } from '../profiles/PictureGrid';
 
 const MAX_NICKNAME = 20;
+/** Birth years offered: kids from 4 to 14. */
+const birthYears = (now: Date) => Array.from({ length: 11 }, (_, i) => now.getFullYear() - 4 - i);
 
 /** Create (`id === 'new'`) or edit a kid profile and its limits. */
 export function ProfileForm({ id }: { id: string }) {
-  const { t } = useTranslation(['parent', 'common']);
+  const { t, i18n } = useTranslation(['parent', 'common']);
   const isNew = id === 'new';
   const existing = useApp((s) => s.profiles.find((p) => p.id === id));
   const refresh = useApp((s) => s.refreshProfiles);
@@ -50,6 +53,11 @@ export function ProfileForm({ id }: { id: string }) {
   const [dailyMinutes, setDailyMinutes] = useState<DailyMinutes>(DEFAULT_KID_SETTINGS.dailyMinutes);
   const [playDays, setPlayDays] = useState<PlayDays>(DEFAULT_KID_SETTINGS.playDays);
   const [helpDelay, setHelpDelay] = useState<HelpDelay>(DEFAULT_KID_SETTINGS.helpDelay);
+  const [helpPercentile, setHelpPercentile] = useState<HelpPercentile>(
+    DEFAULT_KID_SETTINGS.helpPercentile,
+  );
+  const [birthMonth, setBirthMonth] = useState<number | null>(null);
+  const [birthYear, setBirthYear] = useState<number | null>(null);
   const [answerMode, setAnswerMode] = useState<AnswerMode>(DEFAULT_KID_SETTINGS.answerMode);
   const [subMethod, setSubMethod] = useState<SubtractionMethod>(
     DEFAULT_KID_SETTINGS.subtractionMethod,
@@ -67,6 +75,9 @@ export function ProfileForm({ id }: { id: string }) {
       setDailyMinutes(s.dailyMinutes);
       setPlayDays(s.playDays);
       setHelpDelay(s.helpDelay);
+      setHelpPercentile(s.helpPercentile);
+      setBirthMonth(s.birth?.month ?? null);
+      setBirthYear(s.birth?.year ?? null);
       setAnswerMode(s.answerMode);
       setSubMethod(s.subtractionMethod);
     });
@@ -104,6 +115,10 @@ export function ProfileForm({ id }: { id: string }) {
       dailyMinutes,
       playDays,
       helpDelay,
+      helpPercentile,
+      // Both or nothing: a month without a year says nothing about age.
+      birth:
+        birthMonth && birthYear ? ({ year: birthYear, month: birthMonth } as BirthMonth) : null,
       answerMode,
       subtractionMethod: subMethod,
     });
@@ -126,6 +141,8 @@ export function ProfileForm({ id }: { id: string }) {
   };
 
   const hasPassword = !!newPictures || !!password;
+  const monthName = (m: number) =>
+    new Intl.DateTimeFormat(i18n.language, { month: 'long' }).format(new Date(2000, m - 1, 1));
 
   return (
     <Screen title={isNew ? t('profiles.new') : existing?.nickname} onBack={back}>
@@ -187,21 +204,75 @@ export function ProfileForm({ id }: { id: string }) {
           onChange={setPlayDays}
         />
 
+        <fieldset className="field">
+          <legend className="field__label">{t('profiles.birth')}</legend>
+          <div className="pform__birth">
+            <select
+              className="field__input"
+              aria-label={t('profiles.birthMonth')}
+              value={birthMonth ?? ''}
+              onChange={(e) => setBirthMonth(e.target.value ? Number(e.target.value) : null)}
+            >
+              <option value="">{t('profiles.birthMonth')}</option>
+              {Array.from({ length: 12 }, (_, i) => (
+                <option key={i + 1} value={i + 1}>
+                  {monthName(i + 1)}
+                </option>
+              ))}
+            </select>
+            <select
+              className="field__input"
+              aria-label={t('profiles.birthYear')}
+              value={birthYear ?? ''}
+              onChange={(e) => setBirthYear(e.target.value ? Number(e.target.value) : null)}
+            >
+              <option value="">{t('profiles.birthYear')}</option>
+              {birthYears(new Date()).map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+          <span className="muted">{t('profiles.birthHint')}</span>
+        </fieldset>
+
         <Segmented
           label={t('profiles.helpDelay')}
           value={helpDelay}
           options={HELP_DELAYS.map((d) => ({
             value: d,
             label:
-              d === 'ask'
-                ? t('profiles.helpAsk')
-                : d === 0
-                  ? t('profiles.helpNow')
-                  : t('profiles.helpAfter', { s: d }),
+              d === 'auto'
+                ? t('profiles.helpAuto')
+                : d === 'ask'
+                  ? t('profiles.helpAsk')
+                  : d === 0
+                    ? t('profiles.helpNow')
+                    : t('profiles.helpAfter', { s: d }),
           }))}
           onChange={setHelpDelay}
         />
         <p className="muted pform__hint">{t('profiles.helpDelayHint')}</p>
+        {helpDelay === 'auto' && (
+          <>
+            <Segmented
+              label={t('profiles.helpPercentile')}
+              value={helpPercentile}
+              options={HELP_PERCENTILES.map((p) => ({
+                value: p,
+                label: t(`profiles.helpP${p}`),
+              }))}
+              onChange={setHelpPercentile}
+            />
+            <p className="muted pform__hint">
+              {t('profiles.helpPercentileHint', { p: helpPercentile })}
+            </p>
+          </>
+        )}
+        <p className="pform__local" role="note">
+          {t('profiles.localOnly')}
+        </p>
         <Segmented
           label={t('profiles.answerMode')}
           value={answerMode}

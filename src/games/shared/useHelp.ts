@@ -13,11 +13,23 @@ export function useHelp(support: SupportLevel, delayMs: number | null) {
   const [shown, setShown] = useState(auto && delayMs === 0);
   const tapped = useRef(false);
   const usedRef = useRef(auto && delayMs === 0);
+  // When the help came, from the problem's start: the time the kid had not
+  // answered yet (core/helpTiming.ts). Set in effects and handlers only.
+  const startRef = useRef(0);
+  const helpAt = useRef<number | null>(auto && delayMs === 0 ? 0 : null);
+  const mark = () => {
+    if (helpAt.current === null) helpAt.current = Math.round(performance.now() - startRef.current);
+  };
+
+  useEffect(() => {
+    startRef.current = performance.now();
+  }, []);
 
   useEffect(() => {
     if (!auto || delayMs === 0) return;
     const id = window.setTimeout(() => {
       usedRef.current = true;
+      mark();
       setShown(true);
     }, delayMs!);
     return () => window.clearTimeout(id);
@@ -33,19 +45,23 @@ export function useHelp(support: SupportLevel, delayMs: number | null) {
     reveal() {
       tapped.current = true;
       usedRef.current = true;
+      mark();
       setShown(true);
     },
     /** Force it on (e.g. for the replay after a mistake). */
     show() {
       usedRef.current = true;
+      mark();
       setShown(true);
     },
     /** For the attempt log: the support actually used, and whether the kid asked. */
-    usage(): { support: SupportLevel; peeked: boolean; offered: SupportLevel } {
+    usage(): { support: SupportLevel; peeked: boolean; offered: SupportLevel; helpAtMs?: number } {
+      const used = usedRef.current;
       return {
-        support: usedRef.current ? support : 'numbers',
+        support: used ? support : 'numbers',
         peeked: tapped.current,
         offered: support,
+        ...(used || tapped.current ? { helpAtMs: helpAt.current ?? 0 } : {}),
       };
     },
   };

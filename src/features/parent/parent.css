@@ -78,6 +78,23 @@
 .pform__hint {
   margin: calc(-1 * var(--sp-4)) 0 var(--sp-5);
 }
+.pform__birth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.pform__birth select {
+  flex: 1 1 10rem;
+}
+/* Everything stays on the device: said plainly where the age is asked. */
+.pform__local {
+  margin: 0 0 var(--sp-5);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--c-primary-soft);
+  font-weight: 600;
+}
 
 /* parent guide */
 .guide-card {

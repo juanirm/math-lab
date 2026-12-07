@@ -135,12 +135,21 @@ export async function saveKidSettings(
   patch: Partial<
     Pick<
       KidSettings,
-      'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode' | 'subtractionMethod'
+      | 'dailyMinutes'
+      | 'playDays'
+      | 'helpDelay'
+      | 'helpPercentile'
+      | 'answerMode'
+      | 'subtractionMethod'
     >
-  >,
+  > & { birth?: KidSettings['birth'] | null },
 ): Promise<KidSettings> {
   const db = await getDb();
-  const next: KidSettings = { ...(await getKidSettings(profileId)), ...patch, updatedAt: now() };
+  const { birth, ...rest } = patch;
+  const next: KidSettings = { ...(await getKidSettings(profileId)), ...rest, updatedAt: now() };
+  // null clears the birth month (the parent chose "not set").
+  if (birth === null) delete next.birth;
+  else if (birth) next.birth = birth;
   await db.put('settings', next);
   return next;
 }

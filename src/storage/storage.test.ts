@@ -41,9 +41,24 @@ describe('profiles', () => {
     });
     expect(await getKidSettings(p.id)).toMatchObject({
       dailyMinutes: 15,
-      helpDelay: 5,
+      helpDelay: 'auto',
+      helpPercentile: 75,
       answerMode: 'choices',
     });
+  });
+
+  it('keeps only the birth month and year, and clears them on request', async () => {
+    const p = await createProfile(kid);
+    expect((await getKidSettings(p.id)).birth).toBeUndefined();
+    await saveKidSettings(p.id, { birth: { year: 2018, month: 3 }, helpPercentile: 90 });
+    expect(await getKidSettings(p.id)).toMatchObject({
+      birth: { year: 2018, month: 3 },
+      helpPercentile: 90,
+    });
+    await saveKidSettings(p.id, { dailyMinutes: 15 });
+    expect((await getKidSettings(p.id)).birth).toEqual({ year: 2018, month: 3 });
+    await saveKidSettings(p.id, { birth: null });
+    expect((await getKidSettings(p.id)).birth).toBeUndefined();
   });
 
   it('saves per-kid daily time and play days', async () => {

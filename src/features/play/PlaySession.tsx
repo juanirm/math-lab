@@ -65,7 +65,7 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
           rounds={ROUND}
           hints
           support={rec.supportFor(level.skill)}
-          helpDelayMs={rec.helpDelayMs}
+          helpDelayMs={rec.helpDelayFor(level.skill)}
           answerMode={rec.answerMode}
           locale={i18n.language}
           onAttempt={rec.onAttempt}

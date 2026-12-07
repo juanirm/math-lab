@@ -169,7 +169,7 @@ export function BossBattle({ islandId }: { islandId: string }) {
         problem={problem}
         rng={rng}
         support={rec.supportFor(problem.skill)}
-        helpDelayMs={rec.helpDelayMs}
+        helpDelayMs={rec.helpDelayFor(problem.skill)}
         answerMode={rec.answerMode}
         locale={i18n.language}
         game="boss"

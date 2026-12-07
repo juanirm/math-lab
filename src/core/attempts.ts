@@ -25,6 +25,12 @@ export interface Attempt {
   support: SupportLevel;
   /** Support level offered for this problem (adaptation works on this). */
   offered?: SupportLevel;
+  /**
+   * When help came (by itself or asked for), ms from the problem's start: the
+   * kid had not answered by then (core/helpTiming.ts). Missing on older
+   * attempts and when no help was used.
+   */
+  helpAtMs?: number;
   /** Tapped to reveal the picture while in "numbers" mode. */
   peeked: boolean;
   hints: number;
