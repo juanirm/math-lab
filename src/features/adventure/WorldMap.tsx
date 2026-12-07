@@ -15,7 +15,8 @@ import { RestScreen, useTimeGate } from '../play/time';
 import { saveProgress } from '../../storage';
 import { HomeworkQuests } from '../homework/HomeworkQuests';
 import { useKidHomework } from '../homework/useKidHomework';
-import { ISLANDS, islandStars, openIslands } from './world';
+import { ISLANDS, islandsOfSea, islandStars, openIslands, type Island } from './world';
+import { Segmented } from '../../ui/Segmented';
 import { IslandLand, SeaDecor } from './SeaArt';
 import { setSeenStage } from '../../storage';
 import { Burst } from '../../juice/Hud';
@@ -35,6 +36,7 @@ export function WorldMap() {
   const look = useApp((s) => s.look);
   const { world } = useKidWorld(profile?.id);
   const [grew, setGrew] = useState(false);
+  const [sea, setSea] = useState<Island['sea'] | null>(null);
   const pid = profile?.id;
   // Each growth stage is celebrated once, on the map.
   useEffect(() => {
@@ -65,6 +67,10 @@ export function WorldMap() {
 
   const best = state.progress.bestStars as Partial<Record<string, Stars>>;
   const open = openIslands(state.progress, state.playedSkills);
+  // The second sea (Track B) appears once one of its islands is open.
+  const seaBOpen = islandsOfSea('B').some((i) => open.has(i.id));
+  const shownSea: Island['sea'] = seaBOpen ? (sea ?? lastOpenSea(open)) : 'A';
+  const islands = islandsOfSea(shownSea);
 
   if (!profile.companion) {
     return (
@@ -151,7 +157,23 @@ export function WorldMap() {
           </div>
         </div>
       )}
-      <div className={`sea ${tall ? 'sea--tall' : ''}`} role="list">
+      {seaBOpen && (
+        <div className="world__seas">
+          <Segmented
+            label={t('seas.label')}
+            value={shownSea}
+            options={[
+              { value: 'A' as const, label: `🖐️ ${t('seas.A')}` },
+              { value: 'B' as const, label: `🧱 ${t('seas.B')}` },
+            ]}
+            onChange={(v) => {
+              play('tap');
+              setSea(v);
+            }}
+          />
+        </div>
+      )}
+      <div className={`sea ${tall ? 'sea--tall' : ''} sea--${shownSea}`} role="list">
         <svg
           className="sea__waves"
           viewBox={tall ? '0 0 60 100' : '0 0 100 60'}
@@ -160,13 +182,13 @@ export function WorldMap() {
         >
           <path
             d={pathThrough(
-              ISLANDS.map((i) => (tall ? [i.y * 0.6, tallTop(i.x)] : [i.x, i.y * 0.6])),
+              islands.map((i) => (tall ? [i.y * 0.6, tallTop(i.x)] : [i.x, i.y * 0.6])),
             )}
             className="sea__route"
           />
         </svg>
         <SeaDecor at={at} />
-        {ISLANDS.map((island, i) => {
+        {islands.map((island, i) => {
           const unlocked = open.has(island.id);
           const stars = islandStars(island, best);
           return (
@@ -195,10 +217,12 @@ export function WorldMap() {
             </div>
           );
         })}
-        <div className="sea__fog" style={at(88, 18)} aria-label={t('fog')}>
-          ☁️☁️
-          <span>{t('fog')}</span>
-        </div>
+        {!seaBOpen && (
+          <div className="sea__fog" style={at(88, 18)} aria-label={t('fog')}>
+            ☁️☁️
+            <span>{t('fog')}</span>
+          </div>
+        )}
         <CompanionTalk name={profile.companion.name} />
       </div>
       <div className="world__doors">
@@ -238,6 +262,11 @@ export function WorldMap() {
       )}
     </div>
   );
+}
+
+/** The sea of the newest open island (where the kid is heading). */
+function lastOpenSea(open: Set<string>): Island['sea'] {
+  return [...ISLANDS].reverse().find((i) => open.has(i.id))?.sea ?? 'A';
 }
 
 function pathThrough(points: [number, number][]): string {

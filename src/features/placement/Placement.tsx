@@ -64,11 +64,16 @@ export function Placement() {
   if (!rec.ready || !problem || !skill) return <div className="screen" />;
 
   const finish = async (s: typeof state) => {
-    const islands = islandsForPlacement(s.fluent, s.stoppedAt);
+    const islands = islandsForPlacement(s.fluent, s.stoppedAt, s.stoppedAtB);
     const progress = await getProgress(profile.id);
     await saveProgress({
       ...progress,
-      placement: { at: new Date().toISOString(), fluent: s.fluent, stoppedAt: s.stoppedAt },
+      placement: {
+        at: new Date().toISOString(),
+        fluent: s.fluent,
+        stoppedAt: s.stoppedAt,
+        stoppedAtB: s.stoppedAtB,
+      },
       placementSkipped: false,
     });
     setResult(islands);

@@ -472,3 +472,21 @@
   text-align: center;
   max-width: 620px;
 }
+
+/* Two seas (Phase 5): the switch, and a deeper tint for the sea of tens */
+.world__seas {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--sp-2);
+}
+.world__seas .segmented legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.sea--B {
+  --sea-top: #7cc3e8;
+  --sea-bottom: #3b8fc4;
+}
