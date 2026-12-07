@@ -333,7 +333,7 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Instead of:** Animated fish or splashing, which would distract.
 
 ## 2026-12-06-018 A new star waits for the kid's tap
-**Status:** Accepted
+**Status:** Superseded by 2026-12-07-008
 **Deciders:** user
 **Context:** The new-star celebration covers the screen, dimmed, until the kid taps the big star ("Toca la estrella para seguir"). Before, it stayed up for its reading time and lingered over the next problem.
 **Instead of:** A timed toast.
@@ -398,3 +398,15 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** user (the bug), Claude (the fix)
 **Context:** "¿Cómo se hace?" used a number line for split-tens (38 + 27), which put 8 and 15 to the left of 30. Splitting into tens and units is now shown with base-ten blocks (tens together, units together, then 50 + 15). "En columna" shows any sum or subtraction up to 9.999 step by step on the notebook board, with the kid's subtraction method. Sums of ± a multiple of ten up to 50 use tens jumps on the line.
 **Instead of:** Keeping the line and only fixing positions, which still doesn't show why tens go with tens.
+
+## 2026-12-07-008 A new star is a side badge that leaves by itself
+**Status:** Accepted
+**Deciders:** user
+**Context:** The full-screen star that waited for a tap (2026-12-06-018) still covered part of the problem and broke the flow. Now a small badge with the star and "¡Nueva estrella!" slides in at the right edge, stays about 3 s and slides out. No backdrop, no tap. The round summary still lists the new stars.
+**Instead of:** The tap-to-close star, or a timed full-screen star.
+
+## 2026-12-07-009 Puente's bridge always moves when the help is on screen
+**Status:** Accepted
+**Deciders:** user (the bug), Claude (the fix)
+**Context:** At the objects level the kid moves the counters by tapping. At the picture and numbers levels nothing moved, so the bridge animated only sometimes. Now, once the help stays, the counters cross by themselves one at a time (0.45 s each) and the "= 40 + 3" step appears. With decades, the rods say "30 +" and, after the bridge, "30 + 10 = 40", so the step on the line above follows from the picture.
+**Instead of:** Asking the kid to tap at every level, which the picture level is meant to fade out.
