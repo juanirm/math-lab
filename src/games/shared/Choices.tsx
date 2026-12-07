@@ -8,12 +8,15 @@ interface Props {
   disabled?: boolean;
   /** Visual style: floating bubbles (Amigos) or plain big buttons. */
   variant?: 'bubbles' | 'buttons';
+  /** How a value is written; numbers through Intl by default. */
+  format?: (n: number) => string;
 }
 
 /** Big tap targets for answers. A wrong pick gets a soft wobble, never a red X. */
-export function Choices({ values, onPick, disabled, variant = 'buttons' }: Props) {
+export function Choices({ values, onPick, disabled, variant = 'buttons', format }: Props) {
   const { t } = useTranslation('games');
-  const fmt = useFormat();
+  const numbers = useFormat();
+  const fmt = format ?? numbers;
   const [wobble, setWobble] = useState<number | null>(null);
   return (
     <div className={`choices choices--${variant}`} role="group" aria-label={t('choices')}>

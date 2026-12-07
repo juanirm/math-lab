@@ -77,7 +77,11 @@
       "easy": "Isla de las Tablas Fáciles",
       "doubles": "Isla de los Espejos",
       "tricks": "Torre de los Trucos",
-      "sharing": "Merienda del Reparto"
+      "sharing": "Merienda del Reparto",
+      "purse": "Isla del Monedero",
+      "stall": "Puesto de la Fruta",
+      "piggy": "Cala de la Hucha",
+      "till": "Faro de la Caja"
     }
   },
   "stickers": {
@@ -176,7 +180,31 @@
     "sharing-plate": "Plato",
     "sharing-cookie": "Galleta",
     "sharing-house": "Casita",
-    "sharing-boss": "Trol de la Merienda"
+    "sharing-boss": "Trol de la Merienda",
+    "purse-purse": "Monedero",
+    "purse-coin": "Moneda",
+    "purse-key": "Llave",
+    "purse-ticket": "Entrada",
+    "purse-balloon": "Globo",
+    "purse-boss": "Trol del Monedero",
+    "stall-apple": "Manzana",
+    "stall-bread": "Barra de pan",
+    "stall-cheese": "Queso",
+    "stall-flower": "Girasol",
+    "stall-basket": "Cesta",
+    "stall-boss": "Trol de la Fruta",
+    "piggy-piggy": "Hucha",
+    "piggy-jar": "Tarro",
+    "piggy-button": "Botón",
+    "piggy-shell": "Concha",
+    "piggy-marble": "Canica",
+    "piggy-boss": "Trol de los Céntimos",
+    "till-receipt": "Tique",
+    "till-scale": "Balanza",
+    "till-bag": "Bolsa",
+    "till-handshake": "Trato hecho",
+    "till-icecream": "Helado",
+    "till-boss": "Trol de la Caja"
   },
   "home": {
     "title": "Mi isla",

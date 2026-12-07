@@ -109,6 +109,16 @@ describe('world map', () => {
       'sharing',
     ]);
   });
+  it('the money sea opens after the Frog Pond and climbs island by island', () => {
+    const allA = { A1: 1, A2: 1, A3: 1, A4: 1, A5: 1, A8: 1, A9: 1, A11: 1 } as const;
+    expect(islandsOfSea('D').map((i) => i.id)).toEqual(['purse', 'stall', 'piggy', 'till']);
+    expect(unlockedIslands(allA).has('purse')).toBe(true);
+    expect(unlockedIslands({ ...allA, A11: 0 }).has('purse')).toBe(false);
+    expect(unlockedIslands({ ...allA, D1: 1 }).has('stall')).toBe(true);
+    expect(unlockedIslands({ ...allA, D1: 1 }).has('piggy')).toBe(false);
+    const staged = new Set(ISLANDS.flatMap((i) => i.stages.map((s) => s.skill)));
+    for (const s of ['D1', 'D2', 'D3', 'D4']) expect(staged).toContain(s);
+  });
   it('every stage names a level its game has, for the stage skill', async () => {
     for (const stage of ISLANDS.flatMap((i) => i.stages)) {
       const mod = await GAME_LOADERS[stage.game]();

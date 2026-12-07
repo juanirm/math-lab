@@ -265,7 +265,7 @@ describe('phase 4', () => {
     window.location.hash = `/play/${p.id}/album`;
     render(<App />);
     useApp.setState({ activeProfileId: p.id });
-    expect(await screen.findByText('0 de 96 cromos')).toBeTruthy();
+    expect(await screen.findByText('0 de 120 cromos')).toBeTruthy();
     act(() => {
       window.location.hash = `/play/${p.id}/shop`;
     });

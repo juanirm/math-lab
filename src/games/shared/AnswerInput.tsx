@@ -9,10 +9,21 @@ interface Props {
   onPick(value: number): void;
   disabled: boolean;
   variant?: 'bubbles' | 'buttons';
+  /** How a choice is written (money: 2,50 €). */
+  format?: (n: number) => string;
 }
 
 /** Choices to tap, or a keypad; a physical keyboard works with both. */
-export function AnswerInput({ mode, choices, buffer, press, onPick, disabled, variant }: Props) {
+export function AnswerInput({
+  mode,
+  choices,
+  buffer,
+  press,
+  onPick,
+  disabled,
+  variant,
+  format,
+}: Props) {
   if (mode === 'keypad')
     return <NumberPad onKey={press} disabled={disabled} canSubmit={buffer.length > 0} />;
   return (
@@ -21,6 +32,7 @@ export function AnswerInput({ mode, choices, buffer, press, onPick, disabled, va
       onPick={onPick}
       disabled={disabled}
       {...(variant ? { variant } : {})}
+      {...(format ? { format } : {})}
     />
   );
 }
