@@ -54,6 +54,9 @@ const SHOWN_SLIPS: readonly Misconception[] = [
   'hour-as-100',
   'turned-shape',
   'miscounted-sides',
+  'ruler-zero',
+  'unit-slip',
+  'missed-weight',
 ];
 
 /** Monday of `d`'s week as YYYY-MM-DD (local time). */

@@ -6,6 +6,7 @@ import { C1, C2, C3, C4, C5, C6, C7 } from './trackC';
 import { D1, D2, D3, D4 } from './trackD';
 import { E1, E2, E3, E4 } from './trackE';
 import { F1, F2, F3, F4, F5, F6 } from './trackF';
+import { G1, G2, G3, G4, G5 } from './trackG';
 
 export * from './trackA';
 export * from './trackB';
@@ -13,6 +14,7 @@ export * from './trackC';
 export * from './trackD';
 export * from './trackE';
 export * from './trackF';
+export * from './trackG';
 
 /** The registry every consumer reads from (ARCHITECTURE §4.2). */
 export const GENERATORS = {
@@ -56,6 +58,11 @@ export const GENERATORS = {
   F4,
   F5,
   F6,
+  G1,
+  G2,
+  G3,
+  G4,
+  G5,
 } as const;
 export type GeneratedSkill = keyof typeof GENERATORS;
 
