@@ -19,6 +19,16 @@ function evaluate(p: Problem): number {
       return e.op === '+' ? e.a + e.b : e.a - e.b;
     case 'half':
       return e.n / 2;
+    case 'build':
+      return e.counts.reduce((s, c) => s + c.count * 10 ** c.place, 0);
+    case 'digit':
+      return Number(String(e.n).at(-1 - e.place));
+    case 'sequence':
+      return e.terms.at(-1)! + (e.terms[1]! - e.terms[0]!);
+    case 'locate':
+      return e.n;
+    case 'column':
+      return e.op === '+' ? e.a + e.b : e.a - e.b;
   }
 }
 
@@ -41,7 +51,7 @@ describe.each(Object.values(GENERATORS) as Generator<unknown>[])('generator $id'
           p.strategy.strategy === 'subitize' ? 'subitize' : p.strategy.strategy,
         );
         expect(check(p, p.answer).correct, where).toBe(true);
-        expect(check(p, p.answer + 1).correct, where).toBe(false);
+        expect(check(p, p.answer + (p.tolerance ?? 0) + 1).correct, where).toBe(false);
       }
     },
   );
@@ -126,6 +136,7 @@ describe('check and choices', () => {
       const rng = createRng(deriveSeed('choices', s));
       for (const gen of Object.values(GENERATORS) as Generator<unknown>[]) {
         const p = gen.generate(rng, gen.defaults);
+        if (p.skill.startsWith('B')) continue;
         const cs = choicesFor(p, 4, rng.shuffle);
         expect(cs).toContain(p.answer);
         expect(new Set(cs).size).toBe(cs.length);

@@ -10,7 +10,16 @@
     "A8": "Sumar pasando por el 10",
     "A9": "Restar pasando por el 10",
     "A10": "Casi dobles",
-    "A11": "Restar como distancia"
+    "A11": "Restar como distancia",
+    "B1": "Decenas y unidades",
+    "B2": "Contar de 10 en 10",
+    "B3": "Situar números en la recta",
+    "B4": "Sumar y restar decenas",
+    "B5": "Pasar la decena (38 + 5)",
+    "B6": "Sumar y restar de dos cifras",
+    "B7": "Redondear y compensar",
+    "B8": "Números hasta 9.999",
+    "B9": "Sumas y restas en columna (llevadas)"
   },
   "support": {
     "adaptive": "Según su nivel",
@@ -139,7 +148,14 @@
     "json": "Descargar datos (JSON)",
     "note": "Este informe muestra pistas, no un diagnóstico. Puede ayudar en una conversación con el colegio o con un especialista.",
     "homework": "Deberes",
-    "attempts": "{{count}} respuestas"
+    "attempts": "{{count}} respuestas",
+    "trackA": "Bases: el 10 y sus amigos",
+    "trackB": "Valor posicional y decenas",
+    "slip": {
+      "off-by-ten": "Se le escapa una decena ({{count}} veces)",
+      "place-slip": "Cambia cifras de sitio ({{count}} veces)",
+      "lost-carry": "Olvida la llevada ({{count}} veces)"
+    }
   },
   "rewards": {
     "title": "Premios de verdad",

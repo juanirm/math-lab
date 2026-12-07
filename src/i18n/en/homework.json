@@ -10,7 +10,16 @@
     "A8": "Adding through 10",
     "A9": "Subtracting through 10",
     "A10": "Near doubles",
-    "A11": "Subtraction as distance"
+    "A11": "Subtraction as distance",
+    "B1": "Tens and ones",
+    "B2": "Counting in tens",
+    "B3": "Numbers on the line",
+    "B4": "Adding and taking tens",
+    "B5": "Crossing a ten (38 + 5)",
+    "B6": "Two-digit sums and differences",
+    "B7": "Round and adjust",
+    "B8": "Numbers up to 9,999",
+    "B9": "Column sums and differences (carrying)"
   },
   "support": {
     "adaptive": "Their level",
@@ -139,7 +148,14 @@
     "json": "Download data (JSON)",
     "note": "This report shows hints, not a diagnosis. It can help in a conversation with the school or a specialist.",
     "homework": "Homework",
-    "attempts": "{{count}} answers"
+    "attempts": "{{count}} answers",
+    "trackA": "Foundations: ten and its partners",
+    "trackB": "Place value and tens",
+    "slip": {
+      "off-by-ten": "Loses or adds a ten ({{count}} times)",
+      "place-slip": "Digits in the wrong places ({{count}} times)",
+      "lost-carry": "Forgets the carry ({{count}} times)"
+    }
   },
   "rewards": {
     "title": "Real rewards",

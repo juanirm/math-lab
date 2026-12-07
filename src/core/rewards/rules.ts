@@ -25,6 +25,17 @@ export const REWARD_RULES = {
     homework: 10,
     /** Claiming one finished daily quest. */
     quest: 5,
+    /**
+     * ¿Dónde Cae? (B3): extra gems for how close a drop lands, on top of the
+     * answer's own gems. [farthest distance on a 0–100 line, gems], closest
+     * first; farther than the last pays no extra (trying still pays).
+     */
+    drop: [
+      [0, 4],
+      [2, 3],
+      [5, 2],
+      [10, 1],
+    ] as const,
   },
   xp: {
     attempt: 5,

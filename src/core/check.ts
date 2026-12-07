@@ -8,7 +8,11 @@ export type Misconception =
   /** Added instead of subtracting, or the reverse. */
   | 'wrong-operation'
   /** Answered with a number already on screen (e.g. the known part). */
-  | 'echoed-number';
+  | 'echoed-number'
+  /** The right digits in the wrong places: 74 for 47, 345 for 3.405. */
+  | 'place-slip'
+  /** A column sum without the carry, or a subtraction digit by digit "small from big". */
+  | 'lost-carry';
 
 export interface CheckResult {
   correct: boolean;
@@ -17,22 +21,50 @@ export interface CheckResult {
 
 /** check(problem, response) (ARCHITECTURE §4.3). */
 export function check(problem: Problem, response: number): CheckResult {
-  if (response === problem.answer) return { correct: true };
+  if (Math.abs(response - problem.answer) <= (problem.tolerance ?? 0)) return { correct: true };
   const misconception = detect(problem, response);
   return misconception ? { correct: false, misconception } : { correct: false };
 }
 
+/** Skills where an answer ten off means a ten was lost or added. */
+const TEN_SLIP = new Set(['A8', 'A9', 'B5', 'B6', 'B7']);
+
+/** Column answer with every carry dropped (+), or "small from big" in each column (−). */
+export function noCarryAnswer(a: number, op: '+' | '-', b: number): number {
+  let out = 0;
+  for (let p = 0, f = 1; p < 4; p++, f *= 10) {
+    const x = Math.floor(a / f) % 10;
+    const y = Math.floor(b / f) % 10;
+    out += f * (op === '+' ? (x + y) % 10 : Math.abs(x - y));
+  }
+  return out;
+}
+
+const sortedDigits = (n: number) => String(n).replace(/0/g, '').split('').sort().join('');
+
 function detect(problem: Problem, r: number): Misconception | undefined {
   const p = problem.prompt;
-  if (p.kind === 'binary') {
+  if (p.kind === 'binary' || p.kind === 'column') {
     if (p.op === '-' && r === p.a + p.b) return 'wrong-operation';
     if (p.op === '+' && r === Math.abs(p.a - p.b)) return 'wrong-operation';
   }
-  if ((problem.skill === 'A8' || problem.skill === 'A9') && Math.abs(r - problem.answer) === 10) {
+  if (p.kind === 'column' && r === noCarryAnswer(p.a, p.op, p.b)) return 'lost-carry';
+  if (
+    p.kind === 'build' &&
+    r !== problem.answer &&
+    sortedDigits(r) === sortedDigits(problem.answer)
+  )
+    return 'place-slip';
+  if (TEN_SLIP.has(problem.skill) && Math.abs(r - problem.answer) === 10) {
     return 'off-by-ten';
   }
+  if (p.kind === 'column' && [10, 100].includes(Math.abs(r - problem.answer))) return 'off-by-ten';
   const onScreen =
-    p.kind === 'missing' ? [p.total, p.known] : p.kind === 'binary' ? [p.a, p.b] : [];
+    p.kind === 'missing'
+      ? [p.total, p.known]
+      : p.kind === 'binary' || p.kind === 'column'
+        ? [p.a, p.b]
+        : [];
   if (onScreen.includes(r)) return 'echoed-number';
   if (Math.abs(r - problem.answer) === 1) return 'off-by-one';
   return undefined;
@@ -45,27 +77,70 @@ function detect(problem: Problem, r: number): Misconception | undefined {
 export function distractors(problem: Problem, range: [number, number] = [0, 20]): number[] {
   const a = problem.answer;
   const p = problem.prompt;
-  const candidates = [
-    a + 1,
-    a - 1,
-    p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
-    problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
-    a + 2,
-    a - 2,
-    a + 3,
-    a - 3,
-    a + 4,
-    a - 4,
-    a + 5,
-    a - 5,
-    a + 6,
-    a - 6,
-  ];
+  const candidates =
+    a >= 20 || problem.skill.startsWith('B')
+      ? bigDistractors(problem)
+      : [
+          a + 1,
+          a - 1,
+          p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
+          problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
+          a + 2,
+          a - 2,
+          a + 3,
+          a - 3,
+          a + 4,
+          a - 4,
+          a + 5,
+          a - 5,
+          a + 6,
+          a - 6,
+        ];
   const out: number[] = [];
   for (const c of candidates) {
     if (c >= range[0] && c <= range[1] && c !== a && !out.includes(c)) out.push(c);
   }
   return out;
+}
+
+const reversed = (n: number) => Number(String(n).split('').reverse().join(''));
+
+/** Track B: the place-value slips first (a ten or a hundred off, swapped digits, lost carry). */
+function bigDistractors(problem: Problem): number[] {
+  const a = problem.answer;
+  const p = problem.prompt;
+  const out: number[] = [];
+  if (p.kind === 'digit') {
+    // The other digits of the number are the tempting wrong answers.
+    out.push(...String(p.n).split('').map(Number));
+    out.push(a + 1, a - 1, a + 2, a - 2, a + 3, a - 3, a + 4, a - 4, a + 5, a - 5);
+    return out;
+  }
+  if (p.kind === 'column')
+    out.push(noCarryAnswer(p.a, p.op, p.b), a + 10, a - 10, a + 100, a - 100);
+  if (p.kind === 'build') {
+    const n = String(a);
+    out.push(reversed(a), Number(n.replace(/0/g, '')), a + 10, a - 10);
+    if (a >= 100) out.push(a + 100, a - 100);
+  }
+  if (p.kind === 'binary' && p.op === '+') out.push(a + 10, a - 10, Math.abs(p.a - p.b));
+  if (p.kind === 'binary' && p.op === '-') out.push(a + 10, a - 10, p.a + p.b);
+  if (p.kind === 'sequence') out.push(p.terms.at(-1)! + 1, a + 10, a - 1, a + 1);
+  out.push(a + 1, a - 1, reversed(a), a + 11, a - 11, a + 9, a - 9, a + 20, a - 20, a + 2, a - 2);
+  out.push(a + 3, a - 3, a + 30, a - 30);
+  return out;
+}
+
+/**
+ * The range answers and choices can come from: 0..20 for Track A, wider for
+ * the bigger numbers of Track B, 0..9 for "which digit".
+ */
+export function answerRange(problem: Problem): [number, number] {
+  const p = problem.prompt;
+  if (p.kind === 'missing') return [0, p.total];
+  if (p.kind === 'digit') return [0, 9];
+  if (problem.answer <= 20 && !problem.skill.startsWith('B')) return [0, 20];
+  return [0, 9999];
 }
 
 /**

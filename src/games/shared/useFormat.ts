@@ -3,6 +3,14 @@ import { useTranslation } from 'react-i18next';
 /** Numbers through Intl in the current language (LEARNING §7). */
 export function useFormat(): (n: number) => string {
   const { i18n } = useTranslation();
-  const nf = new Intl.NumberFormat(i18n.language);
+  return formatter(i18n.language);
+}
+
+/**
+ * Spain writes 3.405 with the point (LEARNING §7), but Intl leaves 4-digit
+ * numbers ungrouped in Spanish, so grouping is forced from 1.000 up.
+ */
+export function formatter(locale: string): (n: number) => string {
+  const nf = new Intl.NumberFormat(locale, { useGrouping: 'always' } as Intl.NumberFormatOptions);
   return (n: number) => nf.format(n);
 }

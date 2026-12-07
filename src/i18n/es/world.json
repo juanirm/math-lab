@@ -5,7 +5,12 @@
     "bay": "Bahía de los Amigos",
     "cove": "Cala de los Pares",
     "bridge": "Isla del Puente",
-    "pond": "Charca de las Ranas"
+    "pond": "Charca de las Ranas",
+    "blocks": "Isla de los Bloques",
+    "line": "Faro de la Recta",
+    "decades": "Escalera de las Decenas",
+    "market": "Mercado del Cambio",
+    "thousands": "Castillo de los Miles"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -79,8 +84,13 @@
     "beads": "Ábaco",
     "hands": "Manos",
     "howPrompt": "Escribe una suma o una resta y te enseño cómo se hace",
-    "unsupported": "Escribe algo como 38+7 o 52−27 (números hasta 99).",
-    "another": "Otra cuenta"
+    "unsupported": "Escribe algo como 38+7, 52−27 o 365+278 (números hasta 9.999).",
+    "another": "Otra cuenta",
+    "blocks": "Bloques",
+    "mental": "Pensando",
+    "columns": "En columna",
+    "method": "Para restar",
+    "blocksTotal": "Hay {{n}}"
   },
   "eggs": {
     "pick": "Elige un huevo",
@@ -99,5 +109,10 @@
     "chick": "un pollito",
     "owlet": "un búho",
     "dragon": "un dragoncito"
+  },
+  "seas": {
+    "A": "Mar del Diez",
+    "B": "Mar de las Decenas",
+    "label": "Elige el mar"
   }
 }

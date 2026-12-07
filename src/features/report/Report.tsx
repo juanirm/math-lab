@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
 import { kidReport, lastDays, type SkillReport, type WeekPoint } from '../../core/report';
+import { SKILLS } from '../../core/skills';
 import type { Stars } from '../../core/mastery';
 import { resultTotals, type HomeworkResult } from '../../core/homework';
 import { getDayTime, getProgress, listAttempts, listResults } from '../../storage';
@@ -111,10 +112,13 @@ export function Report({ profileId }: { profileId: string }) {
           <h2 className="card__title">🪜 {t('report.skills')}</h2>
           {data && data.skills.length === 0 && <p className="muted">{t('report.noData')}</p>}
           <ul className="skills">
-            {data?.skills.map((s) => {
+            {data?.skills.map((s, i, all) => {
               const dir = trendDirection(s.trend);
+              const track = SKILLS[s.skill].track;
+              const newTrack = i === 0 || SKILLS[all[i - 1]!.skill].track !== track;
               return (
                 <li key={s.skill} className="skills__row">
+                  {newTrack && <h3 className="skills__track">{t(`report.track${track}`)}</h3>}
                   <div className="skills__head">
                     <strong>{t(`skills.${s.skill}`)}</strong>
                     <span className="skills__stars" aria-label={`${s.best}/3`}>
@@ -153,6 +157,12 @@ export function Report({ profileId }: { profileId: string }) {
                     {dir === 'slower' && <span className="flag">📈 {t('report.slower')}</span>}
                     {s.counting && (
                       <span className="flag flag--warn">🐢 {t('report.counting')}</span>
+                    )}
+                    {s.slip && (
+                      <span className="flag flag--warn">
+                        🔎{' '}
+                        {t(`report.slip.${s.slip.kind as 'lost-carry'}`, { count: s.slip.count })}
+                      </span>
                     )}
                     {s.flaggedHard > 0 && (
                       <span className="flag">🙋 {t('report.hard', { count: s.flaggedHard })}</span>

@@ -236,3 +236,189 @@
   stroke: var(--model-frame);
   stroke-width: 3;
 }
+
+/* base-ten blocks (B1, B6, B8, B9): colour + shape per place */
+.blocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--sp-4);
+}
+.blocks__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 56px;
+  padding: var(--sp-2);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c-surface-2) 70%, transparent);
+}
+.blocks__col.is-now {
+  outline: 4px solid var(--c-primary);
+}
+.blocks__label {
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+.block rect,
+.block path {
+  stroke-width: 1.5;
+}
+.block line {
+  stroke: rgb(0 0 0 / 0.25);
+  stroke-width: 1;
+}
+.block--unit {
+  fill: var(--model-b);
+  stroke: #7a4f00;
+  stroke-width: 1.5;
+}
+.block--unit.is-alt {
+  fill: color-mix(in srgb, var(--model-b) 70%, #fff);
+}
+.block--unit.is-extra,
+.block--ten.is-extra rect {
+  stroke: var(--c-attention);
+  stroke-width: 3;
+}
+.block--ten rect {
+  fill: var(--model-a);
+  stroke: color-mix(in srgb, var(--model-a) 60%, #000);
+}
+.block--hundred rect {
+  fill: #009e73;
+  stroke: #00573f;
+}
+.block--thousand rect,
+.block--thousand path {
+  fill: #cc79a7;
+  stroke: #7d3a60;
+}
+.block--thousand .block__top {
+  fill: color-mix(in srgb, #cc79a7 70%, #fff);
+}
+.block--thousand .block__side {
+  fill: color-mix(in srgb, #cc79a7 75%, #000);
+}
+.block.is-gone,
+.block.is-gone rect,
+.block.is-gone path {
+  fill: transparent;
+  stroke: var(--c-text-muted);
+  stroke-dasharray: 4 3;
+}
+.block {
+  animation: pop var(--dur-med) var(--ease-pop) both;
+}
+
+/* drop line (B3) */
+.dropline {
+  touch-action: none;
+}
+.dropline.is-interactive {
+  cursor: crosshair;
+}
+.dropline__line,
+.dropline__end line {
+  stroke: var(--model-frame);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.dropline__end text,
+.dropline__mark text {
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--c-text);
+}
+.dropline__mark line {
+  stroke: var(--c-text-muted);
+  stroke-width: 3;
+}
+.dropline__mark text {
+  font-size: 20px;
+  fill: var(--c-text-muted);
+}
+.dropline__target line {
+  stroke: var(--c-success);
+  stroke-width: 5;
+}
+.dropline__target text {
+  font-size: 26px;
+  font-weight: 700;
+  fill: var(--c-success);
+}
+.dropline__marker {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.dropline__marker path {
+  fill: var(--c-primary);
+}
+.dropline__marker text {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--c-primary);
+}
+
+/* column board (B9) */
+.colb {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--cols), 1.3em);
+  justify-content: center;
+  font-size: var(--fs-num);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.colb__head {
+  font-size: var(--fs-md);
+  color: var(--c-text-muted);
+}
+.colb__carry {
+  font-size: var(--fs-md);
+  color: var(--c-attention);
+  min-height: 1.2em;
+}
+.colb__cell {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+.colb__cell.is-now,
+.colb__head.is-now {
+  background: var(--c-primary-soft);
+}
+.colb__cell.is-crossed {
+  text-decoration: line-through;
+  text-decoration-color: var(--c-attention);
+  color: var(--c-text-muted);
+}
+.colb__cell.has-ten::before {
+  content: '1';
+  position: absolute;
+  left: -0.05em;
+  top: 0.1em;
+  font-size: 0.45em;
+  color: var(--c-attention);
+}
+.colb__plus {
+  position: absolute;
+  right: -0.6em;
+  top: 0;
+  font-size: 0.4em;
+  color: var(--c-attention);
+}
+.colb__rule {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--c-text);
+  border-radius: 2px;
+}
+.colb__res {
+  color: var(--c-primary);
+}
+.dropline__tick {
+  stroke: var(--c-text-muted);
+  stroke-width: 2;
+}

@@ -567,3 +567,163 @@
   grid-template-columns: repeat(4, 84px);
   gap: var(--sp-3);
 }
+
+/* Track B: Tienda de Bloques, ¿Dónde Cae?, decades in Puente */
+.tienda,
+.donde {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.tienda__bench {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.trays {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+/* Hundreds and thousands on a phone: both trays at half size, so the
+   column, the blocks and the digits still share one screen. */
+@media (max-width: 599px) {
+  .trays--big {
+    gap: var(--sp-2);
+  }
+  .trays--big .blocks {
+    zoom: 0.5;
+  }
+}
+.trays__second {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.trays__op {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+}
+.equation__place {
+  font-size: 0.5em;
+  color: var(--c-text-muted);
+}
+.equation__q {
+  font-size: var(--fs-lg);
+}
+.tienda__make {
+  font-size: var(--fs-xl);
+}
+.tienda__total {
+  min-height: 1.5em;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--c-primary);
+}
+.tienda__shelf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+.tienda__stock {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-1);
+}
+.tienda__stock-name {
+  min-width: 5.5em;
+  text-align: center;
+  font-weight: 700;
+}
+.tienda__btn {
+  width: var(--touch-lg);
+  height: var(--touch-lg);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--c-text);
+  background: var(--c-surface-2);
+}
+.tienda__btn--add {
+  color: var(--c-primary-ink);
+  background: var(--c-primary);
+}
+.tienda__btn:disabled {
+  opacity: 0.4;
+}
+.tienda .choices {
+  max-width: 640px;
+}
+.donde .dropline {
+  width: min(100%, 760px);
+  height: auto;
+}
+.donde__prompt {
+  font-size: var(--fs-xl);
+}
+.donde__verdict {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.donde__verdict--exact,
+.donde__verdict--close {
+  color: var(--c-success);
+}
+.donde__gems {
+  color: var(--c-primary);
+}
+/* Wide landscape screens: the ten digits sit on one row so the column fits. */
+@media (orientation: landscape) and (min-width: 1000px) {
+  .tienda__digits .choices {
+    flex-wrap: nowrap;
+    max-width: none;
+    gap: var(--sp-3);
+  }
+}
+.puente__help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+}
+.puente__base {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.puente__plus {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.nline__jump.is-dashed path {
+  stroke-dasharray: 0.03 0.02;
+}
+
+@media (max-width: 599px), (max-height: 499px) {
+  .tienda__btn {
+    width: var(--touch-min);
+    height: var(--touch-min);
+  }
+  .tienda__stock-name {
+    min-width: 4.5em;
+    font-size: var(--fs-sm);
+  }
+  .blocks {
+    gap: var(--sp-2);
+  }
+  .colb {
+    font-size: var(--fs-2xl);
+  }
+}

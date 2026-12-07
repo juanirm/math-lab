@@ -15,6 +15,7 @@ import {
   SHOP,
   STICKERS,
   weekTarget,
+  ISLAND_IDS,
 } from './collection';
 import { REWARD_RULES } from './rewards';
 
@@ -42,7 +43,9 @@ describe('content', () => {
   it('has unique ids and a rare boss sticker per island', () => {
     expect(new Set(STICKERS.map((s) => s.id)).size).toBe(STICKERS.length);
     expect(new Set(SHOP.map((s) => s.id)).size).toBe(SHOP.length);
-    expect(STICKERS.filter((s) => s.id.endsWith('-boss') && s.rare)).toHaveLength(5);
+    expect(STICKERS.filter((s) => s.id.endsWith('-boss') && s.rare)).toHaveLength(
+      ISLAND_IDS.length,
+    );
     expect(SHOP.every((i) => i.price > 0)).toBe(true);
     expect(SHOP.filter((i) => i.slot === 'house' || i.slot === 'garden').every((i) => i.at)).toBe(
       true,

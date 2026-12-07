@@ -47,7 +47,11 @@
     "unlockAll": "Open all islands",
     "unlockAllHint": "To skip what your child already knows. Stars are still earned by playing.",
     "redoPlacement": "Redo the Treasure map",
-    "redoPlacementDone": "It will show when they open the map"
+    "redoPlacementDone": "It will show when they open the map",
+    "subMethod": "Column subtraction",
+    "subMethodHint": "How their school teaches it. The kid can also switch on each subtraction.",
+    "subBorrow": "Borrowing",
+    "subEqual": "Equal additions"
   },
   "device": {
     "title": "This tablet",

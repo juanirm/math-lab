@@ -43,7 +43,9 @@ describe('placement', () => {
     s = recordPlacement(s, miss);
     s = recordPlacement(s, fast);
     s = recordPlacement(s, miss);
-    expect(s).toMatchObject({ done: true, stoppedAt: 'A3', fluent: ['A1', 'A2'] });
+    // Track A stops there; the test goes on with Track B from its bottom.
+    expect(s).toMatchObject({ done: false, stoppedAt: 'A3', fluent: ['A1', 'A2'] });
+    expect(currentSkill(s)).toBe('B1');
   });
   it('one slip is forgiven (3 of 4)', () => {
     let s = startPlacement();
@@ -58,8 +60,8 @@ describe('placement', () => {
   it('a kid who knows everything finishes the ladder', () => {
     let s = startPlacement();
     for (let i = 0; i < PLACEMENT_SKILLS.length * 3; i++) s = recordPlacement(s, fast);
-    expect(s).toMatchObject({ done: true, stoppedAt: null });
-    expect(s.fluent).toEqual(PLACEMENT_SKILLS);
+    expect(s).toMatchObject({ done: true, stoppedAt: null, stoppedAtB: null });
+    expect([...s.fluent].sort()).toEqual([...PLACEMENT_SKILLS, 'B2'].sort());
   });
 });
 

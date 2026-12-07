@@ -46,8 +46,12 @@
     "levels": {
       "add89": "Adding with 8 and 9",
       "add": "Adding across 10",
-      "sub": "Subtracting across 10"
-    }
+      "sub": "Subtracting across 10",
+      "decAdd": "Adding across a ten",
+      "decSub": "Taking away across a ten"
+    },
+    "gapAddTen": "How many to reach {{ten}}?",
+    "gapSubTen": "How many to take to get to {{ten}}?"
   },
   "typeAnswer": "Type the answer",
   "erase": "Delete",
@@ -87,8 +91,62 @@
     "levels": {
       "near": "How far? (close)",
       "far": "How far? (further)",
-      "add": "Adding with jumps"
-    }
+      "add": "Adding with jumps",
+      "count10": "Jumps of 10",
+      "tens": "Adding and taking tens",
+      "decAdd": "Across the ten",
+      "round": "Round and fix"
+    },
+    "seqPrompt": "Which number comes next?",
+    "hintTens": "The frog jumps in tens. Tap where it lands. So far {{hopped}}.",
+    "hintRound": "Trick: think of {{r}}, a round number.",
+    "roundFix": "And we fix {{d}}!"
   },
-  "dontKnow": "I don't know"
+  "dontKnow": "I don't know",
+  "tienda": {
+    "title": "Block Shop",
+    "levels": {
+      "tens": "Tens and ones",
+      "trade": "Swap 10 ones",
+      "sum": "Adding with blocks",
+      "take": "Taking away with blocks",
+      "big": "Numbers up to 9,999",
+      "colAdd": "Column sums",
+      "colSub": "Column subtraction"
+    },
+    "whatNumber": "What number is it?",
+    "digitQ": "In {{n}}, which digit is in the {{place}}?",
+    "tradeHint": "There are 10 ones or more: tap “Swap” to make a ten.",
+    "trade": "Swap 10 {{from}} for 1 {{to}}",
+    "traded": "Swapped!",
+    "sumHint": "Put ones with ones and tens with tens.",
+    "takeHint": "Take the tens first, then the ones.",
+    "break": "Break 1 {{from}} into 10 {{to}}",
+    "colHint": "Start with the ones.",
+    "method": "To subtract",
+    "next": "Next column",
+    "add": "Add {{name}}",
+    "remove": "Remove {{name}}",
+    "shelf": "Blocks",
+    "make": "Build {{n}}",
+    "total": "That is {{n}}",
+    "takeAway": "Take away {{n}}",
+    "join": "Put together"
+  },
+  "donde": {
+    "title": "Where Does It Go?",
+    "prompt": "Where does {{n}} go?",
+    "spoken": "Where does {{n}} go?",
+    "hint": "Tap the line where you think it goes.",
+    "exact": "Right there!",
+    "close": "Very close!",
+    "near": "Close!",
+    "far": "It was here",
+    "gems": "+{{gems}} for getting close",
+    "levels": {
+      "fives": "In fives",
+      "any": "Any number"
+    },
+    "half": "Halfway is 50"
+  }
 }

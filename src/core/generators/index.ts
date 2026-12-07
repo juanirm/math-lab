@@ -1,11 +1,33 @@
 import { deriveSeed, createRng } from '../rng';
 import type { Generator, Problem, Seed, SkillId } from '../types';
 import { A1, A2, A3, A4, A5, A6, A7, A8, A9, A11 } from './trackA';
+import { B1, B2, B3, B4, B5, B6, B7, B8, B9 } from './trackB';
 
 export * from './trackA';
+export * from './trackB';
 
 /** The registry every consumer reads from (ARCHITECTURE §4.2). */
-export const GENERATORS = { A1, A2, A3, A4, A5, A6, A7, A8, A9, A11 } as const;
+export const GENERATORS = {
+  A1,
+  A2,
+  A3,
+  A4,
+  A5,
+  A6,
+  A7,
+  A8,
+  A9,
+  A11,
+  B1,
+  B2,
+  B3,
+  B4,
+  B5,
+  B6,
+  B7,
+  B8,
+  B9,
+} as const;
 export type GeneratedSkill = keyof typeof GENERATORS;
 
 export function getGenerator(skill: SkillId): Generator<unknown> | undefined {

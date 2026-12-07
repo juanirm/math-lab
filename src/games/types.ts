@@ -1,9 +1,9 @@
 import type { ComponentType } from 'react';
 import type { AttemptInput } from '../core/attempts';
 import type { Rng } from '../core/rng';
-import type { SkillId, StrategyId, SupportLevel } from '../core/types';
+import type { SkillId, StrategyId, SubtractionMethod, SupportLevel } from '../core/types';
 
-export const GAME_IDS = ['amigos', 'puente', 'flash', 'separa', 'rana'] as const;
+export const GAME_IDS = ['amigos', 'puente', 'flash', 'separa', 'rana', 'tienda', 'donde'] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface GameLevel {
@@ -38,6 +38,10 @@ export interface GameProps {
   onExplore?(skill: SkillId): void;
   onRoundEnd(r: RoundResult): void;
   onExit(): void;
+  /** ¿Dónde Cae?: a drop `distance` away from the spot (closer earns more gems). */
+  onDrop?(skill: SkillId, distance: number): void;
+  /** The kid's column-subtraction method (the parent's default; switchable per problem). */
+  subtractionMethod?: SubtractionMethod;
 }
 
 export interface GameModule {

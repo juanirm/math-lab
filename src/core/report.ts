@@ -1,4 +1,5 @@
 import type { Attempt } from './attempts';
+import type { Misconception } from './check';
 import { countingSignal, median, skillMastery, type Stars } from './mastery';
 import { topoOrder } from './skills';
 import type { SkillId } from './types';
@@ -32,7 +33,15 @@ export interface SkillReport {
   /** Oldest first; one point per week, last `weeks` weeks. */
   trend: WeekPoint[];
   lastAt: string | null;
+  /**
+   * The most frequent named slip in the last 20 answers (e.g. a lost carry,
+   * digits in the wrong places), when it happened at least twice.
+   */
+  slip: { kind: Misconception; count: number } | null;
 }
+
+/** Slips worth showing to the parent (the others are ordinary off-by-one noise). */
+const SHOWN_SLIPS: readonly Misconception[] = ['off-by-ten', 'place-slip', 'lost-carry'];
 
 /** Monday of `d`'s week as YYYY-MM-DD (local time). */
 export function weekStart(d: Date): string {
@@ -85,7 +94,17 @@ export function skillReport(
     flaggedHard: attempts.filter((a) => a.flaggedHard).length,
     trend,
     lastAt: attempts.at(-1)?.at ?? null,
+    slip: topSlip(recent),
   };
+}
+
+function topSlip(recent: readonly Attempt[]): SkillReport['slip'] {
+  const counts = new Map<Misconception, number>();
+  for (const a of recent)
+    if (a.misconception && SHOWN_SLIPS.includes(a.misconception))
+      counts.set(a.misconception, (counts.get(a.misconception) ?? 0) + 1);
+  const [kind, count] = [...counts].sort((x, y) => y[1] - x[1])[0] ?? [];
+  return kind && count! >= 2 ? { kind, count: count! } : null;
 }
 
 /** Every skill the kid has practised, in ladder order. */

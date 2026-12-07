@@ -21,6 +21,8 @@ export type DomainEvent =
   | { type: 'Explored'; skill: SkillId }
   | { type: 'StarEarned'; skill: SkillId; stars: Stars }
   | { type: 'RoundEnded'; correct: number; total: number }
+  /** A drop on the number line (¿Dónde Cae?): `distance` from the right spot, on 0–100. */
+  | { type: 'Dropped'; skill: SkillId; distance: number }
   /** `bonus`: the extra gems the parent put on this assignment. */
   | { type: 'HomeworkCompleted'; bonus: number };
 
@@ -42,7 +44,9 @@ export type RewardReason =
   /** Gems found in a chest. */
   | 'chest'
   /** Gems the kid spent in the shop (negative amount). */
-  | 'shop';
+  | 'shop'
+  /** A close drop on the number line. */
+  | 'close-drop';
 
 export interface RewardEvent {
   kind: 'gems' | 'xp';
@@ -126,6 +130,9 @@ export function applyEvent(
       gems(rules.gems.starEarned[event.stars], 'star', event.skill);
       xp(rules.xp.starEarned, 'star', event.skill);
       break;
+    case 'Dropped':
+      gems(dropGems(event.distance, rules), 'close-drop', event.skill);
+      break;
     case 'RoundEnded':
       if (event.total > 0) {
         gems(rules.gems.roundComplete, 'round');
@@ -138,6 +145,12 @@ export function applyEvent(
       break;
   }
   return { rewards: out, combo: next, comboCompleted };
+}
+
+/** Extra gems for a drop `distance` away from the spot (closer pays more). */
+export function dropGems(distance: number, rules: RewardRules = REWARD_RULES): number {
+  const tier = rules.gems.drop.find(([max]) => Math.abs(distance) <= max);
+  return tier ? tier[1] : 0;
 }
 
 // ---------- ledger ----------

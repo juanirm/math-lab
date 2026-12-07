@@ -10,5 +10,49 @@
   "sub": "{{a}} take away {{b}} is {{result}}",
   "double": "Double {{n}} is {{result}}",
   "half": "Half of {{n}} is {{result}}",
-  "bondSummary": "{{known}} and {{answer}} make {{total}}"
+  "bondSummary": "{{known}} and {{answer}} make {{total}}",
+  "units_one": "{{count}} one",
+  "units_other": "{{count}} ones",
+  "tens_one": "{{count}} ten",
+  "tens_other": "{{count}} tens",
+  "hundreds_one": "{{count}} hundred",
+  "hundreds_other": "{{count}} hundreds",
+  "thousands_one": "{{count}} thousand",
+  "thousands_other": "{{count}} thousands",
+  "and": "and",
+  "place": "{{n}} is {{parts}}",
+  "placeName": {
+    "0": "ones",
+    "1": "tens",
+    "2": "hundreds",
+    "3": "thousands"
+  },
+  "placeOne": {
+    "0": "one",
+    "1": "ten",
+    "2": "hundred",
+    "3": "thousand"
+  },
+  "placeTitle": {
+    "0": "Ones",
+    "1": "Tens",
+    "2": "Hundreds",
+    "3": "Thousands"
+  },
+  "digit": "In {{n}}, the {{place}} digit is {{digit}}",
+  "trade": "Swap 10 {{from}} for 1 {{to}}",
+  "between": "{{n}} is between {{lo}} and {{hi}}",
+  "adjustMinus": "We added {{b}} too many: {{a}} minus {{b}} is {{result}}",
+  "adjustPlus": "We took {{b}} too many: {{a}} and {{b}} is {{result}}",
+  "colAdd": "{{place}}: {{top}} and {{bottom}} is {{value}}.",
+  "colAddExtra": "{{place}}: {{top}} and {{bottom}}, and the {{extra}} I carried, is {{value}}.",
+  "colCarryDown": "{{place}}: bring down the {{extra}} I carried.",
+  "colWrite": "Write {{digit}}.",
+  "colWriteCarry": "Write {{digit}} and carry {{carry}}.",
+  "colSub": "{{place}}: {{top}} minus {{bottom}} is {{value}}. Write {{value}}.",
+  "borrow": "Swap 1 {{fromOne}} for 10 {{to}}: {{nextTop}} becomes {{nextNew}} and {{top}} becomes {{newTop}}.",
+  "colEqualStart": "{{place}}:",
+  "colEqualExtra": "{{place}}: {{bottom}} and the {{extra}} I carried is {{need}}.",
+  "colEqualTen": "{{top}} is less than {{need}}: make it {{top10}}. From {{need}} to {{top10}} is {{value}}: write {{value}} and carry 1.",
+  "colEqual": "From {{need}} to {{top}} is {{value}}: write {{value}}."
 }

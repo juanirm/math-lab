@@ -1,3 +1,4 @@
+import type { SubtractionMethod } from '../../core/types';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
@@ -50,6 +51,9 @@ export function ProfileForm({ id }: { id: string }) {
   const [playDays, setPlayDays] = useState<PlayDays>(DEFAULT_KID_SETTINGS.playDays);
   const [helpDelay, setHelpDelay] = useState<HelpDelay>(DEFAULT_KID_SETTINGS.helpDelay);
   const [answerMode, setAnswerMode] = useState<AnswerMode>(DEFAULT_KID_SETTINGS.answerMode);
+  const [subMethod, setSubMethod] = useState<SubtractionMethod>(
+    DEFAULT_KID_SETTINGS.subtractionMethod,
+  );
   const [password, setPassword] = useState<SecretHash | undefined>(existing?.picturePassword);
   const [newPictures, setNewPictures] = useState<PictureId[] | null>(null);
   const [choosing, setChoosing] = useState(false);
@@ -64,6 +68,7 @@ export function ProfileForm({ id }: { id: string }) {
       setPlayDays(s.playDays);
       setHelpDelay(s.helpDelay);
       setAnswerMode(s.answerMode);
+      setSubMethod(s.subtractionMethod);
     });
     void getProgress(id).then((p) => setAllIslands(!!p.parentOpenedAll));
   }, [id, isNew]);
@@ -95,7 +100,13 @@ export function ProfileForm({ id }: { id: string }) {
     } else {
       profileId = (await createProfile(fields)).id;
     }
-    await saveKidSettings(profileId, { dailyMinutes, playDays, helpDelay, answerMode });
+    await saveKidSettings(profileId, {
+      dailyMinutes,
+      playDays,
+      helpDelay,
+      answerMode,
+      subtractionMethod: subMethod,
+    });
     const progress = await getProgress(profileId);
     await saveProgress({
       ...progress,
@@ -200,6 +211,16 @@ export function ProfileForm({ id }: { id: string }) {
           }))}
           onChange={setAnswerMode}
         />
+        <Segmented
+          label={t('profiles.subMethod')}
+          value={subMethod}
+          options={[
+            { value: 'borrow' as const, label: t('profiles.subBorrow') },
+            { value: 'equal' as const, label: t('profiles.subEqual') },
+          ]}
+          onChange={setSubMethod}
+        />
+        <p className="muted pform__hint">{t('profiles.subMethodHint')}</p>
 
         <div className="field">
           <Toggle label={t('profiles.unlockAll')} checked={allIslands} onChange={setAllIslands} />

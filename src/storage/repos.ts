@@ -132,7 +132,12 @@ export async function getKidSettings(profileId: string): Promise<KidSettings> {
 
 export async function saveKidSettings(
   profileId: string,
-  patch: Partial<Pick<KidSettings, 'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode'>>,
+  patch: Partial<
+    Pick<
+      KidSettings,
+      'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode' | 'subtractionMethod'
+    >
+  >,
 ): Promise<KidSettings> {
   const db = await getDb();
   const next: KidSettings = { ...(await getKidSettings(profileId)), ...patch, updatedAt: now() };
