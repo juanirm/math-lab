@@ -226,15 +226,16 @@ function LinesFigure({ fig, o }: { fig: Extract<Figure, { f: 'lines' }>; o: GeoO
 function AngleFigure({ fig }: { fig: Extract<Figure, { f: 'angle' }> }) {
   const ua = unit(sub(fig.a, fig.at));
   const ub = unit(sub(fig.b, fig.at));
-  const r = 7;
+  const r = 9;
   const s = add(fig.at, mul(ua, r));
   const e = add(fig.at, mul(ub, r));
   const cross = ua[0] * ub[1] - ua[1] * ub[0];
   return (
     <g>
+      {/* A wedge from the vertex, so the shaded angle reaches the corner. */}
       <path
         className="shape__arc"
-        d={`M ${xy(s)} A ${r} ${r} 0 0 ${cross >= 0 ? 1 : 0} ${xy(e)}`}
+        d={`M ${xy(fig.at)} L ${xy(s)} A ${r} ${r} 0 0 ${cross >= 0 ? 1 : 0} ${xy(e)} Z`}
       />
       {[fig.a, fig.b].map((p, i) => (
         <line key={i} className="shape__line" x1={fig.at[0]} y1={fig.at[1]} x2={p[0]} y2={p[1]} />
@@ -265,10 +266,14 @@ function RightMark({ at, a, b }: { at: Pt; a: Pt; b: Pt }) {
   const u = mul(unit(sub(a, at)), s);
   const v = mul(unit(sub(b, at)), s);
   return (
-    <path
-      className="shape__right"
-      d={`M ${xy(add(at, u))} L ${xy(add(add(at, u), v))} L ${xy(add(at, v))}`}
-    />
+    <g className="shape__right">
+      {/* The little square is shaded right into the corner. */}
+      <path
+        className="shape__right-fill"
+        d={`M ${xy(at)} L ${xy(add(at, u))} L ${xy(add(add(at, u), v))} L ${xy(add(at, v))} Z`}
+      />
+      <path d={`M ${xy(add(at, u))} L ${xy(add(add(at, u), v))} L ${xy(add(at, v))}`} />
+    </g>
   );
 }
 
