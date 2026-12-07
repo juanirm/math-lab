@@ -84,7 +84,7 @@ A **"¡Me cuesta!"** button on every problem adds that skill to *Lo que me cuest
 | Daily streaks that reset to 0 | Guilt mechanics; the weekly target replaces them |
 | Paid items, ads, external links | It's a family tool |
 | Farming easy skills for gems | Gems shrink on mastered skills outside reviews; the boosted rate is on hard skills |
-| Endless play | A daily time budget per kid, picked by the parent from **15, 30, 45 or 60 min**. At the limit, the current problem finishes and the companion says goodbye ("¡Gran trabajo hoy! Tu criatura necesita descansar"). The parent PIN can grant extra time. Homework doesn't count against the budget. |
+| Endless play | A daily time budget per kid, picked by the parent from **15, 30, 45 or 60 min**. At the limit, the current problem finishes and the companion says goodbye ("¡Gran trabajo hoy! Tu criatura necesita descansar"). With the parent PIN, the goodbye screen offers 15 more minutes (counted from that moment) or no limit for the rest of the day. Time on the goodbye screen is not counted. Homework doesn't count against the budget. |
 
 ## 7. Sound, motion, accessibility
 
