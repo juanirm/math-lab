@@ -5,7 +5,7 @@ import { introExample, introGallery } from '../../core/intros';
 import type { SkillId } from '../../core/types';
 import { geoBeats, geoOverlay, isShapePrompt } from '../../games/geo/model';
 import { Replay, type ReplayStep } from '../../games/shared/Replay';
-import { useClock, useFormat, useMoney } from '../../games/shared/useFormat';
+import { useClock, useFormat, useMeasure, useMoney } from '../../games/shared/useFormat';
 import { ShapeFigure } from '../../visuals';
 import { traceReplay } from '../practice/ProblemCard';
 
@@ -27,6 +27,7 @@ export function TopicIntro({ skill, params, onDone }: Props) {
   const fmt = useFormat();
   const money = useMoney();
   const clock = useClock();
+  const measure = useMeasure();
 
   const steps = useMemo<ReplayStep[]>(() => {
     const idea = t(`idea.${skill}` as 'idea.A1');
@@ -52,7 +53,7 @@ export function TopicIntro({ skill, params, onDone }: Props) {
       return [{ sentence: `${idea} ${t('names')}`, visual: named[0]?.visual }, ...named];
     }
     const example = introExample(skill, params);
-    const worked = example ? traceReplay(example, ts, fmt, money, clock) : [];
+    const worked = example ? traceReplay(example, ts, fmt, money, clock, measure) : [];
     return [
       { sentence: worked.length ? `${idea} ${t('example')}` : idea, visual: worked[0]?.visual },
       ...worked,

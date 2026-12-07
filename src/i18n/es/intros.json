@@ -45,7 +45,12 @@
     "F3": "Para saber qué ángulo es, pon la esquina de un papel: si encaja es recto, si es más pequeño agudo, si es más grande obtuso.",
     "F4": "Un polígono es una figura cerrada con lados rectos. Se llama según cuántos lados tiene.",
     "F5": "Los triángulos se nombran por sus lados (iguales o no) y por su ángulo más grande.",
-    "F6": "Los cuadriláteros tienen cuatro lados. Mira cuántos pares de lados paralelos tienen, si tienen esquinas rectas y si sus lados son iguales."
+    "F6": "Los cuadriláteros tienen cuatro lados. Mira cuántos pares de lados paralelos tienen, si tienen esquinas rectas y si sus lados son iguales.",
+    "G1": "Mira dónde empieza y dónde acaba. Si no empieza en el 0, cuenta los centímetros que hay entre los dos números.",
+    "G2": "Compara con algo que conoces: 1 cm es el ancho de un dedo, 1 m un paso largo, 1 kg un paquete de arroz y 1 l un cartón de leche.",
+    "G3": "En la jarra, busca el número más cerca por debajo del agua y cuenta las rayas que faltan. En la balanza, suma las pesas de la más grande a la más pequeña.",
+    "G4": "1 m son 100 cm, 1 kg son 1.000 g y 1 l son 1.000 ml. Medio kilo es la mitad: 500 g.",
+    "G5": "Para saber cuánto falta, cuenta hacia arriba: hasta la decena, hasta la centena y luego hasta la unidad."
   },
   "geo": {
     "straight": "Línea recta: va siempre en la misma dirección.",

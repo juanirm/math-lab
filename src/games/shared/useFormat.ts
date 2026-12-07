@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { digitalTime, minuteOf, saidHour } from '../../core/clock';
+import { PAIR, type Quantity, type Unit } from '../../core/measure';
 
 /** Numbers through Intl in the current language (LEARNING §7). */
 export function useFormat(): (n: number) => string {
@@ -84,3 +85,39 @@ export const plainClock: ClockFormat = {
     return [h ? `${h} h` : '', m || !h ? `${m} min` : ''].filter(Boolean).join(' ');
   },
 };
+
+/** How amounts with units are written (Track G): 7 cm, 1.500 g, 2 m 35 cm. */
+export interface MeasureFormat {
+  num(n: number): string;
+  /** The unit's symbol in this language (l in Spanish schools, L in English). */
+  unit(u: Unit): string;
+  /** 7 cm */
+  amount(n: number, u: Unit): string;
+  /** 2 m 35 cm: a number of big units and small units. */
+  mixed(q: Quantity, big: number, small: number): string;
+}
+
+const NBSP = '\u00a0';
+
+export function useMeasure(): MeasureFormat {
+  const { t, i18n } = useTranslation('games');
+  return measureFormatter(formatter(i18n.language), (u) => t(`measure.unit.${u}`));
+}
+
+export function measureFormatter(
+  num: (n: number) => string,
+  unit: (u: Unit) => string = (u) => u,
+): MeasureFormat {
+  const amount = (n: number, u: Unit) => `${num(n)}${NBSP}${unit(u)}`;
+  return {
+    num,
+    unit,
+    amount,
+    mixed(q, big, small) {
+      const { big: b, small: s } = PAIR[q];
+      return [big ? amount(big, b) : '', small || !big ? amount(small, s) : '']
+        .filter(Boolean)
+        .join(' ');
+    },
+  };
+}

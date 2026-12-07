@@ -186,5 +186,58 @@
     "trapezium": "Es un trapecio",
     "trapezoid": "Es un trapezoide",
     "parallelogram": "Es un paralelogramo"
+  },
+  "measureMark": {
+    "start": "El lápiz empieza en el {{at}}",
+    "end": "Acaba en el {{at}}",
+    "label": "El número más cerca por debajo del agua es {{at}}"
+  },
+  "measureTicks": "Rayas de {{step}}: {{terms}}",
+  "measureSpan": "Del {{from}} al {{to}} hay {{length}}",
+  "measureRef": {
+    "cm": "{{one}} es más o menos el ancho de un dedo",
+    "m": "{{one}} es un paso muy largo",
+    "km": "{{one}} es lo que andas en un cuarto de hora",
+    "g": "{{one}} pesa lo que un clip",
+    "kg": "{{one}} pesa lo que un paquete de arroz",
+    "ml": "{{one}} son unas gotas",
+    "L": "{{one}} es un cartón de leche"
+  },
+  "measurePick": {
+    "length": "{{thing}} mide unos {{amount}}",
+    "mass": "{{thing}} pesa unos {{amount}}",
+    "capacity": "en {{thing}} caben unos {{amount}}"
+  },
+  "measurePer": "{{one}} son {{factor}}, así que {{n}} son {{result}}",
+  "measurePerOne": "{{one}} son {{factor}}",
+  "measurePerBack": "{{factor}} son {{one}}, así que {{n}} son {{result}}",
+  "measurePerOneBack": "{{factor}} son {{one}}",
+  "measureGap": "De {{from}} a {{to}} faltan {{gap}}",
+  "thing": {
+    "pencil": "un lápiz",
+    "book": "un libro",
+    "spoon": "una cuchara",
+    "shoe": "una zapatilla",
+    "door": "una puerta",
+    "bed": "una cama",
+    "giraffe": "una jirafa",
+    "tree": "un árbol",
+    "pool": "una piscina",
+    "road": "el camino al pueblo de al lado",
+    "river": "un río",
+    "apple": "una manzana",
+    "egg": "un huevo",
+    "chocolate": "una tableta de chocolate",
+    "banana": "un plátano",
+    "watermelon": "una sandía",
+    "dog": "un perro",
+    "potatoes": "un saco de patatas",
+    "bike": "una bici",
+    "glass": "un vaso",
+    "juice": "un brik de zumo",
+    "cup": "una taza",
+    "bucket": "un cubo",
+    "bath": "una bañera",
+    "tank": "una pecera"
   }
 }

@@ -381,5 +381,104 @@
       "trapezoid": "Tap the trapezoid",
       "parallelogram": "Tap the parallelogram"
     }
+  },
+  "taller": {
+    "title": "The Workshop",
+    "tapHint": "Look closely and compare",
+    "rulerQ": "How long is the pencil?",
+    "unitQ": {
+      "length": "How long is {{thing}}?",
+      "mass": "How heavy is {{thing}}?",
+      "capacity": "How much does {{thing}} hold?"
+    },
+    "levels": {
+      "ruler0": "From 0",
+      "ruler": "From any number",
+      "ruler20": "The 20 cm ruler",
+      "unitLength": "cm, m or km?",
+      "unitMass": "g or kg?",
+      "unitCapacity": "ml or L?",
+      "unitAll": "All the units"
+    }
+  },
+  "cocina": {
+    "title": "The Kitchen",
+    "tapHint": "Look closely and count",
+    "jugQ": "How much water is in the jug?",
+    "weightsQ": "The scale is balanced. How heavy is it?",
+    "convertQ": "How many {{units}} are {{amount}}?",
+    "fillQ": {
+      "length": "The ribbon is {{have}} long. How much more to make {{target}}?",
+      "mass": "The bag has {{have}}. How much more to make {{target}}?",
+      "capacity": "The bottle has {{have}}. How much more to make {{target}}?"
+    },
+    "levels": {
+      "jug": "The 1 litre jug",
+      "jugFine": "Marks of 50 ml",
+      "jugBig": "The 2 litre jug",
+      "weights": "Weights in grams",
+      "weightsKg": "Weights with kilos",
+      "metres": "Metres to centimetres",
+      "whole": "Kilos, litres and metres",
+      "halves": "Half and a quarter",
+      "mixedLength": "Metres and centimetres",
+      "mixed": "All mixed",
+      "back": "The other way: to metres, kilos and litres",
+      "fillMetre": "Up to 1 metre",
+      "fillKilo": "Up to 1 kilo or 1 litre",
+      "fillAll": "Up to one unit",
+      "fillTwo": "Up to 2"
+    }
+  },
+  "measure": {
+    "hint": {
+      "ruler": "Look where the pencil starts and where it ends",
+      "unit": "Compare with things you know",
+      "jug": "Find the nearest number below the water",
+      "weights": "Add the weights, biggest first",
+      "convert": "1 m is 100 cm; 1 kg, 1,000 g; 1 L, 1,000 ml",
+      "fill": "Count up until you get there"
+    },
+    "unit": {
+      "cm": "cm",
+      "m": "m",
+      "km": "km",
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "L": "L"
+    },
+    "unitName": {
+      "cm": "centimetres",
+      "m": "metres",
+      "km": "kilometres",
+      "g": "grams",
+      "kg": "kilos",
+      "ml": "millilitres",
+      "L": "litres"
+    },
+    "part": {
+      "length": {
+        "2": "half a metre",
+        "4": "a quarter of a metre"
+      },
+      "mass": {
+        "2": "half a kilo",
+        "4": "a quarter of a kilo"
+      },
+      "capacity": {
+        "2": "half a litre",
+        "4": "a quarter of a litre"
+      }
+    },
+    "ref": {
+      "cm": "the width of a finger",
+      "m": "a very long step",
+      "km": "a quarter of an hour’s walk",
+      "g": "a paper clip",
+      "kg": "a bag of rice",
+      "ml": "a few drops",
+      "L": "a carton of milk"
+    }
   }
 }

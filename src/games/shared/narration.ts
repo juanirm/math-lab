@@ -1,8 +1,15 @@
 import type { TFunction } from 'i18next';
 import { saidHour } from '../../core/clock';
 import { geoName } from '../../core/geometry';
+import { PAIR, thingOf, type Unit } from '../../core/measure';
 import type { Place, StrategyStep, StrategyTrace } from '../../core/types';
-import { plainClock, type ClockFormat } from './useFormat';
+import { measureFormatter, plainClock, type ClockFormat, type MeasureFormat } from './useFormat';
+
+/** Measuring problems (Track G): the unit their steps are in, and how to write amounts. */
+export interface MeasureSay {
+  m: MeasureFormat;
+  unit: Unit;
+}
 
 /**
  * Strategy explanations are templates over StrategyTrace steps (ARCHITECTURE
@@ -14,10 +21,17 @@ export function stepSentence(
   fmt: (n: number) => string,
   /** Time problems (Track E): their jumps and totals are times and minutes. */
   clock?: ClockFormat,
+  /** Measuring problems (Track G): their numbers are amounts with a unit. */
+  measure?: MeasureSay,
 ): string {
   if (clock) {
     const said = timeSentence(step, t, clock);
     if (said !== null) return said;
+  }
+  if (measure) {
+    const said = measureSentence(step, t, measure);
+    if (said !== null) return said;
+    fmt = (n) => measure.m.amount(n, measure.unit);
   }
   switch (step.t) {
     case 'group':
@@ -141,6 +155,14 @@ export function stepSentence(
       const name = geoName(step.code);
       return name ? t(`geoIsName.${name}`) : '';
     }
+    // Measuring steps said without their problem: amounts in cm.
+    case 'mark':
+    case 'ticks':
+    case 'span':
+    case 'unitRef':
+    case 'unitPick':
+    case 'per':
+      return measureSentence(step, t, { m: measureFormatter(fmt), unit: 'cm' }) ?? '';
   }
 }
 
@@ -174,6 +196,60 @@ function timeSentence(
         gap: c.duration(step.b),
         result: c.digital(step.result),
       });
+    default:
+      return null;
+  }
+}
+
+const capital = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
+/** The steps of a measuring problem that need more than a number with its unit. */
+function measureSentence(
+  step: StrategyStep,
+  t: TFunction<'strategies'>,
+  { m, unit }: MeasureSay,
+): string | null {
+  const a = (n: number, u: Unit = unit) => m.amount(n, u);
+  switch (step.t) {
+    case 'mark':
+      return step.end === 'label'
+        ? t('measureMark.label', { at: a(step.at) })
+        : t(`measureMark.${step.end}`, { at: m.num(step.at) });
+    case 'ticks':
+      return t('measureTicks', {
+        step: a(step.step),
+        terms: step.terms.map((x) => a(x)).join(', '),
+      });
+    case 'span':
+      return t('measureSpan', {
+        from: m.num(step.from),
+        to: m.num(step.to),
+        length: a(step.length),
+      });
+    case 'unitRef':
+      return t(`measureRef.${step.unit}`, { one: a(1, step.unit) });
+    case 'unitPick': {
+      const quantity = thingOf(step.thing)?.quantity ?? 'length';
+      return capital(
+        t(`measurePick.${quantity}`, {
+          thing: t(`thing.${step.thing as 'pencil'}`),
+          amount: a(step.value, step.unit),
+        }),
+      );
+    }
+    case 'per': {
+      const pair = Object.values(PAIR).find((p) => p.big === step.unit)!;
+      const v = {
+        one: a(1, step.unit),
+        factor: a(pair.factor, pair.small),
+        n: step.toBig ? a(step.small, pair.small) : a(step.big, step.unit),
+        result: step.toBig ? a(step.big, step.unit) : a(step.small, pair.small),
+      };
+      if (step.big === 1) return t(step.toBig ? 'measurePerOneBack' : 'measurePerOne', v);
+      return t(step.toBig ? 'measurePerBack' : 'measurePer', v);
+    }
+    case 'gap':
+      return t('measureGap', { from: a(step.from), to: a(step.to), gap: a(step.gap) });
     default:
       return null;
   }
@@ -221,6 +297,7 @@ export function traceSentences(
   t: TFunction<'strategies'>,
   fmt: (n: number) => string,
   clock?: ClockFormat,
+  measure?: MeasureSay,
 ): string[] {
-  return trace.steps.map((s) => stepSentence(s, t, fmt, clock));
+  return trace.steps.map((s) => stepSentence(s, t, fmt, clock, measure));
 }

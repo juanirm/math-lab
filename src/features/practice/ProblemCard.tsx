@@ -12,12 +12,24 @@ import { Replay, type ReplayStep } from '../../games/shared/Replay';
 import { stepSentence, traceSentences } from '../../games/shared/narration';
 import { useAnswerEntry } from '../../games/shared/useAnswerEntry';
 import {
+  measureFormatter,
   plainClock,
   useClock,
   useFormat,
+  useMeasure,
   useMoney,
   type ClockFormat,
+  type MeasureFormat,
 } from '../../games/shared/useFormat';
+import {
+  choiceFormat as measureChoiceFormat,
+  isMeasurePrompt,
+  measureHelpBeat,
+  measureQuestion,
+  stepUnit,
+} from '../../games/measure/model';
+import { MeasurePicture } from '../../games/measure/MeasurePicture';
+import { MeasureStage } from '../../games/measure/MeasureStage';
 import {
   choiceFormat,
   helpBeat,
@@ -96,19 +108,24 @@ export function ProblemCard(props: Props) {
   const money = useMoney();
   const size = useMoneyScale();
   const clock = useClock();
+  const measure = useMeasure();
   const isMoney = isMoneyPrompt(problem.prompt);
+  const isMeasure = isMeasurePrompt(problem.prompt);
   const isTime = isTimePrompt(problem.prompt);
   const isShape = isShapePrompt(problem.prompt);
   // Amounts with a comma are chosen, not typed (DECISIONS 2026-12-07-021);
-  // times too (DECISIONS 2026-12-07-024), and the names of shapes.
-  const mode = isMoney || isTime || isShape ? 'choices' : answerMode;
+  // times too (DECISIONS 2026-12-07-024), the names of shapes, and amounts
+  // with a unit (DECISIONS 2026-12-07-038).
+  const mode = isMoney || isTime || isShape || isMeasure ? 'choices' : answerMode;
   const choiceText = isMoney
     ? money
     : isTimePrompt(problem.prompt)
       ? choiceFormat(problem.prompt, clock)
       : isShapePrompt(problem.prompt)
         ? choiceLabel(problem.prompt, ts, fmt)
-        : undefined;
+        : isMeasurePrompt(problem.prompt)
+          ? measureChoiceFormat(problem.prompt, measure)
+          : undefined;
   const bare = placement || props.noHelp;
   const help = useHelp(bare ? 'numbers' : support, bare ? null : helpDelayMs);
   const [phase, setPhase] = useState<'ask' | 'right' | 'replay'>('ask');
@@ -141,6 +158,7 @@ export function ProblemCard(props: Props) {
     if (isMoneyPrompt(q)) void speak(moneyQuestion(q, t, money), locale);
     if (isTimePrompt(q)) void speak(timeQuestion(q, t, clock), locale);
     if (isShapePrompt(q)) void speak(geoQuestion(q, problem.answer, t), locale);
+    if (isMeasurePrompt(q)) void speak(measureQuestion(q, t, ts, measure), locale);
     if (problem.prompt.kind === 'count') {
       const id = window.setTimeout(() => setFlashOn(false), 2000);
       return () => window.clearTimeout(id);
@@ -182,7 +200,7 @@ export function ProblemCard(props: Props) {
   if (phase === 'replay') {
     return (
       <Replay
-        steps={traceReplay(problem, ts, fmt, money, clock)}
+        steps={traceReplay(problem, ts, fmt, money, clock, measure)}
         locale={locale}
         onWatched={props.onReplayWatched}
         onContinue={() => onDone(false)}
@@ -286,6 +304,29 @@ export function ProblemCard(props: Props) {
           )}
           {phase === 'right' && (
             <p className="pricetag is-answer">{choiceFormat(p, clock)(problem.answer)}</p>
+          )}
+        </>
+      ) : isMeasurePrompt(p) ? (
+        <>
+          <h2 className="game__prompt">{measureQuestion(p, t, ts, measure)}</h2>
+          <MeasureStage
+            problem={problem}
+            helpOn={!bare && help.visible}
+            label={measureQuestion(p, t, ts, measure)}
+            m={measure}
+          />
+          {!bare && (
+            <HelpGate visible={help.visible} onReveal={help.reveal}>
+              <MeasurePicture
+                problem={problem}
+                beat={measureHelpBeat(problem)}
+                label=""
+                m={measure}
+              />
+            </HelpGate>
+          )}
+          {phase === 'right' && (
+            <p className="pricetag is-answer">{measureChoiceFormat(p, measure)(problem.answer)}</p>
           )}
         </>
       ) : isMoneyPrompt(p) ? (
@@ -564,10 +605,22 @@ export function traceReplay(
   fmt: (n: number) => string,
   money: (cents: number) => string = (c) => `${fmt(c / 100)} €`,
   clock: ClockFormat = plainClock,
+  measure: MeasureFormat = measureFormatter(fmt),
 ): ReplayStep[] {
   const steps = problem.strategy.steps;
   const p = problem.prompt;
   if (isShapePrompt(p)) return geoReplay(problem, ts, fmt);
+  if (isMeasurePrompt(p)) {
+    // Measuring steps are amounts with a unit.
+    const say = { m: measure, unit: stepUnit(p) };
+    return steps.map((s, i) => {
+      const sentence = stepSentence(s, ts, fmt, undefined, say);
+      return {
+        sentence,
+        visual: <MeasurePicture problem={problem} beat={i + 1} label={sentence} m={measure} />,
+      };
+    });
+  }
   if (isTimePrompt(p)) {
     // Time steps are times and minutes: they are read with the clock formatter.
     return steps.map((s, i) => {

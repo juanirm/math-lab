@@ -381,5 +381,104 @@
       "trapezoid": "Toca el trapezoide",
       "parallelogram": "Toca el paralelogramo"
     }
+  },
+  "taller": {
+    "title": "El Taller",
+    "tapHint": "Mira bien y compara",
+    "rulerQ": "¿Cuánto mide el lápiz?",
+    "unitQ": {
+      "length": "¿Cuánto mide {{thing}}?",
+      "mass": "¿Cuánto pesa {{thing}}?",
+      "capacity": "¿Cuánto cabe en {{thing}}?"
+    },
+    "levels": {
+      "ruler0": "Desde el 0",
+      "ruler": "Desde cualquier número",
+      "ruler20": "La regla de 20 cm",
+      "unitLength": "¿cm, m o km?",
+      "unitMass": "¿g o kg?",
+      "unitCapacity": "¿ml o l?",
+      "unitAll": "Todas las unidades"
+    }
+  },
+  "cocina": {
+    "title": "La Cocina",
+    "tapHint": "Mira bien y cuenta",
+    "jugQ": "¿Cuánta agua hay en la jarra?",
+    "weightsQ": "La balanza está en equilibrio. ¿Cuánto pesa?",
+    "convertQ": "¿Cuántos {{units}} son {{amount}}?",
+    "fillQ": {
+      "length": "La cinta mide {{have}}. ¿Cuánto falta para {{target}}?",
+      "mass": "En la bolsa hay {{have}}. ¿Cuánto falta para {{target}}?",
+      "capacity": "En la botella hay {{have}}. ¿Cuánto falta para {{target}}?"
+    },
+    "levels": {
+      "jug": "La jarra de 1 litro",
+      "jugFine": "Rayas de 50 ml",
+      "jugBig": "La jarra de 2 litros",
+      "weights": "Pesas en gramos",
+      "weightsKg": "Pesas con kilos",
+      "metres": "Metros a centímetros",
+      "whole": "Kilos, litros y metros",
+      "halves": "Medio y un cuarto",
+      "mixedLength": "Metros y centímetros",
+      "mixed": "Todo mezclado",
+      "back": "Al revés: a metros, kilos y litros",
+      "fillMetre": "Hasta 1 metro",
+      "fillKilo": "Hasta 1 kilo o 1 litro",
+      "fillAll": "Hasta la unidad",
+      "fillTwo": "Hasta 2"
+    }
+  },
+  "measure": {
+    "hint": {
+      "ruler": "Mira dónde empieza el lápiz y dónde acaba",
+      "unit": "Compara con cosas que conoces",
+      "jug": "Busca el número más cerca por debajo del agua",
+      "weights": "Suma las pesas, de la más grande a la más pequeña",
+      "convert": "1 m son 100 cm; 1 kg, 1.000 g; 1 l, 1.000 ml",
+      "fill": "Cuenta hacia arriba hasta llegar"
+    },
+    "unit": {
+      "cm": "cm",
+      "m": "m",
+      "km": "km",
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "L": "l"
+    },
+    "unitName": {
+      "cm": "centímetros",
+      "m": "metros",
+      "km": "kilómetros",
+      "g": "gramos",
+      "kg": "kilos",
+      "ml": "mililitros",
+      "L": "litros"
+    },
+    "part": {
+      "length": {
+        "2": "medio metro",
+        "4": "un cuarto de metro"
+      },
+      "mass": {
+        "2": "medio kilo",
+        "4": "un cuarto de kilo"
+      },
+      "capacity": {
+        "2": "medio litro",
+        "4": "un cuarto de litro"
+      }
+    },
+    "ref": {
+      "cm": "el ancho de un dedo",
+      "m": "un paso muy largo",
+      "km": "andar un cuarto de hora",
+      "g": "un clip",
+      "kg": "un paquete de arroz",
+      "ml": "unas gotas",
+      "L": "un cartón de leche"
+    }
   }
 }
