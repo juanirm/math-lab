@@ -212,9 +212,6 @@
   }
 
   /* juice */
-  .celebrate__star {
-    font-size: 110px;
-  }
   .companion__say {
     max-width: 200px;
     font-size: var(--fs-sm);
