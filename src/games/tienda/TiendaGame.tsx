@@ -24,6 +24,7 @@ import { useHelp } from '../shared/useHelp';
 import { useRound, type Round } from '../shared/useRound';
 import type { GameProps } from '../types';
 import {
+  benchAfter,
   breakDown,
   columnGroups,
   isCarryDown,
@@ -381,8 +382,10 @@ function ReadOrSum({
     p.kind === 'binary' && p.op === '+' && !joined ? (
       <div className="trays">
         <BaseTenBlocks counts={countsOf(p.a, 2)} label={fmt(p.a)} small />
-        <span className="trays__op">+</span>
-        <BaseTenBlocks counts={countsOf(p.b, 2)} label={fmt(p.b)} small />
+        <span className="trays__second">
+          <span className="trays__op">+</span>
+          <BaseTenBlocks counts={countsOf(p.b, 2)} label={fmt(p.b)} small />
+        </span>
       </div>
     ) : (
       <BaseTenBlocks
@@ -575,7 +578,13 @@ function ColumnWork({
   });
 
   const place = g?.col.place ?? null;
-  const tens = (n: number) => countsOf(n, Math.max(String(p.a).length, String(p.b).length));
+  // The trays follow the work: borrows break blocks; *me llevo una* shows
+  // its extra ten (and the one more below) while that column is worked.
+  const places = Math.max(String(p.a).length, String(p.b).length);
+  const bench = benchAfter(p.a, p.b, places, [
+    ...shown,
+    ...(g && !done && p.op === '-' && method === 'equal' ? [g.col] : []),
+  ]);
   return (
     <>
       {p.op === '-' && k === 0 && !done && (
@@ -614,28 +623,34 @@ function ColumnWork({
         </Button>
       )}
       <HelpGate visible={help.visible || done} onReveal={help.reveal}>
-        <div className="trays">
-          <BaseTenBlocks counts={tens(p.a)} highlight={place} label={fmt(p.a)} small />
-          <span className="trays__op">{p.op === '+' ? '+' : '−'}</span>
-          <BaseTenBlocks counts={tens(p.b)} highlight={place} label={fmt(p.b)} small />
+        <div className={`trays ${places >= 3 ? 'trays--big' : ''}`}>
+          <BaseTenBlocks counts={bench.top} highlight={place} label={fmt(p.a)} small />
+          <span className="trays__second">
+            <span className="trays__op">{p.op === '+' ? '+' : '−'}</span>
+            <BaseTenBlocks counts={bench.bottom} highlight={place} label={fmt(p.b)} small />
+          </span>
         </div>
       </HelpGate>
       <p className="hint">
-        {place !== null && !done ? `${ts(`placeTitle.${place}`)} · ${t('tienda.colHint')}` : ''}
+        {place !== null && !done
+          ? `${ts(`placeTitle.${place}`)}${place === 0 ? ` · ${t('tienda.colHint')}` : ''}`
+          : ''}
       </p>
       <Feedback praise={praise} />
-      {answerMode === 'keypad' ? (
-        <AnswerInput
-          mode="keypad"
-          choices={DIGITS}
-          buffer={entry.buffer}
-          press={entry.press}
-          onPick={pick}
-          disabled={done || !g}
-        />
-      ) : (
-        <Choices values={DIGITS} onPick={pick} disabled={done || !g} />
-      )}
+      <div className="tienda__digits">
+        {answerMode === 'keypad' ? (
+          <AnswerInput
+            mode="keypad"
+            choices={DIGITS}
+            buffer={entry.buffer}
+            press={entry.press}
+            onPick={pick}
+            disabled={done || !g}
+          />
+        ) : (
+          <Choices values={DIGITS} onPick={pick} disabled={done || !g} />
+        )}
+      </div>
     </>
   );
 }

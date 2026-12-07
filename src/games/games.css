@@ -590,6 +590,21 @@
   justify-content: center;
   gap: var(--sp-3);
 }
+/* Hundreds and thousands on a phone: both trays at half size, so the
+   column, the blocks and the digits still share one screen. */
+@media (max-width: 599px) {
+  .trays--big {
+    gap: var(--sp-2);
+  }
+  .trays--big .blocks {
+    zoom: 0.5;
+  }
+}
+.trays__second {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
 .trays__op {
   font-size: var(--fs-2xl);
   font-weight: 700;
@@ -667,6 +682,21 @@
 }
 .donde__gems {
   color: var(--c-primary);
+}
+/* Wide landscape screens: the ten digits sit on one row so the column fits. */
+@media (orientation: landscape) and (min-width: 1000px) {
+  .tienda__digits .choices {
+    flex-wrap: nowrap;
+    max-width: none;
+    gap: var(--sp-3);
+  }
+}
+.puente__help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
 }
 .puente__base {
   display: flex;

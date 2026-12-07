@@ -238,32 +238,34 @@ function PuenteProblem({
       </p>
 
       <HelpGate visible={phase !== 'try' || help.visible} onReveal={help.reveal}>
-        <div className={`puente__frames ${isBridged ? 'is-bridged' : ''}`}>
+        <div className="puente__help">
           {s.base > 0 && (
             <div className="puente__base">
               <BaseTenBlocks counts={[0, s.base / 10]} label={fmt(s.base)} small />
               <span className="puente__plus">{fmt(s.base)} +</span>
             </div>
           )}
-          <TenFrame
-            cells={frames.f1}
-            ghost={frames.ghost1}
-            highlight={isBridged && s.op === '+' ? frames.ghost1 : []}
-            popped={s.op === '+' ? frames.ghost1 : []}
-            mode={objects && s.op === '-' && progress >= s.gap ? 'objects' : 'picture'}
-            onCellTap={tapCounter}
-            label={`${frames.f1.filter(Boolean).length}`}
-          />
-          <svg className="puente__bridge" viewBox="0 0 80 60" aria-hidden="true">
-            <path d="M 4 50 Q 40 0 76 50" />
-          </svg>
-          <TenFrame
-            cells={frames.f2}
-            ghost={frames.ghost2}
-            mode={objects && (s.op === '+' || progress < s.gap) ? 'objects' : 'picture'}
-            onCellTap={(i) => frames.f2[i] && tapCounter()}
-            label={`${frames.f2.filter(Boolean).length}`}
-          />
+          <div className={`puente__frames ${isBridged ? 'is-bridged' : ''}`}>
+            <TenFrame
+              cells={frames.f1}
+              ghost={frames.ghost1}
+              highlight={isBridged && s.op === '+' ? frames.ghost1 : []}
+              popped={s.op === '+' ? frames.ghost1 : []}
+              mode={objects && s.op === '-' && progress >= s.gap ? 'objects' : 'picture'}
+              onCellTap={tapCounter}
+              label={`${frames.f1.filter(Boolean).length}`}
+            />
+            <svg className="puente__bridge" viewBox="0 0 80 60" aria-hidden="true">
+              <path d="M 4 50 Q 40 0 76 50" />
+            </svg>
+            <TenFrame
+              cells={frames.f2}
+              ghost={frames.ghost2}
+              mode={objects && (s.op === '+' || progress < s.gap) ? 'objects' : 'picture'}
+              onCellTap={(i) => frames.f2[i] && tapCounter()}
+              label={`${frames.f2.filter(Boolean).length}`}
+            />
+          </div>
         </div>
       </HelpGate>
 

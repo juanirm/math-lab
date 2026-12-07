@@ -479,6 +479,18 @@
   justify-content: center;
   margin-bottom: var(--sp-2);
 }
+.world__seas .segmented {
+  margin: 0;
+}
+.world__seas .segmented__row {
+  justify-content: center;
+}
+@media (max-width: 599px) {
+  .world__seas .segmented__opt {
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+}
 .world__seas .segmented legend {
   position: absolute;
   width: 1px;
