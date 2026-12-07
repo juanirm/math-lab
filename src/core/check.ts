@@ -12,7 +12,9 @@ export type Misconception =
   /** The right digits in the wrong places: 74 for 47, 345 for 3.405. */
   | 'place-slip'
   /** A column sum without the carry, or a subtraction digit by digit "small from big". */
-  | 'lost-carry';
+  | 'lost-carry'
+  /** The fact next door in the table: 7 × 6 answered as 7 × 7 or 6 × 6 (C). */
+  | 'neighbour-fact';
 
 export interface CheckResult {
   correct: boolean;
@@ -42,8 +44,22 @@ export function noCarryAnswer(a: number, op: '+' | '-', b: number): number {
 
 const sortedDigits = (n: number) => String(n).replace(/0/g, '').split('').sort().join('');
 
+/** The two factors of a × prompt (groups × size, rows × cols). */
+const factors = (p: Problem['prompt']): [number, number] | null =>
+  p.kind === 'times' ? [p.a, p.b] : p.kind === 'groups' ? [p.groups, p.size] : null;
+
 function detect(problem: Problem, r: number): Misconception | undefined {
   const p = problem.prompt;
+  const f = factors(p);
+  if (f) {
+    if (r === f[0] + f[1]) return 'wrong-operation';
+    if (r !== problem.answer && f.includes(Math.abs(r - problem.answer))) return 'neighbour-fact';
+    if (f.includes(r)) return 'echoed-number';
+  }
+  if (p.kind === 'divide') {
+    if (r === p.a - p.b || r === p.a * p.b) return 'wrong-operation';
+    if (r === p.a || r === p.b) return 'echoed-number';
+  }
   if (p.kind === 'binary' || p.kind === 'column') {
     if (p.op === '-' && r === p.a + p.b) return 'wrong-operation';
     if (p.op === '+' && r === Math.abs(p.a - p.b)) return 'wrong-operation';
@@ -77,8 +93,9 @@ function detect(problem: Problem, r: number): Misconception | undefined {
 export function distractors(problem: Problem, range: [number, number] = [0, 20]): number[] {
   const a = problem.answer;
   const p = problem.prompt;
-  const candidates =
-    a >= 20 || problem.skill.startsWith('B')
+  const candidates = problem.skill.startsWith('C')
+    ? timesDistractors(problem)
+    : a >= 20 || problem.skill.startsWith('B')
       ? bigDistractors(problem)
       : [
           a + 1,
@@ -131,6 +148,22 @@ function bigDistractors(problem: Problem): number[] {
   return out;
 }
 
+/** Track C: the neighbouring facts first, then the sum, then near misses. */
+function timesDistractors(problem: Problem): number[] {
+  const a = problem.answer;
+  const p = problem.prompt;
+  const f = factors(p);
+  const out: number[] = [];
+  if (f) {
+    const [x, y] = f;
+    out.push(x * (y + 1), x * (y - 1), (x + 1) * y, (x - 1) * y, x + y);
+    out.push(a + 10, a - 10, a + 1, a - 1, a + 2, a - 2, x * (y + 2), x * (y - 2));
+  }
+  if (p.kind === 'divide') out.push(a + 1, a - 1, a + 2, a - 2, p.a - p.b, a + 3, a - 3, p.b);
+  out.push(a + 4, a - 4, a + 5, a - 5, a + 6, a - 6);
+  return out;
+}
+
 /**
  * The range answers and choices can come from: 0..20 for Track A, wider for
  * the bigger numbers of Track B, 0..9 for "which digit".
@@ -139,6 +172,7 @@ export function answerRange(problem: Problem): [number, number] {
   const p = problem.prompt;
   if (p.kind === 'missing') return [0, p.total];
   if (p.kind === 'digit') return [0, 9];
+  if (problem.skill.startsWith('C')) return [0, 100];
   if (problem.answer <= 20 && !problem.skill.startsWith('B')) return [0, 20];
   return [0, 9999];
 }

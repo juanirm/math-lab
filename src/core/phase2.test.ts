@@ -60,8 +60,8 @@ describe('placement', () => {
   it('a kid who knows everything finishes the ladder', () => {
     let s = startPlacement();
     for (let i = 0; i < PLACEMENT_SKILLS.length * 3; i++) s = recordPlacement(s, fast);
-    expect(s).toMatchObject({ done: true, stoppedAt: null, stoppedAtB: null });
-    expect([...s.fluent].sort()).toEqual([...PLACEMENT_SKILLS, 'B2'].sort());
+    expect(s).toMatchObject({ done: true, stoppedAt: null, stoppedAtB: null, stoppedAtC: null });
+    expect([...s.fluent].sort()).toEqual([...PLACEMENT_SKILLS, 'B2', 'C1'].sort());
   });
 });
 

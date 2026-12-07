@@ -4,18 +4,20 @@ import { SKILLS, type Track } from './skills';
 /**
  * "Mapa del tesoro" (LEARNING §4): a short adaptive check that climbs each
  * track's ladder and stops at the first skill that isn't fluent yet. Track A
- * first, then Track B from its bottom. Pure state.
+ * first, then Track B and Track C, each from its bottom. Pure state.
  */
 export const PLACEMENT_TRACKS: Record<Track, SkillId[]> = {
   A: ['A1', 'A2', 'A3', 'A4', 'A5', 'A8', 'A9', 'A11'],
   // B2 (counting by tens) is implied by B4 (± tens), so it is not asked.
   B: ['B1', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9'],
+  // C1 (groups) is implied by C2 (arrays).
+  C: ['C2', 'C3', 'C4', 'C5', 'C6', 'C7'],
 };
 
 /** Skills not asked, counted as fluent when the skill named here is. */
-export const PLACEMENT_IMPLIED: Partial<Record<SkillId, SkillId[]>> = { B4: ['B2'] };
+export const PLACEMENT_IMPLIED: Partial<Record<SkillId, SkillId[]>> = { B4: ['B2'], C2: ['C1'] };
 
-const ORDER: { track: Track; skill: SkillId }[] = (['A', 'B'] as const).flatMap((track) =>
+const ORDER: { track: Track; skill: SkillId }[] = (['A', 'B', 'C'] as const).flatMap((track) =>
   PLACEMENT_TRACKS[track].map((skill) => ({ track, skill })),
 );
 
@@ -36,6 +38,8 @@ export interface PlacementState {
   stoppedAt: SkillId | null;
   /** Track B's. */
   stoppedAtB: SkillId | null;
+  /** Track C's. */
+  stoppedAtC: SkillId | null;
   done: boolean;
 }
 
@@ -45,6 +49,7 @@ export const startPlacement = (): PlacementState => ({
   fluent: [],
   stoppedAt: null,
   stoppedAtB: null,
+  stoppedAtC: null,
   done: false,
 });
 
@@ -88,7 +93,11 @@ export function recordPlacement(s: PlacementState, a: PlacementAnswer): Placemen
       ...s,
       index,
       answers: [],
-      ...(track === 'A' ? { stoppedAt: skill } : { stoppedAtB: skill }),
+      ...(track === 'A'
+        ? { stoppedAt: skill }
+        : track === 'B'
+          ? { stoppedAtB: skill }
+          : { stoppedAtC: skill }),
       done: index >= ORDER.length,
     };
   }
