@@ -149,9 +149,9 @@ export function distractors(problem: Problem, range: [number, number] = [0, 20])
   // Geometry: the other names in play, the tempting one first; counts one off first.
   if (p.kind === 'shape') {
     const near = p.options.filter((o) => Math.abs(o - a) === 1);
-    return [...new Set([...(p.decoy !== undefined ? [p.decoy] : []), ...near, ...p.options])].filter(
-      (o) => o !== a,
-    );
+    return [
+      ...new Set([...(p.decoy !== undefined ? [p.decoy] : []), ...near, ...p.options]),
+    ].filter((o) => o !== a);
   }
   const candidates = problem.skill.startsWith('E')
     ? timeDistractors(problem)

@@ -11,7 +11,8 @@ import {
   placeFigure,
   polygonBySides,
   rightAngles,
-  sides,
+  rightCorners,
+  sideTicks,
   type End,
   type Figure,
   type GeoQuestion,
@@ -297,25 +298,10 @@ function quadFigure(rng: Rng, code: number): Figure {
   return { f: 'path', pts, closed: true };
 }
 
-/** Equal sides as tick groups, and right angles marked: for the first quadrilaterals. */
+/** Equal sides as tick groups, and right angles marked: for the first figures. */
 function withMarks(fig: Figure): Figure {
   if (fig.f !== 'path') return fig;
-  const s = sides(fig.pts);
-  const groups: number[] = [];
-  const ticks = s.map((x) => {
-    let g = groups.findIndex((y) => Math.abs(x - y) < 1e-3 * Math.max(x, y));
-    if (g === -1) g = groups.push(x) - 1;
-    return g + 1;
-  });
-  // Ticks only say "equal": a side alone in its group gets none (unless all differ).
-  const counts = ticks.map((g) => ticks.filter((h) => h === g).length);
-  const shown = counts.every((c) => c === 1)
-    ? ticks
-    : ticks.map((g, i) => (counts[i]! > 1 ? g : 0));
-  const rights = cornerAngles(fig.pts)
-    .map((a, i) => (Math.abs(a - 90) < 0.5 ? i : -1))
-    .filter((i) => i >= 0);
-  return { ...fig, ticks: shown, rights };
+  return { ...fig, ticks: sideTicks(fig.pts), rights: rightCorners(fig.pts) };
 }
 
 const QUADS = [GEO.square, GEO.rectangle, GEO.rhombus, GEO.rhomboid, GEO.trapezium, GEO.trapezoid];

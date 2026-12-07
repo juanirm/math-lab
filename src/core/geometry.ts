@@ -134,6 +134,38 @@ export function equalSides(pts: readonly Pt[]): number {
   return Math.max(...s.map((x) => s.filter((y) => Math.abs(x - y) < 1e-3 * Math.max(x, y)).length));
 }
 
+/**
+ * Tick groups for equal sides, as books draw them: 1, 2… small strokes on
+ * each side, 0 for a side equal to no other (all different: 1, 2, 3).
+ */
+export function sideTicks(pts: readonly Pt[]): number[] {
+  const s = sides(pts);
+  const groups: number[] = [];
+  const ticks = s.map((x) => {
+    let g = groups.findIndex((y) => Math.abs(x - y) < 1e-3 * Math.max(x, y));
+    if (g === -1) g = groups.push(x) - 1;
+    return g + 1;
+  });
+  const counts = ticks.map((g) => ticks.filter((h) => h === g).length);
+  return counts.every((c) => c === 1) ? ticks : ticks.map((g, i) => (counts[i]! > 1 ? g : 0));
+}
+
+/** The corners that are right angles. */
+export const rightCorners = (pts: readonly Pt[]) =>
+  cornerAngles(pts)
+    .map((a, i) => (Math.abs(a - 90) < 0.5 ? i : -1))
+    .filter((i) => i >= 0);
+
+/** For a quadrilateral: 1 or 2 for sides in a parallel pair, 0 for the rest. */
+export function parallelSides(pts: readonly Pt[]): number[] {
+  const h = pts.map((p, i) => heading(p, pts[(i + 1) % 4]!));
+  const a = parallelDirs(h[0]!, h[2]!);
+  const b = parallelDirs(h[1]!, h[3]!);
+  const first = a ? 1 : 0;
+  const second = b ? (a ? 2 : 1) : 0;
+  return [first, second, first, second];
+}
+
 // ---------- classifying ----------
 
 export function classifyAngle(deg: number): GeoCode {
