@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next';
 import { digitalTime } from '../../core/clock';
 import { isCountQuestion, type GeoQuestion } from '../../core/geometry';
+import { PAIR, unitOf } from '../../core/measure';
 import type { Problem } from '../../core/types';
 
 /** Place initials as written in Spanish schools (UM, C, D, U). */
@@ -58,6 +59,28 @@ export function problemText(
       return `${digitalTime(p.start)} + ${p.minutes} min = ?`;
     case 'shape':
       return `${SHAPE_ICON[p.ask]} ?`;
+    case 'ruler':
+      return `📏 ${fmt(p.from)} → ${fmt(p.to)} = ? cm`;
+    case 'unit':
+      return `${fmt(p.value)} ? (${p.options.map((o) => unitOf(o)).join(', ')})`;
+    case 'jug':
+      return `🫗 ${fmt(p.ml)}? ml`;
+    case 'weights':
+      return `⚖️ ${p.items.map((g) => `${fmt(g)} g`).join(' + ')} = ?`;
+    case 'convert': {
+      const { big, small } = PAIR[p.quantity];
+      if (p.to === 'big') return `${fmt(p.small)} ${small} = ? ${big}`;
+      const amount = p.part
+        ? `${p.part === 2 ? '½' : '¼'} ${big}`
+        : [p.big ? `${fmt(p.big)} ${big}` : '', p.small ? `${fmt(p.small)} ${small}` : '']
+            .filter(Boolean)
+            .join(' ');
+      return `${amount} = ? ${small}`;
+    }
+    case 'fill': {
+      const { big, small, factor } = PAIR[p.quantity];
+      return `${fmt(p.have)} ${small} + ? = ${fmt(p.target / factor)} ${big}`;
+    }
   }
 }
 
@@ -93,6 +116,12 @@ export function answerText(
   const k = problem.prompt.kind;
   if (k === 'clock' || k === 'setClock' || k === 'later') return digitalTime(n);
   if (k === 'duration') return `${fmt(n)} min`;
+  if (q.kind === 'unit') return `${fmt(q.value)} ${unitOf(n) ?? '?'}`;
+  if (q.kind === 'convert' && q.to === 'big') return `${fmt(n)} ${PAIR[q.quantity].big}`;
+  if (q.kind === 'convert' || q.kind === 'fill') return `${fmt(n)} ${PAIR[q.quantity].small}`;
+  if (k === 'ruler') return `${fmt(n)} cm`;
+  if (k === 'jug') return `${fmt(n)} ml`;
+  if (k === 'weights') return `${fmt(n)} g`;
   return fmt(n);
 }
 

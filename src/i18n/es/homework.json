@@ -40,7 +40,12 @@
     "F3": "Tipos de ángulos",
     "F4": "Polígonos",
     "F5": "Tipos de triángulos",
-    "F6": "Tipos de cuadriláteros"
+    "F6": "Tipos de cuadriláteros",
+    "G1": "Medir con la regla",
+    "G2": "Elegir la unidad",
+    "G3": "Leer la jarra y la balanza",
+    "G4": "Cambiar de unidad",
+    "G5": "¿Cuánto falta?"
   },
   "support": {
     "adaptive": "Según su nivel",
@@ -190,12 +195,16 @@
       "minute-number": "Lee el número de la aguja larga como minutos (el 4 como 4 minutos)",
       "hour-as-100": "Resta las horas como números (de 3:40 a 4:15, 75 minutos)",
       "turned-shape": "Nombra una figura girada por cómo parece ({{count}} veces)",
-      "miscounted-sides": "Cuenta un lado de más o de menos ({{count}} veces)"
+      "miscounted-sides": "Cuenta un lado de más o de menos ({{count}} veces)",
+      "ruler-zero": "Lee el número del final aunque el lápiz no empiece en el 0 ({{count}} veces)",
+      "unit-slip": "Se equivoca al cambiar de unidad, como 2 kg = 200 g ({{count}} veces)",
+      "missed-weight": "Se deja una pesa o la cuenta dos veces ({{count}} veces)"
     },
     "trackC": "Multiplicar y dividir",
     "trackD": "Dinero",
     "trackE": "La hora",
-    "trackF": "Geometría"
+    "trackF": "Geometría",
+    "trackG": "Medidas"
   },
   "rewards": {
     "title": "Premios de verdad",

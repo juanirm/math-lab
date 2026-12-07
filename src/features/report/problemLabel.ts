@@ -25,6 +25,23 @@ export function problemLabel(skill: SkillId, key: string, f: LabelFormat): strin
     m = /^(?:find:)?(\w+):([a-zA-Z]+)$/.exec(key);
     return m && f.geo ? f.geo(m[2]!) : null;
   }
+  if (track === 'G') {
+    // "r:2-9" is a ruler, "cv:length:small:2:35:" 2 m 35 cm; the rest need their picture.
+    if ((m = /^r:(\d+)-(\d+)$/.exec(key))) return `📏 ${m[1]} → ${m[2]}`;
+    if ((m = /^cv:(\w+):(small|big):(\d+):(\d+):(\d?)$/.exec(key))) {
+      const q = m[1] as 'length';
+      const u = { length: ['m', 'cm'], mass: ['kg', 'g'], capacity: ['L', 'ml'] }[q] ?? ['', ''];
+      const [big, small] = [Number(m[3]), Number(m[4])];
+      if (m[2] === 'big') return `${f.num(small)} ${u[1]} → ${u[0]}`;
+      if (m[5]) return `${m[5] === '2' ? '½' : '¼'} ${u[0]} → ${u[1]}`;
+      return `${[big ? `${f.num(big)} ${u[0]}` : '', small ? `${f.num(small)} ${u[1]}` : ''].filter(Boolean).join(' ')} → ${u[1]}`;
+    }
+    if ((m = /^f:(\w+):(\d+)\/(\d+)$/.exec(key))) {
+      const u = { length: 'cm', mass: 'g', capacity: 'ml' }[m[1] as 'length'] ?? '';
+      return `${f.num(Number(m[2]))} → ${f.num(Number(m[3]))} ${u}`;
+    }
+    return null;
+  }
   if (track === 'E') {
     if ((m = /^(?:clk|set):(\d+):(\d\d)$/.exec(key))) return `${m[1]}:${m[2]}`;
     if ((m = /^d:(\d+)-(\d+)$/.exec(key)))

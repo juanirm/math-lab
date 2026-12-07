@@ -29,7 +29,12 @@
     "corner": "Faro de la Escuadra",
     "polygons": "Isla de los Polígonos",
     "triangles": "Monte de los Triángulos",
-    "quads": "Puerto de los Cuadriláteros"
+    "quads": "Puerto de los Cuadriláteros",
+    "ruler": "Isla de la Regla",
+    "sizes": "Bahía de lo Grande y lo Pequeño",
+    "scales": "Isla de la Balanza",
+    "units": "Faro de las Unidades",
+    "fill": "Fuente del Litro"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -140,6 +145,7 @@
     "D": "Mar del Mercado",
     "E": "Mar de las Horas",
     "F": "Mar de las Líneas",
-    "F2": "Mar de los Polígonos"
+    "F2": "Mar de los Polígonos",
+    "G": "Mar de las Medidas"
   }
 }

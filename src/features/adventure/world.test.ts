@@ -142,6 +142,21 @@ describe('world map', () => {
     const staged = new Set(ISLANDS.flatMap((i) => i.stages.map((s) => s.skill)));
     for (const s of ['F1', 'F2', 'F3', 'F4', 'F5', 'F6']) expect(staged).toContain(s);
   });
+  it('measuring has its own sea after the first one, ruler first', () => {
+    const allA = { A1: 1, A2: 1, A3: 1, A4: 1, A5: 1, A8: 1, A9: 1, A11: 1 } as const;
+    expect(islandsOfSea('G').map((i) => i.id)).toEqual([
+      'ruler',
+      'sizes',
+      'scales',
+      'units',
+      'fill',
+    ]);
+    expect(unlockedIslands(allA).has('ruler')).toBe(true);
+    expect(unlockedIslands(allA).has('sizes')).toBe(false);
+    expect(unlockedIslands({ ...allA, G1: 1 }).has('sizes')).toBe(true);
+    const staged = new Set(ISLANDS.flatMap((i) => i.stages.map((s) => s.skill)));
+    for (const s of ['G1', 'G2', 'G3', 'G4', 'G5']) expect(staged).toContain(s);
+  });
   it('every stage names a level its game has, for the stage skill', async () => {
     for (const stage of ISLANDS.flatMap((i) => i.stages)) {
       const mod = await GAME_LOADERS[stage.game]();

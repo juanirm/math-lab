@@ -40,7 +40,12 @@
     "F3": "Kinds of angle",
     "F4": "Polygons",
     "F5": "Kinds of triangle",
-    "F6": "Kinds of quadrilateral"
+    "F6": "Kinds of quadrilateral",
+    "G1": "Measuring with a ruler",
+    "G2": "Choosing the unit",
+    "G3": "Reading the jug and the scale",
+    "G4": "Changing units",
+    "G5": "How much more?"
   },
   "support": {
     "adaptive": "Their level",
@@ -190,12 +195,16 @@
       "minute-number": "Reads the long hand's number as the minutes (the 4 as 4 minutes)",
       "hour-as-100": "Subtracts times like plain numbers (3:40 to 4:15 as 75 minutes)",
       "turned-shape": "Names a turned shape by its look ({{count}} times)",
-      "miscounted-sides": "Counts one side too many or too few ({{count}} times)"
+      "miscounted-sides": "Counts one side too many or too few ({{count}} times)",
+      "ruler-zero": "Reads the number at the end though the pencil does not start at 0 ({{count}} times)",
+      "unit-slip": "Changes units wrongly, like 2 kg = 200 g ({{count}} times)",
+      "missed-weight": "Leaves a weight out or counts it twice ({{count}} times)"
     },
     "trackC": "Multiplying and dividing",
     "trackD": "Money",
     "trackE": "Time",
-    "trackF": "Geometry"
+    "trackF": "Geometry",
+    "trackG": "Measurement"
   },
   "rewards": {
     "title": "Real rewards",
