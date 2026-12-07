@@ -21,22 +21,24 @@ export function MoneyPicture({ problem, beat, label, money }: Props) {
       <div className="moneyrow" aria-hidden="true" />
     );
   const { stops, shown } = scene;
-  const first = stops[0]!;
-  const last = stops.at(-1)!;
+  // An open line, not to scale: the stops are evenly spaced, so a 10-cent
+  // jump next to a 5 € one keeps its labels apart. Positions are indexes.
+  const last = stops.length - 1;
   const jumps = stops.slice(1, shown + 1).map((to, i) => ({
-    from: stops[i]!,
-    to,
+    from: i,
+    to: i + 1,
     label: `+${money(to - stops[i]!)}`,
   }));
+  const marks = [...Array.from({ length: shown + 1 }, (_, i) => i), last];
   return (
     <NumberLine
-      min={first - (last - first) * 0.08}
-      max={last + (last - first) * 0.08}
-      marks={stops.slice(0, shown + 1).concat(shown < stops.length - 1 ? [last] : [])}
+      min={-0.3}
+      max={last + 0.3}
+      marks={[...new Set(marks)]}
       emphasize={last}
       jumps={jumps}
       label={label}
-      format={money}
+      format={(i) => money(stops[i] ?? 0)}
     />
   );
 }
