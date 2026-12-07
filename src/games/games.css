@@ -746,8 +746,16 @@
   gap: var(--sp-2);
   max-width: 100%;
 }
+.times__next,
+.puente__next {
+  min-height: 56px;
+}
 .times__caption {
-  min-height: 1.5em;
+  /* Room for two lines, so "Siguiente paso" stays put under the kid's finger. */
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
   font-size: var(--fs-md);
   font-weight: 700;

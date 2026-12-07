@@ -24,14 +24,11 @@ import { TimesPicture } from './TimesPicture';
 
 export type TimesGameId = 'huerto' | 'tablas' | 'reparto';
 
-/** Picture level: ms between beats (counting beats are quick, trick steps are read). */
-const BEAT_MS = { tally: 700, step: 1800 } as const;
-
 /**
  * The three Track C games share one flow (DECISIONS 2026-12-07-015): the
- * problem in numbers; the picture (time-delay help) moves one beat at a time,
- * a tap per beat at the objects level and by itself at the picture level;
- * the kid answers whenever ready. A miss shows the replay of the trick.
+ * problem in numbers; the picture (time-delay help) moves one beat per tap, at
+ * every level, so each kid reads a step before the next (DECISIONS
+ * 2026-12-07-017); the kid answers whenever ready. A miss shows the replay of the trick.
  */
 export function TimesGame(props: GameProps & { game: TimesGameId }) {
   const gen = getGenerator(props.level.skill)!;
@@ -94,20 +91,6 @@ function TimesProblem({
     void speak(spoken(), locale);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Picture level (or a peek at the numbers level): the beats play by themselves.
-  const autoPlay = help.visible && support !== 'objects' && phase === 'ask';
-  useEffect(() => {
-    if (!autoPlay || beat >= beats) return;
-    const id = window.setTimeout(
-      () => {
-        setBeat((b) => b + 1);
-        play('pop');
-      },
-      beat === 0 ? 600 : tally ? BEAT_MS.tally : BEAT_MS.step,
-    );
-    return () => window.clearTimeout(id);
-  }, [autoPlay, beat, beats, tally]);
 
   // The tap that opened the picture must not also count a row under it.
   const pictureAt = useRef(0);
@@ -245,18 +228,19 @@ function TimesProblem({
             beat={beat}
             label={spoken()}
             format={fmt}
-            {...(support === 'objects' && !right && beat < beats
-              ? { onTap: tapBeat, tapLabel: t('nextStep') }
-              : {})}
+            {...(!right && beat < beats ? { onTap: tapBeat, tapLabel: t('nextStep') } : {})}
           />
           <p className="times__caption" aria-live="polite">
-            {caption ?? (support === 'objects' ? t(`${game}.tapHint` as 'huerto.tapHint') : ' ')}
+            {caption ?? t(`${game}.tapHint` as 'huerto.tapHint')}
           </p>
-          {support === 'objects' && !right && beat < beats && !tally && (
-            <Button variant="ghost" icon="➡️" onClick={tapBeat}>
-              {t('nextStep')}
-            </Button>
-          )}
+          {/* The slot keeps its height after the last step, so the answers don't jump. */}
+          <div className="times__next">
+            {!right && beat < beats && (
+              <Button variant="ghost" icon="➡️" onClick={tapBeat}>
+                {t('nextStep')}
+              </Button>
+            )}
+          </div>
         </div>
       ) : (
         <Button variant="ghost" icon="👀" onClick={help.reveal}>

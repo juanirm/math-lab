@@ -7,6 +7,7 @@ import { buzz, play } from '../../juice/sound';
 import { afterBoth, PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { BaseTenBlocks, BondDiagram, modeFor, NumberLine, TenFrame } from '../../visuals';
+import { Button } from '../../ui/Button';
 import { AnswerInput } from '../shared/AnswerInput';
 import { HelpGate } from '../shared/HelpGate';
 import { useAnswerEntry } from '../shared/useAnswerEntry';
@@ -107,32 +108,34 @@ function PuenteProblem({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Picture and numbers levels: once the help is on screen, the counters cross by
-  // themselves, one at a time, so the bridge is always shown moving
-  // (at the objects level the kid moves them by tapping).
-  const autoPlay = phase === 'build' && mode !== 'objects';
+  // Picture and numbers levels: "Siguiente paso" moves the counters one step at
+  // a time (up to the ten, then the rest), so the kid sees the bridge form and
+  // decides when to go on (DECISIONS 2026-12-07-017). At the objects level the
+  // kid moves each counter by tapping.
+  const [target, setTarget] = useState(0);
+  const stepped = phase === 'build' && mode !== 'objects';
+  const limit = setup.op === '+' ? setup.gap : setup.b;
   useEffect(() => {
-    if (!autoPlay) return;
-    const limit = setup.op === '+' ? setup.gap : setup.b;
+    if (!stepped) return;
     if (progress >= limit) {
       const id = window.setTimeout(() => setPhase('answer'), 700);
       return () => window.clearTimeout(id);
     }
-    const id = window.setTimeout(
-      () => {
-        const next = progress + 1;
-        setProgress(next);
-        play('pop');
-        if (next === setup.gap) {
-          play('combo');
-          void speak(t('puente.bridge'), locale);
-        }
-      },
-      progress === 0 ? 900 : 450,
-    );
+    if (progress >= target) return;
+    const id = window.setTimeout(() => {
+      const next = progress + 1;
+      setProgress(next);
+      play('pop');
+      if (next === setup.gap) {
+        play('combo');
+        void speak(t('puente.bridge'), locale);
+      }
+    }, 450);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlay, progress]);
+  }, [stepped, progress, target]);
+  const nextStep = () => setTarget(target < setup.gap ? setup.gap : limit);
+  const canStep = stepped && progress === target && target < limit;
 
   if (problem.prompt.kind !== 'binary') return null;
   const s = setup;
@@ -302,6 +305,16 @@ function PuenteProblem({
         </div>
       </HelpGate>
 
+      {mode !== 'objects' && phase !== 'try' && (
+        // The slot keeps its height after the last step, so the answers don't jump.
+        <div className="puente__next">
+          {canStep && (
+            <Button variant="ghost" icon="➡️" onClick={nextStep}>
+              {t('nextStep')}
+            </Button>
+          )}
+        </div>
+      )}
       {phase === 'build' && objects && (
         <p className="hint">
           {s.op === '+' ? t('puente.moveHint') : t('puente.removeHint', { b: fmt(s.b) })}

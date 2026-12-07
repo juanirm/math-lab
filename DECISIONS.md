@@ -452,3 +452,9 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** C7 goes from sharing on plates to the missing factor (6 × ? = 24) to the casita: dividend on the left, divisor in the corner on the right, quotient under the divisor. All divisions are exact with a quotient up to 10; remainders and longer division come later.
 **Instead of:** The US long-division bracket, or remainders now.
+
+## 2026-12-07-017 The help moves only when the kid taps "Siguiente paso"
+**Status:** Accepted
+**Deciders:** user (too fast), Claude (how)
+**Context:** At the picture level the Track C pictures and Puente's bridge played by themselves, and the steps of a trick went by before the kid could read them. Now the help waits on every step for "Siguiente paso" at every level, like the replay after a mistake. The button keeps its place on screen, and arrays keep their natural cell size, so the picture doesn't grow or shrink between steps and nothing moves under the kid's finger. This replaces the auto-play part of 2026-12-07-009 and 2026-12-07-015.
+**Instead of:** Slower auto-play, which is still too fast for one kid and too slow for another.

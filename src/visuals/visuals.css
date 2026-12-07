@@ -425,7 +425,10 @@
 
 /* arrays (Track C) */
 .arraygrid {
-  width: min(100%, 560px);
+  /* Natural cell size: the picture keeps its height from step to step (×8: 2, 4, 8 columns). */
+  width: auto;
+  height: auto;
+  max-width: min(100%, 560px);
   max-height: 44vh;
 }
 .arraygrid__basket {
