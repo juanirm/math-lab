@@ -2,19 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile } from '../../app/store';
-import { explain } from '../../core/strategies';
-import type { StrategyTrace } from '../../core/types';
+import { explain, explainColumns } from '../../core/strategies';
+import type { StrategyTrace, SubtractionMethod } from '../../core/types';
+import { getKidSettings } from '../../storage';
+import { Button } from '../../ui/Button';
 import { Replay } from '../../games/shared/Replay';
 import { useFormat } from '../../games/shared/useFormat';
 import { play } from '../../juice/sound';
 import { Screen } from '../../ui/Screen';
 import { Segmented } from '../../ui/Segmented';
-import { BeadString, Hands, TenFrame, type CounterKind } from '../../visuals';
+import { BaseTenBlocks, BeadString, Hands, TenFrame, type CounterKind } from '../../visuals';
 import { RestScreen, useTimeGate } from '../play/time';
 import { traceReplay } from '../practice/ProblemCard';
 
 type Tab = 'play' | 'how';
-type Model = 'frames' | 'beads' | 'hands';
+type Model = 'frames' | 'beads' | 'hands' | 'blocks';
 
 /** Laboratorio (GAMIFICATION §4): free manipulatives and "¿Cómo se hace?". No questions, no score. */
 export function Lab() {
@@ -62,6 +64,7 @@ function Manipulatives() {
           { value: 'frames', label: t('lab.frames') },
           { value: 'beads', label: t('lab.beads') },
           { value: 'hands', label: t('lab.hands') },
+          { value: 'blocks', label: t('lab.blocks') },
         ]}
         onChange={setModel}
       />
@@ -98,6 +101,7 @@ function Manipulatives() {
           <p className="equation">{fmt(beads)}</p>
         </>
       )}
+      {model === 'blocks' && <BlocksBench />}
       {model === 'hands' && (
         <>
           <Hands
@@ -113,12 +117,73 @@ function Manipulatives() {
   );
 }
 
+/** Free base-ten blocks: add and remove, swap 10 for the next place, and back. */
+function BlocksBench() {
+  const { t } = useTranslation('world');
+  const tg = useTranslation('games').t;
+  const ts = useTranslation('strategies').t;
+  const fmt = useFormat();
+  const [c, setC] = useState([0, 0, 0, 0]);
+  const value = c.reduce((s, n, p) => s + n * 10 ** p, 0);
+  const set = (p: number, d: number) => {
+    play('pop');
+    setC((x) => x.map((n, i) => (i === p ? Math.max(0, Math.min(19, n + d)) : n)));
+  };
+  const trade = c.findIndex((n, p) => n >= 10 && p < 3);
+  return (
+    <>
+      <BaseTenBlocks counts={c} label={fmt(value)} />
+      <p className="equation">{t('lab.blocksTotal', { n: fmt(value) })}</p>
+      <div className="tienda__shelf">
+        {[3, 2, 1, 0].map((p) => (
+          <div key={p} className="tienda__stock">
+            <button
+              type="button"
+              className="tienda__btn"
+              disabled={c[p] === 0}
+              aria-label={tg('tienda.remove', { name: ts(`placeOne.${p as 0}`) })}
+              onClick={() => set(p, -1)}
+            >
+              −
+            </button>
+            <span className="tienda__stock-name">{ts(`placeName.${p as 0}`)}</span>
+            <button
+              type="button"
+              className="tienda__btn tienda__btn--add"
+              aria-label={tg('tienda.add', { name: ts(`placeOne.${p as 0}`) })}
+              onClick={() => set(p, 1)}
+            >
+              +
+            </button>
+          </div>
+        ))}
+      </div>
+      {trade !== -1 && (
+        <Button
+          variant="primary"
+          icon="🔁"
+          onClick={() => {
+            play('combo');
+            setC((x) => x.map((n, i) => (i === trade ? n - 10 : i === trade + 1 ? n + 1 : n)));
+          }}
+        >
+          {tg('tienda.trade', {
+            from: ts(`placeName.${trade as 0}`),
+            to: ts(`placeOne.${(trade + 1) as 1}`),
+          })}
+        </Button>
+      )}
+    </>
+  );
+}
+
 const KEYS = ['7', '8', '9', '+', '4', '5', '6', '−', '1', '2', '3', '⌫', '0', '='] as const;
 
 /** "¿Cómo se hace?": type a sum or a subtraction and watch the strategy, spoken. */
 function HowIsItDone() {
   const { t, i18n } = useTranslation('world');
   const ts = useTranslation('strategies').t;
+  const tp = useTranslation('parent').t;
   const fmt = useFormat();
   const [text, setText] = useState('');
   const [shown, setShown] = useState<{
@@ -128,25 +193,35 @@ function HowIsItDone() {
     trace: StrategyTrace;
   } | null>(null);
   const [error, setError] = useState(false);
+  const [view, setView] = useState<'mental' | 'columns'>('mental');
+  const [method, setMethod] = useState<SubtractionMethod>('borrow');
+  const profile = useActiveProfile();
+  useEffect(() => {
+    if (!profile) return;
+    void getKidSettings(profile.id).then((k) => setMethod(k.subtractionMethod));
+  }, [profile]);
   const ref = useRef({ text, go: () => {} });
 
   const parse = (s: string) => {
-    const m = s.match(/^(\d{1,2})([+−])(\d{1,2})$/);
+    const m = s.match(/^(\d{1,4})([+−])(\d{1,4})$/);
     if (!m) return null;
     return { a: Number(m[1]), op: (m[2] === '+' ? '+' : '-') as '+' | '-', b: Number(m[3]) };
   };
   const go = () => {
     const q = parse(text);
-    const trace = q && explain(q.a, q.op, q.b);
-    if (!q || !trace) return setError(true);
+    const mental = q && explain(q.a, q.op, q.b);
+    const cols = q && explainColumns(q.a, q.op, q.b, method);
+    if (!q || (!mental && !cols)) return setError(true);
     setError(false);
-    setShown({ ...q, trace });
+    // Two 2-digit numbers can be done either way; bigger ones only in columns.
+    setView(mental ? 'mental' : 'columns');
+    setShown({ ...q, trace: (mental ?? cols)! });
   };
   const press = (k: string) => {
     setError(false);
     if (k === '⌫') return setText((s) => s.slice(0, -1));
     if (k === '=') return go();
-    setText((s) => (s.length < 5 ? s + k : s));
+    setText((s) => (s.length < 9 ? s + k : s));
   };
   useEffect(() => {
     ref.current = { text, go };
@@ -166,17 +241,48 @@ function HowIsItDone() {
 
   if (shown) {
     const sign = shown.op === '+' ? '+' : '−';
+    const mental = explain(shown.a, shown.op, shown.b);
+    const canColumns = Math.max(shown.a, shown.b) >= 10;
+    const trace =
+      view === 'columns'
+        ? explainColumns(shown.a, shown.op, shown.b, method)!
+        : (mental ?? shown.trace);
     return (
       <div className="lab">
         <p className="equation">
           {fmt(shown.a)} {sign} {fmt(shown.b)} = {fmt(shown.trace.result)}
         </p>
+        {mental && canColumns && (
+          <Segmented
+            label=""
+            value={view}
+            options={[
+              { value: 'mental' as const, label: `💭 ${t('lab.mental')}` },
+              { value: 'columns' as const, label: `▥ ${t('lab.columns')}` },
+            ]}
+            onChange={setView}
+          />
+        )}
+        {view === 'columns' && shown.op === '-' && (
+          <Segmented
+            label={t('lab.method')}
+            value={method}
+            options={[
+              { value: 'borrow' as const, label: tp('profiles.subBorrow') },
+              { value: 'equal' as const, label: tp('profiles.subEqual') },
+            ]}
+            onChange={setMethod}
+          />
+        )}
         <Replay
-          key={`${shown.a}${shown.op}${shown.b}`}
+          key={`${shown.a}${shown.op}${shown.b}${view}${method}`}
           steps={traceReplay(
             {
-              strategy: shown.trace,
-              prompt: { kind: 'binary', op: shown.op, a: shown.a, b: shown.b },
+              strategy: trace,
+              prompt:
+                view === 'columns'
+                  ? { kind: 'column', op: shown.op, a: shown.a, b: shown.b }
+                  : { kind: 'binary', op: shown.op, a: shown.a, b: shown.b },
             },
             ts,
             fmt,
