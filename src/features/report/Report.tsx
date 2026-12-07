@@ -2,19 +2,26 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
+import { ageInMonths, slowAreas, type SlowArea } from '../../core/helpTiming';
 import { kidReport, lastDays, type SkillReport, type WeekPoint } from '../../core/report';
 import { SKILLS } from '../../core/skills';
 import type { Stars } from '../../core/mastery';
 import { resultTotals, type HomeworkResult } from '../../core/homework';
-import { getDayTime, getProgress, listAttempts, listResults } from '../../storage';
+import { formatter, moneyFormatter } from '../../games/shared/useFormat';
+import { getDayTime, getKidSettings, getProgress, listAttempts, listResults } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
+import { problemLabel } from './problemLabel';
 
 interface Data {
   skills: SkillReport[];
   days: { day: string; minutes: number }[];
   homework: HomeworkResult[];
+  /** Slower than expected for the age (core/helpTiming.ts). */
+  slow: SlowArea[];
+  /** Whether the parent set the birth month (otherwise a reference age is used). */
+  hasAge: boolean;
 }
 
 /** The parent report (LEARNING §6): evidence, not a diagnosis. Printable as a PDF. */
@@ -27,11 +34,13 @@ export function Report({ profileId }: { profileId: string }) {
     let cancelled = false;
     void (async () => {
       const now = new Date();
-      const [attempts, progress, results] = await Promise.all([
+      const [attempts, progress, results, kid] = await Promise.all([
         listAttempts(profileId),
         getProgress(profileId),
         listResults(),
+        getKidSettings(profileId),
       ]);
+      const age = kid.birth ? ageInMonths(kid.birth, now) : null;
       const days = await Promise.all(
         lastDays(now, 14).map(async (day) => ({
           day,
@@ -43,6 +52,8 @@ export function Report({ profileId }: { profileId: string }) {
         skills: kidReport(attempts, progress.bestStars as Partial<Record<string, Stars>>, now),
         days,
         homework: results.filter((r) => r.kid === profile?.nickname),
+        slow: slowAreas(attempts, age),
+        hasAge: age !== null,
       });
     })();
     return () => {
@@ -62,6 +73,8 @@ export function Report({ profileId }: { profileId: string }) {
       : t('report.seconds', {
           s: (ms / 1000).toLocaleString(i18n.language, { maximumFractionDigits: 1 }),
         });
+
+  const label = { num: formatter(i18n.language), money: moneyFormatter(i18n.language) };
 
   const download = () => {
     const blob = new Blob(
@@ -106,6 +119,45 @@ export function Report({ profileId }: { profileId: string }) {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="card">
+          <h2 className="card__title">🐢 {t('report.slowTitle')}</h2>
+          <p className="muted">
+            {t('report.slowNote')} {!data?.hasAge && t('report.slowNoAge')}
+          </p>
+          {data && data.slow.length === 0 && <p>{t('report.slowNone')}</p>}
+          <ul className="slow">
+            {data?.slow.map((a) => {
+              const problems = a.slowest
+                .map((k) => ({ ...k, text: problemLabel(a.skill, k.key, label) }))
+                .filter((k) => k.text !== null);
+              return (
+                <li key={a.skill} className="slow__row">
+                  <div className="skills__head">
+                    <strong>{t(`skills.${a.skill}`)}</strong>
+                    <span className="slow__ratio">
+                      ×{a.ratio.toLocaleString(i18n.language, { maximumFractionDigits: 1 })}
+                    </span>
+                  </div>
+                  <p className="muted">
+                    {t('report.slowTimes', { kid: secs(a.medianMs), exp: secs(a.expectedMs) })}
+                  </p>
+                  {problems.length > 0 && (
+                    <p>
+                      {t('report.slowProblems')}{' '}
+                      {problems.map((k, i) => (
+                        <span key={k.key}>
+                          {i > 0 && ' · '}
+                          <strong className="slow__problem">{k.text}</strong> ({secs(k.medianMs)})
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section className="card">

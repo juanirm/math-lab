@@ -326,3 +326,25 @@
   font-size: var(--fs-md);
   color: var(--c-text-muted);
 }
+
+/* report: what takes longest (core/helpTiming.ts) */
+.slow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.slow__row {
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--c-border);
+  break-inside: avoid;
+}
+.slow__row p {
+  margin: var(--sp-1) 0 0;
+}
+.slow__ratio {
+  font-weight: 800;
+  color: var(--c-attention);
+}
+.slow__problem {
+  white-space: nowrap;
+}
