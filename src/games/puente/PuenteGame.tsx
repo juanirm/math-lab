@@ -107,6 +107,33 @@ function PuenteProblem({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Picture and numbers levels: once the help is on screen, the counters cross by
+  // themselves, one at a time, so the bridge is always shown moving
+  // (at the objects level the kid moves them by tapping).
+  const autoPlay = phase === 'build' && mode !== 'objects';
+  useEffect(() => {
+    if (!autoPlay) return;
+    const limit = setup.op === '+' ? setup.gap : setup.b;
+    if (progress >= limit) {
+      const id = window.setTimeout(() => setPhase('answer'), 700);
+      return () => window.clearTimeout(id);
+    }
+    const id = window.setTimeout(
+      () => {
+        const next = progress + 1;
+        setProgress(next);
+        play('pop');
+        if (next === setup.gap) {
+          play('combo');
+          void speak(t('puente.bridge'), locale);
+        }
+      },
+      progress === 0 ? 900 : 450,
+    );
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay, progress]);
+
   if (problem.prompt.kind !== 'binary') return null;
   const s = setup;
   const { a, b, op } = problem.prompt;
@@ -240,9 +267,15 @@ function PuenteProblem({
       <HelpGate visible={phase !== 'try' || help.visible} onReveal={help.reveal}>
         <div className="puente__help">
           {s.base > 0 && (
+            // 49 + 7 is 40 + 9 + 7: the tens wait as rods, the frames do 9 + 7.
             <div className="puente__base">
-              <BaseTenBlocks counts={[0, s.base / 10]} label={fmt(s.base)} small />
-              <span className="puente__plus">{fmt(s.base)} +</span>
+              <BaseTenBlocks counts={[0, s.base / 10]} from={1} label={fmt(s.base)} small />
+              <span className={`puente__plus ${isBridged ? 'is-joined' : ''}`}>
+                {/* Once the first frame is a full ten, it joins the rods: 30 + 10 = 40. */}
+                {isBridged
+                  ? `${fmt(s.base)} + ${fmt(10)} = ${fmt(s.base + 10)}`
+                  : `${fmt(s.base)} +`}
+              </span>
             </div>
           )}
           <div className={`puente__frames ${isBridged ? 'is-bridged' : ''}`}>
