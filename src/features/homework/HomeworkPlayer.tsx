@@ -187,7 +187,7 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
     : block.support === 'adaptive'
       ? rec.supportFor(block.skill)
       : block.support;
-  const helpDelayMs = block.hints ? rec.helpDelayMs : null;
+  const helpDelayMs = block.hints ? rec.helpDelayFor(block.skill) : null;
   const overall = progress.results.reduce((n, r) => n + r.total, 0) + progress.item;
 
   const save = (p: HomeworkProgress) => {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useActiveProfile } from '../../app/store';
 import type { Attempt, AttemptInput } from '../../core/attempts';
+import { ageInMonths, helpDelayMs, type HelpTiming } from '../../core/helpTiming';
 import { bestStars, nextSupport, skillMastery, type Stars } from '../../core/mastery';
 import {
   applyEvent,
@@ -44,7 +45,8 @@ interface Loaded {
   progress: ProgressRecord;
   gems: number;
   xp: number;
-  helpDelayMs: number | null;
+  /** A fixed delay (null = only when asked), or by the kid's pace. */
+  help: { fixedMs: number | null } | { timing: HelpTiming };
   answerMode: 'choices' | 'keypad';
   subtractionMethod: SubtractionMethod;
 }
@@ -60,6 +62,8 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
   const { gate } = useTimeGate();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [supportBySkill, setSupportBySkill] = useState<Partial<Record<SkillId, SupportLevel>>>({});
+  // With help by the kid's pace: the delay per skill, updated after each answer.
+  const [paceDelays, setPaceDelays] = useState<Partial<Record<SkillId, number>>>({});
   const [hud, setHud] = useState<HudState>({
     gems: 0,
     comboMeter: 0,
@@ -85,17 +89,35 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
     if (!profileId) return;
     let cancelled = false;
     void (async () => {
-      const [progress, rewards, kid] = await Promise.all([
+      const [progress, rewards, kid, all] = await Promise.all([
         getProgress(profileId),
         listRewards(profileId),
         getKidSettings(profileId),
+        listAttempts(profileId),
       ]);
       if (cancelled) return;
+      const bySkill = new Map<SkillId, Attempt[]>();
+      for (const a of all) bySkill.set(a.skill, [...(bySkill.get(a.skill) ?? []), a]);
+      attempts.current = bySkill;
+      const help: Loaded['help'] =
+        kid.helpDelay === 'auto'
+          ? {
+              timing: {
+                ageMonths: kid.birth ? ageInMonths(kid.birth, new Date()) : null,
+                percentile: kid.helpPercentile,
+              },
+            }
+          : { fixedMs: kid.helpDelay === 'ask' ? null : kid.helpDelay * 1000 };
+      if ('timing' in help) {
+        const delays: Partial<Record<SkillId, number>> = {};
+        for (const [skill, list] of bySkill) delays[skill] = helpDelayMs(skill, list, help.timing);
+        setPaceDelays(delays);
+      }
       const l: Loaded = {
         progress,
         gems: balance(rewards, 'gems'),
         xp: balance(rewards, 'xp'),
-        helpDelayMs: kid.helpDelay === 'ask' ? null : kid.helpDelay * 1000,
+        help,
         answerMode: kid.answerMode,
         subtractionMethod: kid.subtractionMethod,
       };
@@ -189,6 +211,10 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
       await addAttempt(attempt);
       const list = await skillAttempts(input.skill);
       list.push(attempt);
+      if ('timing' in s.help) {
+        const ms = helpDelayMs(input.skill, list, s.help.timing);
+        setPaceDelays((d) => ({ ...d, [input.skill]: ms }));
+      }
 
       const skill = input.skill;
       const prevBest = (s.progress.bestStars[skill] ?? 0) as Stars;
@@ -231,7 +257,16 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
 
   return {
     ready: !!loaded,
-    helpDelayMs: loaded?.helpDelayMs ?? 5000,
+    /**
+     * When the help appears by itself on a problem of this skill, in ms
+     * (null = only when asked). Read when the problem starts.
+     */
+    helpDelayFor: (skill: SkillId): number | null => {
+      const help = loaded?.help;
+      if (!help) return 5000;
+      if ('fixedMs' in help) return help.fixedMs;
+      return paceDelays[skill] ?? helpDelayMs(skill, [], help.timing);
+    },
     answerMode: loaded?.answerMode ?? 'choices',
     subtractionMethod: loaded?.subtractionMethod ?? ('borrow' as SubtractionMethod),
     /** ¿Dónde Cae?: closer drops pay extra gems. */
