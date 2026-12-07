@@ -664,3 +664,97 @@
     animation: none;
   }
 }
+
+/* clock (Track E): short hand blue and thick, long hand orange and thin */
+.clockface {
+  display: block;
+  width: min(360px, 70vw, 36vh);
+  height: auto;
+  flex: none;
+}
+.clockface.has-ring {
+  width: min(390px, 76vw, 40vh);
+}
+/* A real clock is light in a dark room too: fixed colours, like the coins. */
+.clockface__rim {
+  fill: #3b3f4a;
+}
+.clockface__face {
+  fill: #fffdf8;
+}
+.clockface__tick {
+  stroke: #8a8f9c;
+  stroke-width: 1.5;
+}
+.clockface__tick.is-five {
+  stroke: #1d2330;
+  stroke-width: 3.5;
+}
+.clockface__tick.is-lit {
+  stroke: var(--model-b);
+  stroke-width: 6;
+}
+.clockface__num {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 24px;
+  text-anchor: middle;
+  fill: #1d2330;
+}
+.clockface__five {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 17px;
+  text-anchor: middle;
+  fill: var(--c-text-muted);
+  opacity: 0.55;
+}
+.clockface__five.is-lit {
+  fill: var(--model-b);
+  opacity: 1;
+}
+.clockface__hand {
+  transform-origin: 120px 120px;
+  transition:
+    transform var(--dur-med) var(--ease-pop),
+    opacity var(--dur-med) ease;
+}
+.clockface__hand line {
+  stroke-linecap: round;
+}
+.clockface__hand--hour line {
+  stroke: var(--model-a);
+  stroke-width: 11;
+}
+.clockface__hand--minute line {
+  stroke: var(--model-b);
+  stroke-width: 6;
+}
+.clockface__hand.is-on line {
+  filter: drop-shadow(0 0 5px rgb(0 0 0 / 0.35));
+}
+.clockface__hand--hour.is-on line {
+  stroke-width: 14;
+}
+.clockface__hand--minute.is-on line {
+  stroke-width: 8;
+}
+.clockface__hand.is-off {
+  opacity: 0.3;
+}
+.clockface__pin {
+  fill: #1d2330;
+}
+.digiclock {
+  display: inline-block;
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: #1d2330;
+  color: #7dffb0;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
