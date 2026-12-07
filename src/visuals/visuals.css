@@ -865,3 +865,286 @@
   stroke: #8a6d00;
   stroke-width: 0.7;
 }
+
+/* ---------- Track G: measuring. Fixed colours, like the clock and the coins. ---------- */
+.ruler {
+  display: block;
+  width: min(100%, 760px);
+  height: auto;
+  max-height: 30vh;
+}
+.ruler__wood-edge {
+  fill: #f6e7b0;
+  stroke: #b8974a;
+  stroke-width: 2;
+}
+.ruler__tick {
+  stroke: #4a3b17;
+  stroke-width: 2;
+}
+.ruler__num text {
+  font: 700 20px var(--font);
+  fill: #4a3b17;
+  text-anchor: middle;
+}
+.ruler__num.is-lit circle {
+  fill: #c2255c;
+}
+.ruler__num.is-lit text {
+  fill: #fff;
+}
+.ruler__unit {
+  font: 700 16px var(--font);
+  fill: #8a7440;
+  text-anchor: end;
+}
+.ruler__guide {
+  stroke: #c2255c;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+.ruler__eraser {
+  fill: #f28da6;
+}
+.ruler__body {
+  fill: #f5b82e;
+  stroke: #c98d0e;
+  stroke-width: 1.5;
+}
+.ruler__wood {
+  fill: #f3d6a4;
+}
+.ruler__lead {
+  fill: #3a3a3a;
+}
+.ruler__span path {
+  fill: none;
+  stroke: #2f7d5a;
+  stroke-width: 3;
+}
+.ruler__span text {
+  font: 800 20px var(--font);
+  fill: #2f7d5a;
+  text-anchor: middle;
+}
+.ruler,
+.jug,
+.balance {
+  overflow: visible;
+}
+
+.jug {
+  display: block;
+  width: auto;
+  height: min(44vh, 400px);
+  max-width: 100%;
+}
+.jug__glass {
+  fill: rgba(220, 236, 248, 0.55);
+  stroke: #5b7a99;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.jug__handle {
+  fill: none;
+  stroke: #5b7a99;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.jug__water {
+  fill: rgba(64, 149, 230, 0.5);
+}
+.jug__surface {
+  stroke: #1c6fbf;
+  stroke-width: 3;
+}
+.jug__mark line {
+  stroke: #24384d;
+  stroke-width: 2.5;
+}
+.jug__num {
+  font: 800 19px var(--font);
+  fill: #24384d;
+  text-anchor: end;
+}
+.jug__unit {
+  font: 800 18px var(--font);
+  fill: #8fb0cf;
+  text-anchor: middle;
+}
+.jug__mark.is-lit line {
+  stroke: #c2255c;
+  stroke-width: 4;
+}
+.jug__mark.is-lit .jug__num {
+  fill: #c2255c;
+}
+.jug__mark.is-counted line {
+  stroke: #2f7d5a;
+  stroke-width: 4;
+}
+.jug__count {
+  font: 800 15px var(--font);
+  fill: #2f7d5a;
+}
+
+.balance {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  max-height: 38vh;
+}
+.balance__stand,
+.balance__beam,
+.balance__pointer,
+.balance__pan line {
+  stroke: #5a4a3a;
+  stroke-width: 5;
+  stroke-linecap: round;
+  fill: #8c7660;
+}
+.balance__pivot {
+  fill: #c2255c;
+}
+.balance__pan path {
+  fill: #c9b79f;
+  stroke: #5a4a3a;
+  stroke-width: 3;
+}
+.balance__pan line {
+  stroke-width: 2;
+}
+.balance__thing {
+  font-size: 72px;
+  text-anchor: middle;
+}
+.balance__weight path {
+  fill: #4b5563;
+  stroke: #1f2937;
+  stroke-width: 1.5;
+}
+.balance__weight text {
+  font: 800 14px var(--font);
+  fill: #fff;
+  text-anchor: middle;
+}
+
+.weightrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.weightrow__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 5.5rem;
+  font-size: var(--fs-lg);
+}
+.weightrow__weight {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: 10px 10px 4px 4px;
+  background: #4b5563;
+  color: #fff;
+  font-weight: 800;
+  opacity: 0.55;
+}
+.weightrow__item.is-lit .weightrow__weight {
+  opacity: 1;
+  box-shadow: 0 0 0 3px #c2255c;
+}
+.weightrow__total {
+  min-height: 1.5em;
+  font-weight: 800;
+  color: #2f7d5a;
+}
+
+.unitblocks {
+  display: flex;
+  gap: var(--sp-1);
+  width: min(100%, 640px);
+}
+.unitblocks__block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2rem;
+  min-height: 4.5rem;
+  padding: var(--sp-1);
+  border-radius: var(--radius-sm);
+  border: 3px solid #b08a2e;
+  background: #fbf1cf;
+  color: #3d2f0e;
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  text-align: center;
+}
+.unitblocks--mass .unitblocks__block {
+  border-color: #7a5c3e;
+  background: #efe2d2;
+}
+.unitblocks--capacity .unitblocks__block {
+  border-color: #3a78b5;
+  background: #dcecf8;
+}
+.unitblocks__block.is-lit {
+  box-shadow: 0 0 0 3px #c2255c;
+}
+.unitblocks__block.is-ghost {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.unitblocks__bottom {
+  font-size: var(--fs-md, 1rem);
+  color: #2f7d5a;
+}
+
+.unitcards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.unitcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  width: 9rem;
+  min-height: 8rem;
+  padding: var(--sp-2);
+  border-radius: var(--radius-md, 12px);
+  border: 2px dashed var(--c-border, #cfd4dc);
+  opacity: 0.55;
+  text-align: center;
+}
+.unitcard.is-lit {
+  border-style: solid;
+  border-color: #b08a2e;
+  opacity: 1;
+}
+.unitcard__unit {
+  font-weight: 800;
+  font-size: var(--fs-lg);
+}
+.unitcard__icon {
+  font-size: 2rem;
+}
+.unitcard__text {
+  font-size: var(--fs-sm);
+}
+/* A phone shrinks the ruler to half: bigger numbers keep them readable. */
+@media (max-width: 599px) {
+  .ruler__num text {
+    font-size: 28px;
+  }
+  .ruler__num.is-lit circle {
+    r: 19px;
+  }
+  .ruler__span text {
+    font-size: 28px;
+  }
+}
