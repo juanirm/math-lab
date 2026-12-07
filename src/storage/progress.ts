@@ -67,6 +67,8 @@ export interface DayTime {
   usedMs: number;
   /** Extra time the parent granted today with the PIN. */
   extraMs: number;
+  /** The parent lifted the limit for the rest of today. */
+  unlocked?: boolean;
   updatedAt: string;
 }
 
@@ -89,3 +91,4 @@ export async function getDayTime(profileId: string, day: string): Promise<DayTim
 export async function saveDayTime(rec: DayTime): Promise<void> {
   await (await getDb()).put('cache', { ...rec, updatedAt: new Date().toISOString() });
 }
+

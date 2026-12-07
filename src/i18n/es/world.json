@@ -71,9 +71,12 @@
     "restDay": "Hoy es día de descanso. {{name}} te espera el próximo día de juego.",
     "switch": "Cambiar de jugador",
     "more": "Más tiempo (padres)",
-    "pin": "PIN de padres para 15 minutos más",
+    "pin": "PIN de padres",
     "wrongPin": "PIN incorrecto",
-    "back": "Volver"
+    "back": "Volver",
+    "chooseTitle": "¿Cuánto tiempo más?",
+    "add15": "15 minutos más",
+    "unlockDay": "Sin límite por hoy"
   },
   "doors": {
     "hard": "Lo que me cuesta",

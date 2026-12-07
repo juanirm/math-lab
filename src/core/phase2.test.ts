@@ -3,7 +3,7 @@ import type { Attempt } from './attempts';
 import { weakSkills } from './explore';
 import { PLACEMENT_SKILLS, currentSkill, recordPlacement, startPlacement } from './placement';
 import { explain, verifyTrace } from './strategies';
-import { dayKey, isPlayDay, playGate, remainingMs } from './time';
+import { dayKey, grantExtra, isPlayDay, playGate, remainingMs } from './time';
 
 describe('explain (¿Cómo se hace?)', () => {
   it('every a ± b up to 99 ± 99 gives checked arithmetic and the right result', () => {
@@ -127,5 +127,20 @@ describe('daily time', () => {
     expect(playGate(mon, 'weekdays', 30 * 60_000, 30).reason).toBe('time-up');
     expect(playGate(mon, 'weekdays', 30 * 60_000, 30, 15 * 60_000).canPlay).toBe(true);
     expect(dayKey(mon)).toBe('2026-12-07');
+  });
+
+  it('extra time counts from now, and a day can be unlocked', () => {
+    const min = 60_000;
+    // 20 minutes past the limit (left on the goodbye screen): one grant gives 15 more.
+    const extra = grantExtra(50 * min, 30, 0, 15 * min);
+    expect(remainingMs(50 * min, 30, extra)).toBe(15 * min);
+    // Before the limit, a grant just adds.
+    expect(grantExtra(10 * min, 30, 0, 15 * min)).toBe(15 * min);
+    expect(grantExtra(10 * min, 30, 15 * min, 15 * min)).toBe(30 * min);
+    // Unlocked: open even past the limit and on a rest day.
+    expect(playGate(sat, 'weekdays', 99 * min, 30, 0, true)).toEqual({
+      canPlay: true,
+      reason: 'ok',
+    });
   });
 });

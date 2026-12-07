@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { dayKey, playGate, type PlayGate } from '../../core/time';
+import { dayKey, grantExtra, playGate, type PlayGate } from '../../core/time';
 import {
   getDayTime,
   getKidSettings,
@@ -22,7 +22,8 @@ const EXTRA_MS = 15 * 60_000;
 
 interface TimeState {
   gate: PlayGate;
-  addExtra(): Promise<void>;
+  /** 15 more minutes from now, or no limit for the rest of today. */
+  addExtra(kind?: 'extra' | 'day'): Promise<void>;
 }
 
 const TimeContext = createContext<TimeState>({
@@ -56,15 +57,22 @@ export function TimeProvider({
     days: 'weekdays',
   });
 
+  const gateOf = (r: DayTime) =>
+    playGate(
+      new Date(),
+      limits.current.days,
+      r.usedMs,
+      limits.current.minutes,
+      r.extraMs,
+      r.unlocked ?? false,
+    );
+
   useEffect(() => {
     let cancelled = false;
     let last = Date.now();
     const evaluate = () => {
       const r = rec.current;
-      if (!r) return;
-      setGate(
-        playGate(new Date(), limits.current.days, r.usedMs, limits.current.minutes, r.extraMs),
-      );
+      if (r) setGate(gateOf(r));
     };
     void (async () => {
       const [kid, today] = await Promise.all([
@@ -82,9 +90,19 @@ export function TimeProvider({
       if (r && countingRef.current && document.visibilityState === 'visible') {
         const day = dayKey(new Date());
         if (r.day !== day)
-          rec.current = { ...r, key: `${profileId}:time:${day}`, day, usedMs: 0, extraMs: 0 };
-        rec.current!.usedMs += Math.min(now - last, TICK_MS * 2);
-        void saveDayTime(rec.current!);
+          rec.current = {
+            ...r,
+            key: `${profileId}:time:${day}`,
+            day,
+            usedMs: 0,
+            extraMs: 0,
+            unlocked: false,
+          };
+        // Time on the goodbye screen is not play time.
+        if (gateOf(rec.current!).canPlay) {
+          rec.current!.usedMs += Math.min(now - last, TICK_MS * 2);
+          void saveDayTime(rec.current!);
+        }
         evaluate();
       }
       last = now;
@@ -93,30 +111,57 @@ export function TimeProvider({
       cancelled = true;
       window.clearInterval(id);
     };
+    // gateOf only reads refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profileId]);
 
-  const addExtra = async () => {
+  const addExtra = async (kind: 'extra' | 'day' = 'extra') => {
     const r = rec.current;
     if (!r) return;
-    r.extraMs += EXTRA_MS;
+    if (kind === 'day') r.unlocked = true;
+    else r.extraMs = grantExtra(r.usedMs, limits.current.minutes, r.extraMs, EXTRA_MS);
     await saveDayTime(r);
-    setGate(playGate(new Date(), limits.current.days, r.usedMs, limits.current.minutes, r.extraMs));
+    setGate(gateOf(r));
   };
 
   return <TimeContext.Provider value={{ gate, addExtra }}>{children}</TimeContext.Provider>;
 }
 
-/** "¡Gran trabajo hoy!": the companion says goodbye; a parent can add 15 minutes. */
+/**
+ * "¡Gran trabajo hoy!": the companion says goodbye; with the PIN a parent can
+ * add 15 minutes or lift the limit for the rest of today.
+ */
 export function RestScreen() {
   const { t } = useTranslation('world');
   const profile = useActiveProfile();
   const leave = useApp((s) => s.leaveProfile);
   const { gate, addExtra } = useTimeGate();
   const [askPin, setAskPin] = useState(false);
+  const [choose, setChoose] = useState(false);
   const [error, setError] = useState<string>();
   const homework = useKidHomework(profile?.id);
   const name = profile?.companion?.name ?? '';
 
+  if (choose) {
+    return (
+      <div className="screen rest">
+        <div className="rest__card">
+          <h1>{t('rest.chooseTitle')}</h1>
+          <div className="row row--center">
+            <Button icon="⏱️" onClick={() => void addExtra('extra')}>
+              {t('rest.add15')}
+            </Button>
+            <Button icon="🔓" onClick={() => void addExtra('day')}>
+              {t('rest.unlockDay')}
+            </Button>
+          </div>
+          <Button variant="ghost" icon="←" onClick={() => setChoose(false)}>
+            {t('rest.back')}
+          </Button>
+        </div>
+      </div>
+    );
+  }
   if (askPin) {
     return (
       <div className="screen rest">
@@ -126,8 +171,8 @@ export function RestScreen() {
           onComplete={async (pin) => {
             const p = await getParentSettings();
             if (p.pin && (await verifySecret(pin, p.pin))) {
-              await addExtra();
               setAskPin(false);
+              setChoose(true);
               return true;
             }
             setError(t('rest.wrongPin'));
