@@ -7,6 +7,13 @@ const f = { num: formatter('es-ES'), money: moneyFormatter('es-ES') };
 const eur = (s: string) => s.replace(/ €/g, '\u00a0€');
 
 describe('problem labels in the report', () => {
+  it('names geometry problems by their figure, not counts', () => {
+    const g = { ...f, geo: (n: string) => `<${n}>` };
+    expect(problemLabel('F6', 'quad:rhombus', g)).toBe('<rhombus>');
+    expect(problemLabel('F3', 'find:angle:acute', g)).toBe('<acute>');
+    expect(problemLabel('F6', 'countRight:2', g)).toBeNull();
+  });
+
   it('writes sums, differences and missing numbers', () => {
     expect(problemLabel('A5', '8+5', f)).toBe('8 + 5');
     expect(problemLabel('A6', '13-5:up', f)).toBe('13 − 5');

@@ -517,3 +517,13 @@
   --sea-top: #b3b8e6;
   --sea-bottom: #5d64a8;
 }
+/* The sea of lines: graph-paper teal. */
+.sea--F {
+  --sea-top: #a8dccf;
+  --sea-bottom: #3f8f80;
+}
+/* The sea of polygons: warm coral water. */
+.sea--F2 {
+  --sea-top: #f2c4a8;
+  --sea-bottom: #c0694a;
+}

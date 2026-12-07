@@ -23,7 +23,13 @@
     "oclock": "Isla en Punto",
     "quarter": "Cala del Cuarto",
     "tower": "Torre del Reloj",
-    "hourglass": "Playa del Reloj de Arena"
+    "hourglass": "Playa del Reloj de Arena",
+    "pencil": "Isla del Lápiz",
+    "rails": "Cala de las Vías",
+    "corner": "Faro de la Escuadra",
+    "polygons": "Isla de los Polígonos",
+    "triangles": "Monte de los Triángulos",
+    "quads": "Puerto de los Cuadriláteros"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -129,6 +135,8 @@
     "label": "Elige el mar",
     "C": "Mar de las Tablas",
     "D": "Mar del Mercado",
-    "E": "Mar de las Horas"
+    "E": "Mar de las Horas",
+    "F": "Mar de las Líneas",
+    "F2": "Mar de los Polígonos"
   }
 }

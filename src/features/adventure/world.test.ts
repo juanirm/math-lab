@@ -129,6 +129,19 @@ describe('world map', () => {
     const staged = new Set(ISLANDS.flatMap((i) => i.stages.map((s) => s.skill)));
     for (const s of ['E1', 'E2', 'E3', 'E4']) expect(staged).toContain(s);
   });
+  it('geometry has two seas: lines and angles, then polygons after the angles', () => {
+    const allA = { A1: 1, A2: 1, A3: 1, A4: 1, A5: 1, A8: 1, A9: 1, A11: 1 } as const;
+    expect(islandsOfSea('F').map((i) => i.id)).toEqual(['pencil', 'rails', 'corner']);
+    expect(islandsOfSea('F2').map((i) => i.id)).toEqual(['polygons', 'triangles', 'quads']);
+    expect(unlockedIslands(allA).has('pencil')).toBe(true);
+    expect(unlockedIslands({ ...allA, F1: 1 }).has('rails')).toBe(true);
+    expect(unlockedIslands({ ...allA, F1: 1, F2: 1 }).has('polygons')).toBe(false);
+    const lines = { ...allA, F1: 1, F2: 1, F3: 1 } as const;
+    expect(unlockedIslands(lines).has('polygons')).toBe(true);
+    expect(unlockedIslands(lines).has('triangles')).toBe(false);
+    const staged = new Set(ISLANDS.flatMap((i) => i.stages.map((s) => s.skill)));
+    for (const s of ['F1', 'F2', 'F3', 'F4', 'F5', 'F6']) expect(staged).toContain(s);
+  });
   it('every stage names a level its game has, for the stage skill', async () => {
     for (const stage of ISLANDS.flatMap((i) => i.stages)) {
       const mod = await GAME_LOADERS[stage.game]();

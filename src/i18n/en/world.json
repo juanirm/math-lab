@@ -23,7 +23,13 @@
     "oclock": "O'Clock Island",
     "quarter": "Quarter Cove",
     "tower": "Clock Tower",
-    "hourglass": "Hourglass Beach"
+    "hourglass": "Hourglass Beach",
+    "pencil": "Pencil Island",
+    "rails": "Rails Cove",
+    "corner": "Set Square Lighthouse",
+    "polygons": "Polygon Island",
+    "triangles": "Triangle Mountain",
+    "quads": "Quadrilateral Harbour"
   },
   "fog": "Islands to discover",
   "locked": "Earn a star in every game on the island before to get here",
@@ -129,6 +135,8 @@
     "label": "Pick a sea",
     "C": "Sea of Tables",
     "D": "Market Sea",
-    "E": "Sea of Hours"
+    "E": "Sea of Hours",
+    "F": "Sea of Lines",
+    "F2": "Sea of Polygons"
   }
 }

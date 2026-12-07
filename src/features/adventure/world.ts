@@ -15,8 +15,11 @@ export interface Stage {
 
 export interface Island {
   id: IslandId;
-  /** One sea per track: A (to 20), B (place value), C (× and ÷), D (money), E (time). */
-  sea: 'A' | 'B' | 'C' | 'D' | 'E';
+  /**
+   * One sea per track: A (to 20), B (place value), C (× and ÷), D (money),
+   * E (time); geometry has two: F (lines and angles), F2 (polygons).
+   */
+  sea: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'F2';
   emoji: string;
   /** Position on the map, in % of the map box. */
   x: number;
@@ -309,7 +312,90 @@ export const ISLANDS: Island[] = [
       { game: 'falta', level: 'later', skill: 'E4' },
     ],
   },
+  // Track F (Phase 9): geometry. Lines and angles in the sixth sea…
+  {
+    id: 'pencil',
+    sea: 'F',
+    emoji: '✏️',
+    x: 15,
+    y: 40,
+    stages: [
+      { game: 'lapiz', level: 'kinds', skill: 'F1' },
+      { game: 'lapiz', level: 'kindsAll', skill: 'F1' },
+      { game: 'lapiz', level: 'ends', skill: 'F1' },
+      { game: 'lapiz', level: 'endsFind', skill: 'F1' },
+    ],
+  },
+  {
+    id: 'rails',
+    sea: 'F',
+    emoji: '🛤️',
+    x: 50,
+    y: 66,
+    stages: [
+      { game: 'lapiz', level: 'pair', skill: 'F2' },
+      { game: 'lapiz', level: 'perp', skill: 'F2' },
+      { game: 'lapiz', level: 'turned', skill: 'F2' },
+      { game: 'lapiz', level: 'pairFind', skill: 'F2' },
+    ],
+  },
+  {
+    id: 'corner',
+    sea: 'F',
+    emoji: '📐',
+    x: 85,
+    y: 38,
+    stages: [
+      { game: 'lapiz', level: 'angles', skill: 'F3' },
+      { game: 'lapiz', level: 'anglesTurned', skill: 'F3' },
+      { game: 'lapiz', level: 'flat', skill: 'F3' },
+      { game: 'lapiz', level: 'anglesFind', skill: 'F3' },
+    ],
+  },
+  // …then polygons, triangles and quadrilaterals in the seventh.
+  {
+    id: 'polygons',
+    sea: 'F2',
+    emoji: '🔷',
+    x: 15,
+    y: 62,
+    stages: [
+      { game: 'formas', level: 'isPolygon', skill: 'F4' },
+      { game: 'formas', level: 'names', skill: 'F4' },
+      { game: 'formas', level: 'namesAll', skill: 'F4' },
+      { game: 'formas', level: 'namesFind', skill: 'F4' },
+    ],
+  },
+  {
+    id: 'triangles',
+    sea: 'F2',
+    emoji: '🔺',
+    x: 50,
+    y: 34,
+    stages: [
+      { game: 'formas', level: 'triSides', skill: 'F5' },
+      { game: 'formas', level: 'triCm', skill: 'F5' },
+      { game: 'formas', level: 'triAngles', skill: 'F5' },
+      { game: 'formas', level: 'triFind', skill: 'F5' },
+    ],
+  },
+  {
+    id: 'quads',
+    sea: 'F2',
+    emoji: '🟪',
+    x: 85,
+    y: 62,
+    stages: [
+      { game: 'formas', level: 'quadFamily', skill: 'F6' },
+      { game: 'formas', level: 'parallelograms', skill: 'F6' },
+      { game: 'formas', level: 'quads', skill: 'F6' },
+      { game: 'formas', level: 'quadsFind', skill: 'F6' },
+    ],
+  },
 ];
+
+/** The sea whose last island opens a sea's first one: the polygons follow the angles. */
+const SEA_AFTER: Partial<Record<Island['sea'], Island['sea']>> = { F2: 'F' };
 
 export const islandsOfSea = (sea: Island['sea']) => ISLANDS.filter((i) => i.sea === sea);
 
@@ -330,9 +416,10 @@ export function unlockedIslands(
   const open = new Set<Island['id']>();
   ISLANDS.forEach((island, i) => {
     // Each sea's first island follows the last island of the first sea
-    // (tables and place value both build on numbers to 20).
+    // (tables and place value both build on numbers to 20); polygons follow
+    // angles (SEA_AFTER).
     const firstOfSea = island.sea !== 'A' && ISLANDS[i - 1]?.sea !== island.sea;
-    const prev = firstOfSea ? islandsOfSea('A').at(-1) : ISLANDS[i - 1];
+    const prev = firstOfSea ? islandsOfSea(SEA_AFTER[island.sea] ?? 'A').at(-1) : ISLANDS[i - 1];
     const prevDone = !prev || islandSkills(prev).every((s) => (best[s] ?? 0) >= 1);
     const hasStar = islandSkills(island).some((s) => (best[s] ?? 0) >= 1);
     if (i === 0 || (prevDone && open.has(prev!.id)) || hasStar || opened.includes(island.id)) {
