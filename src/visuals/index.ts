@@ -10,3 +10,6 @@ export { Dots } from './Dots';
 export { BaseTenBlocks } from './BaseTenBlocks';
 export { DropLine } from './DropLine';
 export { ColumnBoard } from './ColumnBoard';
+export { ArrayGrid } from './ArrayGrid';
+export { Plates } from './Plates';
+export { Casita } from './Casita';
