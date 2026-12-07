@@ -13,3 +13,5 @@ export { ColumnBoard } from './ColumnBoard';
 export { ArrayGrid } from './ArrayGrid';
 export { Plates } from './Plates';
 export { Casita } from './Casita';
+export { MoneyPiece, MoneyRow, Wallet } from './Money';
+export { useMoneyScale } from './useMoneyScale';

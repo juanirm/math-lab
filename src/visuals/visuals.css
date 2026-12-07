@@ -531,3 +531,136 @@
 .casita__quotient.is-empty {
   color: var(--c-text-muted);
 }
+
+/* money (Track D): coins grow with value; notes keep one colour per value */
+.money {
+  display: block;
+  flex: none;
+  transition:
+    opacity var(--dur-med) ease,
+    transform var(--dur-med) var(--ease-pop);
+}
+.money__value {
+  font-family: var(--font);
+  font-weight: 800;
+  fill: #1d2330;
+}
+.money__unit {
+  font-family: var(--font);
+  font-weight: 700;
+  fill: #1d2330;
+}
+.money--copper .money__rim,
+.money--copper .money__core {
+  fill: #c98652;
+  stroke: #8a5129;
+  stroke-width: 1.5;
+}
+.money--gold .money__rim,
+.money--gold .money__core {
+  fill: #e8c45a;
+  stroke: #9a7a1c;
+  stroke-width: 1.5;
+}
+/* 1 €: gold ring, silver centre; 2 €: silver ring, gold centre. */
+.money--euro1 .money__rim,
+.money--euro2 .money__core {
+  fill: #e8c45a;
+  stroke: #9a7a1c;
+  stroke-width: 1.5;
+}
+.money--euro1 .money__core,
+.money--euro2 .money__rim {
+  fill: #d7dbe0;
+  stroke: #7c838d;
+  stroke-width: 1.5;
+}
+.money--note .money__paper {
+  stroke: rgb(0 0 0 / 0.35);
+  stroke-width: 1.5;
+}
+.money--note .money__band {
+  fill: rgb(255 255 255 / 0.35);
+}
+.money--note .money__mark {
+  fill: rgb(255 255 255 / 0.7);
+}
+.money--note .money__value {
+  font-size: 22px;
+}
+.money--n5 .money__paper {
+  fill: #b9c2b4;
+}
+.money--n10 .money__paper {
+  fill: #e7a39b;
+}
+.money--n20 .money__paper {
+  fill: #9fc0e6;
+}
+.money--n50 .money__paper {
+  fill: #f0b878;
+}
+.money--lit {
+  filter: drop-shadow(0 0 4px var(--c-gem)) drop-shadow(0 0 2px var(--c-gem));
+}
+.money--ghost {
+  opacity: 0.3;
+}
+.moneyrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 64px;
+}
+.moneyrow__item {
+  display: block;
+  animation: money-in var(--dur-med) var(--ease-pop);
+}
+.moneyrow__btn,
+.wallet__btn {
+  display: grid;
+  place-items: center;
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  animation: money-in var(--dur-med) var(--ease-pop);
+}
+.moneyrow__btn:active .money,
+.wallet__btn:active .money {
+  transform: scale(0.92);
+}
+.wallet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--c-surface-2);
+}
+.wallet__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wallet__btn {
+  animation: none;
+}
+@keyframes money-in {
+  from {
+    transform: translateY(-10px) scale(0.85);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moneyrow__item,
+  .moneyrow__btn {
+    animation: none;
+  }
+}
