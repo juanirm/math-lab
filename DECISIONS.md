@@ -512,3 +512,21 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** The clock help goes one step per tap like the other games: the short hand first (it has passed the number when the minutes are not zero), then the long hand counted by fives round the dial, then the time. When the kid sets the clock, the help clock is smaller and adds its hands one by one, so it never starts as a picture to copy; the problem card shows only the short hand. "How long" counts up on an open line, as the change does: to the o'clock, the hours, the minutes. "What time later" keeps the end as "?" until the last step. The parent report names four slips when they happen at least twice: hands swapped, an hour off (2:45 read as 3:45), the long hand's number read as minutes (the 4 as 4 minutes), and an hour taken as 100 minutes (3:40 to 4:15 as 75).
 **Instead of:** A help that shows the answer clock at once.
+
+## 2026-12-07-027 The help comes at the kid's own percentile, starting from an estimate for their age
+**Status:** Accepted
+**Deciders:** both (the user asked for age and a percentile; Claude chose the model)
+**Context:** There are no published answer times by age for problems like these: only single-digit facts (about 1,3 s in 4º and 1,0 s in 6º in one study; 2–3 s in school fluency guides) and nothing for clocks, money or column work. So "A su ritmo" (the new default) starts from each skill's fluent time, adjusted about 13 % per year around 8½ (clamped to 0,7–1,6×), spread as a log-normal (σ 0,5: P75 ≈ 1,4×, P90 ≈ 1,9× the typical time). It then moves to the kid's own times on that skill, last 40 answers, fully after 15. Answers with help and wrong answers count as "not solved by then" (Kaplan–Meier), so help that comes earlier can't pull it earlier still: the moment help came is now stored with each attempt. Between 2 and 30 seconds. The fixed delays stay as options and existing profiles keep their stored choice.
+**Instead of:** A fixed table of times per age (it would be made up), or the plain percentile of the kid's times (helped answers would make the help come sooner and sooner).
+
+## 2026-12-07-028 Birth month and year only, and the parent is told nothing leaves the device
+**Status:** Accepted
+**Deciders:** user
+**Context:** The age only needs month precision, so the form asks for month and year (both or nothing) and never the day. It is stored in the kid's settings on the device; it is not in homework or result links, only in a backup the parent makes. The form says so in a highlighted note: everything in the app stays on the device. Without it the estimates use 8½.
+**Instead of:** A full date of birth, or a school year.
+
+## 2026-12-07-029 The report lists what takes longest compared with the kid's age
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** A new report card, "Lo que más tiempo le lleva", lists up to five skills whose typical time (right answers without help, last 20, at least 5) is at least 1,2× the estimate for the kid's age, slowest first, with both times and the three specific problems that take longest (at least 2 answers each), written as the kid saw them (7 × 8, 3:45, 2,50 €). Problems that need their picture to make sense (place value, counting) are left unnamed. It says plainly that the estimate is a guide.
+**Instead of:** Ranking by raw time (long problems would always top it), or a percentile against other kids (no data).
