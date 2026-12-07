@@ -1,12 +1,16 @@
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile } from '../../app/store';
+import type { AttemptInput } from '../../core/attempts';
+import { shouldShowIntro } from '../../core/intros';
 import { createRng, seedFrom } from '../../core/rng';
+import { getIntrosSeen, listAttempts, markIntroSeen } from '../../storage';
 import { HudContext } from '../../games/shared/hudContext';
 import { GAME_LOADERS, LazyGame } from '../../games/registry';
 import type { GameId, GameLevel } from '../../games/types';
 import { RestScreen } from './time';
+import { TopicIntro } from './TopicIntro';
 import { RoundSummary, useRecorder, type RoundSummaryData } from './useRecorder';
 
 const ROUND = 10;
@@ -22,6 +26,9 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
   const [level, setLevel] = useState<GameLevel | null>(null);
   const [roundKey, setRoundKey] = useState(0);
   const [summary, setSummary] = useState<RoundSummaryData | null>(null);
+  /** The topic's explanation: 'first' before the game starts, 'again' over it. */
+  const [intro, setIntro] = useState<'checking' | 'first' | 'again' | null>('checking');
+  const lookedAtIntro = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -33,12 +40,42 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
     };
   }, [gameId, levelId]);
 
+  // The first time a kid meets a topic, its explanation comes before the game.
+  const skill = level?.skill;
+  useEffect(() => {
+    if (!skill || !profile) return;
+    let cancelled = false;
+    void Promise.all([getIntrosSeen(profile.id), listAttempts(profile.id, skill)]).then(
+      ([seen, attempts]) => {
+        if (cancelled) return;
+        const first = shouldShowIntro(skill, seen, attempts.length ? [skill] : []);
+        if (!first) void markIntroSeen(profile.id, skill);
+        setIntro(first ? 'first' : null);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [skill, profile]);
+
   const rng = useMemo(() => createRng(seedFrom(Math.random)), [roundKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!profile) return null;
   if (rec.timeUp) return <RestScreen />;
-  if (!level || !rec.ready) return <div className="screen" />;
+  if (!level || !rec.ready || intro === 'checking') return <div className="screen" />;
   const exit = () => navigate(`/play/${profile.id}`);
+  const closeIntro = () => {
+    void markIntroSeen(profile.id, level.skill);
+    setIntro(null);
+  };
+
+  if (intro === 'first') {
+    return (
+      <div className="screen intro-screen">
+        <TopicIntro skill={level.skill} params={level.params} onDone={closeIntro} />
+      </div>
+    );
+  }
 
   if (summary) {
     return (
@@ -54,9 +91,20 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
     );
   }
 
+  // Looking at the explanation in the middle of a problem counts as help.
+  const onAttempt = (a: AttemptInput) => {
+    const helped = lookedAtIntro.current;
+    lookedAtIntro.current = false;
+    rec.onAttempt(helped ? { ...a, peeked: true, helpAtMs: a.helpAtMs ?? 0 } : a);
+  };
+  const openIntro = () => {
+    lookedAtIntro.current = true;
+    setIntro('again');
+  };
+
   const Game = LazyGame[gameId];
   return (
-    <HudContext.Provider value={rec.hud}>
+    <HudContext.Provider value={{ ...rec.hud, onIntro: openIntro }}>
       <Suspense fallback={<div className="screen" />}>
         <Game
           key={roundKey}
@@ -68,7 +116,7 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
           helpDelayMs={rec.helpDelayFor(level.skill)}
           answerMode={rec.answerMode}
           locale={i18n.language}
-          onAttempt={rec.onAttempt}
+          onAttempt={onAttempt}
           onReplayWatched={rec.onReplayWatched}
           onFlagHard={rec.onFlagHard}
           onExplore={rec.onExplore}
@@ -79,6 +127,11 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
         />
       </Suspense>
       {rec.celebrations}
+      {intro === 'again' && (
+        <div className="intro-overlay" role="presentation">
+          <TopicIntro skill={level.skill} params={level.params} onDone={() => setIntro(null)} />
+        </div>
+      )}
     </HudContext.Provider>
   );
 }

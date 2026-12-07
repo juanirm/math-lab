@@ -16,6 +16,9 @@ interface Props {
   onContinue(): void;
   /** Label for the last button; "Probar una parecida" by default. */
   continueLabel?: string;
+  /** Heading; "¡Vamos a verlo!" with 👀 by default. */
+  title?: string;
+  icon?: string;
 }
 
 /**
@@ -23,7 +26,15 @@ interface Props {
  * one step at a time, spoken and shown. It only moves on when the kid taps
  * "Siguiente paso", so every kid goes at their own pace.
  */
-export function Replay({ steps, locale, onWatched, onContinue, continueLabel }: Props) {
+export function Replay({
+  steps,
+  locale,
+  onWatched,
+  onContinue,
+  continueLabel,
+  title,
+  icon = '👀',
+}: Props) {
   const { t } = useTranslation('games');
   const [i, setI] = useState(0);
   const [run, setRun] = useState(0);
@@ -49,9 +60,9 @@ export function Replay({ steps, locale, onWatched, onContinue, continueLabel }: 
 
   const step = steps[i]!;
   return (
-    <div className="replay" role="dialog" aria-label={t('letsSee')}>
+    <div className="replay" role="dialog" aria-label={title ?? t('letsSee')}>
       <h2 className="replay__title">
-        <span aria-hidden="true">👀</span> {t('letsSee')}
+        <span aria-hidden="true">{icon}</span> {title ?? t('letsSee')}
       </h2>
       <div className="replay__visual" key={i}>
         {step.visual}

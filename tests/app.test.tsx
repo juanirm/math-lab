@@ -14,6 +14,7 @@ import {
   listProfiles,
   listRewards,
   picturePasswordSecret,
+  getIntrosSeen,
 } from '../src/storage';
 import { balance } from '../src/core/rewards';
 import { encode, type Assignment } from '../src/core/homework';
@@ -130,6 +131,14 @@ describe('play session', () => {
     const user = userEvent.setup();
     render(<App />);
     useApp.setState({ activeProfileId: p.id });
+    // A new topic starts with its explanation, step by step, then the game.
+    expect(
+      await screen.findByRole('dialog', { name: '¿Cómo va esto?' }, { timeout: 3000 }),
+    ).toBeTruthy();
+    while (!screen.queryByRole('button', { name: /¡A jugar!/ }))
+      await user.click(screen.getByRole('button', { name: /Siguiente paso/ }));
+    await user.click(screen.getByRole('button', { name: /¡A jugar!/ }));
+    await waitFor(async () => expect(await getIntrosSeen(p.id)).toEqual(['A4']));
     const eq = await screen.findByText(
       (_, el) => el?.classList.contains('equation') ?? false,
       {},

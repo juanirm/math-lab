@@ -92,3 +92,32 @@ export async function saveDayTime(rec: DayTime): Promise<void> {
   await (await getDb()).put('cache', { ...rec, updatedAt: new Date().toISOString() });
 }
 
+/** Topics (skills) whose first-time explanation the kid has seen (DECISIONS 2026-12-07-036). */
+interface IntrosRecord {
+  v: 1;
+  key: `${string}:intros`;
+  profileId: string;
+  seen: SkillId[];
+  updatedAt: string;
+}
+
+const introsKey = (profileId: string) => `${profileId}:intros` as const;
+
+export async function getIntrosSeen(profileId: string): Promise<SkillId[]> {
+  const stored = (await (await getDb()).get('cache', introsKey(profileId))) as
+    IntrosRecord | undefined;
+  return stored?.seen ?? [];
+}
+
+export async function markIntroSeen(profileId: string, skill: SkillId): Promise<void> {
+  const seen = await getIntrosSeen(profileId);
+  if (seen.includes(skill)) return;
+  const record: IntrosRecord = {
+    v: 1,
+    key: introsKey(profileId),
+    profileId,
+    seen: [...seen, skill],
+    updatedAt: new Date().toISOString(),
+  };
+  await (await getDb()).put('cache', record);
+}

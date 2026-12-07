@@ -6,6 +6,8 @@ export interface HudState {
   comboMeter: number;
   comboPulse: number;
   companion: { name: string; mood: Mood; say: string | null } | null;
+  /** Opens the topic's explanation again; missing where there is none (bosses, homework). */
+  onIntro?: () => void;
 }
 
 /** Provided by the play session; the game bar shows it without knowing about rewards. */
