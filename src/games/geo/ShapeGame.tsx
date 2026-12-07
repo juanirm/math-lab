@@ -182,54 +182,58 @@ function ShapeProblem({
   return shell(
     <div className={`geogame geogame--${game} ${find ? 'geogame--find' : ''}`}>
       <h2 className="game__prompt">{question}</h2>
-      {!find && (
-        <ShapeFigure
-          figure={p.figure}
-          overlay={helpOn ? geoOverlay(problem, beat) : {}}
-          label={helpOn ? caption : question}
-        />
-      )}
-      {helpOn ? (
-        <div className="geogame__help">
-          <p className="times__caption" aria-live="polite">
-            {caption}
-          </p>
-          <div className="times__next">
-            {!find && !right && beat < beats && (
-              <Button variant="ghost" icon="➡️" onClick={nextStep}>
-                {t('nextStep')}
-              </Button>
-            )}
-          </div>
+      <div className="geogame__row">
+        {!find && (
+          <ShapeFigure
+            figure={p.figure}
+            overlay={helpOn ? geoOverlay(problem, beat) : {}}
+            label={helpOn ? caption : question}
+          />
+        )}
+        <div className="geogame__side">
+          {helpOn ? (
+            <div className="geogame__help">
+              <p className="times__caption" aria-live="polite">
+                {caption}
+              </p>
+              <div className="times__next">
+                {!find && !right && beat < beats && (
+                  <Button variant="ghost" icon="➡️" onClick={nextStep}>
+                    {t('nextStep')}
+                  </Button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <Button variant="ghost" icon="👀" onClick={help.reveal}>
+              {t('peek')}
+            </Button>
+          )}
+          <Feedback praise={praise} />
+          <AnswerInput
+            mode="choices"
+            choices={choices}
+            buffer={entry.buffer}
+            press={entry.press}
+            onPick={pick}
+            disabled={right}
+            format={label}
+            {...(find
+              ? {
+                  render: (v: number) => (
+                    <ShapeFigure
+                      figure={find[p.options.indexOf(v)]!}
+                      // The help looks at every figure the same way, so it never points at one.
+                      overlay={helpOn ? findOverlay(p, v) : {}}
+                      label={label(v)}
+                      small
+                    />
+                  ),
+                }
+              : {})}
+          />
         </div>
-      ) : (
-        <Button variant="ghost" icon="👀" onClick={help.reveal}>
-          {t('peek')}
-        </Button>
-      )}
-      <Feedback praise={praise} />
-      <AnswerInput
-        mode="choices"
-        choices={choices}
-        buffer={entry.buffer}
-        press={entry.press}
-        onPick={pick}
-        disabled={right}
-        format={label}
-        {...(find
-          ? {
-              render: (v: number) => (
-                <ShapeFigure
-                  figure={find[p.options.indexOf(v)]!}
-                  // The help looks at every figure the same way, so it never points at one.
-                  overlay={helpOn ? findOverlay(p, v) : {}}
-                  label={label(v)}
-                  small
-                />
-              ),
-            }
-          : {})}
-      />
+      </div>
     </div>,
   );
 }

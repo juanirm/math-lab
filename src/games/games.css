@@ -1018,3 +1018,49 @@
     gap: var(--sp-1);
   }
 }
+
+/* ---------- geometry "find" levels: picture choices ---------- */
+.geogame--find .choices {
+  max-width: 960px;
+}
+.choice.choice--picture {
+  width: min(28vw, 280px);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--sp-2);
+  line-height: 0;
+}
+.choice--picture .shape {
+  width: 100%;
+  max-height: none;
+}
+@media (max-width: 600px) {
+  .choice.choice--picture {
+    width: 42vw;
+  }
+}
+
+/* Geometry: the figure beside its help and choices when the screen is wide and short. */
+.geogame__row,
+.geogame__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  width: 100%;
+}
+@media (orientation: landscape) and (min-width: 900px) {
+  .geogame:not(.geogame--find) .geogame__row {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--sp-6);
+  }
+  .geogame:not(.geogame--find) .geogame__row > .shape {
+    width: min(48vw, 560px);
+    max-height: 62vh;
+  }
+  .geogame:not(.geogame--find) .geogame__side {
+    width: auto;
+    max-width: 460px;
+  }
+}

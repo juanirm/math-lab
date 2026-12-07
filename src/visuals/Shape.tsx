@@ -54,12 +54,15 @@ const centre = (pts: readonly Pt[]): Pt =>
     1 / pts.length,
   );
 
-/** A point beside the middle of side p → q, `d` away, on the outside. */
-function outside(p: Pt, q: Pt, c: Pt, d: number): Pt {
+/**
+ * A point beside the middle of side p → q, `d` away, on the outside. `wide`
+ * adds room sideways for a word (a label beside a steep side needs more).
+ */
+function outside(p: Pt, q: Pt, c: Pt, d: number, wide = 0): Pt {
   const m = mid(p, q);
   let n = unit(perp(sub(q, p)));
   if ((m[0] - c[0]) * n[0] + (m[1] - c[1]) * n[1] < 0) n = mul(n, -1);
-  return add(m, mul(n, d));
+  return add(m, mul(n, d + Math.abs(n[0]) * wide));
 }
 
 /** One piece of a path: straight, or a gentle curve bulging by `bulge`. */
@@ -161,7 +164,7 @@ function PathFigure({ fig, o }: { fig: Extract<Figure, { f: 'path' }>; o: GeoOve
         <RightMark key={i} at={pts[i]!} a={pts[(i + 1) % n]!} b={pts[(i + n - 1) % n]!} />
       ))}
       {fig.lengths?.map((l, i) => {
-        const at = outside(pts[i]!, pts[(i + 1) % n]!, c, 4.5);
+        const at = outside(pts[i]!, pts[(i + 1) % n]!, c, 4, 6);
         return (
           <text key={i} className="shape__length" x={at[0]} y={at[1]} dy="0.35em">
             {l} cm
