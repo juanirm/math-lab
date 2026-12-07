@@ -4,8 +4,16 @@ import type { Problem } from '../../core/types';
 /** Place initials as written in Spanish schools (UM, C, D, U). */
 const PLACE_LETTER = ['U', 'D', 'C', 'UM'] as const;
 
+/** Money problems (Track D) are in cents. */
+export const isMoney = (problem: Pick<Problem, 'prompt'>) =>
+  ['money', 'pay', 'change'].includes(problem.prompt.kind);
+
 /** A problem as one line of text, for the parent (builder preview, results). */
-export function problemText(problem: Problem, fmt: (n: number) => string): string {
+export function problemText(
+  problem: Problem,
+  fmt: (n: number) => string,
+  money: (cents: number) => string = (c) => `${fmt(c / 100)} €`,
+): string {
   const p = problem.prompt;
   switch (p.kind) {
     case 'missing':
@@ -32,6 +40,12 @@ export function problemText(problem: Problem, fmt: (n: number) => string): strin
       return `${fmt(p.a)} × ${fmt(p.b)} = ?`;
     case 'divide':
       return p.form === 'casita' ? `${fmt(p.a)} ⌊${fmt(p.b)}` : `${fmt(p.a)} ÷ ${fmt(p.b)} = ?`;
+    case 'money':
+      return `${p.items.map(money).join(' + ')} = ?`;
+    case 'pay':
+      return `🪙 → ${money(p.price)}`;
+    case 'change':
+      return `${money(p.paid)} − ${money(p.price)} = ?`;
   }
 }
 

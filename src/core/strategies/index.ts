@@ -1,4 +1,10 @@
-import type { Place, StrategyStep, StrategyTrace, SubtractionMethod } from '../types';
+import {
+  EURO_PIECES,
+  type Place,
+  type StrategyStep,
+  type StrategyTrace,
+  type SubtractionMethod,
+} from '../types';
 
 /**
  * Trace builders (ARCHITECTURE §4.2): the strategy each generator teaches,
@@ -550,6 +556,69 @@ export function explainTimes(a: number, op: '×' | '÷', b: number): StrategyTra
   return rank(a) <= rank(b) ? tableFact(a, b) : tableFact(b, a);
 }
 
+/**
+ * Counting money (D1, D3): biggest first, keeping a running total. Coins of
+ * the same kind come together, so 2 € + 2 € + 2 € is read as 2, 4, 6.
+ */
+export function countMoney(items: readonly number[]): StrategyTrace {
+  const sorted = [...items].sort((x, y) => y - x);
+  let total = 0;
+  const steps: StrategyStep[] = sorted.map((value) => {
+    total += value;
+    return { t: 'take', value, total };
+  });
+  return { strategy: 'count-money', steps, result: total };
+}
+
+/**
+ * Paying exactly (D2, D3): the biggest coin or note that still fits, again
+ * and again. With the euro's 1-2-5 pieces this is also the fewest pieces.
+ */
+export function payBiggest(price: number, pieces: readonly number[]): StrategyTrace {
+  const desc = [...pieces].sort((x, y) => y - x);
+  const steps: StrategyStep[] = [];
+  let total = 0;
+  while (total < price) {
+    const value = desc.find((v) => total + v <= price);
+    if (value === undefined) break;
+    total += value;
+    steps.push({ t: 'take', value, total });
+  }
+  return { strategy: 'pay-biggest', steps, result: total };
+}
+
+/** The friendly stops on the way up from a price to the money paid (cents). */
+export function changeStops(price: number, paid: number): number[] {
+  const stops = [price];
+  const up = (unit: number) => {
+    const last = stops.at(-1)!;
+    const next = Math.ceil(last / unit) * unit;
+    if (next > last && next < paid) stops.push(next);
+  };
+  [10, 100, 500, 1000].forEach(up);
+  stops.push(paid);
+  return stops;
+}
+
+/**
+ * The change (D4), counting up like a shopkeeper (subtraction as distance,
+ * A11): 3,40 € → 3,50 € → 4 € → 5 €, so the change is 0,10 + 0,50 + 1 =
+ * 1,60 €. Cents.
+ */
+export function changeUp(price: number, paid: number): StrategyTrace {
+  const stops = changeStops(price, paid);
+  const gaps: StrategyStep[] = stops.slice(1).map((to, i) => ({
+    t: 'gap',
+    from: stops[i]!,
+    to,
+    gap: to - stops[i]!,
+  }));
+  const parts = gaps.map((g) => (g.t === 'gap' ? g.gap : 0));
+  const result = paid - price;
+  const steps = parts.length > 1 ? [...gaps, { t: 'total' as const, parts, result }] : gaps;
+  return { strategy: 'change-up', steps, result };
+}
+
 /** The value a step produces (what the next step builds on). */
 export function stepOutput(step: StrategyStep): number | null {
   switch (step.t) {
@@ -580,7 +649,10 @@ export function stepOutput(step: StrategyStep): number | null {
       return step.terms.at(-1) ?? null;
     case 'mul':
     case 'div':
+    case 'total':
       return step.result;
+    case 'take':
+      return step.total;
   }
 }
 
@@ -658,6 +730,12 @@ export function verifyTrace(trace: StrategyTrace): string[] {
         break;
       case 'div':
         if (s.b === 0 || s.b * s.result !== s.a || !nonNeg(s.a, s.result)) bad('quotient');
+        break;
+      case 'take':
+        if (!nonNeg(s.value, s.total) || s.value === 0 || s.total < s.value) bad('coin');
+        break;
+      case 'total':
+        if (s.parts.reduce((x, y) => x + y, 0) !== s.result || !nonNeg(...s.parts)) bad('parts');
         break;
     }
   });
@@ -770,6 +848,28 @@ export function verifyTrace(trace: StrategyTrace): string[] {
     const [m, d] = trace.steps;
     if (m?.t !== 'mul' || d?.t !== 'div' || m.result !== d.a || m.a !== d.b || m.b !== d.result)
       errors.push('the factor is not the quotient');
+  }
+  // Track D: money totals that chain, and change jumps that reach the money paid.
+  if (trace.strategy === 'count-money' || trace.strategy === 'pay-biggest') {
+    let total = 0;
+    trace.steps.forEach((st, i) => {
+      if (st.t !== 'take') return errors.push(`step ${i} is not a coin`);
+      if (!(EURO_PIECES as readonly number[]).includes(st.value)) errors.push('not a euro piece');
+      total += st.value;
+      if (st.total !== total) errors.push('the running total is wrong');
+      const prev = trace.steps[i - 1];
+      if (prev?.t === 'take' && prev.value < st.value) errors.push('not biggest first');
+    });
+  }
+  if (trace.strategy === 'change-up') {
+    const gaps = trace.steps.filter((st) => st.t === 'gap');
+    gaps.forEach((g, i) => {
+      const prev = gaps[i - 1];
+      if (prev && prev.to !== g.from) errors.push('jumps do not chain');
+    });
+    const sum = trace.steps.at(-1);
+    if (sum?.t === 'total' && sum.parts.join() !== gaps.map((g) => g.gap).join())
+      errors.push('the total does not use the jumps');
   }
   if (trace.strategy === 'skip-count' && trace.steps[0]?.t !== 'skip')
     errors.push('skip counting has no skips');

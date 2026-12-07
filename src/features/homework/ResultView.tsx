@@ -2,16 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { missedProblems, resultTotals, type HomeworkResult } from '../../core/homework';
-import { useFormat } from '../../games/shared/useFormat';
+import { useFormat, useMoney } from '../../games/shared/useFormat';
 import { deleteResult, getResult } from '../../storage';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
-import { problemText, stageName } from './format';
+import { isMoney, problemText, stageName } from './format';
 
 /** One kid's homework results (DESIGN §3.4): per block, and the mistakes. */
 export function ResultView({ id }: { id: string }) {
   const { t, i18n } = useTranslation(['homework', 'games']);
   const fmt = useFormat();
+  const money = useMoney();
   const [r, setR] = useState<HomeworkResult | null | undefined>(undefined);
   useEffect(() => {
     let cancelled = false;
@@ -78,13 +79,18 @@ export function ResultView({ id }: { id: string }) {
               {missed.map((m, i) => (
                 <li key={i}>
                   <span className="hw__problem">
-                    {problemText(m.problem, fmt).replace('?', fmt(m.problem.answer))}
+                    {problemText(m.problem, fmt, money).replace(
+                      '?',
+                      (isMoney(m.problem) ? money : fmt)(m.problem.answer),
+                    )}
                   </span>{' '}
                   <span className="muted">
                     —{' '}
                     {m.given === null
                       ? t('results.dontKnow')
-                      : t('results.answered', { given: fmt(m.given) })}
+                      : t('results.answered', {
+                          given: (isMoney(m.problem) ? money : fmt)(m.given),
+                        })}
                   </span>
                 </li>
               ))}

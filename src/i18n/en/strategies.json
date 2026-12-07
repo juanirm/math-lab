@@ -57,5 +57,7 @@
   "colEqual": "From {{need}} to {{top}} is {{value}}: write {{value}}.",
   "skip": "Jumps of {{step}}: {{terms}}",
   "mul": "{{a}} times {{b}} is {{result}}",
-  "div": "{{a}} divided by {{b}} is {{result}}"
+  "div": "{{a}} divided by {{b}} is {{result}}",
+  "take": "With {{value}}, that's {{total}}",
+  "total": "{{parts}} make {{result}}"
 }

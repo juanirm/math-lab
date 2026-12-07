@@ -1,4 +1,4 @@
-import type { Problem } from './types';
+import { EURO_PIECES, type Problem } from './types';
 
 export type Misconception =
   /** One off: typical slip when counting by ones. */
@@ -14,7 +14,11 @@ export type Misconception =
   /** A column sum without the carry, or a subtraction digit by digit "small from big". */
   | 'lost-carry'
   /** The fact next door in the table: 7 × 6 answered as 7 × 7 or 6 × 6 (C). */
-  | 'neighbour-fact';
+  | 'neighbour-fact'
+  /** Money: one coin or note left out, or counted twice (D1–D3). */
+  | 'missed-coin'
+  /** Change one euro off: 5 € − 3,40 € as 2,60 € (euros and cents done apart, D4). */
+  | 'euro-off';
 
 export interface CheckResult {
   correct: boolean;
@@ -56,6 +60,15 @@ function detect(problem: Problem, r: number): Misconception | undefined {
     if (r !== problem.answer && f.includes(Math.abs(r - problem.answer))) return 'neighbour-fact';
     if (f.includes(r)) return 'echoed-number';
   }
+  if (p.kind === 'money' && p.items.includes(Math.abs(r - problem.answer))) return 'missed-coin';
+  // Paying: one piece too many or too few in the tray.
+  if (p.kind === 'pay' && (EURO_PIECES as readonly number[]).includes(Math.abs(r - p.price)))
+    return 'missed-coin';
+  if (p.kind === 'change') {
+    if (r === p.price + p.paid) return 'wrong-operation';
+    if (r === p.price || r === p.paid) return 'echoed-number';
+    if (Math.abs(r - problem.answer) === 100 && p.price % 100 !== 0) return 'euro-off';
+  }
   if (p.kind === 'divide') {
     if (r === p.a - p.b || r === p.a * p.b) return 'wrong-operation';
     if (r === p.a || r === p.b) return 'echoed-number';
@@ -93,26 +106,28 @@ function detect(problem: Problem, r: number): Misconception | undefined {
 export function distractors(problem: Problem, range: [number, number] = [0, 20]): number[] {
   const a = problem.answer;
   const p = problem.prompt;
-  const candidates = problem.skill.startsWith('C')
-    ? timesDistractors(problem)
-    : a >= 20 || problem.skill.startsWith('B')
-      ? bigDistractors(problem)
-      : [
-          a + 1,
-          a - 1,
-          p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
-          problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
-          a + 2,
-          a - 2,
-          a + 3,
-          a - 3,
-          a + 4,
-          a - 4,
-          a + 5,
-          a - 5,
-          a + 6,
-          a - 6,
-        ];
+  const candidates = problem.skill.startsWith('D')
+    ? moneyDistractors(problem)
+    : problem.skill.startsWith('C')
+      ? timesDistractors(problem)
+      : a >= 20 || problem.skill.startsWith('B')
+        ? bigDistractors(problem)
+        : [
+            a + 1,
+            a - 1,
+            p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
+            problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
+            a + 2,
+            a - 2,
+            a + 3,
+            a - 3,
+            a + 4,
+            a - 4,
+            a + 5,
+            a - 5,
+            a + 6,
+            a - 6,
+          ];
   const out: number[] = [];
   for (const c of candidates) {
     if (c >= range[0] && c <= range[1] && c !== a && !out.includes(c)) out.push(c);
@@ -164,6 +179,22 @@ function timesDistractors(problem: Problem): number[] {
   return out;
 }
 
+/** Track D: a coin left out or counted twice, a euro off, then near amounts. Cents. */
+function moneyDistractors(problem: Problem): number[] {
+  const a = problem.answer;
+  const p = problem.prompt;
+  const out: number[] = [];
+  if (p.kind === 'money') {
+    const kinds = [...new Set(p.items)].sort((x, y) => y - x);
+    kinds.forEach((v) => out.push(a - v, a + v));
+  }
+  if (p.kind === 'change') out.push(a + 100, a - 100, p.price, a + 10, a - 10, p.paid);
+  const unit = a % 100 === 0 ? 100 : 10;
+  out.push(a + unit, a - unit, a + 2 * unit, a - 2 * unit, a + 50, a - 50, a + 100, a - 100);
+  out.push(a + 5 * unit, a - 5 * unit, a + 3 * unit, a - 3 * unit);
+  return out;
+}
+
 /**
  * The range answers and choices can come from: 0..20 for Track A, wider for
  * the bigger numbers of Track B, 0..9 for "which digit".
@@ -173,6 +204,7 @@ export function answerRange(problem: Problem): [number, number] {
   if (p.kind === 'missing') return [0, p.total];
   if (p.kind === 'digit') return [0, 9];
   if (problem.skill.startsWith('C')) return [0, 100];
+  if (problem.skill.startsWith('D')) return [1, 10000];
   if (problem.answer <= 20 && !problem.skill.startsWith('B')) return [0, 20];
   return [0, 9999];
 }

@@ -3,10 +3,12 @@ import type { Generator, Problem, Seed, SkillId } from '../types';
 import { A1, A2, A3, A4, A5, A6, A7, A8, A9, A11 } from './trackA';
 import { B1, B2, B3, B4, B5, B6, B7, B8, B9 } from './trackB';
 import { C1, C2, C3, C4, C5, C6, C7 } from './trackC';
+import { D1, D2, D3, D4 } from './trackD';
 
 export * from './trackA';
 export * from './trackB';
 export * from './trackC';
+export * from './trackD';
 
 /** The registry every consumer reads from (ARCHITECTURE §4.2). */
 export const GENERATORS = {
@@ -36,6 +38,10 @@ export const GENERATORS = {
   C5,
   C6,
   C7,
+  D1,
+  D2,
+  D3,
+  D4,
 } as const;
 export type GeneratedSkill = keyof typeof GENERATORS;
 

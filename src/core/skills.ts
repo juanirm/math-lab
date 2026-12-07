@@ -4,7 +4,7 @@ import type { SkillId } from './types';
  * The skill graph (LEARNING §4): prerequisites decide map unlocks and the
  * placement order; thresholds feed the fluency star (LEARNING §5).
  */
-export type Track = 'A' | 'B' | 'C';
+export type Track = 'A' | 'B' | 'C' | 'D';
 
 export interface SkillDef {
   id: SkillId;
@@ -45,6 +45,12 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   C5: { id: 'C5', track: 'C', prereqs: ['C3'], fluencyMs: 4500 },
   C6: { id: 'C6', track: 'C', prereqs: ['C2', 'C3'], fluencyMs: 9000 },
   C7: { id: 'C7', track: 'C', prereqs: ['C3'], fluencyMs: 5000 },
+  // Track D: money in euros. Counting coins rests on tens and units; change
+  // is subtraction as distance (counting up), so it rests on A11.
+  D1: { id: 'D1', track: 'D', prereqs: ['B1'], fluencyMs: 8000 },
+  D2: { id: 'D2', track: 'D', prereqs: ['D1'], fluencyMs: 12000 },
+  D3: { id: 'D3', track: 'D', prereqs: ['D1', 'B4'], fluencyMs: 12000 },
+  D4: { id: 'D4', track: 'D', prereqs: ['D3', 'A11'], fluencyMs: 15000 },
 };
 
 export const SKILL_IDS = Object.keys(SKILLS) as SkillId[];

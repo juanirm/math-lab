@@ -17,7 +17,7 @@ import {
   type BlockSupport,
 } from '../../core/homework';
 import type { SkillId } from '../../core/types';
-import { useFormat } from '../../games/shared/useFormat';
+import { useFormat, useMoney } from '../../games/shared/useFormat';
 import { assignToKid, listSentAssignments, newId, saveSentAssignment } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
@@ -227,6 +227,7 @@ function BlockEditor({
 }) {
   const { t } = useTranslation(['homework', 'games']);
   const fmt = useFormat();
+  const money = useMoney();
   const examples = useMemo(
     () =>
       block.kind === 'exercise'
@@ -308,7 +309,7 @@ function BlockEditor({
       {support}
       {hints}
       <p className="muted hw__preview">
-        {t('builder.preview')}: {examples.map((p) => problemText(p, fmt)).join('   ·   ')}
+        {t('builder.preview')}: {examples.map((p) => problemText(p, fmt, money)).join('   ·   ')}
       </p>
     </>
   );

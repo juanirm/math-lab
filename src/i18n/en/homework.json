@@ -26,7 +26,11 @@
     "C4": "3, 4, 6 and 8 times tables",
     "C5": "7 and 9 times tables",
     "C6": "Splitting an array (7 × 8 = 5 × 8 + 2 × 8)",
-    "C7": "Sharing and dividing"
+    "C7": "Sharing and dividing",
+    "D1": "Counting coins and notes",
+    "D2": "Paying the exact price",
+    "D3": "Euros and cents",
+    "D4": "Giving change"
   },
   "support": {
     "adaptive": "Their level",
@@ -162,9 +166,12 @@
       "off-by-ten": "Loses or adds a ten ({{count}} times)",
       "place-slip": "Digits in the wrong places ({{count}} times)",
       "lost-carry": "Forgets the carry ({{count}} times)",
-      "neighbour-fact": "Mixes up with the next fact ({{count}} times)"
+      "neighbour-fact": "Mixes up with the next fact ({{count}} times)",
+      "missed-coin": "Leaves a coin out (or counts it twice)",
+      "euro-off": "The change comes out one euro off (2.60 instead of 1.60)"
     },
-    "trackC": "Multiplying and dividing"
+    "trackC": "Multiplying and dividing",
+    "trackD": "Money"
   },
   "rewards": {
     "title": "Real rewards",
