@@ -83,8 +83,17 @@ Each node is a **skill** with its own generator, games and mastery. The ladder i
 | C6 | Splitting arrays (distributive) | 7 × 8 = 5 × 8 + 2 × 8 |
 | C7 | Division as a missing factor / sharing | 24 ÷ 6 → 6 × ? = 24 |
 
-### Track D: Later
-Money (euros and cents, decimal comma), time, measurement, simple fractions.
+### Track D: Money (euros and cents, Phase 7)
+Amounts are kept in cents and written the Spanish way, with the decimal comma (2,50 €).
+| ID | Skill | Example |
+|---|---|---|
+| D1 | Count coins and notes, biggest first | 10 € + 2 € + 2 € + 1 € → 10, 12, 14, 15 € |
+| D2 | Pay an exact price (the biggest piece that still fits) | 37 € = 20 + 10 + 5 + 2 |
+| D3 | Euros and cents: 1 € = 100 *céntimos*; count and pay with cents | 1,60 € = 1 € + 50 + 10 |
+| D4 | The change, counting up from the price (A11 with money) | 3,40 € paid with 5 € → 4 € → 5 €: 0,60 + 1 = 1,60 € |
+
+### Later
+Time, measurement, simple fractions.
 
 **Placement test** (*Mapa del tesoro*): a friendly 10–15 minute adaptive check the first time a kid plays. It goes down the ladder until it finds the first non-fluent skill in each track, and opens the map from there. The parent can override it.
 

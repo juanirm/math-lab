@@ -64,6 +64,7 @@ Full detail in [LEARNING §4](LEARNING.md). In short:
 - **Track A, Foundations** (first focus): subitizing with 5-structure → bonds of 5 → **partners of 10** → bonds within 10 → doubles → teen numbers → **bridge through 10** (+ and −) → near doubles → subtraction as distance.
 - **Track B, Place value**: tens and units → decades → number line → **bridge a decade** (38 + 5) → 2-digit splitting → compensation → numbers to 9.999 → column algorithms with carrying (*llevadas*).
 - **Track C, Multiplication and division**: groups → arrays → tables by strategy (×2, ×10, ×5, ×4, ×8, ×3, ×6, ×9, ×7) → splitting arrays → division as a missing factor.
+- **Track D, Money**: count coins and notes biggest first → pay exactly → euros and cents → the change by counting up.
 
 ### 4.2 Visual models (shared by all games)
 Hands (5 + 5) · dot patterns · **ten-frames** (5-structured, two colours) · **bead string / rekenrek** (groups of 5 in alternating colours) · bond diagram · base-ten blocks · number line (open and scaled) · arrays.
@@ -85,6 +86,8 @@ Each model supports the three CPA levels: **objects** (drag), **picture** (look)
 | **Huerto de Filas** | C1, C2, C6 | Baskets of equal groups, then arrays of plants counted row by row; big arrays are cut into two easy ones (7 × 8 = 5 × 8 + 2 × 8). |
 | **Tablas con Truco** | C3–C5 | Each table taught with its trick from one already known, shown as coloured columns in an array (×9 = ×10 minus one column); stickers come per island (DECISIONS 2026-12-07-014). |
 | **El Reparto** | C7 | Deal a pile onto plates, then find the missing factor (6 × ? = 24), then write it in the Spanish *casita*. Exact divisions only. |
+| **El Mercadillo** | D1–D3 | A market stall: count what is in the purse, biggest first; pay prices exactly by tapping coins and notes onto the tray; then the same with cents. |
+| **La Vuelta** | D4 | Mind the till: give the change, counting up from the price to the money paid (3,40 € → 4 € → 5 €) on an open line. |
 | **Boss: Trol de los Números** | any | Mixed review at the end of an island. You can't lose. |
 
 v1 builds the five most needed for crossing tens: **Flash de Puntos, Amigos del 10, Separa y Junta, Puente del Diez, Saltos de Rana**.
@@ -113,7 +116,8 @@ Tang Math: we use the general teaching ideas (number bonds, making ten, decompos
 | **4: More gamification** | Quests, chests, sticker album, shop and home base, the companion's house and wardrobe (bought with gems), bosses, weekly target, family goal |
 | **5: Track B** | Place value games, Tienda de Bloques, column algorithms (both subtraction methods), ¿Dónde Cae? |
 | **6: Track C** | Multiplication and division games, *casita* division |
-| **Later** | Money, time, fractions, printable worksheets, optional cloud sync |
+| **7: Track D** | Money: euros and cents, paying exactly, the change (El Mercadillo, La Vuelta) |
+| **Later** | Time, fractions, printable worksheets, optional cloud sync |
 
 Phase 1 already gives the kids something real to play with on the exact problem (crossing tens), so feedback from actual use shapes everything after.
 
