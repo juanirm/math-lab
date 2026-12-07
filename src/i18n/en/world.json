@@ -71,9 +71,12 @@
     "restDay": "Today is a rest day. {{name}} is waiting for the next play day.",
     "switch": "Switch player",
     "more": "More time (grown-ups)",
-    "pin": "Parent PIN for 15 more minutes",
+    "pin": "Parent PIN",
     "wrongPin": "Wrong PIN",
-    "back": "Back"
+    "back": "Back",
+    "chooseTitle": "How much more time?",
+    "add15": "15 more minutes",
+    "unlockDay": "No limit for today"
   },
   "doors": {
     "hard": "What's hard for me",

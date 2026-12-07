@@ -1,7 +1,7 @@
 /**
  * Daily time and play days (GAMIFICATION §6). Time is never shown as a
  * countdown; at the limit the current problem finishes and the companion
- * says goodbye. The parent PIN can add time.
+ * says goodbye. The parent PIN can add time, or lift the limit for the day.
  */
 export type PlayDays = 'weekdays' | 'everyday';
 
@@ -26,13 +26,30 @@ export interface PlayGate {
   reason: 'ok' | 'rest-day' | 'time-up';
 }
 
+/**
+ * The extra time after the parent adds `addMs`: it always counts from now, so
+ * time already played past the limit (a kid left on the goodbye screen, an
+ * old tick) never eats into it.
+ */
+export function grantExtra(
+  usedMs: number,
+  dailyMinutes: number,
+  extraMs: number,
+  addMs: number,
+): number {
+  return Math.max(extraMs, usedMs - dailyMinutes * 60_000) + addMs;
+}
+
 export function playGate(
   date: Date,
   playDays: PlayDays,
   usedMs: number,
   dailyMinutes: number,
   extraMs = 0,
+  /** The parent lifted the limit for today: play on, rest day or not. */
+  unlocked = false,
 ): PlayGate {
+  if (unlocked) return { canPlay: true, reason: 'ok' };
   // Extra time from the parent also opens a rest day.
   if (!isPlayDay(date, playDays) && extraMs <= 0) return { canPlay: false, reason: 'rest-day' };
   if (remainingMs(usedMs, dailyMinutes, extraMs) <= 0) return { canPlay: false, reason: 'time-up' };

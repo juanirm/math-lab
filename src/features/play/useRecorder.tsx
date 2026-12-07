@@ -252,7 +252,10 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
       );
       await reward(events);
       // At the time limit the current problem finishes, then the companion says goodbye.
+      // Once the parent has added time the old latch is cleared, so the next limit
+      // again waits for the end of a problem.
       if (!gateRef.current.canPlay) window.setTimeout(() => setTimeUp(true), 1500);
+      else setTimeUp(false);
     });
 
   return {
@@ -278,7 +281,8 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
       hud.companion || !companionName
         ? hud
         : { ...hud, companion: { name: companionName, mood: 'idle' as Mood, say: null } },
-    timeUp,
+    // Latched at the end of a problem, and lifted when the parent adds time.
+    timeUp: timeUp && !gate.canPlay,
     onAttempt,
     onReplayWatched: (skill: SkillId) => enqueue(() => reward([{ type: 'ReplayWatched', skill }])),
     onFlagHard: (skill: SkillId) => {

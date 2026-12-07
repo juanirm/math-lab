@@ -33,6 +33,8 @@ A short adaptive check per kid that finds where each track's ladder stops being 
 ### 3.2 Adventure (main path)
 The world map, where the islands are the skills of the ladder. Each island has 3–4 games and a boss. Islands unlock with stars (mastery). Every session also mixes in spaced reviews of earlier skills.
 
+The first time a kid meets a topic (a skill), a short explanation, *¿Cómo va esto?*, comes before the game: the idea in a sentence or two, then a worked example with the game's own help, step by step (geometry instead shows each shape with its name and what makes it so). The 📖 button in the game bar opens it again at any time.
+
 ### 3.3 Free mode: *Explorar*
 The kid tackles what's hard on their own ([GAMIFICATION §4](GAMIFICATION.md)):
 - **Mapa**: replay anything unlocked.

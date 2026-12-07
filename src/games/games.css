@@ -1064,3 +1064,47 @@
     max-width: 460px;
   }
 }
+
+/* ---------- "¿Cómo va esto?": a topic's explanation (DECISIONS 2026-12-07-036) ---------- */
+.game__intro {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  border-radius: 50%;
+  border: 2px solid var(--c-primary);
+  background: var(--c-surface);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  flex: none;
+}
+.intro-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+}
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--c-bg) 80%, transparent);
+}
+.replay__visual:has(> .shape) {
+  width: min(100%, 520px);
+}
+.replay__visual > .shape {
+  max-height: 34vh;
+}
+.intro {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+/* The idea stays; of the rest only the current line, so long galleries never grow the card. */
+.intro .replay__lines li:not(:first-child):not(.is-now) {
+  display: none;
+}

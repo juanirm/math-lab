@@ -831,10 +831,14 @@
   fill: #2f6fdf;
 }
 .shape__ticks line,
-.shape__right {
+.shape__right path {
   fill: none;
   stroke: #c2255c;
   stroke-width: 0.9;
+}
+.shape__right path.shape__right-fill {
+  fill: rgba(194, 37, 92, 0.18);
+  stroke: none;
 }
 .shape__length {
   font-size: 4.2px;

@@ -560,3 +560,15 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** The report names two slips when they happen at least twice: a turned shape called by another name (a turned square called a rhombus, a turned rectangle a rhomboid, perpendicular lines called secant), and miscounted sides (one too many or too few). The wrong choices offered include the turned-shape name and the counts one off, so the slip can show up.
 **Instead of:** Only counting wrong answers.
+
+## 2026-12-07-035 More time counts from now, time on the goodbye screen doesn't count, and the parent can lift the limit for the day
+**Status:** Accepted
+**Deciders:** both (the user reported having to give time several times and asked for "unlock for today"; Claude found the causes)
+**Context:** Two bugs made "more time" need several PINs: play time kept counting while the goodbye screen was up, so each 15 minutes could already be used; and inside a game the goodbye stayed up even after time was added, until the kid left and came back. Now time only counts while play is allowed, extra time is 15 minutes from the moment it is given (whatever was played past the limit), and a game goes back to play as soon as time is added. After the PIN the parent chooses "15 minutos más" or "Sin límite por hoy"; the unlock also opens a rest day and ends at midnight.
+**Instead of:** Adding 15 minutes to the old total, or a separate unlock in the parent area.
+
+## 2026-12-07-036 A one-time explanation for each topic, open again from the game
+**Status:** Accepted
+**Deciders:** both (the user asked for it; Claude chose the form)
+**Context:** The first time a kid opens a level of a skill they have never answered, "¿Cómo va esto?" comes first: the idea in a sentence or two, then a worked example made with the game's own step-by-step help (always the same example for a level), or for geometry each shape upright with its name and what makes it so (drawn and checked by the game's generator). Skills the kid already played don't show it by themselves, so existing players aren't stopped on every island. The 📖 button in the game bar opens it again at any time; looking at it during a problem counts that answer as helped, so it doesn't count as a slow independent answer. Seen topics are kept per kid on the device.
+**Instead of:** A video or a separate "learn" section (the kid would have to go looking for it), or showing it again on every visit.
