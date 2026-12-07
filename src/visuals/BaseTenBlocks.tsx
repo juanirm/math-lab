@@ -9,6 +9,8 @@ interface Props {
   removed?: readonly number[];
   /** Show this many places at least (an empty place still gets its column). */
   places?: number;
+  /** Lowest place drawn (1 = tens and up, no units column). */
+  from?: Place;
   /** A place that glows (the column being worked). */
   highlight?: Place | null;
   label: string;
@@ -28,13 +30,14 @@ export function BaseTenBlocks({
   counts,
   removed = [],
   places,
+  from = 0,
   highlight = null,
   label,
   small,
 }: Props) {
   const { i18n } = useTranslation();
   const n = Math.max(places ?? 0, counts.length, removed.length, 1);
-  const cols = Array.from({ length: n }, (_, i) => n - 1 - i) as Place[];
+  const cols = (Array.from({ length: n }, (_, i) => n - 1 - i) as Place[]).filter((p) => p >= from);
   const scale = small ? 0.7 : 1;
   return (
     <div className="blocks" role="img" aria-label={label}>
