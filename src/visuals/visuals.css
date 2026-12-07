@@ -418,3 +418,7 @@
 .colb__res {
   color: var(--c-primary);
 }
+.dropline__tick {
+  stroke: var(--c-text-muted);
+  stroke-width: 2;
+}

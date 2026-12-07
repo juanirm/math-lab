@@ -10,6 +10,8 @@ interface Props {
   target?: number | null;
   /** Labels shown after the answer (landmarks: 50, the tens around the target). */
   landmarks?: readonly number[];
+  /** Small unlabelled ticks (help: the tens). */
+  ticks?: readonly number[];
   /** Tap or drag on the line. Missing = read-only. */
   onDrop?: (n: number) => void;
   label: string;
@@ -26,6 +28,7 @@ export function DropLine({
   value,
   target,
   landmarks = [],
+  ticks = [],
   onDrop,
   label,
   format,
@@ -76,6 +79,9 @@ export function DropLine({
             {format(n)}
           </text>
         </g>
+      ))}
+      {ticks.map((n) => (
+        <line key={`t${n}`} className="dropline__tick" x1={x(n)} x2={x(n)} y1={y - 8} y2={y + 8} />
       ))}
       {landmarks
         .filter((n) => n > min && n < max)

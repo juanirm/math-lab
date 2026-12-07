@@ -8,7 +8,15 @@ import { Button } from '../../ui/Button';
 import { ISLANDS, islandSkills, openIslands, recommendedStage } from './world';
 import { useKidWorld } from '../collection/useKidWorld';
 
-const GAME_EMOJI = { amigos: '🫧', puente: '🌉', flash: '⚡', separa: '🧺', rana: '🐸' } as const;
+const GAME_EMOJI = {
+  amigos: '🫧',
+  puente: '🌉',
+  flash: '⚡',
+  separa: '🧺',
+  rana: '🐸',
+  tienda: '🧱',
+  donde: '📍',
+} as const;
 
 /** An island: its games (stages), with the suggested one marked. */
 export function IslandScreen({ islandId }: { islandId: string }) {

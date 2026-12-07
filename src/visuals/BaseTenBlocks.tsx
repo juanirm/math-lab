@@ -1,13 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { Place } from '../core/types';
-
-/** Place initials as written in Spanish schools; English uses Th, H, T, O. */
-export const PLACE_SHORT: Record<string, readonly string[]> = {
-  es: ['U', 'D', 'C', 'UM'],
-  en: ['O', 'T', 'H', 'Th'],
-};
-export const placeShort = (lang: string, place: number) =>
-  (PLACE_SHORT[lang.slice(0, 2)] ?? PLACE_SHORT.es!)[place]!;
+import { placeShort } from './types';
 
 interface Props {
   /** Blocks per place, units first: [units, tens, hundreds, thousands]. May be 10 or more before a trade. */
@@ -191,9 +184,4 @@ function PlaceBlocks({
       })}
     </svg>
   );
-}
-
-/** 347 → [7, 4, 3] (units first), padded to `places`. */
-export function countsOf(n: number, places = String(n).length): number[] {
-  return Array.from({ length: places }, (_, p) => Math.floor(n / 10 ** p) % 10);
 }

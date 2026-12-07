@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { digitAt } from '../core/strategies';
 import type { StrategyStep } from '../core/types';
-import { placeShort } from './BaseTenBlocks';
+import { placeShort } from './types';
 
 interface Props {
   op: '+' | '-';
