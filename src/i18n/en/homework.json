@@ -10,7 +10,16 @@
     "A8": "Adding through 10",
     "A9": "Subtracting through 10",
     "A10": "Near doubles",
-    "A11": "Subtraction as distance"
+    "A11": "Subtraction as distance",
+    "B1": "Tens and ones",
+    "B2": "Counting in tens",
+    "B3": "Numbers on the line",
+    "B4": "Adding and taking tens",
+    "B5": "Crossing a ten (38 + 5)",
+    "B6": "Two-digit sums and differences",
+    "B7": "Round and adjust",
+    "B8": "Numbers up to 9,999",
+    "B9": "Column sums and differences (carrying)"
   },
   "support": {
     "adaptive": "Their level",

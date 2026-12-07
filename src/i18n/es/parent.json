@@ -47,7 +47,11 @@
     "unlockAll": "Abrir todas las islas",
     "unlockAllHint": "Para saltar a lo que tu hijo o hija ya domina. Las estrellas se siguen ganando jugando.",
     "redoPlacement": "Repetir el Mapa del tesoro",
-    "redoPlacementDone": "Lo verá al entrar en el mapa"
+    "redoPlacementDone": "Lo verá al entrar en el mapa",
+    "subMethod": "Restas en columna",
+    "subMethodHint": "Cómo lo enseñan en su cole. El niño también puede cambiarlo en cada resta.",
+    "subBorrow": "Pedir prestado",
+    "subEqual": "Me llevo una"
   },
   "device": {
     "title": "Esta tableta",

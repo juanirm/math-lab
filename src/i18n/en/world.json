@@ -5,7 +5,12 @@
     "bay": "Friends' Bay",
     "cove": "Pairs Cove",
     "bridge": "Bridge Island",
-    "pond": "Frog Pond"
+    "pond": "Frog Pond",
+    "blocks": "Block Island",
+    "line": "Number Line Lighthouse",
+    "decades": "Tens Ladder",
+    "market": "Swap Market",
+    "thousands": "Thousands Castle"
   },
   "fog": "Islands to discover",
   "locked": "Earn a star in every game on the island before to get here",
@@ -79,8 +84,13 @@
     "beads": "Abacus",
     "hands": "Hands",
     "howPrompt": "Type a sum or a subtraction and I'll show you how it's done",
-    "unsupported": "Type something like 38+7 or 52−27 (numbers up to 99).",
-    "another": "Another one"
+    "unsupported": "Type something like 38+7, 52−27 or 365+278 (numbers up to 9,999).",
+    "another": "Another one",
+    "blocks": "Blocks",
+    "mental": "In my head",
+    "columns": "In columns",
+    "method": "To subtract",
+    "blocksTotal": "That is {{n}}"
   },
   "eggs": {
     "pick": "Pick an egg",
@@ -99,5 +109,10 @@
     "chick": "a chick",
     "owlet": "an owlet",
     "dragon": "a baby dragon"
+  },
+  "seas": {
+    "A": "Sea of Ten",
+    "B": "Sea of Tens",
+    "label": "Pick a sea"
   }
 }

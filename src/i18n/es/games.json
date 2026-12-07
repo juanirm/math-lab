@@ -46,8 +46,12 @@
     "levels": {
       "add89": "Sumar con 8 y 9",
       "add": "Sumar cruzando el 10",
-      "sub": "Restar cruzando el 10"
-    }
+      "sub": "Restar cruzando el 10",
+      "decAdd": "Sumar pasando la decena",
+      "decSub": "Restar pasando la decena"
+    },
+    "gapAddTen": "¿Cuántos faltan para llegar a {{ten}}?",
+    "gapSubTen": "¿Cuántos quitas para bajar a {{ten}}?"
   },
   "typeAnswer": "Escribe la respuesta",
   "erase": "Borrar",
@@ -87,8 +91,58 @@
     "levels": {
       "near": "¿Cuánto hay? (cerca)",
       "far": "¿Cuánto hay? (lejos)",
-      "add": "Sumar saltando"
-    }
+      "add": "Sumar saltando",
+      "count10": "Saltos de 10",
+      "tens": "Sumar y restar decenas",
+      "decAdd": "Pasar la decena",
+      "round": "Redondear y arreglar"
+    },
+    "seqPrompt": "¿Qué número viene ahora?",
+    "hintTens": "La rana salta de 10 en 10. Toca dónde cae. Lleva {{hopped}}.",
+    "hintRound": "Truco: piensa en el {{r}}, que es redondo.",
+    "roundFix": "¡Y arreglamos {{d}}!"
   },
-  "dontKnow": "No lo sé"
+  "dontKnow": "No lo sé",
+  "tienda": {
+    "title": "Tienda de Bloques",
+    "levels": {
+      "tens": "Decenas y unidades",
+      "trade": "Cambiar 10 unidades",
+      "sum": "Sumar con bloques",
+      "take": "Restar con bloques",
+      "big": "Números hasta 9.999",
+      "colAdd": "Sumas en columna",
+      "colSub": "Restas en columna"
+    },
+    "whatNumber": "¿Qué número es?",
+    "digitQ": "En el {{n}}, ¿qué cifra hay en las {{place}}?",
+    "tradeHint": "Hay 10 unidades o más: toca «Cambiar» para hacer una decena.",
+    "trade": "Cambiar 10 {{from}} por 1 {{to}}",
+    "traded": "¡Cambio hecho!",
+    "sumHint": "Junta las unidades con las unidades y las decenas con las decenas.",
+    "takeHint": "Quita primero las decenas y luego las unidades.",
+    "break": "Romper 1 {{from}} en 10 {{to}}",
+    "colHint": "Empieza por las unidades.",
+    "method": "Para restar",
+    "next": "Siguiente columna",
+    "add": "Añadir {{name}}",
+    "remove": "Quitar {{name}}",
+    "shelf": "Bloques"
+  },
+  "donde": {
+    "title": "¿Dónde Cae?",
+    "prompt": "¿Dónde va el {{n}}?",
+    "spoken": "¿Dónde va el {{n}}?",
+    "hint": "Toca la recta donde creas que va.",
+    "exact": "¡Justo ahí!",
+    "close": "¡Muy cerca!",
+    "near": "¡Cerca!",
+    "far": "Estaba aquí",
+    "gems": "+{{gems}} por acercarte",
+    "levels": {
+      "fives": "De 5 en 5",
+      "any": "Cualquier número"
+    },
+    "half": "La mitad es el 50"
+  }
 }

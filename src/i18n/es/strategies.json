@@ -10,5 +10,49 @@
   "sub": "{{a}} menos {{b}} son {{result}}",
   "double": "El doble de {{n}} es {{result}}",
   "half": "La mitad de {{n}} es {{result}}",
-  "bondSummary": "{{known}} y {{answer}} hacen {{total}}"
+  "bondSummary": "{{known}} y {{answer}} hacen {{total}}",
+  "units_one": "{{count}} unidad",
+  "units_other": "{{count}} unidades",
+  "tens_one": "{{count}} decena",
+  "tens_other": "{{count}} decenas",
+  "hundreds_one": "{{count}} centena",
+  "hundreds_other": "{{count}} centenas",
+  "thousands_one": "{{count}} unidad de millar",
+  "thousands_other": "{{count}} unidades de millar",
+  "and": "y",
+  "place": "El {{n}} son {{parts}}",
+  "placeName": {
+    "0": "unidades",
+    "1": "decenas",
+    "2": "centenas",
+    "3": "unidades de millar"
+  },
+  "placeOne": {
+    "0": "unidad",
+    "1": "decena",
+    "2": "centena",
+    "3": "unidad de millar"
+  },
+  "placeTitle": {
+    "0": "Unidades",
+    "1": "Decenas",
+    "2": "Centenas",
+    "3": "Unidades de millar"
+  },
+  "digit": "En el {{n}}, la cifra de las {{place}} es {{digit}}",
+  "trade": "Cambio 10 {{from}} por 1 {{to}}",
+  "between": "El {{n}} está entre el {{lo}} y el {{hi}}",
+  "adjustMinus": "Sumamos {{b}} de más: {{a}} menos {{b}} son {{result}}",
+  "adjustPlus": "Quitamos {{b}} de más: {{a}} y {{b}} son {{result}}",
+  "colAdd": "{{place}}: {{top}} y {{bottom}} son {{value}}.",
+  "colAddExtra": "{{place}}: {{top}} y {{bottom}}, y {{extra}} que me llevaba, son {{value}}.",
+  "colCarryDown": "{{place}}: bajo el {{extra}} que me llevaba.",
+  "colWrite": "Escribo {{digit}}.",
+  "colWriteCarry": "Escribo {{digit}} y me llevo {{carry}}.",
+  "colSub": "{{place}}: {{top}} menos {{bottom}} son {{value}}. Escribo {{value}}.",
+  "borrow": "Cambio 1 {{fromOne}} por 10 {{to}}: el {{nextTop}} se queda en {{nextNew}} y el {{top}} pasa a {{newTop}}.",
+  "colEqualStart": "{{place}}:",
+  "colEqualExtra": "{{place}}: {{bottom}} y {{extra}} que me llevaba son {{need}}.",
+  "colEqualTen": "{{top}} no llega a {{need}}: pongo {{top10}}. De {{need}} a {{top10}} van {{value}}: escribo {{value}} y me llevo 1.",
+  "colEqual": "De {{need}} a {{top}} van {{value}}: escribo {{value}}."
 }

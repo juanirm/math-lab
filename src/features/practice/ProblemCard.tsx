@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { check, choiceSets } from '../../core/check';
+import { answerRange, check, choiceSets } from '../../core/check';
 import type { AttemptInput } from '../../core/attempts';
 import type { Rng } from '../../core/rng';
 import type { Problem, StrategyStep, SupportLevel } from '../../core/types';
@@ -17,7 +17,18 @@ import { buzz, play } from '../../juice/sound';
 import { PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
-import { addendsFill, BondDiagram, fivesFill, NumberLine, TenFrame } from '../../visuals';
+import {
+  addendsFill,
+  BaseTenBlocks,
+  BondDiagram,
+  ColumnBoard,
+  countsOf,
+  DropLine,
+  fivesFill,
+  NumberLine,
+  placeShort,
+  TenFrame,
+} from '../../visuals';
 
 interface Props {
   problem: Problem;
@@ -51,8 +62,8 @@ export function ProblemCard(props: Props) {
   const [flashOn, setFlashOn] = useState(problem.prompt.kind === 'count');
   const shownAt = useRef(0);
   const pickRef = useRef<(v: number) => void>(() => undefined);
-  const range: [number, number] =
-    problem.prompt.kind === 'missing' ? [0, problem.prompt.total] : [0, 20];
+  const range = answerRange(problem);
+  const [drop, setDrop] = useState<number | null>(null);
   const sets = useMemo(() => choiceSets(problem, rng.shuffle, range), [problem, rng]); // eslint-disable-line react-hooks/exhaustive-deps
   const choices = help.visible ? sets.few : sets.many;
   const entry = useAnswerEntry({
@@ -68,6 +79,11 @@ export function ProblemCard(props: Props) {
       const words = locale === 'en' ? { '+': 'plus', '-': 'minus' } : { '+': 'más', '-': 'menos' };
       void speak(`${fmt(q.a)} ${words[q.op]} ${fmt(q.b)}`, locale);
     }
+    if (q.kind === 'column') {
+      const words = locale === 'en' ? { '+': 'plus', '-': 'minus' } : { '+': 'más', '-': 'menos' };
+      void speak(`${fmt(q.a)} ${words[q.op]} ${fmt(q.b)}`, locale);
+    }
+    if (q.kind === 'locate') void speak(t('donde.spoken', { n: fmt(q.n) }), locale);
     if (problem.prompt.kind === 'count') {
       const id = window.setTimeout(() => setFlashOn(false), 2000);
       return () => window.clearTimeout(id);
@@ -128,8 +144,33 @@ export function ProblemCard(props: Props) {
             <span className="pcard__q">{t('flash.prompt')}</span>
           )}
         </div>
+      ) : p.kind === 'locate' ? (
+        <>
+          <h2 className="game__prompt">{t('donde.prompt', { n: fmt(p.n) })}</h2>
+          <DropLine
+            min={p.min}
+            max={p.max}
+            value={drop}
+            target={phase === 'right' ? p.n : null}
+            {...(phase === 'ask' ? { onDrop: setDrop } : {})}
+            label={t('donde.prompt', { n: fmt(p.n) })}
+            format={fmt}
+          />
+          {phase === 'ask' && (
+            <Button
+              variant="primary"
+              size="lg"
+              icon="📍"
+              disabled={drop === null}
+              onClick={() => drop !== null && submit(drop)}
+            >
+              {t('ok')}
+            </Button>
+          )}
+        </>
       ) : (
         <>
+          {p.kind === 'column' && <ColumnBoard op={p.op} a={p.a} b={p.b} steps={[]} label="" />}
           <p className="equation" aria-live="polite">
             <Expr
               problem={problem}
@@ -145,14 +186,16 @@ export function ProblemCard(props: Props) {
         </>
       )}
       <Feedback praise={phase === 'right' ? 0 : null} />
-      <AnswerInput
-        mode={answerMode}
-        choices={choices}
-        buffer={entry.buffer}
-        press={entry.press}
-        onPick={submit}
-        disabled={phase !== 'ask'}
-      />
+      {p.kind !== 'locate' && (
+        <AnswerInput
+          mode={answerMode}
+          choices={choices}
+          buffer={entry.buffer}
+          press={entry.press}
+          onPick={submit}
+          disabled={phase !== 'ask'}
+        />
+      )}
       {placement && phase === 'ask' && (
         <Button variant="ghost" icon="🤷" onClick={() => submit(null)}>
           {t('dontKnow')}
@@ -187,12 +230,107 @@ function Expr({ problem, slot, filled }: { problem: Problem; slot: string; fille
         <span>½ × {fmt(p.n)}</span> = {box}
       </>
     );
+  if (p.kind === 'build') return <BuildExpr counts={p.counts} box={box} />;
+  if (p.kind === 'digit') return <DigitExpr n={p.n} place={p.place} box={box} />;
+  if (p.kind === 'sequence')
+    return (
+      <>
+        <span>{p.terms.map(fmt).join(', ')}</span>, {box}
+      </>
+    );
+  if (p.kind === 'column')
+    return (
+      <>
+        <span>
+          {fmt(p.a)} {p.op === '+' ? '+' : '−'} {fmt(p.b)}
+        </span>{' '}
+        = {box}
+      </>
+    );
   return box;
+}
+
+/** "4 D + 7 U = ?" (school initials; the picture shows the blocks). */
+function BuildExpr({
+  counts,
+  box,
+}: {
+  counts: { place: number; count: number }[];
+  box: ReactNode;
+}) {
+  const fmt = useFormat();
+  const { i18n } = useTranslation();
+  return (
+    <>
+      <span>
+        {counts.map((c, i) => (
+          <span key={c.place}>
+            {i > 0 && ' + '}
+            {fmt(c.count)}
+            <small className="equation__place"> {placeShort(i18n.language, c.place)}</small>
+          </span>
+        ))}
+      </span>{' '}
+      = {box}
+    </>
+  );
+}
+
+function DigitExpr({ n, place, box }: { n: number; place: number; box: ReactNode }) {
+  const fmt = useFormat();
+  const { t } = useTranslation('games');
+  const ts = useTranslation('strategies').t;
+  return (
+    <span className="equation__q">
+      {t('tienda.digitQ', { n: fmt(n), place: ts(`placeName.${place as 0}`) })} {box}
+    </span>
+  );
+}
+
+/** Blocks for a whole number problem: one tray per number. */
+function Trays({ ns, label }: { ns: number[]; label: string }) {
+  return (
+    <div className="trays">
+      {ns.map((n, i) => (
+        <BaseTenBlocks key={i} counts={countsOf(n)} label={label} small={ns.length > 1} />
+      ))}
+    </div>
+  );
 }
 
 /** The picture for any problem (static: the games have the hands-on versions). */
 function ProblemPicture({ problem }: { problem: Problem }) {
   const p = problem.prompt;
+  const fmt = useFormat();
+  if (p.kind === 'build') {
+    const counts: number[] = [];
+    p.counts.forEach((c) => (counts[c.place] = c.count));
+    return <BaseTenBlocks counts={Array.from(counts, (c) => c ?? 0)} label="" />;
+  }
+  if (p.kind === 'digit')
+    return <BaseTenBlocks counts={countsOf(p.n)} highlight={p.place} label="" />;
+  if (p.kind === 'sequence') {
+    const step = p.terms[1]! - p.terms[0]!;
+    const all = [...p.terms];
+    return (
+      <NumberLine
+        min={Math.min(...all) - 5}
+        max={Math.max(...all) + 15}
+        marks={all}
+        jumps={all.slice(1).map((n, i) => ({
+          from: all[i]!,
+          to: n,
+          label: `${step > 0 ? '+' : '−'}10`,
+        }))}
+        label=""
+        format={fmt}
+      />
+    );
+  }
+  if (p.kind === 'column') return <Trays ns={[p.a, p.b]} label="" />;
+  if (p.kind === 'binary' && Math.max(p.a, p.b) >= 20) {
+    return <Trays ns={p.op === '+' ? [p.a, p.b] : [p.a]} label="" />;
+  }
   if (p.kind === 'missing' && p.total <= 10) {
     return (
       <TenFrame
@@ -243,10 +381,87 @@ export function traceReplay(
       visual: <Quantity n={p.n} arrangement={p.arrangement} label="" />,
     }));
   }
+  const kind = problem.strategy.strategy;
+  if (p.kind === 'locate') {
+    return steps.map((s, i) => ({
+      sentence: stepSentence(s, ts, fmt),
+      visual: (
+        <DropLine
+          min={p.min}
+          max={p.max}
+          value={null}
+          target={i === steps.length - 1 ? p.n : null}
+          landmarks={steps.slice(0, i + 1).flatMap((x) => (x.t === 'between' ? [x.lo, x.hi] : []))}
+          label=""
+          format={fmt}
+        />
+      ),
+    }));
+  }
+  if (kind.startsWith('column-') && (p.kind === 'column' || p.kind === 'binary')) {
+    return steps.map((s, i) => {
+      const done = steps.slice(0, i + 1);
+      const now = s.t === 'col' || s.t === 'borrow' ? s.place : null;
+      return {
+        sentence: stepSentence(s, ts, fmt),
+        visual: (
+          <ColumnBoard op={p.op} a={p.a} b={p.b} steps={done} now={now} label="" format={fmt} />
+        ),
+      };
+    });
+  }
+  if (kind === 'place-value') {
+    return steps.map((s) => {
+      const sentence = stepSentence(s, ts, fmt);
+      let counts: number[] = [];
+      if (p.kind === 'build') {
+        p.counts.forEach((c) => (counts[c.place] = c.count));
+        counts = Array.from(counts, (c) => c ?? 0);
+      }
+      if (s.t === 'place' || s.t === 'digit') counts = countsOf(s.n);
+      const highlight = s.t === 'digit' ? s.place : s.t === 'trade' ? s.place : null;
+      return {
+        sentence,
+        visual: <BaseTenBlocks counts={counts} highlight={highlight} label={sentence} />,
+      };
+    });
+  }
+  if (kind === 'split-tens' && p.kind === 'binary') {
+    // Blocks, not a number line: tens join tens, units join units (B6).
+    const { a, b } = p;
+    const ta = Math.floor(a / 10);
+    const tb = Math.floor(b / 10);
+    const stages: number[][] = [
+      countsOf(a, 2),
+      countsOf(b, 2),
+      [0, ta + tb],
+      [(a % 10) + (b % 10), ta + tb],
+      countsOf(a + b),
+    ];
+    return steps.map((s, i) => {
+      const sentence = stepSentence(s, ts, fmt);
+      return {
+        sentence,
+        visual:
+          i < 2 ? (
+            <div className="trays">
+              <BaseTenBlocks counts={stages[0]!} label="" small />
+              <BaseTenBlocks counts={stages[1]!} label="" small />
+            </div>
+          ) : (
+            <BaseTenBlocks counts={stages[i] ?? stages[4]!} label={sentence} />
+          ),
+      };
+    });
+  }
   const jumps: { from: number; to: number; label: string }[] = [];
   const marks = new Set<number>();
   return steps.map((s: StrategyStep) => {
     const sentence = stepSentence(s, ts, fmt);
+    if (s.t === 'adjust') {
+      jumps.push({ from: s.a, to: s.result, label: `${s.op === '+' ? '+' : '−'}${fmt(s.b)}` });
+      marks.add(s.a).add(s.result);
+    }
     if (s.t === 'split') {
       return {
         sentence,

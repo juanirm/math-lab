@@ -7,3 +7,6 @@ export { BondDiagram } from './BondDiagram';
 export { NumberLine } from './NumberLine';
 export { Peekable } from './Peekable';
 export { Dots } from './Dots';
+export { BaseTenBlocks, countsOf, placeShort } from './BaseTenBlocks';
+export { DropLine } from './DropLine';
+export { ColumnBoard } from './ColumnBoard';
