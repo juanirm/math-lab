@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next';
+import { digitalTime } from '../../core/clock';
 import type { Problem } from '../../core/types';
 
 /** Place initials as written in Spanish schools (UM, C, D, U). */
@@ -46,7 +47,29 @@ export function problemText(
       return `🪙 → ${money(p.price)}`;
     case 'change':
       return `${money(p.paid)} − ${money(p.price)} = ?`;
+    case 'clock':
+      return `🕒 ${digitalTime(p.time)} → ?`;
+    case 'setClock':
+      return `${digitalTime(p.time)} → 🕒`;
+    case 'duration':
+      return `${digitalTime(p.start)} → ${digitalTime(p.end)} = ? min`;
+    case 'later':
+      return `${digitalTime(p.start)} + ${p.minutes} min = ?`;
   }
+}
+
+/** How an answer (or a kid's response) is written for the parent. */
+export function answerText(
+  problem: Problem,
+  n: number,
+  fmt: (n: number) => string,
+  money: (cents: number) => string,
+): string {
+  if (isMoney(problem)) return money(n);
+  const k = problem.prompt.kind;
+  if (k === 'clock' || k === 'setClock' || k === 'later') return digitalTime(n);
+  if (k === 'duration') return `${fmt(n)} min`;
+  return fmt(n);
 }
 
 /** "Puente del Diez · Sumar cruzando el 10" for a game block or map stage. */

@@ -41,6 +41,13 @@ function evaluate(p: Problem): number {
       return e.price;
     case 'change':
       return e.paid - e.price;
+    case 'clock':
+    case 'setClock':
+      return e.time;
+    case 'duration':
+      return e.end - e.start;
+    case 'later':
+      return e.start + e.minutes;
   }
 }
 

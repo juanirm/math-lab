@@ -27,6 +27,10 @@ export const ISLAND_IDS = [
   'stall',
   'piggy',
   'till',
+  'oclock',
+  'quarter',
+  'tower',
+  'hourglass',
 ] as const;
 export type IslandId = (typeof ISLAND_IDS)[number];
 
@@ -179,6 +183,34 @@ export const STICKERS: readonly Sticker[] = [
     ['bag', '🛍️'],
     ['handshake', '🤝'],
     ['icecream', '🍦'],
+  ]),
+  ...common('oclock', [
+    ['alarm', '⏰'],
+    ['rooster', '🐓'],
+    ['sunrise', '🌅'],
+    ['breakfast', '🥐'],
+    ['bell', '🔔'],
+  ]),
+  ...common('quarter', [
+    ['pizza', '🍕'],
+    ['pie', '🥧'],
+    ['orange', '🍊'],
+    ['ball', '⚽'],
+    ['whistle', '📯'],
+  ]),
+  ...common('tower', [
+    ['watch', '⌚'],
+    ['owl', '🦉'],
+    ['moon', '🌙'],
+    ['lantern', '🏮'],
+    ['key', '🗝️'],
+  ]),
+  ...common('hourglass', [
+    ['sand', '⏳'],
+    ['timer', '⏱️'],
+    ['snail', '🐌'],
+    ['rocket', '🚀'],
+    ['calendar', '📅'],
   ]),
   // One rare sticker per island: its boss, now a friend.
   ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),

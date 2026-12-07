@@ -1,3 +1,4 @@
+import { clockTime, hourOf, isClockTime, minuteMark, minuteOf, timeStops } from '../clock';
 import {
   EURO_PIECES,
   type Place,
@@ -619,6 +620,56 @@ export function changeUp(price: number, paid: number): StrategyTrace {
   return { strategy: 'change-up', steps, result };
 }
 
+/**
+ * Reading a clock (E1–E3): the short hand gives the hour (it has passed the
+ * number when the minutes are not zero), the long hand the minutes, counted
+ * by fives from the 12. Times are minutes (core/clock.ts).
+ */
+export function readClock(time: number): StrategyTrace {
+  const hour = hourOf(time);
+  const minute = minuteOf(time);
+  return {
+    strategy: 'read-clock',
+    steps: [
+      { t: 'hour', hour, exact: minute === 0 },
+      { t: 'minutes', at: minuteMark(minute), minute },
+      { t: 'clock', hour, minute, result: time },
+    ],
+    result: time,
+  };
+}
+
+/**
+ * How long from `start` to `end` (E4), counting up like the change: to the
+ * next o'clock, then the whole hours, then the minutes. 4:40 → 5:00 → 6:00 →
+ * 6:15 is 20 min + 1 h + 15 min = 1 h 35 min.
+ */
+export function timeUp(start: number, end: number): StrategyTrace {
+  const stops = timeStops(start, end);
+  const gaps: StrategyStep[] = stops
+    .slice(1)
+    .map((to, i) => ({ t: 'gap', from: stops[i]!, to, gap: to - stops[i]! }));
+  const parts = gaps.map((g) => (g.t === 'gap' ? g.gap : 0));
+  const result = end - start;
+  const steps = parts.length > 1 ? [...gaps, { t: 'total' as const, parts, result }] : gaps;
+  return { strategy: 'time-up', steps, result };
+}
+
+/**
+ * What time it will be `minutes` later (E4): the same jumps up from the start,
+ * then the time they reach. It is 4:40; in 35 minutes: 4:40 → 5:00 → 5:15.
+ */
+export function timeLater(start: number, minutes: number): StrategyTrace {
+  const end = start + minutes;
+  const { steps } = timeUp(start, end);
+  const gaps = steps.filter((s) => s.t === 'gap');
+  return {
+    strategy: 'time-up',
+    steps: [...gaps, { t: 'add', a: start, b: minutes, result: end }],
+    result: end,
+  };
+}
+
 /** The value a step produces (what the next step builds on). */
 export function stepOutput(step: StrategyStep): number | null {
   switch (step.t) {
@@ -653,6 +704,12 @@ export function stepOutput(step: StrategyStep): number | null {
       return step.result;
     case 'take':
       return step.total;
+    case 'hour':
+      return step.hour;
+    case 'minutes':
+      return step.minute;
+    case 'clock':
+      return step.result;
   }
 }
 
@@ -736,6 +793,16 @@ export function verifyTrace(trace: StrategyTrace): string[] {
         break;
       case 'total':
         if (s.parts.reduce((x, y) => x + y, 0) !== s.result || !nonNeg(...s.parts)) bad('parts');
+        break;
+      case 'hour':
+        if (!Number.isInteger(s.hour) || s.hour < 1 || s.hour > 12) bad('hour');
+        break;
+      case 'minutes':
+        if (!Number.isInteger(s.at) || s.at < 0 || s.at > 11 || s.minute !== s.at * 5)
+          bad('minutes');
+        break;
+      case 'clock':
+        if (s.result !== clockTime(s.hour, s.minute) || !isClockTime(s.result)) bad('time');
         break;
     }
   });
@@ -860,6 +927,31 @@ export function verifyTrace(trace: StrategyTrace): string[] {
       const prev = trace.steps[i - 1];
       if (prev?.t === 'take' && prev.value < st.value) errors.push('not biggest first');
     });
+  }
+  if (trace.strategy === 'read-clock') {
+    const [h, m, c] = trace.steps;
+    if (h?.t !== 'hour' || m?.t !== 'minutes' || c?.t !== 'clock')
+      errors.push('unexpected step order');
+    else if (c.hour !== h.hour || c.minute !== m.minute || h.exact !== (m.minute === 0))
+      errors.push('the time does not use the hands');
+  }
+  if (trace.strategy === 'time-up') {
+    const gaps = trace.steps.filter((st) => st.t === 'gap');
+    gaps.forEach((g, i) => {
+      const prev = gaps[i - 1];
+      if (prev && prev.to !== g.from) errors.push('jumps do not chain');
+      if (g.to <= g.from) errors.push('time goes forward');
+    });
+    const last = trace.steps.at(-1);
+    if (last?.t === 'total' && last.parts.join() !== gaps.map((g) => g.gap).join())
+      errors.push('the total does not use the jumps');
+    if (
+      last?.t === 'add' &&
+      (last.a !== gaps[0]?.from ||
+        last.result !== gaps.at(-1)?.to ||
+        last.b !== gaps.reduce((n, g) => n + g.gap, 0))
+    )
+      errors.push('the time later does not use the jumps');
   }
   if (trace.strategy === 'change-up') {
     const gaps = trace.steps.filter((st) => st.t === 'gap');

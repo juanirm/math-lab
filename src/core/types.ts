@@ -44,7 +44,11 @@ export type SkillId =
   | 'D1'
   | 'D2'
   | 'D3'
-  | 'D4';
+  | 'D4'
+  | 'E1'
+  | 'E2'
+  | 'E3'
+  | 'E4';
 
 /**
  * A place in a number, counted from the units: 0 units, 1 tens
@@ -111,7 +115,11 @@ export type StrategyId =
   /** pay a price exactly, biggest coin or note that still fits first (D2, D3) */
   | 'pay-biggest'
   /** change by counting up from the price: to the next 10 cents, euro, note (D4) */
-  | 'change-up';
+  | 'change-up'
+  /** the short hand gives the hour, the long hand the minutes, by fives (E1–E3) */
+  | 'read-clock'
+  /** how long, or what time later: to the next o'clock, the hours, the minutes (E4) */
+  | 'time-up';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';
@@ -159,7 +167,19 @@ export type Expression =
   /** "Pay exactly {price}" with coins and notes (D2, D3). Cents. */
   | { kind: 'pay'; price: number }
   /** "It costs {price}, you pay with {paid}: the change?" (D4). Cents. */
-  | { kind: 'change'; price: number; paid: number };
+  | { kind: 'change'; price: number; paid: number }
+  /**
+   * "What time is it?" on a clock with hands (E1–E3). `say`: how the
+   * choices are written, in words (*las 3 y cuarto*) or digital (3:15).
+   * Times are minutes on a 12-hour clock (core/clock.ts).
+   */
+  | { kind: 'clock'; time: number; say: 'words' | 'digital' }
+  /** "Set the clock to {time}", the time given in words or digital (E1–E3). */
+  | { kind: 'setClock'; time: number; from: 'words' | 'digital' }
+  /** "How long from {start} to {end}?" in minutes (E4). */
+  | { kind: 'duration'; start: number; end: number }
+  /** "It is {start}. What time will it be in {minutes} minutes?" (E4) */
+  | { kind: 'later'; start: number; minutes: number };
 
 export type DivideForm = 'share' | 'factor' | 'casita';
 
@@ -235,7 +255,13 @@ export type StrategyStep =
   /** "With 5 € that's 25 €": one coin or note taken, and the running total (cents). */
   | { t: 'take'; value: number; total: number }
   /** "0,10 € + 0,50 € + 1 € make 1,60 €": the jumps of the change, put together. */
-  | { t: 'total'; parts: number[]; result: number };
+  | { t: 'total'; parts: number[]; result: number }
+  /** "The short hand is at the 3 (or has passed it): it is 3 something." */
+  | { t: 'hour'; hour: number; exact: boolean }
+  /** "The long hand is at the 4: 5, 10, 15, 20 minutes." `at` is 0 for the 12. */
+  | { t: 'minutes'; at: number; minute: number }
+  /** "It is 3:20": the hour and the minutes put together, as a time. */
+  | { t: 'clock'; hour: number; minute: number; result: number };
 
 export interface StrategyTrace {
   strategy: StrategyId;

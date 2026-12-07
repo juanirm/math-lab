@@ -4,7 +4,7 @@ import type { SkillId } from './types';
  * The skill graph (LEARNING §4): prerequisites decide map unlocks and the
  * placement order; thresholds feed the fluency star (LEARNING §5).
  */
-export type Track = 'A' | 'B' | 'C' | 'D';
+export type Track = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface SkillDef {
   id: SkillId;
@@ -51,6 +51,12 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   D2: { id: 'D2', track: 'D', prereqs: ['D1'], fluencyMs: 12000 },
   D3: { id: 'D3', track: 'D', prereqs: ['D1', 'B4'], fluencyMs: 12000 },
   D4: { id: 'D4', track: 'D', prereqs: ['D3', 'A11'], fluencyMs: 15000 },
+  // Track E: time. Half past rests on halves (A6), every five minutes on
+  // counting in groups (C1), and how long on counting up (A11).
+  E1: { id: 'E1', track: 'E', prereqs: ['A6'], fluencyMs: 6000 },
+  E2: { id: 'E2', track: 'E', prereqs: ['E1'], fluencyMs: 8000 },
+  E3: { id: 'E3', track: 'E', prereqs: ['E2', 'C1'], fluencyMs: 10000 },
+  E4: { id: 'E4', track: 'E', prereqs: ['E3', 'A11'], fluencyMs: 15000 },
 };
 
 export const SKILL_IDS = Object.keys(SKILLS) as SkillId[];

@@ -1,5 +1,7 @@
 import type { TFunction } from 'i18next';
+import { saidHour } from '../../core/clock';
 import type { Place, StrategyStep, StrategyTrace } from '../../core/types';
+import { plainClock, type ClockFormat } from './useFormat';
 
 /**
  * Strategy explanations are templates over StrategyTrace steps (ARCHITECTURE
@@ -9,7 +11,13 @@ export function stepSentence(
   step: StrategyStep,
   t: TFunction<'strategies'>,
   fmt: (n: number) => string,
+  /** Time problems (Track E): their jumps and totals are times and minutes. */
+  clock?: ClockFormat,
 ): string {
+  if (clock) {
+    const said = timeSentence(step, t, clock);
+    if (said !== null) return said;
+  }
   switch (step.t) {
     case 'group':
       return step.parts.length === 2
@@ -79,6 +87,52 @@ export function stepSentence(
       return t('take', { value: fmt(step.value), total: fmt(step.total) });
     case 'total':
       return t('total', { parts: step.parts.map(fmt).join(' + '), result: fmt(step.result) });
+    case 'hour':
+      return step.exact
+        ? t('hourAt', { hour: fmt(step.hour) })
+        : t('hourPast', { count: step.hour, hour: fmt(step.hour) });
+    case 'minutes':
+      if (step.minute === 0) return t('minutesTop');
+      if (step.minute % 15 === 0)
+        return t(`minutesQuarter.${step.minute as 15 | 30 | 45}`, { at: fmt(step.at) });
+      return t('minutesFives', {
+        at: fmt(step.at),
+        terms: Array.from({ length: step.at }, (_, i) => fmt(5 * (i + 1))).join(', '),
+      });
+    case 'clock': {
+      const c = clock ?? plainClock;
+      const time = step.result;
+      return t('clockIs', { count: saidHour(time), time: c.words(time), digital: c.digital(time) });
+    }
+  }
+}
+
+/** Jumps, totals and sums of a time problem: times and minutes, not numbers. */
+function timeSentence(
+  step: StrategyStep,
+  t: TFunction<'strategies'>,
+  c: ClockFormat,
+): string | null {
+  switch (step.t) {
+    case 'gap':
+      return t('timeGap', {
+        from: c.digital(step.from),
+        to: c.digital(step.to),
+        gap: c.duration(step.gap),
+      });
+    case 'total':
+      return t('timeTotal', {
+        parts: step.parts.map(c.duration).join(' + '),
+        result: c.duration(step.result),
+      });
+    case 'add':
+      return t('timeLater', {
+        start: c.digital(step.a),
+        gap: c.duration(step.b),
+        result: c.digital(step.result),
+      });
+    default:
+      return null;
   }
 }
 
@@ -123,6 +177,7 @@ export function traceSentences(
   trace: StrategyTrace,
   t: TFunction<'strategies'>,
   fmt: (n: number) => string,
+  clock?: ClockFormat,
 ): string[] {
-  return trace.steps.map((s) => stepSentence(s, t, fmt));
+  return trace.steps.map((s) => stepSentence(s, t, fmt, clock));
 }

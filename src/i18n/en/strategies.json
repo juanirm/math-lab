@@ -59,5 +59,20 @@
   "mul": "{{a}} times {{b}} is {{result}}",
   "div": "{{a}} divided by {{b}} is {{result}}",
   "take": "With {{value}}, that's {{total}}",
-  "total": "{{parts}} make {{result}}"
+  "total": "{{parts}} make {{result}}",
+  "hourAt": "The short hand is on the {{hour}}",
+  "hourPast_one": "The short hand has gone past the {{hour}}: it's after {{hour}}",
+  "hourPast_other": "The short hand has gone past the {{hour}}: it's after {{hour}}",
+  "minutesTop": "The long hand is on the 12: o'clock",
+  "minutesQuarter": {
+    "15": "The long hand is on the {{at}}: a quarter of an hour, 15 minutes",
+    "30": "The long hand is on the {{at}}: half an hour, 30 minutes",
+    "45": "The long hand is on the {{at}}: three quarters of an hour, 45 minutes"
+  },
+  "minutesFives": "The long hand is on the {{at}}: {{terms}} minutes",
+  "clockIs_one": "It's {{time}} ({{digital}})",
+  "clockIs_other": "It's {{time}} ({{digital}})",
+  "timeGap": "From {{from}} to {{to}} is {{gap}}",
+  "timeTotal": "{{parts}} make {{result}}",
+  "timeLater": "{{start}} and {{gap}} more: {{result}}"
 }

@@ -232,5 +232,59 @@
     "put": "Poner {{piece}} en la bandeja",
     "pay": "Pagar",
     "give": "Dar la vuelta"
+  },
+  "torre": {
+    "title": "La Torre del Reloj",
+    "tapHint": "Mira las agujas: la corta dice la hora, la larga los minutos",
+    "readQ": "¿Qué hora es?",
+    "setQ": "Pon el reloj a {{time}}",
+    "setQDigital": "Pon las agujas en esta hora",
+    "knob": "Mover las agujas",
+    "back": "Atrás {{m}} minutos",
+    "forward": "Adelante {{m}} minutos",
+    "done": "¡Ya está!",
+    "levels": {
+      "oclock": "En punto",
+      "half": "Y media",
+      "setHalf": "Pon la hora: en punto y y media",
+      "quarters": "Y cuarto y menos cuarto",
+      "quartersAll": "Todos los cuartos",
+      "setQuarters": "Pon la hora: los cuartos",
+      "fives": "De cinco en cinco",
+      "digital": "El reloj digital",
+      "setDigital": "Pon la hora del reloj digital",
+      "setFives": "Pon la hora: de cinco en cinco"
+    }
+  },
+  "falta": {
+    "title": "¿Cuánto Falta?",
+    "tapHint": "Cuenta hacia arriba: hasta la hora en punto, las horas y los minutos",
+    "durationQ": "¿Cuánto tiempo pasa de {{start}} a {{end}}?",
+    "levels": {
+      "hours": "Horas y medias horas",
+      "quarters": "De cuarto en cuarto",
+      "fives": "De cinco en cinco",
+      "later": "¿Qué hora será?",
+      "long": "Esperas largas"
+    },
+    "laterQ_one": "Es la {{start}}. ¿Qué hora será dentro de {{wait}}?",
+    "laterQ_other": "Son las {{start}}. ¿Qué hora será dentro de {{wait}}?"
+  },
+  "clock": {
+    "oclock_one": "la {{count}} en punto",
+    "oclock_other": "las {{count}} en punto",
+    "half_one": "la {{count}} y media",
+    "half_other": "las {{count}} y media",
+    "quarterPast_one": "la {{count}} y cuarto",
+    "quarterPast_other": "las {{count}} y cuarto",
+    "quarterTo_one": "la {{count}} menos cuarto",
+    "quarterTo_other": "las {{count}} menos cuarto",
+    "past_one": "la {{count}} y {{m}}",
+    "past_other": "las {{count}} y {{m}}",
+    "to_one": "la {{count}} menos {{m}}",
+    "to_other": "las {{count}} menos {{m}}",
+    "min": "{{m}} min",
+    "h": "{{h}} h",
+    "hMin": "{{h}} h {{m}} min"
   }
 }

@@ -81,7 +81,11 @@
       "purse": "Isla del Monedero",
       "stall": "Puesto de la Fruta",
       "piggy": "Cala de la Hucha",
-      "till": "Faro de la Caja"
+      "till": "Faro de la Caja",
+      "oclock": "Isla en Punto",
+      "quarter": "Cala del Cuarto",
+      "tower": "Torre del Reloj",
+      "hourglass": "Playa del Reloj de Arena"
     }
   },
   "stickers": {
@@ -204,7 +208,31 @@
     "till-bag": "Bolsa",
     "till-handshake": "Trato hecho",
     "till-icecream": "Helado",
-    "till-boss": "Trol de la Caja"
+    "till-boss": "Trol de la Caja",
+    "oclock-alarm": "Despertador",
+    "oclock-rooster": "Gallo",
+    "oclock-sunrise": "Amanecer",
+    "oclock-breakfast": "Cruasán",
+    "oclock-bell": "Campana",
+    "oclock-boss": "Trol en Punto",
+    "quarter-pizza": "Pizza en cuartos",
+    "quarter-pie": "Tarta",
+    "quarter-orange": "Naranja",
+    "quarter-ball": "Balón",
+    "quarter-whistle": "Corneta",
+    "quarter-boss": "Trol del Cuarto",
+    "tower-watch": "Reloj de pulsera",
+    "tower-owl": "Búho",
+    "tower-moon": "Luna",
+    "tower-lantern": "Farolillo",
+    "tower-key": "Llave",
+    "tower-boss": "Trol de la Torre",
+    "hourglass-sand": "Reloj de arena",
+    "hourglass-timer": "Cronómetro",
+    "hourglass-snail": "Caracol",
+    "hourglass-rocket": "Cohete",
+    "hourglass-calendar": "Calendario",
+    "hourglass-boss": "Trol del Reloj de Arena"
   },
   "home": {
     "title": "Mi isla",

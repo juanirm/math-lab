@@ -488,3 +488,27 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** The report names two new slips when they happen at least twice: "Se deja una moneda" (a total one piece off, counting or paying) and "El cambio le sale un euro de más o de menos" (5 € − 3,40 € as 2,60 €: euros and cents done apart). Change answered as price + paid is the wrong operation, as for subtraction.
 **Instead of:** Only right or wrong for money.
+
+## 2026-12-07-023 After money: time, measurement, fractions, then worksheets
+**Status:** Accepted
+**Deciders:** both (the user liked all the options on the "Later" list and left cloud sync out for now; Claude chose the order)
+**Context:** DESIGN §6 now runs to Phase 11: 8 time (Track E), 9 measurement (Track F), 10 simple fractions (Track G), 11 printable worksheets. Time comes first: it is in the 3º curriculum, the kids meet clocks every day, and it reuses counting by fives (C1) and counting up (A11). Measurement then needs new pictures (ruler, scale, jugs), and fractions build on division (Track C). Worksheets add no new skill, so they can move earlier if the parent needs them. The 24-hour clock and cloud sync stay in "Later"; cloud sync is being discussed apart.
+**Instead of:** Worksheets first (quick, but no new maths), or fractions before measurement.
+
+## 2026-12-07-024 Times are minutes on a 12-hour dial, chosen or set on the clock
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** In the core a time is hour × 60 + minute with the hour from 1 to 12 (3:15 is 195), and a wait is plain minutes, so checks and traces stay whole numbers. Waits never go round past 12. Times are said the Spanish way (*las 3 y cuarto*, *la 1 menos 10*, from the next hour after the half) and written digital (3:15). Reading the clock and "how long" are answered by choosing; setting the clock by turning it, one step (30, 15 or 5 minutes) or one hour per tap, with the short hand following the long one like a real clock. In bosses, homework and practice the keypad falls back to choices for times, as for money. Choices stay on the minutes the skill uses, so a choice never gives itself away.
+**Instead of:** Typing times with a colon key, or dragging the hands (hard to hit exactly on a tablet).
+
+## 2026-12-07-025 The placement test does not ask about time
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** As with money (2026-12-07-020), time is new at this age. The Mar de las Horas opens after the Frog Pond and starts at its first island; the parent can open islands by hand.
+**Instead of:** A time track in Mapa del tesoro.
+
+## 2026-12-07-026 How the time help works, and four time slips
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The clock help goes one step per tap like the other games: the short hand first (it has passed the number when the minutes are not zero), then the long hand counted by fives round the dial, then the time. When the kid sets the clock, the help clock is smaller and adds its hands one by one, so it never starts as a picture to copy; the problem card shows only the short hand. "How long" counts up on an open line, as the change does: to the o'clock, the hours, the minutes. "What time later" keeps the end as "?" until the last step. The parent report names four slips when they happen at least twice: hands swapped, an hour off (2:45 read as 3:45), the long hand's number read as minutes (the 4 as 4 minutes), and an hour taken as 100 minutes (3:40 to 4:15 as 75).
+**Instead of:** A help that shows the answer clock at once.

@@ -81,7 +81,11 @@
       "purse": "Purse Island",
       "stall": "Fruit Stall",
       "piggy": "Piggy Bank Cove",
-      "till": "Till Lighthouse"
+      "till": "Till Lighthouse",
+      "oclock": "O'Clock Island",
+      "quarter": "Quarter Cove",
+      "tower": "Clock Tower",
+      "hourglass": "Hourglass Beach"
     }
   },
   "stickers": {
@@ -204,7 +208,31 @@
     "till-bag": "Bag",
     "till-handshake": "Deal",
     "till-icecream": "Ice cream",
-    "till-boss": "Till Troll"
+    "till-boss": "Till Troll",
+    "oclock-alarm": "Alarm clock",
+    "oclock-rooster": "Rooster",
+    "oclock-sunrise": "Sunrise",
+    "oclock-breakfast": "Croissant",
+    "oclock-bell": "Bell",
+    "oclock-boss": "O'Clock Troll",
+    "quarter-pizza": "Pizza in quarters",
+    "quarter-pie": "Pie",
+    "quarter-orange": "Orange",
+    "quarter-ball": "Ball",
+    "quarter-whistle": "Horn",
+    "quarter-boss": "Quarter Troll",
+    "tower-watch": "Wristwatch",
+    "tower-owl": "Owl",
+    "tower-moon": "Moon",
+    "tower-lantern": "Lantern",
+    "tower-key": "Key",
+    "tower-boss": "Tower Troll",
+    "hourglass-sand": "Hourglass",
+    "hourglass-timer": "Stopwatch",
+    "hourglass-snail": "Snail",
+    "hourglass-rocket": "Rocket",
+    "hourglass-calendar": "Calendar",
+    "hourglass-boss": "Hourglass Troll"
   },
   "home": {
     "title": "My island",

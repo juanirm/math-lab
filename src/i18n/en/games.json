@@ -232,5 +232,59 @@
     "put": "Put {{piece}} on the tray",
     "pay": "Pay",
     "give": "Give the change"
+  },
+  "torre": {
+    "title": "The Clock Tower",
+    "tapHint": "Look at the hands: the short one tells the hour, the long one the minutes",
+    "readQ": "What time is it?",
+    "setQ": "Set the clock to {{time}}",
+    "setQDigital": "Set the hands to this time",
+    "knob": "Turn the hands",
+    "back": "Back {{m}} minutes",
+    "forward": "Forward {{m}} minutes",
+    "done": "Done!",
+    "levels": {
+      "oclock": "O'clock",
+      "half": "Half past",
+      "setHalf": "Set it: o'clock and half past",
+      "quarters": "Quarter past and quarter to",
+      "quartersAll": "All the quarters",
+      "setQuarters": "Set it: the quarters",
+      "fives": "In fives",
+      "digital": "The digital clock",
+      "setDigital": "Set the digital time",
+      "setFives": "Set it: in fives"
+    }
+  },
+  "falta": {
+    "title": "How Long?",
+    "tapHint": "Count up: to the o'clock, the hours, then the minutes",
+    "durationQ": "How long from {{start}} to {{end}}?",
+    "levels": {
+      "hours": "Hours and half hours",
+      "quarters": "In quarters",
+      "fives": "In fives",
+      "later": "What time will it be?",
+      "long": "Long waits"
+    },
+    "laterQ_one": "It is {{start}}. What time will it be in {{wait}}?",
+    "laterQ_other": "It is {{start}}. What time will it be in {{wait}}?"
+  },
+  "clock": {
+    "oclock_one": "{{count}} o'clock",
+    "oclock_other": "{{count}} o'clock",
+    "half_one": "half past {{count}}",
+    "half_other": "half past {{count}}",
+    "quarterPast_one": "quarter past {{count}}",
+    "quarterPast_other": "quarter past {{count}}",
+    "quarterTo_one": "quarter to {{count}}",
+    "quarterTo_other": "quarter to {{count}}",
+    "past_one": "{{m}} past {{count}}",
+    "past_other": "{{m}} past {{count}}",
+    "to_one": "{{m}} to {{count}}",
+    "to_other": "{{m}} to {{count}}",
+    "min": "{{m}} min",
+    "h": "{{h}} h",
+    "hMin": "{{h}} h {{m}} min"
   }
 }

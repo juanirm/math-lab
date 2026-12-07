@@ -19,7 +19,11 @@
     "purse": "Isla del Monedero",
     "stall": "Puesto de la Fruta",
     "piggy": "Cala de la Hucha",
-    "till": "Faro de la Caja"
+    "till": "Faro de la Caja",
+    "oclock": "Isla en Punto",
+    "quarter": "Cala del Cuarto",
+    "tower": "Torre del Reloj",
+    "hourglass": "Playa del Reloj de Arena"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -124,6 +128,7 @@
     "B": "Mar de las Decenas",
     "label": "Elige el mar",
     "C": "Mar de las Tablas",
-    "D": "Mar del Mercado"
+    "D": "Mar del Mercado",
+    "E": "Mar de las Horas"
   }
 }
