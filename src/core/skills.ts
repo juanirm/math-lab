@@ -4,7 +4,7 @@ import type { SkillId } from './types';
  * The skill graph (LEARNING §4): prerequisites decide map unlocks and the
  * placement order; thresholds feed the fluency star (LEARNING §5).
  */
-export type Track = 'A' | 'B';
+export type Track = 'A' | 'B' | 'C';
 
 export interface SkillDef {
   id: SkillId;
@@ -36,6 +36,15 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   B7: { id: 'B7', track: 'B', prereqs: ['B6'], fluencyMs: 9000 },
   B8: { id: 'B8', track: 'B', prereqs: ['B1'], fluencyMs: 6000 },
   B9: { id: 'B9', track: 'B', prereqs: ['B6', 'B8'], fluencyMs: 20000 },
+  // Track C: multiplication and division. Groups build on doubles; every
+  // table rests on the easy ones (×2, ×10, ×5); ⭐3 asks for recall speed.
+  C1: { id: 'C1', track: 'C', prereqs: ['A6'], fluencyMs: 6000 },
+  C2: { id: 'C2', track: 'C', prereqs: ['C1'], fluencyMs: 6000 },
+  C3: { id: 'C3', track: 'C', prereqs: ['C2'], fluencyMs: 3000 },
+  C4: { id: 'C4', track: 'C', prereqs: ['C3'], fluencyMs: 4000 },
+  C5: { id: 'C5', track: 'C', prereqs: ['C3'], fluencyMs: 4500 },
+  C6: { id: 'C6', track: 'C', prereqs: ['C2', 'C3'], fluencyMs: 9000 },
+  C7: { id: 'C7', track: 'C', prereqs: ['C3'], fluencyMs: 5000 },
 };
 
 export const SKILL_IDS = Object.keys(SKILLS) as SkillId[];

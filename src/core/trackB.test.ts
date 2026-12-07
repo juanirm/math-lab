@@ -297,7 +297,7 @@ describe('¿Cómo se hace? with tens', () => {
   });
 });
 
-describe('placement over both tracks', () => {
+describe('placement over tracks A and B', () => {
   const fast = { correct: true, latencyMs: 1000 };
   const miss = { correct: false, latencyMs: 3000 };
   const pass = (s: PlacementState) => {
@@ -313,7 +313,9 @@ describe('placement over both tracks', () => {
     s = pass(s); // B4
     expect(currentSkill(s)).toBe('B5');
     s = recordPlacement(recordPlacement(s, miss), miss);
-    expect(s).toMatchObject({ done: true, stoppedAt: null, stoppedAtB: 'B5' });
+    // Track B stops at B5; the test goes on with Track C.
+    expect(s).toMatchObject({ done: false, stoppedAt: null, stoppedAtB: 'B5' });
+    expect(currentSkill(s)).toBe('C2');
     expect(s.fluent).toEqual(expect.arrayContaining(['B1', 'B2', 'B3', 'B4']));
     expect(s.fluent).not.toContain('B5');
   });
@@ -322,6 +324,7 @@ describe('placement over both tracks', () => {
     expect(s.stoppedAt).toBe('A1');
     expect(currentSkill(s)).toBe('B1');
     s = recordPlacement(recordPlacement(s, miss), miss);
-    expect(s).toMatchObject({ done: true, stoppedAtB: 'B1' });
+    expect(s).toMatchObject({ done: false, stoppedAtB: 'B1' });
+    expect(currentSkill(s)).toBe('C2');
   });
 });

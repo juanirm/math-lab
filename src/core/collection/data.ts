@@ -16,6 +16,12 @@ export const ISLAND_IDS = [
   'decades',
   'market',
   'thousands',
+  // Track C (Phase 6)
+  'orchard',
+  'easy',
+  'doubles',
+  'tricks',
+  'sharing',
 ] as const;
 export type IslandId = (typeof ISLAND_IDS)[number];
 
@@ -103,6 +109,42 @@ export const STICKERS: readonly Sticker[] = [
     ['bat', '🦇'],
     ['candle', '🕯️'],
     ['diamond', '💠'],
+  ]),
+  // Track C: each table island's stickers follow its tables (GAMIFICATION §3).
+  ...common('orchard', [
+    ['sprout', '🌱'],
+    ['carrot', '🥕'],
+    ['strawberry', '🍓'],
+    ['bee', '🐝'],
+    ['wheelbarrow', '🛒'],
+  ]),
+  ...common('easy', [
+    ['socks', '🧦'],
+    ['hand', '🖐️'],
+    ['star', '⭐'],
+    ['clover', '🍀'],
+    ['coin', '🪙'],
+  ]),
+  ...common('doubles', [
+    ['twins', '👯'],
+    ['mirror', '🪞'],
+    ['spider', '🕷️'],
+    ['octopus', '🐙'],
+    ['tricycle', '🛺'],
+  ]),
+  ...common('tricks', [
+    ['wand', '🪄'],
+    ['hat', '🎩'],
+    ['rabbit', '🐇'],
+    ['crystal', '🔮'],
+    ['rainbow7', '🌈'],
+  ]),
+  ...common('sharing', [
+    ['cake', '🎂'],
+    ['pizza', '🍕'],
+    ['plate', '🍽️'],
+    ['cookie', '🍪'],
+    ['house', '🏠'],
   ]),
   // One rare sticker per island: its boss, now a friend.
   ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),

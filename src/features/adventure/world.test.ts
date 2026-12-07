@@ -82,6 +82,33 @@ describe('world map', () => {
       'thousands',
     ]);
   });
+  it('the third sea (Track C) opens after the Frog Pond too, and placement walks it', () => {
+    const allA = { A1: 1, A2: 1, A3: 1, A4: 1, A5: 1, A8: 1, A9: 1, A11: 1 } as const;
+    expect(unlockedIslands(allA).has('orchard')).toBe(true);
+    expect(unlockedIslands({ ...allA, A11: 0 }).has('orchard')).toBe(false);
+    expect(unlockedIslands({ ...allA, C1: 1, C2: 1 }).has('easy')).toBe(true);
+    expect(unlockedIslands({ ...allA, C1: 1, C2: 1 }).has('doubles')).toBe(false);
+    expect(islandsForPlacement(['A1'], 'A2', 'B1', 'C4')).toEqual(['fingers', 'blocks', 'orchard']);
+    expect(islandsForPlacement(['A1', 'C1', 'C2', 'C3'], 'A2', 'B1', 'C4')).toEqual([
+      'fingers',
+      'blocks',
+      'orchard',
+      'easy',
+      'doubles',
+    ]);
+    expect(islandsForPlacement(['A1'], 'A2', 'B1')).not.toContain('orchard');
+  });
+  it('every Track C skill has a stage', () => {
+    const staged = new Set(ISLANDS.flatMap((i) => i.stages.map((s) => s.skill)));
+    for (const s of ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']) expect(staged).toContain(s);
+    expect(islandsOfSea('C').map((i) => i.id)).toEqual([
+      'orchard',
+      'easy',
+      'doubles',
+      'tricks',
+      'sharing',
+    ]);
+  });
   it('every stage names a level its game has, for the stage skill', async () => {
     for (const stage of ISLANDS.flatMap((i) => i.stages)) {
       const mod = await GAME_LOADERS[stage.game]();

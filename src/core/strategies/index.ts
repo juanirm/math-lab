@@ -425,6 +425,131 @@ export function explainColumns(
   return b > a ? null : columnSub(a, b, method);
 }
 
+// ---------- Track C: multiplication and division ----------
+
+/** 4 groups of 3 (or 4 rows of 3): 3, 6, 9, 12 (C1, C2). */
+export function skipCount(groups: number, size: number): StrategyTrace {
+  const terms = Array.from({ length: groups }, (_, i) => size * (i + 1));
+  return {
+    strategy: 'skip-count',
+    steps: [{ t: 'skip', step: size, terms }],
+    result: groups * size,
+  };
+}
+
+const mul = (a: number, b: number): StrategyStep => ({ t: 'mul', a, b, result: a * b });
+
+/**
+ * One fact of a table, by its trick (LEARNING §4, C3–C5): `table` × `n`.
+ * ×2 double · ×10 tens · ×5 half of ×10 · ×4 and ×8 double again · ×3 as
+ * ×2 + ×1 · ×6 as double ×3 · ×9 as ×10 − ×1 · ×7 as ×5 + ×2. Other tables
+ * (×1) say the fact.
+ */
+export function tableFact(table: number, n: number): StrategyTrace {
+  const result = table * n;
+  const doubles = (times: number, from = n): StrategyStep[] =>
+    Array.from({ length: times }, (_, i) => ({
+      t: 'double' as const,
+      n: from * 2 ** i,
+      result: from * 2 ** (i + 1),
+    }));
+  switch (table) {
+    case 2:
+      return { strategy: 'times-double', steps: doubles(1), result };
+    case 4:
+      return { strategy: 'times-double', steps: doubles(2), result };
+    case 8:
+      return { strategy: 'times-double', steps: doubles(3), result };
+    case 10:
+      return { strategy: 'times-ten', steps: [mul(10, n)], result };
+    case 5:
+      return {
+        strategy: 'times-five',
+        steps: [mul(10, n), { t: 'half', n: 10 * n, result }],
+        result,
+      };
+    case 3:
+      return {
+        strategy: 'times-plus',
+        steps: [...doubles(1), { t: 'add', a: 2 * n, b: n, result }],
+        result,
+      };
+    case 6:
+      return {
+        strategy: 'times-double',
+        steps: [
+          ...doubles(1),
+          { t: 'add', a: 2 * n, b: n, result: 3 * n },
+          { t: 'double', n: 3 * n, result },
+        ],
+        result,
+      };
+    case 9:
+      return {
+        strategy: 'times-minus',
+        steps: [mul(10, n), { t: 'sub', a: 10 * n, b: n, result }],
+        result,
+      };
+    case 7:
+      return {
+        strategy: 'times-plus',
+        steps: [mul(5, n), mul(2, n), { t: 'add', a: 5 * n, b: 2 * n, result }],
+        result,
+      };
+    default:
+      return { strategy: 'simple', steps: [mul(table, n)], result };
+  }
+}
+
+/**
+ * Splitting an array (C6): `rows` rows of `cols`, cut after 5 rows:
+ * 7 × 8 = 5 × 8 + 2 × 8. Arrays of 5 rows or fewer are cut after 2.
+ */
+export function splitArray(rows: number, cols: number): StrategyTrace {
+  const first = rows > 5 ? 5 : 2;
+  const rest = rows - first;
+  return {
+    strategy: 'split-array',
+    steps: [
+      { t: 'split', whole: rows, parts: [first, rest] },
+      mul(first, cols),
+      mul(rest, cols),
+      { t: 'add', a: first * cols, b: rest * cols, result: rows * cols },
+    ],
+    result: rows * cols,
+  };
+}
+
+/** a ÷ b as a missing factor (C7): 6 × 4 = 24, so 24 ÷ 6 = 4. */
+export function missingFactor(a: number, b: number): StrategyTrace {
+  const q = a / b;
+  return {
+    strategy: 'missing-factor',
+    steps: [mul(b, q), { t: 'div', a, b, result: q }],
+    result: q,
+  };
+}
+
+/**
+ * "¿Cómo se hace?" for × and ÷ (tables to 10 × 10): the trick of the
+ * friendlier table, or the missing factor. Null outside the tables or for a
+ * division that isn't exact.
+ */
+export function explainTimes(a: number, op: '×' | '÷', b: number): StrategyTrace | null {
+  const ok = (n: number) => Number.isInteger(n) && n >= 0;
+  if (!ok(a) || !ok(b)) return null;
+  if (op === '÷') {
+    if (b < 1 || b > 10 || a % b !== 0 || a / b > 10) return null;
+    return missingFactor(a, b);
+  }
+  if (a > 10 || b > 10) return null;
+  if (a === 0 || b === 0) return { strategy: 'simple', steps: [mul(a, b)], result: 0 };
+  // The table whose trick is shortest goes first: 10, 2, 5, 4, 3, 9, 6, 8, 7.
+  const ease = [10, 2, 5, 4, 3, 9, 6, 8, 7, 1];
+  const rank = (t: number) => ease.indexOf(t);
+  return rank(a) <= rank(b) ? tableFact(a, b) : tableFact(b, a);
+}
+
 /** The value a step produces (what the next step builds on). */
 export function stepOutput(step: StrategyStep): number | null {
   switch (step.t) {
@@ -451,6 +576,11 @@ export function stepOutput(step: StrategyStep): number | null {
       return step.gap;
     case 'swap':
       return null;
+    case 'skip':
+      return step.terms.at(-1) ?? null;
+    case 'mul':
+    case 'div':
+      return step.result;
   }
 }
 
@@ -520,6 +650,15 @@ export function verifyTrace(trace: StrategyTrace): string[] {
       case 'borrow':
         if (s.nextTop < 1 || s.nextTop > 10 || s.top < 0 || s.top > 9) bad('borrow');
         break;
+      case 'skip':
+        if (s.terms.length === 0 || s.terms.some((x, k) => x !== s.step * (k + 1))) bad('terms');
+        break;
+      case 'mul':
+        if (s.a * s.b !== s.result || !nonNeg(s.a, s.b)) bad('product');
+        break;
+      case 'div':
+        if (s.b === 0 || s.b * s.result !== s.a || !nonNeg(s.a, s.result)) bad('quotient');
+        break;
     }
   });
   const last = trace.steps.at(-1);
@@ -579,6 +718,61 @@ export function verifyTrace(trace: StrategyTrace): string[] {
     if (last?.t !== 'place' || fromCols !== trace.result)
       errors.push('columns do not give the result');
   }
+  // Track C chains: doubling builds on the last double, ×3 adds n to 2n,
+  // ×9 takes n from 10n, splitting adds the two parts it made.
+  if (trace.strategy === 'times-double') {
+    trace.steps.forEach((st, i) => {
+      const prev = trace.steps[i - 1];
+      if (i > 0 && prev && st.t === 'double' && st.n !== stepOutput(prev))
+        errors.push('doubles do not chain');
+    });
+  }
+  if (trace.strategy === 'times-minus') {
+    const [ten, fix] = trace.steps;
+    if (
+      ten?.t !== 'mul' ||
+      fix?.t !== 'sub' ||
+      ten.a !== 10 ||
+      fix.a !== ten.result ||
+      fix.b !== ten.b
+    )
+      errors.push('×9 is not ×10 − ×1');
+  }
+  if (trace.strategy === 'times-five') {
+    const [ten, h] = trace.steps;
+    if (ten?.t !== 'mul' || h?.t !== 'half' || ten.a !== 10 || h.n !== ten.result)
+      errors.push('×5 is not half of ×10');
+  }
+  if (trace.strategy === 'times-plus') {
+    const sum = trace.steps.at(-1);
+    const parts = trace.steps.slice(0, -1).map(stepOutput);
+    if (
+      sum?.t !== 'add' ||
+      !parts.includes(sum.a) ||
+      (!parts.includes(sum.b) && sum.b !== sum.a / 2)
+    )
+      errors.push('the sum does not use the parts');
+  }
+  if (trace.strategy === 'split-array') {
+    const [split, m1, m2, sum] = trace.steps;
+    if (split?.t !== 'split' || m1?.t !== 'mul' || m2?.t !== 'mul' || sum?.t !== 'add')
+      errors.push('unexpected step order');
+    else if (
+      m1.a !== split.parts[0] ||
+      m2.a !== split.parts[1] ||
+      m1.b !== m2.b ||
+      sum.a !== m1.result ||
+      sum.b !== m2.result
+    )
+      errors.push('the parts do not make the array');
+  }
+  if (trace.strategy === 'missing-factor') {
+    const [m, d] = trace.steps;
+    if (m?.t !== 'mul' || d?.t !== 'div' || m.result !== d.a || m.a !== d.b || m.b !== d.result)
+      errors.push('the factor is not the quotient');
+  }
+  if (trace.strategy === 'skip-count' && trace.steps[0]?.t !== 'skip')
+    errors.push('skip counting has no skips');
   if (trace.strategy === 'count-up') {
     const [g1, g2, sum] = trace.steps;
     if (g1?.t !== 'gap' || g2?.t !== 'gap' || sum?.t !== 'add')

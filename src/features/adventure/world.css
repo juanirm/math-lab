@@ -502,3 +502,8 @@
   --sea-top: #7cc3e8;
   --sea-bottom: #3b8fc4;
 }
+/* The sea of tables: a greener, shallower lagoon. */
+.sea--C {
+  --sea-top: #86d8c9;
+  --sea-bottom: #3fa797;
+}

@@ -33,7 +33,14 @@ export type SkillId =
   | 'B6'
   | 'B7'
   | 'B8'
-  | 'B9';
+  | 'B9'
+  | 'C1'
+  | 'C2'
+  | 'C3'
+  | 'C4'
+  | 'C5'
+  | 'C6'
+  | 'C7';
 
 /**
  * A place in a number, counted from the units: 0 units, 1 tens
@@ -78,7 +85,23 @@ export type StrategyId =
   /** column subtraction, borrowing (*pedir prestado*) */
   | 'column-sub-borrow'
   /** column subtraction, equal additions (*me llevo una*) */
-  | 'column-sub-equal';
+  | 'column-sub-equal'
+  /** 4 groups of 3: 3, 6, 9, 12 (C1, C2) */
+  | 'skip-count'
+  /** ×2, ×4, ×8 by doubling; ×6 as double ×3 (C3, C4) */
+  | 'times-double'
+  /** ×10: n tens (C3) */
+  | 'times-ten'
+  /** ×5 as half of ×10 (C3) */
+  | 'times-five'
+  /** ×3 as ×2 + ×1, ×7 as ×5 + ×2 (C4, C5) */
+  | 'times-plus'
+  /** ×9 as ×10 − ×1 (C5) */
+  | 'times-minus'
+  /** 7 × 8 = 5 × 8 + 2 × 8 (C6) */
+  | 'split-array'
+  /** 24 ÷ 6 → 6 × ? = 24 (C7) */
+  | 'missing-factor';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';
@@ -108,7 +131,21 @@ export type Expression =
   /** "Where does 68 go?" on an empty line from min to max (B3) */
   | { kind: 'locate'; n: number; min: number; max: number }
   /** a + b or a − b written in columns (B9) */
-  | { kind: 'column'; op: '+' | '-'; a: number; b: number };
+  | { kind: 'column'; op: '+' | '-'; a: number; b: number }
+  /** "4 groups of 3": how many in all? (C1) */
+  | { kind: 'groups'; groups: number; size: number }
+  /**
+   * a × b. In a table (*la tabla del 7*) `a` is the table: 7 × 1, 7 × 2…
+   * As an array: `a` rows of `b` (C2, C6).
+   */
+  | { kind: 'times'; a: number; b: number }
+  /**
+   * a ÷ b, exact (C7). `share`: a things into b plates, how many each?
+   * `factor`: b × ? = a. `casita`: the Spanish division layout.
+   */
+  | { kind: 'divide'; a: number; b: number; form: DivideForm };
+
+export type DivideForm = 'share' | 'factor' | 'casita';
 
 /**
  * One step of a strategy. Every step is checkable arithmetic, so tests can
@@ -164,7 +201,13 @@ export type StrategyStep =
    * there goes from `top` to `top + 10`, the next one from `nextTop` to
    * `nextTop − 1`.
    */
-  | { t: 'borrow'; place: Place; top: number; nextTop: number };
+  | { t: 'borrow'; place: Place; top: number; nextTop: number }
+  /** "3, 6, 9, 12": counting by `step`; `terms` are the multiples, from step. */
+  | { t: 'skip'; step: number; terms: number[] }
+  /** "5 × 7 = 35" (a fact the trick builds on) */
+  | { t: 'mul'; a: number; b: number; result: number }
+  /** "24 ÷ 6 = 4" */
+  | { t: 'div'; a: number; b: number; result: number };
 
 export interface StrategyTrace {
   strategy: StrategyId;

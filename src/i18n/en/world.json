@@ -10,7 +10,12 @@
     "line": "Number Line Lighthouse",
     "decades": "Tens Ladder",
     "market": "Swap Market",
-    "thousands": "Thousands Castle"
+    "thousands": "Thousands Castle",
+    "orchard": "Row Garden",
+    "easy": "Easy Tables Island",
+    "doubles": "Mirror Island",
+    "tricks": "Tower of Tricks",
+    "sharing": "Sharing Picnic"
   },
   "fog": "Islands to discover",
   "locked": "Earn a star in every game on the island before to get here",
@@ -83,8 +88,8 @@
     "frames": "Ten-frames",
     "beads": "Abacus",
     "hands": "Hands",
-    "howPrompt": "Type a sum or a subtraction and I'll show you how it's done",
-    "unsupported": "Type something like 38+7, 52−27 or 365+278 (numbers up to 9,999).",
+    "howPrompt": "Type a calculation (+, −, ×, ÷) and I'll show you how it's done",
+    "unsupported": "Type something like 38+7, 52−27, 365+278, 7×8 or 56÷8 (× and ÷ up to 10 × 10, exact divisions).",
     "another": "Another one",
     "blocks": "Blocks",
     "mental": "In my head",
@@ -113,6 +118,7 @@
   "seas": {
     "A": "Sea of Ten",
     "B": "Sea of Tens",
-    "label": "Pick a sea"
+    "label": "Pick a sea",
+    "C": "Sea of Tables"
   }
 }

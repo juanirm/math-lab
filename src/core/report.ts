@@ -41,7 +41,12 @@ export interface SkillReport {
 }
 
 /** Slips worth showing to the parent (the others are ordinary off-by-one noise). */
-const SHOWN_SLIPS: readonly Misconception[] = ['off-by-ten', 'place-slip', 'lost-carry'];
+const SHOWN_SLIPS: readonly Misconception[] = [
+  'off-by-ten',
+  'place-slip',
+  'lost-carry',
+  'neighbour-fact',
+];
 
 /** Monday of `d`'s week as YYYY-MM-DD (local time). */
 export function weekStart(d: Date): string {

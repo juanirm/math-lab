@@ -410,3 +410,45 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** user (the bug), Claude (the fix)
 **Context:** At the objects level the kid moves the counters by tapping. At the picture and numbers levels nothing moved, so the bridge animated only sometimes. Now, once the help stays, the counters cross by themselves one at a time (0.45 s each) and the "= 40 + 3" step appears. With decades, the rods say "30 +" and, after the bridge, "30 + 10 = 40", so the step on the line above follows from the picture.
 **Instead of:** Asking the kid to tap at every level, which the picture level is meant to fade out.
+
+## 2026-12-07-010 Track C lives in a third sea that opens after the Frog Pond
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Multiplication and division get their own sea, Mar de las Tablas, with five islands: Huerto de las Filas (groups and arrays), Isla de las Tablas Fáciles (×2, ×10, ×5), Isla de los Espejos (×4, ×8, ×3, ×6), Torre de los Trucos (×9, ×7, splitting arrays) and Merienda del Reparto (division). Its first island opens after the last Track A island, like sea B's, because the tables build on doubles and numbers to 20, not on place value. The map's sea switch shows every open sea.
+**Instead of:** Chaining sea C after sea B, which would make a kid who knows the tables finish column subtraction first.
+
+## 2026-12-07-011 Every table is taught from a table the kid already knows
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The trace for each fact uses one trick: ×2, ×4, ×8 double (again); ×10 is "n tens"; ×5 is half of ×10; ×3 is ×2 + ×1; ×6 is ×3 doubled; ×9 is ×10 − ×1; ×7 is ×5 + ×2. The array shows the trick as coloured column bands, faded columns for what is taken away, and the wider gaps sit at the band edges. ¿Cómo se hace? picks the friendlier table (7 × 10 is "7 tens").
+**Instead of:** Skip counting every table, which is slow for ×7 and ×9 and never becomes a fact.
+
+## 2026-12-07-012 Placement climbs Track C too; C1 counts as known when C2 is
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Mapa del tesoro asks Track C after Track B (C2 to C7) with the same rule per skill. Equal groups (C1) are not asked: a kid who reads arrays reads groups. Each track stops on its own, so a miss in Track A still leads on to Track C. Placements taken before Phase 6 leave sea C as it is.
+**Instead of:** A separate tables test.
+
+## 2026-12-07-013 The fact next door is its own slip
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** For × and ÷, an answer one row away in the table (6 × 7 → 36 or 48) is a "neighbour-fact" slip, shown in the report; the sum (13) is a wrong operation. Choices offer the neighbouring facts first, so the kid has to know the fact, not just its size.
+**Instead of:** Lumping these with other wrong answers, which hides the most common table mistake.
+
+## 2026-12-07-014 Stickers per island, not per table
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Each Track C island has five stickers and a troll, like the other seas (30 more, 96 in the album).
+**Instead of:** A sticker per table, which would give ×2 and ×10 as many as the hard tables and break the album's island sets.
+
+## 2026-12-07-015 One flow for the three Track C games
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Huerto de Filas, Tablas con Truco and El Reparto share one component: the problem in numbers, then the picture (time-delay help) that moves one beat at a time: a row counted, a step of the trick, a round dealt onto the plates. At the objects level each beat is a tap; at the picture level the beats play by themselves (as the Puente's bridge does now). The kid can answer at any moment. Choices stay the same for the whole problem so the buttons never move under a finger.
+**Instead of:** Three separate games with their own rules, or making the kid finish the picture before answering.
+
+## 2026-12-07-016 Division is exact, and the casita is the Spanish one
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** C7 goes from sharing on plates to the missing factor (6 × ? = 24) to the casita: dividend on the left, divisor in the corner on the right, quotient under the divisor. All divisions are exact with a quotient up to 10; remainders and longer division come later.
+**Instead of:** The US long-division bracket, or remainders now.

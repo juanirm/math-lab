@@ -205,4 +205,31 @@ describe('report: Track B slips', () => {
     const two = [...one, { ...base, id: 'b', at: at(2), misconception: 'lost-carry' as const }];
     expect(skillReport('B9', two, 0, now).slip).toEqual({ kind: 'lost-carry', count: 2 });
   });
+  it('names the fact next door in a table (Track C)', () => {
+    const base = {
+      v: 1 as const,
+      profileId: 'k',
+      skill: 'C4' as const,
+      problemKey: 't:6x7',
+      source: 'adventure' as const,
+      response: 48,
+      correct: false,
+      latencyMs: 4000,
+      support: 'numbers' as const,
+      peeked: false,
+      hints: 0,
+      flaggedHard: false,
+      countingGap: 42,
+      misconception: 'neighbour-fact' as const,
+    };
+    const at = (i: number) => new Date(2026, 11, 1, 10, i).toISOString();
+    const two = [
+      { ...base, id: 'a', at: at(1) },
+      { ...base, id: 'b', at: at(2) },
+    ];
+    expect(skillReport('C4', two, 0, new Date(2026, 11, 2)).slip).toEqual({
+      kind: 'neighbour-fact',
+      count: 2,
+    });
+  });
 });

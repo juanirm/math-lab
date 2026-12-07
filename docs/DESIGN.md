@@ -82,8 +82,9 @@ Each model supports the three CPA levels: **objects** (drag), **picture** (look)
 | **Saltos de Rana** | A11, B2–B5, B7 | A frog crosses an open number line in few, friendly jumps (to the next ten, then on). |
 | **¿Dónde Cae?** | B3 | Drop a number on an empty 0–100 line; a closer drop earns more gems. Builds the mental number line. |
 | **Tienda de Bloques** | B1, B6, B8, B9 | Base-ten blocks: build numbers, trade 10 units for a ten, and carry (*llevadas*) visually in column sums. |
-| **Huerto de Filas** | C1, C2, C6 | Plant arrays, then slice them to split a hard fact into two easy ones. |
-| **Tablas con Truco** | C3–C5 | Each table taught with its trick, then practised; it unlocks its own sticker set. |
+| **Huerto de Filas** | C1, C2, C6 | Baskets of equal groups, then arrays of plants counted row by row; big arrays are cut into two easy ones (7 × 8 = 5 × 8 + 2 × 8). |
+| **Tablas con Truco** | C3–C5 | Each table taught with its trick from one already known, shown as coloured columns in an array (×9 = ×10 minus one column); stickers come per island (DECISIONS 2026-12-07-014). |
+| **El Reparto** | C7 | Deal a pile onto plates, then find the missing factor (6 × ? = 24), then write it in the Spanish *casita*. Exact divisions only. |
 | **Boss: Trol de los Números** | any | Mixed review at the end of an island. You can't lose. |
 
 v1 builds the five most needed for crossing tens: **Flash de Puntos, Amigos del 10, Separa y Junta, Puente del Diez, Saltos de Rana**.

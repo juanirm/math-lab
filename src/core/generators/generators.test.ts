@@ -29,6 +29,12 @@ function evaluate(p: Problem): number {
       return e.n;
     case 'column':
       return e.op === '+' ? e.a + e.b : e.a - e.b;
+    case 'groups':
+      return e.groups * e.size;
+    case 'times':
+      return e.a * e.b;
+    case 'divide':
+      return e.a / e.b;
   }
 }
 
@@ -136,7 +142,7 @@ describe('check and choices', () => {
       const rng = createRng(deriveSeed('choices', s));
       for (const gen of Object.values(GENERATORS) as Generator<unknown>[]) {
         const p = gen.generate(rng, gen.defaults);
-        if (p.skill.startsWith('B')) continue;
+        if (!p.skill.startsWith('A')) continue; // B and C: own ranges, tested per track
         const cs = choicesFor(p, 4, rng.shuffle);
         expect(cs).toContain(p.answer);
         expect(new Set(cs).size).toBe(cs.length);

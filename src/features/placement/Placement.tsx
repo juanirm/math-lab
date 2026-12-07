@@ -64,7 +64,7 @@ export function Placement() {
   if (!rec.ready || !problem || !skill) return <div className="screen" />;
 
   const finish = async (s: typeof state) => {
-    const islands = islandsForPlacement(s.fluent, s.stoppedAt, s.stoppedAtB);
+    const islands = islandsForPlacement(s.fluent, s.stoppedAt, s.stoppedAtB, s.stoppedAtC);
     const progress = await getProgress(profile.id);
     await saveProgress({
       ...progress,
@@ -73,6 +73,7 @@ export function Placement() {
         fluent: s.fluent,
         stoppedAt: s.stoppedAt,
         stoppedAtB: s.stoppedAtB,
+        stoppedAtC: s.stoppedAtC,
       },
       placementSkipped: false,
     });

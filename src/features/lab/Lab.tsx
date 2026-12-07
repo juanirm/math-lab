@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile } from '../../app/store';
-import { explain, explainColumns } from '../../core/strategies';
+import { explain, explainColumns, explainTimes } from '../../core/strategies';
 import type { StrategyTrace, SubtractionMethod } from '../../core/types';
 import { getKidSettings } from '../../storage';
 import { Button } from '../../ui/Button';
@@ -177,9 +177,17 @@ function BlocksBench() {
   );
 }
 
-const KEYS = ['7', '8', '9', '+', '4', '5', '6', '−', '1', '2', '3', '⌫', '0', '='] as const;
+const KEYS = [
+  '7', '8', '9', '+',
+  '4', '5', '6', '−',
+  '1', '2', '3', '×',
+  '0', '⌫', '÷', '=',
+] as const; // prettier-ignore
 
-/** "¿Cómo se hace?": type a sum or a subtraction and watch the strategy, spoken. */
+type LabOp = '+' | '-' | '×' | '÷';
+const SIGN: Record<LabOp, string> = { '+': '+', '-': '−', '×': '×', '÷': '÷' };
+
+/** "¿Cómo se hace?": type a sum, a subtraction, a product or a division and watch the strategy, spoken. */
 function HowIsItDone() {
   const { t, i18n } = useTranslation('world');
   const ts = useTranslation('strategies').t;
@@ -188,7 +196,7 @@ function HowIsItDone() {
   const [text, setText] = useState('');
   const [shown, setShown] = useState<{
     a: number;
-    op: '+' | '-';
+    op: LabOp;
     b: number;
     trace: StrategyTrace;
   } | null>(null);
@@ -203,14 +211,22 @@ function HowIsItDone() {
   const ref = useRef({ text, go: () => {} });
 
   const parse = (s: string) => {
-    const m = s.match(/^(\d{1,4})([+−])(\d{1,4})$/);
+    const m = s.match(/^(\d{1,4})([+−×÷])(\d{1,4})$/);
     if (!m) return null;
-    return { a: Number(m[1]), op: (m[2] === '+' ? '+' : '-') as '+' | '-', b: Number(m[3]) };
+    const op: LabOp = m[2] === '−' ? '-' : (m[2] as '+' | '×' | '÷');
+    return { a: Number(m[1]), op, b: Number(m[3]) };
   };
   const go = () => {
     const q = parse(text);
-    const mental = q && explain(q.a, q.op, q.b);
-    const cols = q && explainColumns(q.a, q.op, q.b, method);
+    if (q && (q.op === '×' || q.op === '÷')) {
+      const trace = explainTimes(q.a, q.op, q.b);
+      if (!trace) return setError(true);
+      setError(false);
+      setView('mental');
+      return setShown({ ...q, trace });
+    }
+    const mental = q && explain(q.a, q.op as '+' | '-', q.b);
+    const cols = q && explainColumns(q.a, q.op as '+' | '-', q.b, method);
     if (!q || (!mental && !cols)) return setError(true);
     setError(false);
     // Two 2-digit numbers can be done either way; bigger ones only in columns.
@@ -231,6 +247,8 @@ function HowIsItDone() {
       if (/^\d$/.test(e.key)) press(e.key);
       else if (e.key === '+') press('+');
       else if (e.key === '-') press('−');
+      else if (e.key === '*' || e.key === 'x') press('×');
+      else if (e.key === '/' || e.key === ':') press('÷');
       else if (e.key === 'Backspace') press('⌫');
       else if (e.key === 'Enter' || e.key === '=') ref.current.go();
     };
@@ -240,12 +258,13 @@ function HowIsItDone() {
   }, []);
 
   if (shown) {
-    const sign = shown.op === '+' ? '+' : '−';
-    const mental = explain(shown.a, shown.op, shown.b);
-    const canColumns = Math.max(shown.a, shown.b) >= 10;
+    const sign = SIGN[shown.op];
+    const addSub = shown.op === '+' || shown.op === '-' ? shown.op : null;
+    const mental = addSub ? explain(shown.a, addSub, shown.b) : shown.trace;
+    const canColumns = addSub !== null && Math.max(shown.a, shown.b) >= 10;
     const trace =
-      view === 'columns'
-        ? explainColumns(shown.a, shown.op, shown.b, method)!
+      view === 'columns' && addSub
+        ? explainColumns(shown.a, addSub, shown.b, method)!
         : (mental ?? shown.trace);
     return (
       <div className="lab">
@@ -263,7 +282,7 @@ function HowIsItDone() {
             onChange={setView}
           />
         )}
-        {view === 'columns' && shown.op === '-' && (
+        {view === 'columns' && addSub === '-' && (
           <Segmented
             label={t('lab.method')}
             value={method}
@@ -280,9 +299,13 @@ function HowIsItDone() {
             {
               strategy: trace,
               prompt:
-                view === 'columns'
-                  ? { kind: 'column', op: shown.op, a: shown.a, b: shown.b }
-                  : { kind: 'binary', op: shown.op, a: shown.a, b: shown.b },
+                addSub === null
+                  ? shown.op === '×'
+                    ? { kind: 'times', a: shown.a, b: shown.b }
+                    : { kind: 'divide', a: shown.a, b: shown.b, form: 'factor' }
+                  : view === 'columns'
+                    ? { kind: 'column', op: addSub, a: shown.a, b: shown.b }
+                    : { kind: 'binary', op: addSub, a: shown.a, b: shown.b },
             },
             ts,
             fmt,

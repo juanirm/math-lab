@@ -147,5 +147,51 @@
       "any": "Cualquier número"
     },
     "half": "La mitad es el 50"
+  },
+  "huerto": {
+    "title": "Huerto de Filas",
+    "groupsQ": "{{groups}} cestas con {{size}} cada una. ¿Cuántas hay?",
+    "tapHint": "Toca cada fila para contarla",
+    "levels": {
+      "groups": "Cestas iguales",
+      "groupsAll": "Cestas de todos los tamaños",
+      "rows": "Filas pequeñas",
+      "rowsBig": "Filas grandes",
+      "split": "Partir el huerto",
+      "splitBig": "Partir huertos grandes"
+    },
+    "rowsQ": "{{a}} filas de {{b}} plantas. ¿Cuántas hay?"
+  },
+  "tablas": {
+    "title": "Tablas con Truco",
+    "timesQ": "¿Cuánto es {{a}} por {{b}}?",
+    "tapHint": "Toca para ver el truco",
+    "levels": {
+      "t2": "Tabla del 2",
+      "t10": "Tabla del 10",
+      "t5": "Tabla del 5",
+      "easyMix": "Del 2, 5 y 10",
+      "t4": "Tabla del 4",
+      "t8": "Tabla del 8",
+      "t3": "Tabla del 3",
+      "t6": "Tabla del 6",
+      "doublesMix": "Del 3, 4, 6 y 8",
+      "t9": "Tabla del 9",
+      "t7": "Tabla del 7",
+      "tricksMix": "Del 7 y 9"
+    }
+  },
+  "reparto": {
+    "title": "El Reparto",
+    "shareQ": "Reparte {{a}} entre {{b}} platos. ¿Cuántos en cada plato?",
+    "divQ": "¿Cuánto es {{a}} entre {{b}}?",
+    "tapHint": "Toca el montón para repartir",
+    "each": "{{n}} en cada plato",
+    "levels": {
+      "share": "Repartir en platos",
+      "factor": "¿Por cuánto?",
+      "factorAll": "Todas las tablas",
+      "casita": "La casita"
+    }
   }
 }

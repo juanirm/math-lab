@@ -54,5 +54,8 @@
   "colEqualStart": "{{place}}:",
   "colEqualExtra": "{{place}}: {{bottom}} y {{extra}} que me llevaba son {{need}}.",
   "colEqualTen": "{{top}} no llega a {{need}}: pongo {{top10}}. De {{need}} a {{top10}} van {{value}}: escribo {{value}} y me llevo 1.",
-  "colEqual": "De {{need}} a {{top}} van {{value}}: escribo {{value}}."
+  "colEqual": "De {{need}} a {{top}} van {{value}}: escribo {{value}}.",
+  "skip": "Saltos de {{step}}: {{terms}}",
+  "mul": "{{a}} por {{b}} son {{result}}",
+  "div": "{{a}} entre {{b}} son {{result}}"
 }

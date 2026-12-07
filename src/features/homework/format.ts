@@ -26,6 +26,12 @@ export function problemText(problem: Problem, fmt: (n: number) => string): strin
       return `${fmt(p.min)} ··· ${fmt(p.n)}? ··· ${fmt(p.max)}`;
     case 'column':
       return `${fmt(p.a)} ${p.op === '+' ? '+' : '−'} ${fmt(p.b)} = ? ▥`;
+    case 'groups':
+      return `${fmt(p.groups)} × ${fmt(p.size)} = ? ●`;
+    case 'times':
+      return `${fmt(p.a)} × ${fmt(p.b)} = ?`;
+    case 'divide':
+      return p.form === 'casita' ? `${fmt(p.a)} ⌊${fmt(p.b)}` : `${fmt(p.a)} ÷ ${fmt(p.b)} = ?`;
   }
 }
 
