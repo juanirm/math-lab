@@ -125,56 +125,58 @@
   display: none;
 }
 
-.celebrate {
+/* A new star: a badge that slides in at the side, shines and slides out by
+   itself (no backdrop, no tap; it never covers the problem). */
+.star-badge {
   position: fixed;
-  inset: 0;
+  right: var(--sp-3);
+  top: 30%;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 20;
-}
-.celebrate__star {
-  font-size: 160px;
-  animation: star-in var(--dur-slow) var(--ease-pop) both;
-  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.25));
-}
-/* A new star waits for the kid's tap (it used to hang over the next problem). */
-.celebrate--modal {
-  pointer-events: auto;
-  gap: var(--sp-3);
-  background: rgb(0 0 0 / 0.45);
-  z-index: 40;
-}
-.celebrate__tap {
-  border: 0;
-  background: none;
-  padding: 0;
-  line-height: 1;
-  cursor: pointer;
-  border-radius: 50%;
-}
-.celebrate__tap:focus-visible {
-  outline: 4px solid var(--c-focus);
-}
-.celebrate__tap:active {
-  transform: scale(0.92);
-}
-.celebrate__hint {
-  font-weight: 700;
-  font-size: var(--fs-lg);
-  color: #fff;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
-  animation: fade-in var(--dur-med) var(--ease-out) 1.2s both;
-}
-.celebrate__text {
-  font-size: var(--fs-2xl);
-  font-weight: 700;
-  padding: var(--sp-2) var(--sp-5);
-  border-radius: var(--radius-pill);
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-lg);
   background: var(--c-surface);
   box-shadow: var(--shadow-2);
+  pointer-events: none;
+  animation: badge-side 3.2s var(--ease-out) both;
+}
+.star-badge__star {
+  font-size: 56px;
+  line-height: 1;
+  animation: star-in var(--dur-slow) var(--ease-pop) 0.2s both;
+}
+.star-badge__text {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+@keyframes badge-side {
+  0% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+  12%,
+  85% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-badge,
+  .star-badge__star {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .star-badge,
+:root[data-motion='reduce'] .star-badge__star {
+  animation: none;
 }
 @keyframes star-in {
   from {

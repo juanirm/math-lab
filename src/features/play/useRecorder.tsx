@@ -207,8 +207,10 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
         events.push({ type: 'StarEarned', skill, stars: best });
         round.current.stars.push(skill);
         play('star');
-        // It stays until the kid taps it, so it never hangs over the next problem.
+        // A small badge at the side that leaves by itself: it never covers
+        // the problem and needs no tap.
         setStarToast((n) => n + 1);
+        window.setTimeout(() => setStarToast((n) => Math.max(0, n - 1)), STAR_BADGE_MS);
       }
       s.progress = await saveProgress({
         ...s.progress,
@@ -268,16 +270,7 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
       combo.current = NEW_COMBO;
       setHud((h) => ({ ...h, comboMeter: 0 }));
     },
-    celebrations: (
-      <Celebrations
-        starToast={starToast}
-        levelToast={levelToast}
-        onStarTap={() => {
-          play('tap');
-          setStarToast(0);
-        }}
-      />
-    ),
+    celebrations: <Celebrations starToast={starToast} levelToast={levelToast} />,
   };
 }
 
@@ -288,32 +281,19 @@ export interface RoundSummaryData {
   stars: SkillId[];
 }
 
-function Celebrations({
-  starToast,
-  levelToast,
-  onStarTap,
-}: {
-  starToast: number;
-  levelToast: number | null;
-  onStarTap(): void;
-}) {
+/** How long the new-star badge stays at the side of the screen. */
+const STAR_BADGE_MS = 3200;
+
+function Celebrations({ starToast, levelToast }: { starToast: number; levelToast: number | null }) {
   const { t } = useTranslation(['games', 'world']);
   return (
     <>
       {starToast > 0 && (
-        <div className="celebrate celebrate--modal" role="dialog" aria-label={t('games:newStar')}>
-          <Burst emoji="⭐" count={14} />
-          <span className="celebrate__text">{t('games:newStar')}</span>
-          <button
-            type="button"
-            className="celebrate__star celebrate__tap"
-            onClick={onStarTap}
-            aria-label={t('games:tapStar')}
-            autoFocus
-          >
+        <div className="star-badge" role="status">
+          <span className="star-badge__star" aria-hidden="true">
             ⭐
-          </button>
-          <span className="celebrate__hint">{t('games:tapStar')}</span>
+          </span>
+          <span className="star-badge__text">{t('games:newStar')}</span>
         </div>
       )}
       {levelToast && (

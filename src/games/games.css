@@ -704,8 +704,11 @@
   gap: var(--sp-2);
 }
 .puente__plus {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-xl);
   font-weight: 700;
+}
+.puente__plus.is-joined {
+  color: var(--c-primary);
 }
 .nline__jump.is-dashed path {
   stroke-dasharray: 0.03 0.02;
