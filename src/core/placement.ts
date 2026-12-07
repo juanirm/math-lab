@@ -16,6 +16,8 @@ export const PLACEMENT_TRACKS: Record<Track, SkillId[]> = {
   D: [],
   // Time too: the Mar del Reloj starts at its first island (DECISIONS 2026-12-07-025).
   E: [],
+  // Geometry asks for names, not fluency: the Mar de las Líneas starts at its first island (DECISIONS 2026-12-07-031).
+  F: [],
 };
 
 /** Skills not asked, counted as fluent when the skill named here is. */

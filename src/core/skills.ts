@@ -4,7 +4,7 @@ import type { SkillId } from './types';
  * The skill graph (LEARNING §4): prerequisites decide map unlocks and the
  * placement order; thresholds feed the fluency star (LEARNING §5).
  */
-export type Track = 'A' | 'B' | 'C' | 'D' | 'E';
+export type Track = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
 export interface SkillDef {
   id: SkillId;
@@ -57,6 +57,15 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   E2: { id: 'E2', track: 'E', prereqs: ['E1'], fluencyMs: 8000 },
   E3: { id: 'E3', track: 'E', prereqs: ['E2', 'C1'], fluencyMs: 10000 },
   E4: { id: 'E4', track: 'E', prereqs: ['E3', 'A11'], fluencyMs: 15000 },
+  // Track F: geometry. Lines first, then their positions and angles;
+  // polygons need lines, triangles and quadrilaterals need angles too.
+  // Times are for looking and choosing a name, not for counting.
+  F1: { id: 'F1', track: 'F', prereqs: [], fluencyMs: 5000 },
+  F2: { id: 'F2', track: 'F', prereqs: ['F1'], fluencyMs: 6000 },
+  F3: { id: 'F3', track: 'F', prereqs: ['F2'], fluencyMs: 5000 },
+  F4: { id: 'F4', track: 'F', prereqs: ['F1'], fluencyMs: 6000 },
+  F5: { id: 'F5', track: 'F', prereqs: ['F3', 'F4'], fluencyMs: 8000 },
+  F6: { id: 'F6', track: 'F', prereqs: ['F2', 'F3', 'F4'], fluencyMs: 9000 },
 };
 
 export const SKILL_IDS = Object.keys(SKILLS) as SkillId[];

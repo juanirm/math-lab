@@ -1,4 +1,5 @@
 import { clockTime, hourOf, isClockTime, minuteMark, minuteOf, timeStops } from '../clock';
+import { isGeoCode } from '../geometry';
 import {
   EURO_PIECES,
   type Place,
@@ -710,6 +711,20 @@ export function stepOutput(step: StrategyStep): number | null {
       return step.minute;
     case 'clock':
       return step.result;
+    case 'ends':
+      return step.ends;
+    case 'stroke':
+      return step.pieces;
+    case 'paper':
+      return step.deg;
+    case 'count':
+    case 'equal':
+      return step.n;
+    case 'name':
+      return step.code;
+    case 'meet':
+    case 'closed':
+      return null;
   }
 }
 
@@ -803,6 +818,28 @@ export function verifyTrace(trace: StrategyTrace): string[] {
         break;
       case 'clock':
         if (s.result !== clockTime(s.hour, s.minute) || !isClockTime(s.result)) bad('time');
+        break;
+      case 'paper': {
+        const fit =
+          s.deg === 180 ? 'straight' : s.deg === 90 ? 'fits' : s.deg < 90 ? 'smaller' : 'bigger';
+        if (fit !== s.fit || s.deg <= 0 || s.deg > 180) bad('paper');
+        break;
+      }
+      case 'stroke':
+        if (s.pieces < 1 || s.curved < 0 || s.curved > s.pieces) bad('pieces');
+        break;
+      case 'count':
+        if (!nonNeg(s.n)) bad('count');
+        break;
+      case 'equal':
+        if (s.n < 1 || s.n > s.of) bad('equal');
+        break;
+      case 'name':
+        if (!isGeoCode(s.code)) bad('name');
+        break;
+      case 'ends':
+      case 'meet':
+      case 'closed':
         break;
     }
   });

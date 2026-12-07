@@ -1,3 +1,4 @@
+import type { Figure, GeoQuestion } from './geometry';
 import type { Rng } from './rng';
 
 /**
@@ -48,7 +49,13 @@ export type SkillId =
   | 'E1'
   | 'E2'
   | 'E3'
-  | 'E4';
+  | 'E4'
+  | 'F1'
+  | 'F2'
+  | 'F3'
+  | 'F4'
+  | 'F5'
+  | 'F6';
 
 /**
  * A place in a number, counted from the units: 0 units, 1 tens
@@ -119,7 +126,19 @@ export type StrategyId =
   /** the short hand gives the hour, the long hand the minutes, by fives (E1–E3) */
   | 'read-clock'
   /** how long, or what time later: to the next o'clock, the hours, the minutes (E4) */
-  | 'time-up';
+  | 'time-up'
+  /** a line: straight, curved or broken pieces, and where it ends (F1) */
+  | 'look-line'
+  /** two lines: do they meet, and does a paper corner fit (F2) */
+  | 'lines-meet'
+  /** an angle against the corner of a sheet of paper (F3, F5) */
+  | 'paper-corner'
+  /** closed and straight, then count the sides (F4) */
+  | 'count-sides'
+  /** a triangle: its equal sides, or its biggest angle (F5) */
+  | 'triangle-check'
+  /** a quadrilateral: parallel sides, right angles, equal sides (F6) */
+  | 'quad-check';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';
@@ -179,7 +198,22 @@ export type Expression =
   /** "How long from {start} to {end}?" in minutes (E4). */
   | { kind: 'duration'; start: number; end: number }
   /** "It is {start}. What time will it be in {minutes} minutes?" (E4) */
-  | { kind: 'later'; start: number; minutes: number };
+  | { kind: 'later'; start: number; minutes: number }
+  /**
+   * A figure to name or count (Track F, core/geometry.ts). `options` are the
+   * names in play (GEO codes) or, for a count, the numbers to choose from.
+   * With `find`, the kid picks the figure that is the answer's name; each
+   * option has its own figure there, in the same order. `decoy` is the name
+   * a turned figure is often given by its look (a tilted square as a rhombus).
+   */
+  | {
+      kind: 'shape';
+      ask: GeoQuestion;
+      figure: Figure;
+      options: number[];
+      find?: Figure[];
+      decoy?: number;
+    };
 
 export type DivideForm = 'share' | 'factor' | 'casita';
 
@@ -261,7 +295,24 @@ export type StrategyStep =
   /** "The long hand is at the 4: 5, 10, 15, 20 minutes." `at` is 0 for the 12. */
   | { t: 'minutes'; at: number; minute: number }
   /** "It is 3:20": the hour and the minutes put together, as a time. */
-  | { t: 'clock'; hour: number; minute: number; result: number };
+  | { t: 'clock'; hour: number; minute: number; result: number }
+  // Track F: what to look at in a figure. Each one is checked against it.
+  /** A straight line: how many ends it has (points where it stops). */
+  | { t: 'ends'; ends: 0 | 1 | 2 }
+  /** A line made of `pieces` pieces, `curved` of them curved. */
+  | { t: 'stroke'; pieces: number; curved: number }
+  /** Two lines: would they meet if they went on? */
+  | { t: 'meet'; meet: boolean }
+  /** The corner of a sheet of paper on an angle: smaller, it fits, bigger, or a straight line. */
+  | { t: 'paper'; deg: number; fit: 'smaller' | 'fits' | 'bigger' | 'straight' }
+  /** Is the figure closed, and are all its sides straight? */
+  | { t: 'closed'; closed: boolean; straight: boolean }
+  /** Counting sides, vertices (corners), right angles or pairs of parallel sides. */
+  | { t: 'count'; what: 'sides' | 'vertices' | 'right' | 'parallel'; n: number }
+  /** The biggest group of equal sides: `n` of its `of` sides are equal. */
+  | { t: 'equal'; n: number; of: number }
+  /** So it is called… (a GEO code). */
+  | { t: 'name'; code: number };
 
 export interface StrategyTrace {
   strategy: StrategyId;
