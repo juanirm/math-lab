@@ -21,6 +21,8 @@ const GAME_EMOJI = {
   reparto: '🍰',
   mercadillo: '🛒',
   vuelta: '🧾',
+  torre: '🕰️',
+  falta: '⏳',
 } as const;
 
 /** An island: its games (stages), with the suggested one marked. */

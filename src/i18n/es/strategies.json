@@ -59,5 +59,20 @@
   "mul": "{{a}} por {{b}} son {{result}}",
   "div": "{{a}} entre {{b}} son {{result}}",
   "take": "Con {{value}}, van {{total}}",
-  "total": "{{parts}} hacen {{result}}"
+  "total": "{{parts}} hacen {{result}}",
+  "hourAt": "La aguja corta está en el {{hour}}",
+  "hourPast_one": "La aguja corta ya ha pasado el {{hour}}: es la {{hour}} y algo",
+  "hourPast_other": "La aguja corta ya ha pasado el {{hour}}: son las {{hour}} y algo",
+  "minutesTop": "La aguja larga está en el 12: en punto",
+  "minutesQuarter": {
+    "15": "La aguja larga está en el {{at}}: un cuarto de hora, 15 minutos",
+    "30": "La aguja larga está en el {{at}}: media hora, 30 minutos",
+    "45": "La aguja larga está en el {{at}}: tres cuartos de hora, 45 minutos"
+  },
+  "minutesFives": "La aguja larga está en el {{at}}: {{terms}} minutos",
+  "clockIs_one": "Es {{time}} ({{digital}})",
+  "clockIs_other": "Son {{time}} ({{digital}})",
+  "timeGap": "De {{from}} a {{to}} van {{gap}}",
+  "timeTotal": "{{parts}} son {{result}}",
+  "timeLater": "{{start}} y {{gap}} más: {{result}}"
 }

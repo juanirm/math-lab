@@ -15,8 +15,8 @@ export interface Stage {
 
 export interface Island {
   id: IslandId;
-  /** One sea per track: A (to 20), B (place value), C (× and ÷), D (money). */
-  sea: 'A' | 'B' | 'C' | 'D';
+  /** One sea per track: A (to 20), B (place value), C (× and ÷), D (money), E (time). */
+  sea: 'A' | 'B' | 'C' | 'D' | 'E';
   emoji: string;
   /** Position on the map, in % of the map box. */
   x: number;
@@ -256,6 +256,57 @@ export const ISLANDS: Island[] = [
       { game: 'vuelta', level: 'cents', skill: 'D4' },
       { game: 'vuelta', level: 'notes', skill: 'D4' },
       { game: 'vuelta', level: 'big', skill: 'D4' },
+    ],
+  },
+  // Track E (Phase 8): time, in the fifth sea.
+  {
+    id: 'oclock',
+    sea: 'E',
+    emoji: '🕐',
+    x: 15,
+    y: 38,
+    stages: [
+      { game: 'torre', level: 'oclock', skill: 'E1' },
+      { game: 'torre', level: 'half', skill: 'E1' },
+      { game: 'torre', level: 'setHalf', skill: 'E1' },
+    ],
+  },
+  {
+    id: 'quarter',
+    sea: 'E',
+    emoji: '🍕',
+    x: 38,
+    y: 66,
+    stages: [
+      { game: 'torre', level: 'quarters', skill: 'E2' },
+      { game: 'torre', level: 'quartersAll', skill: 'E2' },
+      { game: 'torre', level: 'setQuarters', skill: 'E2' },
+    ],
+  },
+  {
+    id: 'tower',
+    sea: 'E',
+    emoji: '🕰️',
+    x: 62,
+    y: 34,
+    stages: [
+      { game: 'torre', level: 'fives', skill: 'E3' },
+      { game: 'torre', level: 'digital', skill: 'E3' },
+      { game: 'torre', level: 'setDigital', skill: 'E3' },
+      { game: 'torre', level: 'setFives', skill: 'E3' },
+    ],
+  },
+  {
+    id: 'hourglass',
+    sea: 'E',
+    emoji: '⏳',
+    x: 85,
+    y: 64,
+    stages: [
+      { game: 'falta', level: 'hours', skill: 'E4' },
+      { game: 'falta', level: 'quarters', skill: 'E4' },
+      { game: 'falta', level: 'fives', skill: 'E4' },
+      { game: 'falta', level: 'later', skill: 'E4' },
     ],
   },
 ];

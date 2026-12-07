@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { digitalTime, minuteOf, saidHour } from '../../core/clock';
 
 /** Numbers through Intl in the current language (LEARNING §7). */
 export function useFormat(): (n: number) => string {
@@ -34,3 +35,52 @@ export function moneyFormatter(locale: string): (cents: number) => string {
   } as Intl.NumberFormatOptions);
   return (c: number) => (c % 100 === 0 ? whole.format(c / 100) : cents.format(c / 100));
 }
+
+/** How times and durations are written (Track E). Times are minutes (core/clock.ts). */
+export interface ClockFormat {
+  /** The Spanish way: las 3 y cuarto, la 1 menos 10. */
+  words(time: number): string;
+  /** 3:15 */
+  digital(time: number): string;
+  /** 1 h 35 min */
+  duration(minutes: number): string;
+}
+
+export function useClock(): ClockFormat {
+  const { t } = useTranslation('games');
+  return clockFormatter(t as unknown as ClockT);
+}
+
+type ClockT = (key: string, options?: Record<string, unknown>) => string;
+
+export function clockFormatter(t: ClockT): ClockFormat {
+  return {
+    digital: digitalTime,
+    words(time) {
+      const m = minuteOf(time);
+      const count = saidHour(time);
+      if (m === 0) return t('clock.oclock', { count });
+      if (m === 30) return t('clock.half', { count });
+      if (m === 15) return t('clock.quarterPast', { count });
+      if (m === 45) return t('clock.quarterTo', { count });
+      return m < 30 ? t('clock.past', { count, m }) : t('clock.to', { count, m: 60 - m });
+    },
+    duration(minutes) {
+      const h = Math.floor(minutes / 60);
+      const m = minutes % 60;
+      if (!h) return t('clock.min', { m });
+      return m ? t('clock.hMin', { h, m }) : t('clock.h', { h });
+    },
+  };
+}
+
+/** Without translations (parent lines, tests): digital times and h / min. */
+export const plainClock: ClockFormat = {
+  digital: digitalTime,
+  words: digitalTime,
+  duration: (minutes) => {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return [h ? `${h} h` : '', m || !h ? `${m} min` : ''].filter(Boolean).join(' ');
+  },
+};

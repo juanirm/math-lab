@@ -19,7 +19,11 @@
     "purse": "Purse Island",
     "stall": "Fruit Stall",
     "piggy": "Piggy Bank Cove",
-    "till": "Till Lighthouse"
+    "till": "Till Lighthouse",
+    "oclock": "O'Clock Island",
+    "quarter": "Quarter Cove",
+    "tower": "Clock Tower",
+    "hourglass": "Hourglass Beach"
   },
   "fog": "Islands to discover",
   "locked": "Earn a star in every game on the island before to get here",
@@ -124,6 +128,7 @@
     "B": "Sea of Tens",
     "label": "Pick a sea",
     "C": "Sea of Tables",
-    "D": "Market Sea"
+    "D": "Market Sea",
+    "E": "Sea of Hours"
   }
 }

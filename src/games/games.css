@@ -863,3 +863,158 @@
     font-size: var(--fs-lg);
   }
 }
+
+/* Track E: La Torre del Reloj and ¿Cuánto Falta? */
+.timegame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.timegame__help {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 100%;
+}
+.timegame__help .nline,
+.timepic + .nline {
+  max-width: 100%;
+  height: auto;
+}
+.timegame__deal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+.timegame__arrow {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--c-text-muted);
+}
+.timegame__wait {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+}
+.timepic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.timepic__readout {
+  min-height: 3rem;
+}
+.setclock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.setclock__knob {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+.setclock__knob .btn {
+  min-width: 76px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.timegame .choice {
+  white-space: nowrap;
+}
+@media (max-width: 599px), (max-height: 820px) {
+  .timegame {
+    gap: var(--sp-2);
+  }
+  .timegame .game__prompt {
+    margin: 0;
+  }
+  .timegame .digiclock,
+  .timegame__arrow,
+  .timegame__wait {
+    font-size: var(--fs-lg);
+  }
+  .timegame__help .nline {
+    max-height: 120px;
+  }
+  .timegame .times__caption {
+    min-height: 1.8em;
+  }
+  .timegame .times__next {
+    min-height: 48px;
+  }
+  .timepic__readout {
+    min-height: 2.4rem;
+  }
+  .setclock__knob .btn {
+    min-width: 64px;
+  }
+}
+.timepic--small .clockface,
+.timepic--small .clockface.has-ring {
+  width: min(210px, 44vw, 22vh);
+}
+.timepic--small .timepic__readout {
+  min-height: 0;
+}
+.timegame__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+@media (orientation: landscape) and (min-width: 900px) {
+  .timegame__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-7);
+  }
+  .timegame__row .timegame__help {
+    max-width: 380px;
+  }
+}
+/* Times in words are long: wider rows of smaller choices, so six fit in two rows. */
+.timegame .choices {
+  max-width: min(100%, 860px);
+  gap: var(--sp-3);
+}
+.timegame .choice {
+  min-height: 72px;
+  font-size: var(--fs-lg);
+}
+@media (max-height: 820px) {
+  .timegame .clockface {
+    width: min(300px, 64vw, 30vh);
+  }
+  .timegame .clockface.has-ring {
+    width: min(330px, 72vw, 33vh);
+  }
+  .timegame .timepic--small .clockface,
+  .timegame .timepic--small .clockface.has-ring {
+    width: min(210px, 44vw, 24vh);
+  }
+}
+/* The help's readout repeats the target next to the clock being set: the caption says it. */
+.timepic--small .timepic__readout {
+  display: none;
+}
+@media (max-width: 599px) {
+  .setclock .clockface {
+    width: min(240px, 54vw, 26vh);
+  }
+  .timegame .timepic--small .clockface,
+  .timegame .timepic--small .clockface.has-ring {
+    width: min(170px, 40vw, 19vh);
+  }
+  .setclock__knob {
+    gap: var(--sp-1);
+  }
+}

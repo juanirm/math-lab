@@ -6,7 +6,7 @@ import { useFormat, useMoney } from '../../games/shared/useFormat';
 import { deleteResult, getResult } from '../../storage';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
-import { isMoney, problemText, stageName } from './format';
+import { answerText, problemText, stageName } from './format';
 
 /** One kid's homework results (DESIGN §3.4): per block, and the mistakes. */
 export function ResultView({ id }: { id: string }) {
@@ -81,7 +81,7 @@ export function ResultView({ id }: { id: string }) {
                   <span className="hw__problem">
                     {problemText(m.problem, fmt, money).replace(
                       '?',
-                      (isMoney(m.problem) ? money : fmt)(m.problem.answer),
+                      answerText(m.problem, m.problem.answer, fmt, money),
                     )}
                   </span>{' '}
                   <span className="muted">
@@ -89,7 +89,7 @@ export function ResultView({ id }: { id: string }) {
                     {m.given === null
                       ? t('results.dontKnow')
                       : t('results.answered', {
-                          given: (isMoney(m.problem) ? money : fmt)(m.given),
+                          given: answerText(m.problem, m.given, fmt, money),
                         })}
                   </span>
                 </li>

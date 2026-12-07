@@ -11,7 +11,22 @@ import { Quantity } from '../../games/shared/Quantity';
 import { Replay, type ReplayStep } from '../../games/shared/Replay';
 import { stepSentence, traceSentences } from '../../games/shared/narration';
 import { useAnswerEntry } from '../../games/shared/useAnswerEntry';
-import { useFormat, useMoney } from '../../games/shared/useFormat';
+import {
+  plainClock,
+  useClock,
+  useFormat,
+  useMoney,
+  type ClockFormat,
+} from '../../games/shared/useFormat';
+import {
+  choiceFormat,
+  helpBeat,
+  isTimePrompt,
+  knobStep,
+  timeQuestion,
+} from '../../games/clock/model';
+import { SetClock } from '../../games/clock/SetClock';
+import { TimePicture } from '../../games/clock/TimePicture';
 import { isMoneyPrompt, walletFor } from '../../games/money/model';
 import { MoneyPicture } from '../../games/money/MoneyPicture';
 import { PayTray } from '../../games/money/PayTray';
@@ -22,7 +37,7 @@ import { buzz, play } from '../../juice/sound';
 import { PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
-import { MoneyPiece, MoneyRow, useMoneyScale } from '../../visuals';
+import { Clock, DigitalClock, MoneyPiece, MoneyRow, useMoneyScale } from '../../visuals';
 import {
   addendsFill,
   BaseTenBlocks,
@@ -64,9 +79,17 @@ export function ProblemCard(props: Props) {
   const fmt = useFormat();
   const money = useMoney();
   const size = useMoneyScale();
+  const clock = useClock();
   const isMoney = isMoneyPrompt(problem.prompt);
-  // Amounts with a comma are chosen, not typed (DECISIONS 2026-12-07-021).
-  const mode = isMoney ? 'choices' : answerMode;
+  const isTime = isTimePrompt(problem.prompt);
+  // Amounts with a comma are chosen, not typed (DECISIONS 2026-12-07-021);
+  // times too (DECISIONS 2026-12-07-024).
+  const mode = isMoney || isTime ? 'choices' : answerMode;
+  const choiceText = isMoney
+    ? money
+    : isTimePrompt(problem.prompt)
+      ? choiceFormat(problem.prompt, clock)
+      : undefined;
   const bare = placement || props.noHelp;
   const help = useHelp(bare ? 'numbers' : support, bare ? null : helpDelayMs);
   const [phase, setPhase] = useState<'ask' | 'right' | 'replay'>('ask');
@@ -97,6 +120,7 @@ export function ProblemCard(props: Props) {
     }
     if (q.kind === 'locate') void speak(t('donde.spoken', { n: fmt(q.n) }), locale);
     if (isMoneyPrompt(q)) void speak(moneyQuestion(q, t, money), locale);
+    if (isTimePrompt(q)) void speak(timeQuestion(q, t, clock), locale);
     if (problem.prompt.kind === 'count') {
       const id = window.setTimeout(() => setFlashOn(false), 2000);
       return () => window.clearTimeout(id);
@@ -138,7 +162,7 @@ export function ProblemCard(props: Props) {
   if (phase === 'replay') {
     return (
       <Replay
-        steps={traceReplay(problem, ts, fmt, money)}
+        steps={traceReplay(problem, ts, fmt, money, clock)}
         locale={locale}
         onWatched={props.onReplayWatched}
         onContinue={() => onDone(false)}
@@ -179,6 +203,52 @@ export function ProblemCard(props: Props) {
             >
               {t('ok')}
             </Button>
+          )}
+        </>
+      ) : isTimePrompt(p) ? (
+        <>
+          <h2 className="game__prompt">{timeQuestion(p, t, clock)}</h2>
+          {p.kind === 'clock' &&
+            (!bare && help.visible ? (
+              // The help is the same clock, with the hands explained (not the answer).
+              <TimePicture problem={problem} beat={2} label="" clock={clock} />
+            ) : (
+              <Clock time={p.time} label={timeQuestion(p, t, clock)} />
+            ))}
+          {p.kind === 'clock' && !bare && !help.visible && (
+            <Button variant="ghost" icon="👀" onClick={help.reveal}>
+              {t('peek')}
+            </Button>
+          )}
+          {p.kind === 'setClock' && p.from === 'digital' && (
+            <DigitalClock text={clock.digital(p.time)} />
+          )}
+          {(p.kind === 'duration' || p.kind === 'later') && (
+            <div className="timegame__deal">
+              <DigitalClock text={clock.digital(p.start)} />
+              <span className="timegame__arrow" aria-hidden="true">
+                →
+              </span>
+              {p.kind === 'duration' ? (
+                <DigitalClock text={clock.digital(p.end)} />
+              ) : (
+                <span className="timegame__wait">+{clock.duration(p.minutes)}</span>
+              )}
+            </div>
+          )}
+          {!bare && p.kind !== 'clock' && (
+            <HelpGate visible={help.visible} onReveal={help.reveal}>
+              <TimePicture
+                problem={problem}
+                beat={helpBeat(problem)}
+                label=""
+                clock={clock}
+                small={p.kind === 'setClock'}
+              />
+            </HelpGate>
+          )}
+          {phase === 'right' && (
+            <p className="pricetag is-answer">{choiceFormat(p, clock)(problem.answer)}</p>
           )}
         </>
       ) : isMoneyPrompt(p) ? (
@@ -225,7 +295,14 @@ export function ProblemCard(props: Props) {
         </>
       )}
       <Feedback praise={phase === 'right' ? 0 : null} />
-      {p.kind === 'pay' ? (
+      {p.kind === 'setClock' ? (
+        <SetClock
+          step={knobStep(problem)}
+          disabled={phase !== 'ask'}
+          label={timeQuestion(p, t, clock)}
+          onSubmit={submit}
+        />
+      ) : p.kind === 'pay' ? (
         <PayTray
           pieces={walletFor(problem)}
           money={money}
@@ -244,7 +321,7 @@ export function ProblemCard(props: Props) {
             press={entry.press}
             onPick={submit}
             disabled={phase !== 'ask'}
-            {...(isMoney ? { format: money } : {})}
+            {...(choiceText ? { format: choiceText } : {})}
           />
         )
       )}
@@ -437,9 +514,27 @@ export function traceReplay(
   ts: Parameters<typeof traceSentences>[1],
   fmt: (n: number) => string,
   money: (cents: number) => string = (c) => `${fmt(c / 100)} €`,
+  clock: ClockFormat = plainClock,
 ): ReplayStep[] {
   const steps = problem.strategy.steps;
   const p = problem.prompt;
+  if (isTimePrompt(p)) {
+    // Time steps are times and minutes: they are read with the clock formatter.
+    return steps.map((s, i) => {
+      const sentence = stepSentence(s, ts, fmt, clock);
+      return {
+        sentence,
+        visual: (
+          <TimePicture
+            problem={{ prompt: p, answer: problem.strategy.result }}
+            beat={i + 1}
+            label={sentence}
+            clock={clock}
+          />
+        ),
+      };
+    });
+  }
   if (isMoneyPrompt(p)) {
     // Money steps are in cents: they are read with the money formatter.
     return steps.map((s, i) => {

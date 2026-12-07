@@ -30,7 +30,11 @@
     "D1": "Counting coins and notes",
     "D2": "Paying the exact price",
     "D3": "Euros and cents",
-    "D4": "Giving change"
+    "D4": "Giving change",
+    "E1": "O'clock and half past",
+    "E2": "Quarter past and quarter to",
+    "E3": "The time in fives",
+    "E4": "How long?"
   },
   "support": {
     "adaptive": "Their level",
@@ -168,10 +172,15 @@
       "lost-carry": "Forgets the carry ({{count}} times)",
       "neighbour-fact": "Mixes up with the next fact ({{count}} times)",
       "missed-coin": "Leaves a coin out (or counts it twice)",
-      "euro-off": "The change comes out one euro off (2.60 instead of 1.60)"
+      "euro-off": "The change comes out one euro off (2.60 instead of 1.60)",
+      "hands-swapped": "Mixes up the short and the long hand",
+      "hour-off": "Reads the hour one off (quarter to 3 as 3:45)",
+      "minute-number": "Reads the long hand's number as the minutes (the 4 as 4 minutes)",
+      "hour-as-100": "Subtracts times like plain numbers (3:40 to 4:15 as 75 minutes)"
     },
     "trackC": "Multiplying and dividing",
-    "trackD": "Money"
+    "trackD": "Money",
+    "trackE": "Time"
   },
   "rewards": {
     "title": "Real rewards",

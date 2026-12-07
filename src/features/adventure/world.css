@@ -512,3 +512,8 @@
   --sea-top: #9ccbe0;
   --sea-bottom: #4c7fa8;
 }
+/* The sea of hours: dusk water, a little violet. */
+.sea--E {
+  --sea-top: #b3b8e6;
+  --sea-bottom: #5d64a8;
+}

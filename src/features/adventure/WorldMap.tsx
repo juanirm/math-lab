@@ -267,6 +267,7 @@ const SEAS: { id: Island['sea']; emoji: string }[] = [
   { id: 'B', emoji: '🧱' },
   { id: 'C', emoji: '🌱' },
   { id: 'D', emoji: '🪙' },
+  { id: 'E', emoji: '⏰' },
 ];
 
 /** The sea of the newest open island (where the kid is heading). */

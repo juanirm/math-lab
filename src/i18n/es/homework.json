@@ -30,7 +30,11 @@
     "D1": "Contar monedas y billetes",
     "D2": "Pagar justo",
     "D3": "Euros y céntimos",
-    "D4": "Dar la vuelta (el cambio)"
+    "D4": "Dar la vuelta (el cambio)",
+    "E1": "En punto y y media",
+    "E2": "Y cuarto y menos cuarto",
+    "E3": "La hora de cinco en cinco",
+    "E4": "¿Cuánto tiempo pasa?"
   },
   "support": {
     "adaptive": "Según su nivel",
@@ -168,10 +172,15 @@
       "lost-carry": "Olvida la llevada ({{count}} veces)",
       "neighbour-fact": "Confunde con la tabla de al lado ({{count}} veces)",
       "missed-coin": "Se deja una moneda (o la cuenta dos veces)",
-      "euro-off": "El cambio le sale un euro de más o de menos (2,60 € en vez de 1,60 €)"
+      "euro-off": "El cambio le sale un euro de más o de menos (2,60 € en vez de 1,60 €)",
+      "hands-swapped": "Confunde la aguja corta con la larga",
+      "hour-off": "Se equivoca de hora por una (las 3 menos cuarto como las 3 y 45)",
+      "minute-number": "Lee el número de la aguja larga como minutos (el 4 como 4 minutos)",
+      "hour-as-100": "Resta las horas como números (de 3:40 a 4:15, 75 minutos)"
     },
     "trackC": "Multiplicar y dividir",
-    "trackD": "Dinero"
+    "trackD": "Dinero",
+    "trackE": "La hora"
   },
   "rewards": {
     "title": "Premios de verdad",

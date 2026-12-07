@@ -71,3 +71,7 @@ export const hourAsHundred = (start: number, end: number) =>
 
 /** The step the minute choices and the clock's knob move by, per skill. */
 export const CLOCK_GRAIN: Partial<Record<SkillId, number>> = { E1: 30, E2: 15, E3: 5 };
+
+/** A time as a digital clock shows it: 3:05, 12:30. */
+export const digitalTime = (time: number) =>
+  `${hourOf(time)}:${String(minuteOf(time)).padStart(2, '0')}`;
