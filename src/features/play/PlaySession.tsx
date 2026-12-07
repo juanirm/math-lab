@@ -72,6 +72,8 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
           onReplayWatched={rec.onReplayWatched}
           onFlagHard={rec.onFlagHard}
           onExplore={rec.onExplore}
+          onDrop={rec.onDrop}
+          subtractionMethod={rec.subtractionMethod}
           onRoundEnd={(r) => rec.endRound(r.total, r.correctFirstTry, setSummary)}
           onExit={exit}
         />

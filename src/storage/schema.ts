@@ -1,3 +1,5 @@
+import type { SubtractionMethod } from '../core/types';
+
 /**
  * Stored record shapes (ARCHITECTURE §6).
  *
@@ -82,6 +84,11 @@ export interface KidSettings {
   helpDelay: HelpDelay;
   /** Tap one of several answers, or type the number (keypad / keyboard). */
   answerMode: AnswerMode;
+  /**
+   * How the kid's school does column subtraction (LEARNING §7); the kid can
+   * switch on each problem. Added in Phase 5; missing reads as the default.
+   */
+  subtractionMethod: SubtractionMethod;
 }
 
 export type HelpDelay = 0 | 3 | 5 | 8 | 'ask';
@@ -132,7 +139,11 @@ export const DEFAULT_KID_SETTINGS = {
   playDays: 'weekdays',
   helpDelay: 5,
   answerMode: 'choices',
-} as const satisfies Pick<KidSettings, 'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode'>;
+  subtractionMethod: 'borrow',
+} as const satisfies Pick<
+  KidSettings,
+  'dailyMinutes' | 'playDays' | 'helpDelay' | 'answerMode' | 'subtractionMethod'
+>;
 
 /**
  * Store `cache`, key `<profileId>:progress`: what is not derivable from the
@@ -151,7 +162,13 @@ export interface ProgressRecord {
   /** Parent switch "open all islands". */
   parentOpenedAll?: boolean;
   /** Result of "Mapa del tesoro", if taken. */
-  placement?: { at: string; fluent: string[]; stoppedAt: string | null };
+  placement?: {
+    at: string;
+    fluent: string[];
+    stoppedAt: string | null;
+    /** Track B's stop (Phase 5). Missing: Track B wasn't tested. */
+    stoppedAtB?: string | null;
+  };
   /** The kid chose "not now" for the placement; ask again later from the map. */
   placementSkipped?: boolean;
 }

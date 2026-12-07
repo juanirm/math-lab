@@ -12,7 +12,7 @@ import {
   type DomainEvent,
   type RewardEntry,
 } from '../../core/rewards';
-import type { SkillId, SupportLevel } from '../../core/types';
+import type { SkillId, SubtractionMethod, SupportLevel } from '../../core/types';
 import type { HudState } from '../../games/shared/hudContext';
 import { Burst } from '../../juice/Hud';
 import { buzz, play } from '../../juice/sound';
@@ -46,6 +46,7 @@ interface Loaded {
   xp: number;
   helpDelayMs: number | null;
   answerMode: 'choices' | 'keypad';
+  subtractionMethod: SubtractionMethod;
 }
 
 /**
@@ -96,6 +97,7 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
         xp: balance(rewards, 'xp'),
         helpDelayMs: kid.helpDelay === 'ask' ? null : kid.helpDelay * 1000,
         answerMode: kid.answerMode,
+        subtractionMethod: kid.subtractionMethod,
       };
       state.current = l;
       setSupportBySkill(progress.support as Partial<Record<SkillId, SupportLevel>>);
@@ -229,6 +231,10 @@ export function useRecorder({ source, boostAll = false }: RecorderOptions) {
     ready: !!loaded,
     helpDelayMs: loaded?.helpDelayMs ?? 5000,
     answerMode: loaded?.answerMode ?? 'choices',
+    subtractionMethod: loaded?.subtractionMethod ?? ('borrow' as SubtractionMethod),
+    /** ¿Dónde Cae?: closer drops pay extra gems. */
+    onDrop: (skill: SkillId, distance: number) =>
+      enqueue(() => reward([{ type: 'Dropped', skill, distance }])),
     progress: loaded?.progress ?? null,
     supportFor: (skill: SkillId): SupportLevel => supportBySkill[skill] ?? DEFAULT_SUPPORT,
     hud:

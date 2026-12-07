@@ -408,6 +408,8 @@ function HomeworkGame(props: {
           onReplayWatched={rec.onReplayWatched}
           onFlagHard={rec.onFlagHard}
           onExplore={rec.onExplore}
+          onDrop={rec.onDrop}
+          subtractionMethod={rec.subtractionMethod}
           onRoundEnd={(r) =>
             props.onEnd({
               correct: r.correctFirstTry,
