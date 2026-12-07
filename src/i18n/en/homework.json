@@ -148,7 +148,14 @@
     "json": "Download data (JSON)",
     "note": "This report shows hints, not a diagnosis. It can help in a conversation with the school or a specialist.",
     "homework": "Homework",
-    "attempts": "{{count}} answers"
+    "attempts": "{{count}} answers",
+    "trackA": "Foundations: ten and its partners",
+    "trackB": "Place value and tens",
+    "slip": {
+      "off-by-ten": "Loses or adds a ten ({{count}} times)",
+      "place-slip": "Digits in the wrong places ({{count}} times)",
+      "lost-carry": "Forgets the carry ({{count}} times)"
+    }
   },
   "rewards": {
     "title": "Real rewards",

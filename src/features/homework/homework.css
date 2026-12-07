@@ -321,3 +321,8 @@
     break-inside: avoid;
   }
 }
+.skills__track {
+  margin: var(--sp-3) 0 var(--sp-2);
+  font-size: var(--fs-md);
+  color: var(--c-text-muted);
+}

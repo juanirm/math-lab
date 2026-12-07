@@ -180,3 +180,29 @@ describe('parent report', () => {
     ]);
   });
 });
+
+describe('report: Track B slips', () => {
+  it('names the most frequent place-value slip once it happens twice', () => {
+    const base = {
+      v: 1 as const,
+      profileId: 'k',
+      skill: 'B9' as const,
+      problemKey: '365+278:col',
+      source: 'adventure' as const,
+      response: 533,
+      correct: false,
+      latencyMs: 9000,
+      support: 'numbers' as const,
+      peeked: false,
+      hints: 0,
+      flaggedHard: false,
+      countingGap: 2,
+    };
+    const at = (i: number) => new Date(2026, 11, 1, 10, i).toISOString();
+    const one = [{ ...base, id: 'a', at: at(1), misconception: 'lost-carry' as const }];
+    const now = new Date(2026, 11, 2);
+    expect(skillReport('B9', one, 0, now).slip).toBeNull();
+    const two = [...one, { ...base, id: 'b', at: at(2), misconception: 'lost-carry' as const }];
+    expect(skillReport('B9', two, 0, now).slip).toEqual({ kind: 'lost-carry', count: 2 });
+  });
+});

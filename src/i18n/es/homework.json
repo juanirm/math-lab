@@ -148,7 +148,14 @@
     "json": "Descargar datos (JSON)",
     "note": "Este informe muestra pistas, no un diagnóstico. Puede ayudar en una conversación con el colegio o con un especialista.",
     "homework": "Deberes",
-    "attempts": "{{count}} respuestas"
+    "attempts": "{{count}} respuestas",
+    "trackA": "Bases: el 10 y sus amigos",
+    "trackB": "Valor posicional y decenas",
+    "slip": {
+      "off-by-ten": "Se le escapa una decena ({{count}} veces)",
+      "place-slip": "Cambia cifras de sitio ({{count}} veces)",
+      "lost-carry": "Olvida la llevada ({{count}} veces)"
+    }
   },
   "rewards": {
     "title": "Premios de verdad",
