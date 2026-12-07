@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useFormat } from './useFormat';
 
@@ -10,10 +10,12 @@ interface Props {
   variant?: 'bubbles' | 'buttons';
   /** How a value is written; numbers through Intl by default. */
   format?: (n: number) => string;
+  /** A picture instead of text (geometry: "find the rhombus"); `format` is then its spoken label. */
+  render?: (n: number) => ReactNode;
 }
 
 /** Big tap targets for answers. A wrong pick gets a soft wobble, never a red X. */
-export function Choices({ values, onPick, disabled, variant = 'buttons', format }: Props) {
+export function Choices({ values, onPick, disabled, variant = 'buttons', format, render }: Props) {
   const { t } = useTranslation('games');
   const numbers = useFormat();
   const fmt = format ?? numbers;
@@ -24,7 +26,8 @@ export function Choices({ values, onPick, disabled, variant = 'buttons', format 
         <button
           key={`${v}-${i}`}
           type="button"
-          className={`choice ${wobble === v ? 'is-wobble' : ''}`}
+          className={`choice ${render ? 'choice--picture' : ''} ${wobble === v ? 'is-wobble' : ''}`}
+          {...(render ? { 'aria-label': fmt(v) } : {})}
           style={{ animationDelay: `${(i * 0.37) % 1.4}s` }}
           disabled={disabled}
           onClick={() => {
@@ -33,7 +36,7 @@ export function Choices({ values, onPick, disabled, variant = 'buttons', format 
           }}
           onAnimationEnd={() => setWobble(null)}
         >
-          {fmt(v)}
+          {render ? render(v) : fmt(v)}
         </button>
       ))}
     </div>

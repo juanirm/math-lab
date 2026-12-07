@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import { digitalTime } from '../../core/clock';
+import { isCountQuestion, type GeoQuestion } from '../../core/geometry';
 import type { Problem } from '../../core/types';
 
 /** Place initials as written in Spanish schools (UM, C, D, U). */
@@ -55,8 +56,27 @@ export function problemText(
       return `${digitalTime(p.start)} → ${digitalTime(p.end)} = ? min`;
     case 'later':
       return `${digitalTime(p.start)} + ${p.minutes} min = ?`;
+    case 'shape':
+      return `${SHAPE_ICON[p.ask]} ?`;
   }
 }
+
+/** One picture per kind of geometry question, for the parent's one-line text. */
+const SHAPE_ICON: Record<GeoQuestion, string> = {
+  line: '〰️',
+  position: '🛤️',
+  angle: '📐',
+  polygon: '🔷',
+  sides: '🔷',
+  countSides: '🔷 #',
+  countVertices: '🔷 #',
+  triSides: '🔺',
+  triAngles: '🔺',
+  quad: '🟪',
+  quadFamily: '🟪',
+  countRight: '🟪 ∟ #',
+  countParallel: '🟪 ∥ #',
+};
 
 /** How an answer (or a kid's response) is written for the parent. */
 export function answerText(
@@ -64,8 +84,12 @@ export function answerText(
   n: number,
   fmt: (n: number) => string,
   money: (cents: number) => string,
+  /** Geometry names (Track F): the name of a GEO code. */
+  geo?: (code: number) => string,
 ): string {
   if (isMoney(problem)) return money(n);
+  const q = problem.prompt;
+  if (q.kind === 'shape' && !isCountQuestion(q.ask) && geo) return geo(n);
   const k = problem.prompt.kind;
   if (k === 'clock' || k === 'setClock' || k === 'later') return digitalTime(n);
   if (k === 'duration') return `${fmt(n)} min`;

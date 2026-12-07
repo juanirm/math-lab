@@ -26,6 +26,15 @@ import {
   timeQuestion,
 } from '../../games/clock/model';
 import { SetClock } from '../../games/clock/SetClock';
+import {
+  choiceLabel,
+  findOverlay,
+  geoHelpBeat,
+  geoOverlay,
+  geoQuestion,
+  isShapePrompt,
+} from '../../games/geo/model';
+import { geoReplay } from '../../games/geo/replay';
 import { TimePicture } from '../../games/clock/TimePicture';
 import { isMoneyPrompt, walletFor } from '../../games/money/model';
 import { MoneyPicture } from '../../games/money/MoneyPicture';
@@ -37,7 +46,14 @@ import { buzz, play } from '../../juice/sound';
 import { PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
 import { Button } from '../../ui/Button';
-import { Clock, DigitalClock, MoneyPiece, MoneyRow, useMoneyScale } from '../../visuals';
+import {
+  Clock,
+  DigitalClock,
+  MoneyPiece,
+  MoneyRow,
+  ShapeFigure,
+  useMoneyScale,
+} from '../../visuals';
 import {
   addendsFill,
   BaseTenBlocks,
@@ -82,14 +98,17 @@ export function ProblemCard(props: Props) {
   const clock = useClock();
   const isMoney = isMoneyPrompt(problem.prompt);
   const isTime = isTimePrompt(problem.prompt);
+  const isShape = isShapePrompt(problem.prompt);
   // Amounts with a comma are chosen, not typed (DECISIONS 2026-12-07-021);
-  // times too (DECISIONS 2026-12-07-024).
-  const mode = isMoney || isTime ? 'choices' : answerMode;
+  // times too (DECISIONS 2026-12-07-024), and the names of shapes.
+  const mode = isMoney || isTime || isShape ? 'choices' : answerMode;
   const choiceText = isMoney
     ? money
     : isTimePrompt(problem.prompt)
       ? choiceFormat(problem.prompt, clock)
-      : undefined;
+      : isShapePrompt(problem.prompt)
+        ? choiceLabel(problem.prompt, ts, fmt)
+        : undefined;
   const bare = placement || props.noHelp;
   const help = useHelp(bare ? 'numbers' : support, bare ? null : helpDelayMs);
   const [phase, setPhase] = useState<'ask' | 'right' | 'replay'>('ask');
@@ -121,6 +140,7 @@ export function ProblemCard(props: Props) {
     if (q.kind === 'locate') void speak(t('donde.spoken', { n: fmt(q.n) }), locale);
     if (isMoneyPrompt(q)) void speak(moneyQuestion(q, t, money), locale);
     if (isTimePrompt(q)) void speak(timeQuestion(q, t, clock), locale);
+    if (isShapePrompt(q)) void speak(geoQuestion(q, problem.answer, t), locale);
     if (problem.prompt.kind === 'count') {
       const id = window.setTimeout(() => setFlashOn(false), 2000);
       return () => window.clearTimeout(id);
@@ -202,6 +222,23 @@ export function ProblemCard(props: Props) {
               onClick={() => drop !== null && submit(drop)}
             >
               {t('ok')}
+            </Button>
+          )}
+        </>
+      ) : isShapePrompt(p) ? (
+        <>
+          <h2 className="game__prompt">{geoQuestion(p, problem.answer, t)}</h2>
+          {!p.find && (
+            <ShapeFigure
+              figure={p.figure}
+              // The help draws what to look at, but not the name.
+              overlay={!bare && help.visible ? geoOverlay(problem, geoHelpBeat(problem)) : {}}
+              label={geoQuestion(p, problem.answer, t)}
+            />
+          )}
+          {!bare && !help.visible && (
+            <Button variant="ghost" icon="👀" onClick={help.reveal}>
+              {t('peek')}
             </Button>
           )}
         </>
@@ -322,6 +359,18 @@ export function ProblemCard(props: Props) {
             onPick={submit}
             disabled={phase !== 'ask'}
             {...(choiceText ? { format: choiceText } : {})}
+            {...(isShapePrompt(p) && p.find
+              ? {
+                  render: (v: number) => (
+                    <ShapeFigure
+                      figure={p.find![p.options.indexOf(v)]!}
+                      overlay={!bare && help.visible ? findOverlay(p, v) : {}}
+                      label={choiceText ? choiceText(v) : ''}
+                      small
+                    />
+                  ),
+                }
+              : {})}
           />
         )
       )}
@@ -518,6 +567,7 @@ export function traceReplay(
 ): ReplayStep[] {
   const steps = problem.strategy.steps;
   const p = problem.prompt;
+  if (isShapePrompt(p)) return geoReplay(problem, ts, fmt);
   if (isTimePrompt(p)) {
     // Time steps are times and minutes: they are read with the clock formatter.
     return steps.map((s, i) => {

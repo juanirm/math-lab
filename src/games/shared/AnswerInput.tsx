@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Choices } from './Choices';
 import { NumberPad } from './NumberPad';
 
@@ -11,6 +12,8 @@ interface Props {
   variant?: 'bubbles' | 'buttons';
   /** How a choice is written (money: 2,50 €). */
   format?: (n: number) => string;
+  /** Picture choices (geometry). */
+  render?: (n: number) => ReactNode;
 }
 
 /** Choices to tap, or a keypad; a physical keyboard works with both. */
@@ -23,6 +26,7 @@ export function AnswerInput({
   disabled,
   variant,
   format,
+  render,
 }: Props) {
   if (mode === 'keypad')
     return <NumberPad onKey={press} disabled={disabled} canSubmit={buffer.length > 0} />;
@@ -33,6 +37,7 @@ export function AnswerInput({
       disabled={disabled}
       {...(variant ? { variant } : {})}
       {...(format ? { format } : {})}
+      {...(render ? { render } : {})}
     />
   );
 }

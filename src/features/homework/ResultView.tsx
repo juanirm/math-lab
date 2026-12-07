@@ -6,11 +6,14 @@ import { useFormat, useMoney } from '../../games/shared/useFormat';
 import { deleteResult, getResult } from '../../storage';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
+import { geoLabel } from '../../games/shared/narration';
 import { answerText, problemText, stageName } from './format';
 
 /** One kid's homework results (DESIGN §3.4): per block, and the mistakes. */
 export function ResultView({ id }: { id: string }) {
   const { t, i18n } = useTranslation(['homework', 'games']);
+  const ts = useTranslation('strategies').t;
+  const geo = (code: number) => geoLabel(code, ts);
   const fmt = useFormat();
   const money = useMoney();
   const [r, setR] = useState<HomeworkResult | null | undefined>(undefined);
@@ -81,7 +84,7 @@ export function ResultView({ id }: { id: string }) {
                   <span className="hw__problem">
                     {problemText(m.problem, fmt, money).replace(
                       '?',
-                      answerText(m.problem, m.problem.answer, fmt, money),
+                      answerText(m.problem, m.problem.answer, fmt, money, geo),
                     )}
                   </span>{' '}
                   <span className="muted">
@@ -89,7 +92,7 @@ export function ResultView({ id }: { id: string }) {
                     {m.given === null
                       ? t('results.dontKnow')
                       : t('results.answered', {
-                          given: answerText(m.problem, m.given, fmt, money),
+                          given: answerText(m.problem, m.given, fmt, money, geo),
                         })}
                   </span>
                 </li>
