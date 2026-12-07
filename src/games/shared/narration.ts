@@ -68,6 +68,12 @@ export function stepSentence(
       });
     case 'col':
       return colSentence(step, t, fmt);
+    case 'skip':
+      return t('skip', { step: fmt(step.step), terms: step.terms.map(fmt).join(', ') });
+    case 'mul':
+      return t('mul', { a: fmt(step.a), b: fmt(step.b), result: fmt(step.result) });
+    case 'div':
+      return t('div', { a: fmt(step.a), b: fmt(step.b), result: fmt(step.result) });
   }
 }
 

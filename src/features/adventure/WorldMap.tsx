@@ -67,9 +67,10 @@ export function WorldMap() {
 
   const best = state.progress.bestStars as Partial<Record<string, Stars>>;
   const open = openIslands(state.progress, state.playedSkills);
-  // The second sea (Track B) appears once one of its islands is open.
-  const seaBOpen = islandsOfSea('B').some((i) => open.has(i.id));
-  const shownSea: Island['sea'] = seaBOpen ? (sea ?? lastOpenSea(open)) : 'A';
+  // A sea (Track B, Track C) appears once one of its islands is open.
+  const seas = SEAS.filter((x) => x.id === 'A' || islandsOfSea(x.id).some((i) => open.has(i.id)));
+  const shownSea: Island['sea'] =
+    seas.length > 1 ? (sea && seas.some((x) => x.id === sea) ? sea : lastOpenSea(open)) : 'A';
   const islands = islandsOfSea(shownSea);
 
   if (!profile.companion) {
@@ -157,15 +158,12 @@ export function WorldMap() {
           </div>
         </div>
       )}
-      {seaBOpen && (
+      {seas.length > 1 && (
         <div className="world__seas">
           <Segmented
             label={t('seas.label')}
             value={shownSea}
-            options={[
-              { value: 'A' as const, label: `🖐️ ${t('seas.A')}` },
-              { value: 'B' as const, label: `🧱 ${t('seas.B')}` },
-            ]}
+            options={seas.map((x) => ({ value: x.id, label: `${x.emoji} ${t(`seas.${x.id}`)}` }))}
             onChange={(v) => {
               play('tap');
               setSea(v);
@@ -217,7 +215,7 @@ export function WorldMap() {
             </div>
           );
         })}
-        {!seaBOpen && (
+        {seas.length < SEAS.length && (
           <div className="sea__fog" style={at(88, 18)} aria-label={t('fog')}>
             ☁️☁️
             <span>{t('fog')}</span>
@@ -263,6 +261,12 @@ export function WorldMap() {
     </div>
   );
 }
+
+const SEAS: { id: Island['sea']; emoji: string }[] = [
+  { id: 'A', emoji: '🖐️' },
+  { id: 'B', emoji: '🧱' },
+  { id: 'C', emoji: '🌱' },
+];
 
 /** The sea of the newest open island (where the kid is heading). */
 function lastOpenSea(open: Set<string>): Island['sea'] {

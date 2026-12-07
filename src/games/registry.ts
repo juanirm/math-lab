@@ -13,6 +13,9 @@ export const GAME_LOADERS: Record<GameId, () => Promise<GameModule>> = {
   rana: () => import('./rana').then((m) => m.rana),
   tienda: () => import('./tienda').then((m) => m.tienda),
   donde: () => import('./donde').then((m) => m.donde),
+  huerto: () => import('./huerto').then((m) => m.huerto),
+  tablas: () => import('./tablas').then((m) => m.tablas),
+  reparto: () => import('./reparto').then((m) => m.reparto),
 };
 
 export const LazyGame = {
@@ -23,4 +26,7 @@ export const LazyGame = {
   rana: lazy(() => import('./rana').then((m) => ({ default: m.rana.Component }))),
   tienda: lazy(() => import('./tienda').then((m) => ({ default: m.tienda.Component }))),
   donde: lazy(() => import('./donde').then((m) => ({ default: m.donde.Component }))),
+  huerto: lazy(() => import('./huerto').then((m) => ({ default: m.huerto.Component }))),
+  tablas: lazy(() => import('./tablas').then((m) => ({ default: m.tablas.Component }))),
+  reparto: lazy(() => import('./reparto').then((m) => ({ default: m.reparto.Component }))),
 } as const;

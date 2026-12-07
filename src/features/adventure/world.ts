@@ -15,8 +15,8 @@ export interface Stage {
 
 export interface Island {
   id: IslandId;
-  /** Track A islands sit in the first sea, Track B in the second. */
-  sea: 'A' | 'B';
+  /** One sea per track: A (to 20), B (place value), C (× and ÷). */
+  sea: 'A' | 'B' | 'C';
   emoji: string;
   /** Position on the map, in % of the map box. */
   x: number;
@@ -145,6 +145,68 @@ export const ISLANDS: Island[] = [
       { game: 'tienda', level: 'colSub', skill: 'B9' },
     ],
   },
+  // Track C (Phase 6): multiplication and division, in the third sea.
+  {
+    id: 'orchard',
+    sea: 'C',
+    emoji: '🌱',
+    x: 13,
+    y: 66,
+    stages: [
+      { game: 'huerto', level: 'groups', skill: 'C1' },
+      { game: 'huerto', level: 'rows', skill: 'C2' },
+      { game: 'huerto', level: 'rowsBig', skill: 'C2' },
+    ],
+  },
+  {
+    id: 'easy',
+    sea: 'C',
+    emoji: '🔟',
+    x: 31,
+    y: 36,
+    stages: [
+      { game: 'tablas', level: 't2', skill: 'C3' },
+      { game: 'tablas', level: 't10', skill: 'C3' },
+      { game: 'tablas', level: 't5', skill: 'C3' },
+    ],
+  },
+  {
+    id: 'doubles',
+    sea: 'C',
+    emoji: '🪞',
+    x: 50,
+    y: 68,
+    stages: [
+      { game: 'tablas', level: 't4', skill: 'C4' },
+      { game: 'tablas', level: 't8', skill: 'C4' },
+      { game: 'tablas', level: 't3', skill: 'C4' },
+      { game: 'tablas', level: 't6', skill: 'C4' },
+    ],
+  },
+  {
+    id: 'tricks',
+    sea: 'C',
+    emoji: '🪄',
+    x: 69,
+    y: 36,
+    stages: [
+      { game: 'tablas', level: 't9', skill: 'C5' },
+      { game: 'tablas', level: 't7', skill: 'C5' },
+      { game: 'huerto', level: 'split', skill: 'C6' },
+    ],
+  },
+  {
+    id: 'sharing',
+    sea: 'C',
+    emoji: '🍰',
+    x: 86,
+    y: 64,
+    stages: [
+      { game: 'reparto', level: 'share', skill: 'C7' },
+      { game: 'reparto', level: 'factor', skill: 'C7' },
+      { game: 'reparto', level: 'casita', skill: 'C7' },
+    ],
+  },
 ];
 
 export const islandsOfSea = (sea: Island['sea']) => ISLANDS.filter((i) => i.sea === sea);
@@ -165,7 +227,10 @@ export function unlockedIslands(
 ): Set<Island['id']> {
   const open = new Set<Island['id']>();
   ISLANDS.forEach((island, i) => {
-    const prev = ISLANDS[i - 1];
+    // Each sea's first island follows the last island of the first sea
+    // (tables and place value both build on numbers to 20).
+    const firstOfSea = island.sea !== 'A' && ISLANDS[i - 1]?.sea !== island.sea;
+    const prev = firstOfSea ? islandsOfSea('A').at(-1) : ISLANDS[i - 1];
     const prevDone = !prev || islandSkills(prev).every((s) => (best[s] ?? 0) >= 1);
     const hasStar = islandSkills(island).some((s) => (best[s] ?? 0) >= 1);
     if (i === 0 || (prevDone && open.has(prev!.id)) || hasStar || opened.includes(island.id)) {
@@ -177,13 +242,14 @@ export function unlockedIslands(
 
 /**
  * Islands up to and including the one where placement stopped, in each sea.
- * `stoppedAtB` undefined means Track B wasn't tested (a test taken before
- * Phase 5): then the second sea stays as it is.
+ * `stoppedAtB` / `stoppedAtC` undefined means that track wasn't tested (a
+ * test taken before Phase 5 or 6): then its sea stays as it is.
  */
 export function islandsForPlacement(
   fluent: readonly string[],
   stoppedAt: string | null,
   stoppedAtB?: string | null,
+  stoppedAtC?: string | null,
 ): Island['id'][] {
   const out: Island['id'][] = [];
   const walk = (sea: Island['sea'], stop: string | null) => {
@@ -196,6 +262,7 @@ export function islandsForPlacement(
   };
   walk('A', stoppedAt);
   if (stoppedAtB !== undefined) walk('B', stoppedAtB);
+  if (stoppedAtC !== undefined) walk('C', stoppedAtC);
   return out;
 }
 
@@ -219,7 +286,12 @@ export function openIslands(
   progress: {
     bestStars: Partial<Record<string, Stars>>;
     parentOpenedAll?: boolean;
-    placement?: { fluent: string[]; stoppedAt: string | null; stoppedAtB?: string | null };
+    placement?: {
+      fluent: string[];
+      stoppedAt: string | null;
+      stoppedAtB?: string | null;
+      stoppedAtC?: string | null;
+    };
   },
   playedSkills: readonly string[] = [],
 ): Set<Island['id']> {
@@ -231,6 +303,7 @@ export function openIslands(
         progress.placement.fluent,
         progress.placement.stoppedAt,
         progress.placement.stoppedAtB,
+        progress.placement.stoppedAtC,
       ),
     );
   for (const island of ISLANDS) {

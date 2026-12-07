@@ -19,7 +19,14 @@
     "B6": "Two-digit sums and differences",
     "B7": "Round and adjust",
     "B8": "Numbers up to 9,999",
-    "B9": "Column sums and differences (carrying)"
+    "B9": "Column sums and differences (carrying)",
+    "C1": "Equal groups",
+    "C2": "Rows and columns (arrays)",
+    "C3": "2, 5 and 10 times tables",
+    "C4": "3, 4, 6 and 8 times tables",
+    "C5": "7 and 9 times tables",
+    "C6": "Splitting an array (7 × 8 = 5 × 8 + 2 × 8)",
+    "C7": "Sharing and dividing"
   },
   "support": {
     "adaptive": "Their level",
@@ -154,8 +161,10 @@
     "slip": {
       "off-by-ten": "Loses or adds a ten ({{count}} times)",
       "place-slip": "Digits in the wrong places ({{count}} times)",
-      "lost-carry": "Forgets the carry ({{count}} times)"
-    }
+      "lost-carry": "Forgets the carry ({{count}} times)",
+      "neighbour-fact": "Mixes up with the next fact ({{count}} times)"
+    },
+    "trackC": "Multiplying and dividing"
   },
   "rewards": {
     "title": "Real rewards",

@@ -54,5 +54,8 @@
   "colEqualStart": "{{place}}:",
   "colEqualExtra": "{{place}}: {{bottom}} and the {{extra}} I carried is {{need}}.",
   "colEqualTen": "{{top}} is less than {{need}}: make it {{top10}}. From {{need}} to {{top10}} is {{value}}: write {{value}} and carry 1.",
-  "colEqual": "From {{need}} to {{top}} is {{value}}: write {{value}}."
+  "colEqual": "From {{need}} to {{top}} is {{value}}: write {{value}}.",
+  "skip": "Jumps of {{step}}: {{terms}}",
+  "mul": "{{a}} times {{b}} is {{result}}",
+  "div": "{{a}} divided by {{b}} is {{result}}"
 }

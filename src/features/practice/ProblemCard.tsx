@@ -13,6 +13,8 @@ import { stepSentence, traceSentences } from '../../games/shared/narration';
 import { useAnswerEntry } from '../../games/shared/useAnswerEntry';
 import { useFormat } from '../../games/shared/useFormat';
 import { useHelp } from '../../games/shared/useHelp';
+import { beatOfStep, isTimes } from '../../games/times/model';
+import { TimesPicture } from '../../games/times/TimesPicture';
 import { buzz, play } from '../../juice/sound';
 import { PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
@@ -248,6 +250,17 @@ function Expr({ problem, slot, filled }: { problem: Problem; slot: string; fille
         = {box}
       </>
     );
+  if (p.kind === 'groups' || p.kind === 'times' || p.kind === 'divide') {
+    const [a, b] = p.kind === 'groups' ? [p.groups, p.size] : [p.a, p.b];
+    return (
+      <>
+        <span>
+          {fmt(a)} {p.kind === 'divide' ? '÷' : '×'} {fmt(b)}
+        </span>{' '}
+        = {box}
+      </>
+    );
+  }
   return box;
 }
 
@@ -303,6 +316,7 @@ function Trays({ ns, label }: { ns: number[]; label: string }) {
 function ProblemPicture({ problem }: { problem: Problem }) {
   const p = problem.prompt;
   const fmt = useFormat();
+  if (isTimes(p)) return <TimesPicture problem={problem} beat={0} label="" format={fmt} />;
   if (p.kind === 'build') {
     const counts: number[] = [];
     p.counts.forEach((c) => (counts[c.place] = c.count));
@@ -381,6 +395,22 @@ export function traceReplay(
       sentence: stepSentence(s, ts, fmt),
       visual: <Quantity n={p.n} arrangement={p.arrangement} label="" />,
     }));
+  }
+  if (isTimes(p)) {
+    return steps.map((s, i) => {
+      const sentence = stepSentence(s, ts, fmt);
+      return {
+        sentence,
+        visual: (
+          <TimesPicture
+            problem={problem}
+            beat={beatOfStep(problem, i)}
+            label={sentence}
+            format={fmt}
+          />
+        ),
+      };
+    });
   }
   const kind = problem.strategy.strategy;
   if (p.kind === 'locate') {

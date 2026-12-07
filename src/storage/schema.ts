@@ -168,6 +168,8 @@ export interface ProgressRecord {
     stoppedAt: string | null;
     /** Track B's stop (Phase 5). Missing: Track B wasn't tested. */
     stoppedAtB?: string | null;
+    /** Track C's stop (Phase 6); missing in tests taken before it. */
+    stoppedAtC?: string | null;
   };
   /** The kid chose "not now" for the placement; ask again later from the map. */
   placementSkipped?: boolean;

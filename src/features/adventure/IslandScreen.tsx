@@ -16,6 +16,9 @@ const GAME_EMOJI = {
   rana: '🐸',
   tienda: '🧱',
   donde: '📍',
+  huerto: '🥕',
+  tablas: '✖️',
+  reparto: '🍰',
 } as const;
 
 /** An island: its games (stages), with the suggested one marked. */

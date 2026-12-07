@@ -147,5 +147,50 @@
       "any": "Any number"
     },
     "half": "Halfway is 50"
+  },
+  "huerto": {
+    "title": "Row Garden",
+    "groupsQ": "{{groups}} baskets with {{size}} in each. How many?",
+    "tapHint": "Tap each row to count it",
+    "levels": {
+      "groups": "Equal baskets",
+      "groupsAll": "Baskets of every size",
+      "rows": "Small rows",
+      "rowsBig": "Big rows",
+      "split": "Split the garden",
+      "splitBig": "Split big gardens"
+    }
+  },
+  "tablas": {
+    "title": "Tables with Tricks",
+    "timesQ": "What is {{a}} times {{b}}?",
+    "tapHint": "Tap to see the trick",
+    "levels": {
+      "t2": "2 times table",
+      "t10": "10 times table",
+      "t5": "5 times table",
+      "easyMix": "2, 5 and 10",
+      "t4": "4 times table",
+      "t8": "8 times table",
+      "t3": "3 times table",
+      "t6": "6 times table",
+      "doublesMix": "3, 4, 6 and 8",
+      "t9": "9 times table",
+      "t7": "7 times table",
+      "tricksMix": "7 and 9"
+    }
+  },
+  "reparto": {
+    "title": "Fair Shares",
+    "shareQ": "Share {{a}} among {{b}} plates. How many on each plate?",
+    "divQ": "What is {{a}} divided by {{b}}?",
+    "tapHint": "Tap the pile to share",
+    "each": "{{n}} on each plate",
+    "levels": {
+      "share": "Share on plates",
+      "factor": "Times what?",
+      "factorAll": "All the tables",
+      "casita": "The little house"
+    }
   }
 }

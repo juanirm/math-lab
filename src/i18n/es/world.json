@@ -10,7 +10,12 @@
     "line": "Faro de la Recta",
     "decades": "Escalera de las Decenas",
     "market": "Mercado del Cambio",
-    "thousands": "Castillo de los Miles"
+    "thousands": "Castillo de los Miles",
+    "orchard": "Huerto de las Filas",
+    "easy": "Isla de las Tablas Fáciles",
+    "doubles": "Isla de los Espejos",
+    "tricks": "Torre de los Trucos",
+    "sharing": "Merienda del Reparto"
   },
   "fog": "Islas por descubrir",
   "locked": "Consigue una estrella en cada juego de la isla anterior para llegar aquí",
@@ -83,8 +88,8 @@
     "frames": "Marcos de diez",
     "beads": "Ábaco",
     "hands": "Manos",
-    "howPrompt": "Escribe una suma o una resta y te enseño cómo se hace",
-    "unsupported": "Escribe algo como 38+7, 52−27 o 365+278 (números hasta 9.999).",
+    "howPrompt": "Escribe una cuenta (+, −, ×, ÷) y te enseño cómo se hace",
+    "unsupported": "Escribe algo como 38+7, 52−27, 365+278, 7×8 o 56÷8 (× y ÷ hasta 10 × 10, divisiones exactas).",
     "another": "Otra cuenta",
     "blocks": "Bloques",
     "mental": "Pensando",
@@ -113,6 +118,7 @@
   "seas": {
     "A": "Mar del Diez",
     "B": "Mar de las Decenas",
-    "label": "Elige el mar"
+    "label": "Elige el mar",
+    "C": "Mar de las Tablas"
   }
 }

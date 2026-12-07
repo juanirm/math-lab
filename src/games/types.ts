@@ -3,7 +3,18 @@ import type { AttemptInput } from '../core/attempts';
 import type { Rng } from '../core/rng';
 import type { SkillId, StrategyId, SubtractionMethod, SupportLevel } from '../core/types';
 
-export const GAME_IDS = ['amigos', 'puente', 'flash', 'separa', 'rana', 'tienda', 'donde'] as const;
+export const GAME_IDS = [
+  'amigos',
+  'puente',
+  'flash',
+  'separa',
+  'rana',
+  'tienda',
+  'donde',
+  'huerto',
+  'tablas',
+  'reparto',
+] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface GameLevel {
