@@ -13,7 +13,7 @@ interface Props {
   dealLabel?: string;
 }
 
-const R = 9;
+const R = 12;
 
 /**
  * Sharing (C7): a pile dealt one round at a time, one counter to each plate,
@@ -21,7 +21,7 @@ const R = 9;
  */
 export function Plates({ plates, each, pile, label, onDeal, dealLabel }: Props) {
   const perRow = 5;
-  const plateSize = 96;
+  const plateSize = 110;
   const dots = (n: number, kind: 'a' | 'b', size: number) => {
     const cols = Math.min(perRow, Math.max(1, n));
     const rowsN = Math.ceil(n / perRow);

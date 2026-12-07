@@ -159,7 +159,8 @@
       "rowsBig": "Filas grandes",
       "split": "Partir el huerto",
       "splitBig": "Partir huertos grandes"
-    }
+    },
+    "rowsQ": "{{a}} filas de {{b}} plantas. ¿Cuántas hay?"
   },
   "tablas": {
     "title": "Tablas con Truco",

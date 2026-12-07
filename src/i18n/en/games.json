@@ -159,7 +159,8 @@
       "rowsBig": "Big rows",
       "split": "Split the garden",
       "splitBig": "Split big gardens"
-    }
+    },
+    "rowsQ": "{{a}} rows of {{b}} plants. How many?"
   },
   "tablas": {
     "title": "Tables with Tricks",

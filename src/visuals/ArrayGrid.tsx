@@ -32,7 +32,7 @@ const GAP = 4;
  * Arrays (DESIGN §4.2): `rows` rows of `cols` counters, read as rows × cols.
  * Bands colour the columns by a table's trick; a cut splits the rows; lit
  * rows show skip counting. Counters keep the 5-structure: after every 5
- * columns and every 5 rows there is a wider gap.
+ * rows, and every 5 columns (or at each band's edge), there is a wider gap.
  */
 export function ArrayGrid({
   rows,
@@ -56,7 +56,12 @@ export function ArrayGrid({
     }
     return 'a';
   };
-  const colX = (c: number) => c * (CELL + GAP) + Math.floor(c / 5) * 8 + (groups ? 10 : 4);
+  // Wider gaps every 5 columns, or at the trick's band edges when there are bands.
+  const edges: number[] = [];
+  if (bands && bands.length > 1) bands.reduce((e, w) => (edges.push(e + w), e + w), 0);
+  const gapsBefore = (c: number) =>
+    edges.length ? edges.filter((e) => e <= c && e < cols).length : Math.floor(c / 5);
+  const colX = (c: number) => c * (CELL + GAP) + gapsBefore(c) * 8 + (groups ? 10 : 4);
   const rowGap = groups ? 14 : 4;
   const rowY = (r: number) =>
     r * (CELL + rowGap) +

@@ -425,8 +425,8 @@
 
 /* arrays (Track C) */
 .arraygrid {
-  max-height: 46vh;
-  width: auto;
+  width: min(100%, 560px);
+  max-height: 44vh;
 }
 .arraygrid__basket {
   fill: color-mix(in srgb, #8a5a2b 14%, var(--c-surface));
@@ -444,7 +444,9 @@
 }
 .arraygrid__row.is-lit .arraygrid__basket,
 .arraygrid__row.is-lit .arraygrid__hit {
-  fill: color-mix(in srgb, var(--c-primary) 16%, transparent);
+  fill: color-mix(in srgb, var(--c-gem) 30%, transparent);
+  stroke: var(--c-gem);
+  stroke-width: 3;
 }
 .arraygrid__faded {
   fill: none;

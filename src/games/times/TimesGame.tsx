@@ -80,7 +80,8 @@ function TimesProblem({
     () => choiceSets(problem, rng.shuffle, answerRange(problem)),
     [problem, rng],
   );
-  const choices = beat >= beats ? sets.few : sets.many;
+  // Fixed for the whole problem: choices that change size move under the kid's finger.
+  const choices = support === 'objects' ? sets.few : sets.many;
   const entry = useAnswerEntry({
     onSubmit: (v) => pickRef.current(v),
     enabled: phase === 'ask',
@@ -108,6 +109,12 @@ function TimesProblem({
     return () => window.clearTimeout(id);
   }, [autoPlay, beat, beats, tally]);
 
+  // The tap that opened the picture must not also count a row under it.
+  const pictureAt = useRef(0);
+  useEffect(() => {
+    if (help.visible) pictureAt.current = performance.now();
+  }, [help.visible]);
+
   if (!isTimes(p)) return null;
 
   function spoken(): string {
@@ -116,12 +123,14 @@ function TimesProblem({
     if (p.kind === 'divide' && p.form === 'share')
       return t('reparto.shareQ', { a: fmt(p.a), b: fmt(p.b) });
     if (p.kind === 'divide') return t('reparto.divQ', { a: fmt(p.a), b: fmt(p.b) });
+    if (p.kind === 'times' && game === 'huerto')
+      return t('huerto.rowsQ', { a: fmt(p.a), b: fmt(p.b) });
     if (p.kind === 'times') return t('tablas.timesQ', { a: fmt(p.a), b: fmt(p.b) });
     return '';
   }
 
   const tapBeat = () => {
-    if (phase !== 'ask' || beat >= beats) return;
+    if (phase !== 'ask' || beat >= beats || performance.now() - pictureAt.current < 400) return;
     setBeat((b) => b + 1);
     play('pop');
   };
