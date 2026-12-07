@@ -31,6 +31,12 @@ export const ISLAND_IDS = [
   'quarter',
   'tower',
   'hourglass',
+  'pencil',
+  'rails',
+  'corner',
+  'polygons',
+  'triangles',
+  'quads',
 ] as const;
 export type IslandId = (typeof ISLAND_IDS)[number];
 
@@ -211,6 +217,48 @@ export const STICKERS: readonly Sticker[] = [
     ['snail', '🐌'],
     ['rocket', '🚀'],
     ['calendar', '📅'],
+  ]),
+  ...common('pencil', [
+    ['crayon', '🖍️'],
+    ['ruler', '📏'],
+    ['brush', '🖌️'],
+    ['palette', '🎨'],
+    ['notebook', '📓'],
+  ]),
+  ...common('rails', [
+    ['train', '🚂'],
+    ['ladder', '🪜'],
+    ['crossroad', '🚦'],
+    ['zebra', '🦓'],
+    ['tram', '🚋'],
+  ]),
+  ...common('corner', [
+    ['triangleRuler', '📐'],
+    ['scissors', '✂️'],
+    ['fan', '🪭'],
+    ['book', '📖'],
+    ['slice', '🍰'],
+  ]),
+  ...common('polygons', [
+    ['honeycomb', '🐝'],
+    ['stopSign', '🛑'],
+    ['diamond', '💎'],
+    ['kite', '🪁'],
+    ['dice', '🎲'],
+  ]),
+  ...common('triangles', [
+    ['pyramid', '🔺'],
+    ['tent', '⛺'],
+    ['mountain', '⛰️'],
+    ['sailboat', '⛵'],
+    ['cheese', '🧀'],
+  ]),
+  ...common('quads', [
+    ['window', '🪟'],
+    ['door', '🚪'],
+    ['gift', '🎁'],
+    ['envelope', '✉️'],
+    ['chocolate', '🍫'],
   ]),
   // One rare sticker per island: its boss, now a friend.
   ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),

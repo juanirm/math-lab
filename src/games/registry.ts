@@ -20,6 +20,8 @@ export const GAME_LOADERS: Record<GameId, () => Promise<GameModule>> = {
   vuelta: () => import('./vuelta').then((m) => m.vuelta),
   torre: () => import('./torre').then((m) => m.torre),
   falta: () => import('./falta').then((m) => m.falta),
+  lapiz: () => import('./lapiz').then((m) => m.lapiz),
+  formas: () => import('./formas').then((m) => m.formas),
 };
 
 export const LazyGame = {
@@ -37,4 +39,6 @@ export const LazyGame = {
   vuelta: lazy(() => import('./vuelta').then((m) => ({ default: m.vuelta.Component }))),
   torre: lazy(() => import('./torre').then((m) => ({ default: m.torre.Component }))),
   falta: lazy(() => import('./falta').then((m) => ({ default: m.falta.Component }))),
+  lapiz: lazy(() => import('./lapiz').then((m) => ({ default: m.lapiz.Component }))),
+  formas: lazy(() => import('./formas').then((m) => ({ default: m.formas.Component }))),
 } as const;

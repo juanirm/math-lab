@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { check, choiceSets, choicesFor } from '../check';
+import { classify } from '../geometry';
 import { createRng, deriveSeed } from '../rng';
 import { verifyTrace } from '../strategies';
 import type { Generator, Problem } from '../types';
@@ -48,6 +49,8 @@ function evaluate(p: Problem): number {
       return e.end - e.start;
     case 'later':
       return e.start + e.minutes;
+    case 'shape':
+      return classify(e.figure, e.ask);
   }
 }
 

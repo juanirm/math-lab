@@ -27,6 +27,7 @@ interface Data {
 /** The parent report (LEARNING §6): evidence, not a diagnosis. Printable as a PDF. */
 export function Report({ profileId }: { profileId: string }) {
   const { t, i18n } = useTranslation('homework');
+  const ts = useTranslation('strategies').t;
   const profile = useApp((s) => s.profiles.find((p) => p.id === profileId));
   const [data, setData] = useState<Data | null>(null);
 
@@ -74,7 +75,11 @@ export function Report({ profileId }: { profileId: string }) {
           s: (ms / 1000).toLocaleString(i18n.language, { maximumFractionDigits: 1 }),
         });
 
-  const label = { num: formatter(i18n.language), money: moneyFormatter(i18n.language) };
+  const label = {
+    num: formatter(i18n.language),
+    money: moneyFormatter(i18n.language),
+    geo: (name: string) => ts(`geo.${name as 'square'}`),
+  };
 
   const download = () => {
     const blob = new Blob(

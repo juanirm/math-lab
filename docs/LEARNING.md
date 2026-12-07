@@ -101,8 +101,21 @@ Times are kept as minutes (3:15 is 3 × 60 + 15) on a 12-hour clock, and said th
 | E3 | Every five minutes, and the digital clock | long hand at 4: 5, 10, 15, 20 → *las 7 y 20*, 7:20 |
 | E4 | How long? Count up to the o'clock, then the hours, then the minutes (A11 with time) | 3:40 → 4:00 → 5:15: 20 min + 1 h 15 min = 1 h 35 min |
 
+### Track F: Geometry (lines, angles and shapes, Phase 9)
+What 3º studies in Spain: kinds of line, how two lines sit, kinds of angle, and naming polygons, triangles and quadrilaterals. Every answer is a name chosen from pictures or words; the figure is drawn by the app and checked by measuring it, so the right name never depends on a hand-made list. Shapes come turned and irregular in later levels, so the kid looks at the properties, not the usual picture. Names are the most exact one (a square is called a square, not a rectangle).
+| ID | Skill | Example |
+|---|---|---|
+| F1 | Kinds of line: straight, curved, broken (*poligonal*), mixed; line, ray and segment | a line with one dot and one arrow is a *semirrecta* |
+| F2 | Two lines: parallel, secant, perpendicular | stretch them: they never meet → *paralelas*; they meet like the corner of a sheet → *perpendiculares* |
+| F3 | Angles: acute, right, obtuse, flat | the corner of a sheet fits exactly → *recto*; the angle is smaller → *agudo* |
+| F4 | Polygons: closed with straight sides; named by their sides (triangle to octagon), sides and vertices counted | 6 sides → *hexágono*; a shape with a curved side is not a polygon |
+| F5 | Triangles by their sides (equilateral, isosceles, scalene) and by their angles (right, acute, obtuse) | 7 cm, 7 cm, 9 cm → *isósceles* |
+| F6 | Quadrilaterals: parallelograms (square, rectangle, rhombus, rhomboid), trapezium and trapezoid; right corners and parallel sides counted | two pairs of parallel sides, all sides equal, no right corner → *rombo* |
+
+The help draws on the figure one step at a time: dots or arrows at the ends, the lines stretched, the corner of a sheet of paper, the sides numbered, equal sides ticked, parallel sides in the same colour, right corners marked. Two slips are named in the report: calling a turned shape by another name (a turned square called a rhombus), and miscounting sides.
+
 ### Later
-Measurement (Phase 9), simple fractions (Phase 10), the 24-hour clock.
+Measurement (Phase 10), simple fractions (Phase 11), the 24-hour clock.
 
 **Placement test** (*Mapa del tesoro*): a friendly 10–15 minute adaptive check the first time a kid plays. It goes down the ladder until it finds the first non-fluent skill in each track, and opens the map from there. The parent can override it.
 

@@ -4,6 +4,8 @@ import type { SkillId } from '../../core/types';
 export interface LabelFormat {
   num(n: number): string;
   money(cents: number): string;
+  /** Geometry: a GEO name ("rhombus") in the parent's language. */
+  geo?(name: string): string;
 }
 
 const ARITH = /^(\d+)([+-])(\d+)(?::(?:up|col))?$/;
@@ -18,6 +20,11 @@ const TIMES = /^[gast]:(\d+)x(\d+)$/;
 export function problemLabel(skill: SkillId, key: string, f: LabelFormat): string | null {
   const track = skill[0];
   let m: RegExpExecArray | null;
+  if (track === 'F') {
+    // "quad:rhombus", "find:angle:acute"; counts ("countRight:2") say nothing alone.
+    m = /^(?:find:)?(\w+):([a-zA-Z]+)$/.exec(key);
+    return m && f.geo ? f.geo(m[2]!) : null;
+  }
   if (track === 'E') {
     if ((m = /^(?:clk|set):(\d+):(\d\d)$/.exec(key))) return `${m[1]}:${m[2]}`;
     if ((m = /^d:(\d+)-(\d+)$/.exec(key)))

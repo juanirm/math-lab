@@ -36,7 +36,11 @@ export type Misconception =
   /** Time: the number the long hand points at taken as the minutes (3:20 as 3:04). */
   | 'minute-number'
   /** Time: an hour taken as 100 minutes (4:15 − 3:40 = 75, E4). */
-  | 'hour-as-100';
+  | 'hour-as-100'
+  /** Geometry: a turned figure named by its look (a tilted square as a rhombus, F2, F6). */
+  | 'turned-shape'
+  /** Geometry: one side or corner more or less (a hexagon named a pentagon, F4). */
+  | 'miscounted-sides';
 
 export interface CheckResult {
   correct: boolean;
@@ -72,6 +76,11 @@ const factors = (p: Problem['prompt']): [number, number] | null =>
 
 function detect(problem: Problem, r: number): Misconception | undefined {
   const p = problem.prompt;
+  if (p.kind === 'shape') {
+    if (r === p.decoy) return 'turned-shape';
+    const counted = ['sides', 'countSides', 'countVertices'].includes(p.ask);
+    return counted && Math.abs(r - problem.answer) === 1 ? 'miscounted-sides' : undefined;
+  }
   const f = factors(p);
   if (f) {
     if (r === f[0] + f[1]) return 'wrong-operation';
@@ -137,6 +146,13 @@ function detect(problem: Problem, r: number): Misconception | undefined {
 export function distractors(problem: Problem, range: [number, number] = [0, 20]): number[] {
   const a = problem.answer;
   const p = problem.prompt;
+  // Geometry: the other names in play, the tempting one first; counts one off first.
+  if (p.kind === 'shape') {
+    const near = p.options.filter((o) => Math.abs(o - a) === 1);
+    return [
+      ...new Set([...(p.decoy !== undefined ? [p.decoy] : []), ...near, ...p.options]),
+    ].filter((o) => o !== a);
+  }
   const candidates = problem.skill.startsWith('E')
     ? timeDistractors(problem)
     : problem.skill.startsWith('D')
@@ -261,6 +277,7 @@ export function answerRange(problem: Problem): [number, number] {
   const p = problem.prompt;
   if (p.kind === 'missing') return [0, p.total];
   if (p.kind === 'digit') return [0, 9];
+  if (p.kind === 'shape') return [0, 100];
   if (problem.skill.startsWith('C')) return [0, 100];
   if (problem.skill.startsWith('D')) return [1, 10000];
   if (p.kind === 'duration') return [5, 720];

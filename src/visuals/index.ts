@@ -16,3 +16,4 @@ export { Casita } from './Casita';
 export { MoneyPiece, MoneyRow, Wallet } from './Money';
 export { useMoneyScale } from './useMoneyScale';
 export { Clock, DigitalClock } from './Clock';
+export { ShapeFigure, type GeoOverlay } from './Shape';

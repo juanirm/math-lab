@@ -23,6 +23,8 @@ const GAME_EMOJI = {
   vuelta: '🧾',
   torre: '🕰️',
   falta: '⏳',
+  lapiz: '✏️',
+  formas: '🏙️',
 } as const;
 
 /** An island: its games (stages), with the suggested one marked. */

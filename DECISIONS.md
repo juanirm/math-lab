@@ -530,3 +530,33 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** Claude
 **Context:** A new report card, "Lo que más tiempo le lleva", lists up to five skills whose typical time (right answers without help, last 20, at least 5) is at least 1,2× the estimate for the kid's age, slowest first, with both times and the three specific problems that take longest (at least 2 answers each), written as the kid saw them (7 × 8, 3:45, 2,50 €). Problems that need their picture to make sense (place value, counting) are left unnamed. It says plainly that the estimate is a guide.
 **Instead of:** Ranking by raw time (long problems would always top it), or a percentile against other kids (no data).
+
+## 2026-12-07-030 Geometry is Phase 9, on two seas; measurement and fractions move down one
+**Status:** Accepted
+**Deciders:** both (the user asked for geometry as the next phase, on what their kid studies now; Claude chose the shape of it)
+**Context:** The kid is studying kinds of line, angles, polygons, triangles and quadrilaterals, so Track F is geometry and comes before measurement (now Phase 10, Track G), fractions (11, Track H) and worksheets (12). Six skills climb in order: F1 kinds of line, F2 two lines, F3 angles, F4 polygons, F5 triangles, F6 quadrilaterals. They sit on two seas so each stays short: Mar de las Líneas (F1–F3, game El Lápiz Mágico) and Mar de los Polígonos (F4–F6, La Ciudad de las Formas), three islands each with four levels from easy to hard: upright figures, then turned or irregular ones, then "find" levels where the kid taps the right picture. Extra levels (count vertices, right corners, parallel sides) are for practice and homework.
+**Instead of:** One long sea, or keeping measurement as Phase 9.
+
+## 2026-12-07-031 The placement test does not ask about geometry
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Geometry is about names and properties, not fluency, and it is being taught now, so a test would add minutes and tell little. The Mar de las Líneas opens after the last island of the first sea, like the other seas, and starts at its first island; the Mar de los Polígonos opens once the angles island (Faro de la Escuadra) has its stars, because triangles and quadrilaterals are named by their angles. The parent can open islands by hand.
+**Instead of:** A geometry track in Mapa del tesoro.
+
+## 2026-12-07-032 Shapes are drawn by the app and named by measuring them
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Every figure is built from numbers (points, bends, line ends) and every answer comes from classifiers that measure it (angles, equal sides, parallel sides), so a problem can never show one shape and expect another name. Answers are numeric codes for names, so checking, traces, stars and the report work as for every other track. Corners within 8° of a right angle but not right are never drawn, so a kid's eye is never asked to tell 85° from 90°. Triangle lengths are whole centimetres. Quadrilaterals get their most exact name: a square is a *cuadrado*, not a rectangle or rhombus; the family question (parallelogram, trapezium or trapezoid) is asked separately. Spanish school names are used: *trapecio* has one pair of parallel sides and *trapezoide* none.
+**Instead of:** Hand-drawn shape lists, or accepting every true name (a square as a rectangle), which would make the choices confusing at this age.
+
+## 2026-12-07-033 How the geometry help works
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The help draws on the figure one step per tap, as in the other games: line ends (dot or arrow), the lines stretched until they meet or don't, the corner of a sheet of paper to compare angles (the tool the kid has at school), the sides numbered, equal sides ticked, parallel sides in the same colour, right corners marked. In "find" levels the help draws the same marks on every picture, so it never points at the answer. In landscape the figure sits beside its help and choices.
+**Instead of:** A help that names the shape at once, or highlighting the right picture.
+
+## 2026-12-07-034 Two geometry slips in the report
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The report names two slips when they happen at least twice: a turned shape called by another name (a turned square called a rhombus, a turned rectangle a rhomboid, perpendicular lines called secant), and miscounted sides (one too many or too few). The wrong choices offered include the turned-shape name and the counts one off, so the slip can show up.
+**Instead of:** Only counting wrong answers.

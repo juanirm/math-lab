@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import { saidHour } from '../../core/clock';
+import { geoName } from '../../core/geometry';
 import type { Place, StrategyStep, StrategyTrace } from '../../core/types';
 import { plainClock, type ClockFormat } from './useFormat';
 
@@ -104,7 +105,49 @@ export function stepSentence(
       const time = step.result;
       return t('clockIs', { count: saidHour(time), time: c.words(time), digital: c.digital(time) });
     }
+    case 'ends':
+      return t(`geoEnds.${step.ends}`);
+    case 'stroke':
+      return t(
+        step.curved === 0
+          ? step.pieces === 1
+            ? 'geoStroke.straight'
+            : 'geoStroke.broken'
+          : step.curved === step.pieces
+            ? 'geoStroke.curved'
+            : 'geoStroke.mixed',
+      );
+    case 'meet':
+      return t(step.meet ? 'geoMeet.yes' : 'geoMeet.no');
+    case 'paper':
+      return t(`geoPaper.${step.fit}`);
+    case 'closed':
+      return t(
+        !step.closed ? 'geoClosed.open' : step.straight ? 'geoClosed.yes' : 'geoClosed.curved',
+      );
+    case 'count':
+      return t(`geoCount.${step.what}`, { n: fmt(step.n) });
+    case 'equal':
+      return t(
+        step.n === step.of
+          ? 'geoEqual.all'
+          : step.n === 1
+            ? 'geoEqual.none'
+            : step.of === 3
+              ? 'geoEqual.two'
+              : 'geoEqual.notAll',
+      );
+    case 'name': {
+      const name = geoName(step.code);
+      return name ? t(`geoIsName.${name}`) : '';
+    }
   }
+}
+
+/** The name of a GEO code ("un rombo" is written without the article). */
+export function geoLabel(code: number, t: TFunction<'strategies'>): string {
+  const name = geoName(code);
+  return name ? t(`geo.${name}`) : String(code);
 }
 
 /** Jumps, totals and sums of a time problem: times and minutes, not numbers. */
