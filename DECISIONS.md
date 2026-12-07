@@ -364,8 +364,8 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Instead of:** One long route with 10 islands, which doesn't fit a phone and mixes two ladders that a kid climbs in parallel.
 
 ## 2026-12-07-002 Column subtraction defaults to borrowing; the parent and the kid can switch
-**Status:** Accepted
-**Deciders:** Claude (pending the parent's confirmation)
+**Status:** Accepted (confirmed by the parent 2026-12-07)
+**Deciders:** Claude, parent
 **Context:** Both methods from DESIGN are built: *pedir prestado* (break 1 ten into 10 units, crossing out; borrowing through zeros works) and *me llevo una* (equal addition: 10 more on top, 1 more below in the next column). The default is borrowing, because it is the same move as the Tienda's "Romper 1 decena" trade, so the blocks and the notebook tell one story. The parent sets the kid's method in the profile ("Restas en columna"). The kid can change it on the first column of each subtraction in the Tienda, and in the Lab; that choice lasts for that problem.
 **Instead of:** Only one method (many Spanish schools teach *me llevo una*, so a kid could be taught the other one at school), or asking every time.
 
