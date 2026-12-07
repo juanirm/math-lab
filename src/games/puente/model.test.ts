@@ -32,4 +32,26 @@ describe('Puente del Diez frames', () => {
       expect(end.ghost1.length + end.ghost2.length).toBe(set.b);
     }
   });
+
+  it('lifts the frames one decade up for B5: 38 + 5 and 42 − 7', () => {
+    const base = GENERATORS.B5.generate(createRng('b'), GENERATORS.B5.defaults);
+    const add = setupFor({
+      ...base,
+      prompt: { kind: 'binary', op: '+', a: 38, b: 5 },
+      answer: 43,
+    });
+    expect(add).toMatchObject({ base: 30, a: 8, b: 5, gap: 2, rest: 3, answer: 43 });
+    const sub = setupFor({
+      ...base,
+      prompt: { kind: 'binary', op: '-', a: 42, b: 7 },
+      answer: 35,
+    });
+    expect(sub).toMatchObject({ base: 30, a: 12, gap: 2, rest: 5, answer: 35 });
+    for (let k = 0; k < 300; k++) {
+      const p = GENERATORS.B5.generate(createRng(`d${k}`), GENERATORS.B5.defaults);
+      const set = setupFor(p);
+      const end = framesAt(set, set.op === '+' ? set.gap : set.b);
+      expect(set.base + count(end.f1) + count(end.f2)).toBe(p.answer);
+    }
+  });
 });

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { check, choiceSets } from '../../core/check';
-import { GENERATORS, type A8Params, type A9Params } from '../../core/generators';
+import { answerRange, check, choiceSets } from '../../core/check';
+import { GENERATORS, type A8Params, type A9Params, type B5Params } from '../../core/generators';
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
 import { afterBoth, PACE } from '../../juice/timing';
 import { speak } from '../../juice/speech';
-import { BondDiagram, modeFor, NumberLine, TenFrame } from '../../visuals';
+import { BaseTenBlocks, BondDiagram, modeFor, NumberLine, TenFrame } from '../../visuals';
 import { AnswerInput } from '../shared/AnswerInput';
 import { HelpGate } from '../shared/HelpGate';
 import { useAnswerEntry } from '../shared/useAnswerEntry';
@@ -32,10 +32,19 @@ type Phase = 'try' | 'build' | 'answer' | 'right' | 'replay';
  * Original design.
  */
 export function PuenteGame(props: GameProps) {
-  const gen = (props.level.skill === 'A9' ? GENERATORS.A9 : GENERATORS.A8) as Generator<
-    A8Params | A9Params
-  >;
-  const round = useRound(gen, props.level.params as A8Params | A9Params, props.rng, props.rounds);
+  const gen = (
+    props.level.skill === 'A9'
+      ? GENERATORS.A9
+      : props.level.skill === 'B5'
+        ? GENERATORS.B5
+        : GENERATORS.A8
+  ) as Generator<A8Params | A9Params | B5Params>;
+  const round = useRound(
+    gen,
+    props.level.params as A8Params | A9Params | B5Params,
+    props.rng,
+    props.rounds,
+  );
   const { onRoundEnd } = props;
   useEffect(() => {
     if (round.done) onRoundEnd({ total: round.total, correctFirstTry: round.correctFirstTry() });
@@ -76,7 +85,10 @@ function PuenteProblem({
   const setup = useMemo(() => setupFor(problem), [problem]);
   const mode = modeFor(support);
 
-  const sets = useMemo(() => choiceSets(problem, rng.shuffle, [1, 20]), [problem, rng]);
+  const sets = useMemo(
+    () => choiceSets(problem, rng.shuffle, problem.skill === 'B5' ? answerRange(problem) : [1, 20]),
+    [problem, rng],
+  );
   // From memory: twice the options (harder to guess). With the help: fewer.
   const answerChoices = help.visible ? sets.few : sets.many;
   const entry = useAnswerEntry({
@@ -209,7 +221,8 @@ function PuenteProblem({
           : true
         : phase !== 'build' || progress >= s.gap;
   const objects = mode === 'objects' && phase === 'build';
-  const tens = s.op === '+' ? `10 + ${fmt(s.rest)}` : `10 − ${fmt(s.rest)}`;
+  const tens =
+    s.op === '+' ? `${fmt(s.base + 10)} + ${fmt(s.rest)}` : `${fmt(s.base + 10)} − ${fmt(s.rest)}`;
 
   return shell(
     <div className="puente">
@@ -226,6 +239,12 @@ function PuenteProblem({
 
       <HelpGate visible={phase !== 'try' || help.visible} onReveal={help.reveal}>
         <div className={`puente__frames ${isBridged ? 'is-bridged' : ''}`}>
+          {s.base > 0 && (
+            <div className="puente__base">
+              <BaseTenBlocks counts={[0, s.base / 10]} label={fmt(s.base)} small />
+              <span className="puente__plus">{fmt(s.base)} +</span>
+            </div>
+          )}
           <TenFrame
             cells={frames.f1}
             ghost={frames.ghost1}
@@ -290,24 +309,26 @@ function replaySteps(
     );
   };
   const line = () => {
-    const lo = s.op === '+' ? s.a : s.answer;
-    const hi = s.op === '+' ? s.answer : s.a;
+    const start = s.base + s.a;
+    const ten = s.base + 10;
+    const lo = s.op === '+' ? start : s.answer;
+    const hi = s.op === '+' ? s.answer : start;
     const jumps =
       s.op === '+'
         ? [
-            { from: s.a, to: 10, label: `+${fmt(s.gap)}` },
-            { from: 10, to: s.answer, label: `+${fmt(s.rest)}` },
+            { from: start, to: ten, label: `+${fmt(s.gap)}` },
+            { from: ten, to: s.answer, label: `+${fmt(s.rest)}` },
           ]
         : [
-            { from: s.a, to: 10, label: `−${fmt(s.gap)}` },
-            { from: 10, to: s.answer, label: `−${fmt(s.rest)}` },
+            { from: start, to: ten, label: `−${fmt(s.gap)}` },
+            { from: ten, to: s.answer, label: `−${fmt(s.rest)}` },
           ];
     return (
       <NumberLine
         min={lo - 1}
         max={hi + 1}
-        marks={[...new Set([s.a, 10, s.answer])]}
-        emphasize={10}
+        marks={[...new Set([start, ten, s.answer])]}
+        emphasize={ten}
         jumps={jumps}
         label={sentences.at(-1) ?? ''}
         format={fmt}

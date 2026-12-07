@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { check, choiceSets } from '../../core/check';
-import { GENERATORS, type A11Params, type A8Params } from '../../core/generators';
+import { answerRange, check, choiceSets } from '../../core/check';
+import { GENERATORS } from '../../core/generators';
 import type { Generator, Problem } from '../../core/types';
 import { buzz, play } from '../../juice/sound';
 import { PACE, readMs } from '../../juice/timing';
@@ -20,6 +20,7 @@ import { useRound, type Round } from '../shared/useRound';
 import type { GameProps } from '../types';
 import { FrogLine } from './FrogLine';
 import { friendlyHops } from './hops';
+import { TensRana } from './TensRana';
 
 /** Time between the frog's hops when it shows the way after an answer. */
 const HOP_MS = 600;
@@ -31,16 +32,16 @@ const HOP_MS = 600;
  * Original design.
  */
 export function RanaGame(props: GameProps) {
-  const gen = (props.level.skill === 'A8' ? GENERATORS.A8 : GENERATORS.A11) as Generator<
-    A8Params | A11Params
-  >;
-  const round = useRound(gen, props.level.params as A8Params | A11Params, props.rng, props.rounds);
+  const gen = (GENERATORS as unknown as Record<string, Generator<unknown>>)[props.level.skill]!;
+  const round = useRound(gen, props.level.params, props.rng, props.rounds);
   const { onRoundEnd } = props;
   useEffect(() => {
     if (round.done) onRoundEnd({ total: round.total, correctFirstTry: round.correctFirstTry() });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round.done]);
   if (round.done) return null;
+  if (['B2', 'B4', 'B7'].includes(props.level.skill))
+    return <TensRana key={round.position} {...props} problem={round.problem} round={round} />;
   return <RanaProblem key={round.position} {...props} problem={round.problem} round={round} />;
 }
 
@@ -70,7 +71,15 @@ function RanaProblem({
   const firstTryOk = useRef(true);
   const pickRef = useRef<(v: number) => void>(() => undefined);
 
-  const sets = useMemo(() => choiceSets(problem, rng.shuffle, [1, 20]), [problem, rng]);
+  const sets = useMemo(
+    () =>
+      choiceSets(
+        problem,
+        rng.shuffle,
+        problem.skill.startsWith('B') ? answerRange(problem) : [1, 20],
+      ),
+    [problem, rng],
+  );
   const choices = help.visible ? sets.few : sets.many;
   const entry = useAnswerEntry({
     onSubmit: (v) => pickRef.current(v),

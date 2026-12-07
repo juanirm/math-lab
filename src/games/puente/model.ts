@@ -17,6 +17,11 @@ export interface BridgeSetup {
   rest: number;
   answer: number;
   swapped: boolean;
+  /**
+   * The tens below the frames (B5): 38 + 5 draws 3 tens as rods and 8 + 5 on
+   * the frames; 42 − 7 draws 3 tens and 12 − 7. 0 for Track A.
+   */
+  base: number;
 }
 
 export function setupFor(problem: Problem): BridgeSetup {
@@ -25,17 +30,31 @@ export function setupFor(problem: Problem): BridgeSetup {
   if (op === '+') {
     const big = Math.max(a, b);
     const small = Math.min(a, b);
+    const base = Math.floor(big / 10) * 10;
+    const local = big - base;
     return {
       op,
-      a: big,
+      a: local,
       b: small,
-      gap: 10 - big,
-      rest: small - (10 - big),
+      gap: 10 - local,
+      rest: small - (10 - local),
       answer: a + b,
       swapped: b > a,
+      base,
     };
   }
-  return { op, a, b, gap: a - 10, rest: b - (a - 10), answer: a - b, swapped: false };
+  const base = Math.max(0, Math.floor(a / 10) * 10 - 10);
+  const local = a - base;
+  return {
+    op,
+    a: local,
+    b,
+    gap: local - 10,
+    rest: b - (local - 10),
+    answer: a - b,
+    swapped: false,
+    base,
+  };
 }
 
 export interface FramesState {
