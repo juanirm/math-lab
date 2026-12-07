@@ -572,3 +572,22 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Deciders:** both (the user asked for it; Claude chose the form)
 **Context:** The first time a kid opens a level of a skill they have never answered, "¿Cómo va esto?" comes first: the idea in a sentence or two, then a worked example made with the game's own step-by-step help (always the same example for a level), or for geometry each shape upright with its name and what makes it so (drawn and checked by the game's generator). Skills the kid already played don't show it by themselves, so existing players aren't stopped on every island. The 📖 button in the game bar opens it again at any time; looking at it during a problem counts that answer as helped, so it doesn't count as a slow independent answer. Seen topics are kept per kid on the device.
 **Instead of:** A video or a separate "learn" section (the kid would have to go looking for it), or showing it again on every visit.
+
+## 2026-12-07-037 Measurement is five skills on one sea, and the placement test does not ask about it
+**Status:** Accepted
+**Deciders:** both (the user asked for the next phase; Claude chose the shape of it)
+**Context:** Track G follows the 3º curriculum with everyday units: G1 the ruler (from 0, then from anywhere, which is where kids slip), G2 choosing the unit, G3 the jug and the balance, G4 changing units (whole, half and a quarter, mixed like 2 m 35 cm, and back), G5 how much more to make the unit. Two games: El Taller (G1–G2) and La Cocina (G3–G5), on one sea, Mar de las Medidas, with five islands. Like money, time and geometry it is new at this age, so the placement test skips it and the sea starts at its first island after the first sea. Millimetres, tonnes and decilitres are left out for now.
+**Instead of:** Two seas (one per game), or adding measuring to Mapa del tesoro.
+
+## 2026-12-07-038 Amounts with a unit are chosen, not typed
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** As with money and times, a measuring answer is always tapped from choices that show the unit (7 cm, 1.500 g), even for a kid on the keypad, so the unit is read every time and a "which unit" question works the same way. The wrong choices are the named slips first (the end of the ruler, the wrong number of small units in a big one, a weight left out), then amounts on the same grain as the answer.
+**Instead of:** Typing the number and showing the unit next to the box.
+
+## 2026-12-07-039 Amounts are whole numbers in the small unit; the litre is written l
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Every amount is kept in cm, g or ml, like money in cents, so checking, stars and the report need nothing new; "which unit" answers are unit codes. Spanish schools write the litre as *l* (1 l, 250 ml), so Spanish shows *l* and English *L*. Thousands carry the point as everywhere else (1.000 g). The things to choose a unit for are a short list with the value and the unit a 3º class would use; each unit is compared with something the kid knows, and the help never says the thing's unit until its last step.
+**Instead of:** Decimals (1,5 kg), which 3º does not use yet, or a free list of things with several right units.
+
