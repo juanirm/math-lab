@@ -14,6 +14,8 @@ export const PLACEMENT_TRACKS: Record<Track, SkillId[]> = {
   C: ['C2', 'C3', 'C4', 'C5', 'C6', 'C7'],
   // Money is new at this age: its sea starts at its first island (DECISIONS 2026-12-07-020).
   D: [],
+  // Time too: the Mar del Reloj starts at its first island (DECISIONS 2026-12-07-025).
+  E: [],
 };
 
 /** Skills not asked, counted as fluent when the skill named here is. */

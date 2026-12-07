@@ -1,3 +1,13 @@
+import {
+  FIRST_TIME,
+  handsSwapped,
+  hourAsHundred,
+  hourOf,
+  LAST_TIME,
+  CLOCK_GRAIN,
+  minuteOf,
+  onDial,
+} from './clock';
 import { EURO_PIECES, type Problem } from './types';
 
 export type Misconception =
@@ -18,7 +28,15 @@ export type Misconception =
   /** Money: one coin or note left out, or counted twice (D1–D3). */
   | 'missed-coin'
   /** Change one euro off: 5 € − 3,40 € as 2,60 € (euros and cents done apart, D4). */
-  | 'euro-off';
+  | 'euro-off'
+  /** Time: the long hand read as the hour and the short one as the minutes (E1–E3). */
+  | 'hands-swapped'
+  /** Time: the right minutes an hour off, often 2:45 read as 3:45 (E1–E4). */
+  | 'hour-off'
+  /** Time: the number the long hand points at taken as the minutes (3:20 as 3:04). */
+  | 'minute-number'
+  /** Time: an hour taken as 100 minutes (4:15 − 3:40 = 75, E4). */
+  | 'hour-as-100';
 
 export interface CheckResult {
   correct: boolean;
@@ -69,6 +87,19 @@ function detect(problem: Problem, r: number): Misconception | undefined {
     if (r === p.price || r === p.paid) return 'echoed-number';
     if (Math.abs(r - problem.answer) === 100 && p.price % 100 !== 0) return 'euro-off';
   }
+  if (p.kind === 'clock' || p.kind === 'setClock' || p.kind === 'later') {
+    const a = problem.answer;
+    if (p.kind !== 'later' && r === handsSwapped(a) && r !== a) return 'hands-swapped';
+    if (minuteOf(r) === minuteOf(a) && [onDial(a + 60), onDial(a - 60)].includes(r))
+      return 'hour-off';
+    const m = minuteOf(a);
+    if (p.kind !== 'later' && hourOf(r) === hourOf(a) && m >= 10 && minuteOf(r) === m / 5)
+      return 'minute-number';
+  }
+  if (p.kind === 'duration') {
+    if (r === hourAsHundred(p.start, p.end) && r !== problem.answer) return 'hour-as-100';
+    if (Math.abs(r - problem.answer) === 60) return 'hour-off';
+  }
   if (p.kind === 'divide') {
     if (r === p.a - p.b || r === p.a * p.b) return 'wrong-operation';
     if (r === p.a || r === p.b) return 'echoed-number';
@@ -106,28 +137,30 @@ function detect(problem: Problem, r: number): Misconception | undefined {
 export function distractors(problem: Problem, range: [number, number] = [0, 20]): number[] {
   const a = problem.answer;
   const p = problem.prompt;
-  const candidates = problem.skill.startsWith('D')
-    ? moneyDistractors(problem)
-    : problem.skill.startsWith('C')
-      ? timesDistractors(problem)
-      : a >= 20 || problem.skill.startsWith('B')
-        ? bigDistractors(problem)
-        : [
-            a + 1,
-            a - 1,
-            p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
-            problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
-            a + 2,
-            a - 2,
-            a + 3,
-            a - 3,
-            a + 4,
-            a - 4,
-            a + 5,
-            a - 5,
-            a + 6,
-            a - 6,
-          ];
+  const candidates = problem.skill.startsWith('E')
+    ? timeDistractors(problem)
+    : problem.skill.startsWith('D')
+      ? moneyDistractors(problem)
+      : problem.skill.startsWith('C')
+        ? timesDistractors(problem)
+        : a >= 20 || problem.skill.startsWith('B')
+          ? bigDistractors(problem)
+          : [
+              a + 1,
+              a - 1,
+              p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
+              problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
+              a + 2,
+              a - 2,
+              a + 3,
+              a - 3,
+              a + 4,
+              a - 4,
+              a + 5,
+              a - 5,
+              a + 6,
+              a - 6,
+            ];
   const out: number[] = [];
   for (const c of candidates) {
     if (c >= range[0] && c <= range[1] && c !== a && !out.includes(c)) out.push(c);
@@ -196,6 +229,31 @@ function moneyDistractors(problem: Problem): number[] {
 }
 
 /**
+ * Track E: the clock slips first (an hour off, hands swapped, the number
+ * read as minutes), then times nearby. Clock answers stay on the minutes the
+ * level uses, so a choice never gives itself away; durations add the hour
+ * taken as 100.
+ */
+function timeDistractors(problem: Problem): number[] {
+  const a = problem.answer;
+  const p = problem.prompt;
+  if (p.kind === 'duration') {
+    const out = [hourAsHundred(p.start, p.end), a + 60, a - 60, a + 10, a - 10, a + 5, a - 5];
+    out.push(a + 15, a - 15, a + 30, a - 30, a + 20, a - 20);
+    return out;
+  }
+  const grain = p.kind === 'later' ? 5 : (CLOCK_GRAIN[problem.skill] ?? 5);
+  const out = [onDial(a + 60), onDial(a - 60)];
+  const swapped = handsSwapped(a);
+  if (p.kind !== 'later' && swapped !== null) out.push(swapped);
+  if (p.kind !== 'later' && minuteOf(a) >= 10) out.push(a - minuteOf(a) + minuteOf(a) / 5);
+  for (const d of [grain, -grain, 2 * grain, -2 * grain, 3 * grain, -3 * grain])
+    out.push(onDial(a + d));
+  out.push(onDial(a + 120), onDial(a - 120), onDial(a + 180), onDial(a + 360));
+  return out.filter((x) => minuteOf(x) % grain === 0);
+}
+
+/**
  * The range answers and choices can come from: 0..20 for Track A, wider for
  * the bigger numbers of Track B, 0..9 for "which digit".
  */
@@ -205,6 +263,8 @@ export function answerRange(problem: Problem): [number, number] {
   if (p.kind === 'digit') return [0, 9];
   if (problem.skill.startsWith('C')) return [0, 100];
   if (problem.skill.startsWith('D')) return [1, 10000];
+  if (p.kind === 'duration') return [5, 720];
+  if (problem.skill.startsWith('E')) return [FIRST_TIME, LAST_TIME];
   if (problem.answer <= 20 && !problem.skill.startsWith('B')) return [0, 20];
   return [0, 9999];
 }

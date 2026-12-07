@@ -48,6 +48,10 @@ const SHOWN_SLIPS: readonly Misconception[] = [
   'neighbour-fact',
   'missed-coin',
   'euro-off',
+  'hands-swapped',
+  'hour-off',
+  'minute-number',
+  'hour-as-100',
 ];
 
 /** Monday of `d`'s week as YYYY-MM-DD (local time). */
