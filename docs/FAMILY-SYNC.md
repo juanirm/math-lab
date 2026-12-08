@@ -82,12 +82,12 @@ The file extension is `.mlab` (it's JSON), so it's easy to recognise in Drive or
 
 ### 5.2 Payload (what's inside, after decrypting)
 Only **parent-owned settings**:
-- **Per kid** (by family profile ID): nickname, language, daily time (15/30/45/60), play days (weekdays/every day), fluency threshold multiplier, default support level, weekly target.
+- **Per kid** (by family profile ID): nickname, avatar, picture password (its salted hash, or none; DECISIONS 2026-12-08-015), language, daily time (15/30/45/60), play days (weekdays/every day), fluency threshold multiplier, default support level, weekly target.
 - **Homework**: assignments with their blocks and seeds (the same shape as ARCHITECTURE §5.1) and the kid they're for.
 - **Real-world rewards** catalogue.
 - **Family**: default subtraction method, session-length nudge.
 
-**Never in the config**: the parent PIN, picture passwords, pairing or keys, anything the kids earned or did (answers, stars, gems, stickers, companion), URLs or HTML of any kind.
+**Never in the config**: the parent PIN, the birth month and year, pairing or keys, anything the kids earned or did (answers, stars, gems, stickers, companion), URLs or HTML of any kind.
 
 ### 5.3 Applying it on the tablet
 - **Homework is idempotent by ID.** Assignments that are new get assigned. Assignments that disappeared from the config are withdrawn **only if not started**; started or finished ones stay, with their results.

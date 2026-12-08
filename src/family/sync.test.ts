@@ -1,7 +1,8 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { decodePairing, type FamilyPayload, type Pairing } from '../codec/family';
+import { CODEC_AVATARS, decodePairing, type FamilyPayload, type Pairing } from '../codec/family';
+import { AVATAR_IDS } from '../ui/art';
 import type { Assignment } from '../core/homework';
 import {
   assignToKid,
@@ -23,6 +24,7 @@ import { resetDbForTests } from '../storage/db';
 import { createAuthorKeys, sealConfig } from './crypto';
 import {
   becomeAuthor,
+  buildPayload,
   checkNow,
   mapKids,
   nextRev,
@@ -106,6 +108,26 @@ describe('the tablet (reader)', () => {
     expect((await listParentRewards()).map((r) => r.title)).toEqual(['Elegir la cena']);
     expect(await getReader()).toMatchObject({ rev: 1, mapping: { [kid.id]: local.id } });
     expect((await getReader())!.pending).toBeUndefined();
+  });
+
+  it('brings the avatar and the picture password, and removes the password when the computer has none', async () => {
+    const { pairing, file } = await setup();
+    const local = await createProfile({ nickname: 'Tablet kid', avatar: 'frog', locale: 'en' });
+    const lock = { hash: 'c'.repeat(64), salt: 'd'.repeat(32) };
+    const withLock = { ...base, kids: [{ ...kid, avatar: 'owl' as const, picturePassword: lock }] };
+    await pair(pairing, serve(await file(withLock, 1)));
+    await mapKids({ [kid.id]: local.id });
+    expect(await getProfile(local.id)).toMatchObject({ avatar: 'owl', picturePassword: lock });
+
+    // A file published before avatars and passwords were sent leaves them alone.
+    await checkNow({ force: true, fetchFn: serve(await file(base, 2)) });
+    expect(await getProfile(local.id)).toMatchObject({ avatar: 'owl', picturePassword: lock });
+
+    const noLock = { ...base, kids: [{ ...kid, avatar: 'dino' as const, picturePassword: null }] };
+    await checkNow({ force: true, fetchFn: serve(await file(noLock, 3)) });
+    const after = (await getProfile(local.id))!;
+    expect(after.avatar).toBe('dino');
+    expect(after.picturePassword).toBeUndefined();
   });
 
   it('makes a new profile when asked, and the next config needs no questions', async () => {
@@ -236,6 +258,26 @@ describe('the desktop (author)', () => {
     const p = await createProfile({ nickname: 'ok', avatar: 'frog', locale: 'es-ES' });
     await updateProfile({ ...p, nickname: 'Ana <3' });
     expect(await publish()).toEqual({ ok: false, field: 'config.kids[0].nickname' });
+  });
+
+  it("sends each kid's avatar and picture password, or null when there is none", async () => {
+    const lock = { hash: 'e'.repeat(64), salt: 'f'.repeat(32) };
+    await createProfile({
+      nickname: 'Uno',
+      avatar: 'panda',
+      locale: 'es-ES',
+      picturePassword: lock,
+    });
+    await createProfile({ nickname: 'Dos', avatar: 'cat', locale: 'es-ES' });
+    const kids = (await buildPayload()).kids.sort((a, b) => a.nickname.localeCompare(b.nickname));
+    expect(kids.map((k) => [k.nickname, k.avatar, k.picturePassword])).toEqual([
+      ['Dos', 'cat', null],
+      ['Uno', 'panda', lock],
+    ]);
+  });
+
+  it('the config knows the same avatars as the app', () => {
+    expect([...CODEC_AVATARS]).toEqual(AVATAR_IDS);
   });
 
   it('counts revisions up from the clock', () => {

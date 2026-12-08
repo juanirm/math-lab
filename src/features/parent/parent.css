@@ -222,6 +222,8 @@
   margin: 0;
   display: contents;
 }
+.pform fieldset:disabled .pform__avatar:not([aria-checked='true']),
+.pform fieldset:disabled .btn,
 .pform__managed:disabled .seg,
 .pform__managed:disabled button {
   opacity: 0.6;

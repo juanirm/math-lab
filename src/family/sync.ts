@@ -32,6 +32,7 @@ import {
   type AuthorKeys,
   type RefusedReason,
 } from './crypto';
+import { isAvatarId } from '../ui/art';
 import { fetchConfigText } from './fetch';
 
 /**
@@ -111,6 +112,10 @@ export async function buildPayload(): Promise<FamilyPayload> {
       return {
         id: p.id,
         nickname: p.nickname,
+        ...(isAvatarId(p.avatar) ? { avatar: p.avatar } : {}),
+        picturePassword: p.picturePassword
+          ? { hash: p.picturePassword.hash, salt: p.picturePassword.salt }
+          : null,
         locale: p.locale,
         dailyMinutes: s.dailyMinutes,
         playDays: s.playDays,
@@ -269,7 +274,13 @@ export async function mapKids(
     if (!pick) return null;
     mapping[kid.id] =
       pick === 'new'
-        ? (await createProfile({ nickname: kid.nickname, avatar: 'fox', locale: kid.locale })).id
+        ? (
+            await createProfile({
+              nickname: kid.nickname,
+              avatar: kid.avatar ?? 'fox',
+              locale: kid.locale,
+            })
+          ).id
         : pick;
   }
   const { pending } = reader;

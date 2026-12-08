@@ -152,6 +152,7 @@ export function ProfileForm({ id }: { id: string }) {
   return (
     <Screen title={isNew ? t('profiles.new') : existing?.nickname} onBack={back}>
       <form className="card pform" onSubmit={(e) => void save(e)}>
+        {managed && <p className="msg msg--ok">🔒 {t('family.managed')}</p>}
         <label className="field">
           <span className="field__label">{t('profiles.nickname')}</span>
           <input
@@ -169,7 +170,7 @@ export function ProfileForm({ id }: { id: string }) {
           {error && <span className="field__error">{t('profiles.nicknameRequired')}</span>}
         </label>
 
-        <fieldset className="field">
+        <fieldset className="field" disabled={managed}>
           <legend className="field__label">{t('profiles.avatar')}</legend>
           <div className="pform__avatars" role="radiogroup">
             {AVATAR_IDS.map((a) => (
@@ -188,7 +189,6 @@ export function ProfileForm({ id }: { id: string }) {
           </div>
         </fieldset>
 
-        {managed && <p className="msg msg--ok">🔒 {t('family.managed')}</p>}
         <fieldset className="pform__managed" disabled={managed}>
           <Segmented
             label={t('profiles.language')}
@@ -329,7 +329,7 @@ export function ProfileForm({ id }: { id: string }) {
           )}
         </div>
 
-        <fieldset className="field">
+        <fieldset className="field" disabled={managed}>
           <legend className="field__label">{t('profiles.picturePassword')}</legend>
           <span className="muted">{t('profiles.picturePasswordHint')}</span>
           <p>

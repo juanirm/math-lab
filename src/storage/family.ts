@@ -102,9 +102,16 @@ export async function applyFamilyConfig(
     if (!pid) continue;
     const profile = (await tx.objectStore('profiles').get(pid)) as Profile | undefined;
     if (!profile) continue;
-    await tx
-      .objectStore('profiles')
-      .put({ ...profile, nickname: kid.nickname, locale: kid.locale, updatedAt: at });
+    const updated: Profile = {
+      ...profile,
+      nickname: kid.nickname,
+      locale: kid.locale,
+      updatedAt: at,
+    };
+    if (kid.avatar) updated.avatar = kid.avatar;
+    if (kid.picturePassword) updated.picturePassword = { ...kid.picturePassword };
+    else if (kid.picturePassword === null) delete updated.picturePassword;
+    await tx.objectStore('profiles').put(updated);
     const key = `kid:${pid}` as const;
     const old = (await tx.objectStore('settings').get(key)) as KidSettings | undefined;
     const next: KidSettings = {

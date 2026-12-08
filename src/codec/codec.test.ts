@@ -35,6 +35,8 @@ const payload: FamilyPayload = {
     {
       id: 'k1',
       nickname: 'Peque',
+      avatar: 'owl',
+      picturePassword: { hash: 'a'.repeat(64), salt: 'b'.repeat(32) },
       locale: 'es-ES',
       dailyMinutes: 30,
       playDays: 'weekdays',
@@ -100,6 +102,24 @@ describe('strict validator', () => {
       { v: 1, kids: Array(100).fill({}), homework: [], rewards: [] },
       JSON.parse('{"v":1,"kids":[],"homework":[],"rewards":[],"__proto__":{"x":1}}'),
       { v: 1, kids: [{ ...payload.kids[0], dailyMinutes: 999 }], homework: [], rewards: [] },
+      { v: 1, kids: [{ ...payload.kids[0], avatar: 'dragon' }], homework: [], rewards: [] },
+      {
+        v: 1,
+        kids: [{ ...payload.kids[0], picturePassword: { hash: 'zz', salt: 'b'.repeat(32) } }],
+        homework: [],
+        rewards: [],
+      },
+      {
+        v: 1,
+        kids: [
+          {
+            ...payload.kids[0],
+            picturePassword: { hash: 'a'.repeat(64), salt: 'b'.repeat(32), pw: '1' },
+          },
+        ],
+        homework: [],
+        rewards: [],
+      },
       { v: 1, kids: [], homework: [{ assignment, kids: ['nobody'] }], rewards: [] },
       { v: 1, kids: [], homework: [], rewards: [{ id: 'r', title: 'x', emoji: '🎁', price: -5 }] },
     ];
@@ -109,6 +129,15 @@ describe('strict validator', () => {
     for (const j of junk) expect(() => parsePayload(j)).not.toThrow();
     for (const j of junk) expect(parsePayload(j)).toBeNull();
     expect(parsePayload(payload)).toEqual(payload);
+  });
+
+  it('reads the avatar and picture password, and files published before them', () => {
+    const k = payload.kids[0]!;
+    const one = (kid: object) => parsePayload({ ...payload, kids: [kid] })?.kids[0];
+    expect(one({ ...k, picturePassword: null })?.picturePassword).toBeNull();
+    const { avatar: _a, picturePassword: _p, ...older } = k;
+    const read = one(older)!;
+    expect('avatar' in read || 'picturePassword' in read).toBe(false);
   });
 
   it('reads the file envelope and signs its fields in a fixed order', () => {
