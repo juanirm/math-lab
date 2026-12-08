@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile } from '../../app/store';
 import type { AttemptInput } from '../../core/attempts';
+import { roundMistakes, type Answer, type Mistake } from '../../core/review';
 import { shouldShowIntro } from '../../core/intros';
 import { createRng, seedFrom } from '../../core/rng';
 import { getIntrosSeen, listAttempts, markIntroSeen } from '../../storage';
 import { HudContext } from '../../games/shared/hudContext';
 import { GAME_LOADERS, LazyGame } from '../../games/registry';
 import type { GameId, GameLevel } from '../../games/types';
+import type { Problem } from '../../core/types';
+import { MistakeReview } from './MistakeReview';
 import { RestScreen } from './time';
 import { TopicIntro } from './TopicIntro';
 import { RoundSummary, useRecorder, type RoundSummaryData } from './useRecorder';
@@ -29,6 +32,10 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
   /** The topic's explanation: 'first' before the game starts, 'again' over it. */
   const [intro, setIntro] = useState<'checking' | 'first' | 'again' | null>('checking');
   const lookedAtIntro = useRef(false);
+  /** This round's answers, for "Repasar fallos" at the end. */
+  const answers = useRef<Answer[]>([]);
+  const [mistakes, setMistakes] = useState<Mistake[]>([]);
+  const [reviewing, setReviewing] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -77,13 +84,28 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
     );
   }
 
+  if (summary && reviewing) {
+    return (
+      <MistakeReview
+        mistakes={mistakes}
+        onDone={() => {
+          setReviewing(false);
+          setMistakes([]);
+        }}
+      />
+    );
+  }
+
   if (summary) {
     return (
       <RoundSummary
         summary={summary}
         onMap={exit}
+        review={{ count: mistakes.length, onStart: () => setReviewing(true) }}
         onAgain={() => {
           rec.newRound();
+          answers.current = [];
+          setMistakes([]);
           setSummary(null);
           setRoundKey((k) => k + 1);
         }}
@@ -92,9 +114,10 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
   }
 
   // Looking at the explanation in the middle of a problem counts as help.
-  const onAttempt = (a: AttemptInput) => {
+  const onAttempt = (a: AttemptInput, problem?: Problem) => {
     const helped = lookedAtIntro.current;
     lookedAtIntro.current = false;
+    if (problem) answers.current.push({ problem, correct: a.correct, response: a.response });
     rec.onAttempt(helped ? { ...a, peeked: true, helpAtMs: a.helpAtMs ?? 0 } : a);
   };
   const openIntro = () => {
@@ -122,7 +145,10 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
           onExplore={rec.onExplore}
           onDrop={rec.onDrop}
           subtractionMethod={rec.subtractionMethod}
-          onRoundEnd={(r) => rec.endRound(r.total, r.correctFirstTry, setSummary)}
+          onRoundEnd={(r) => {
+            setMistakes(roundMistakes(answers.current));
+            rec.endRound(r.total, r.correctFirstTry, setSummary);
+          }}
           onExit={exit}
         />
       </Suspense>

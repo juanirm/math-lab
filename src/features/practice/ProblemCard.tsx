@@ -94,6 +94,8 @@ interface Props {
   flagged: boolean;
   onAttempt(a: AttemptInput): void;
   onReplayWatched(): void;
+  /** The replay's button (default "Probar una parecida"). */
+  continueLabel?: string;
   /** Called when the problem is over (after the praise or the replay). */
   onDone(correct: boolean): void;
 }
@@ -204,6 +206,7 @@ export function ProblemCard(props: Props) {
         locale={locale}
         onWatched={props.onReplayWatched}
         onContinue={() => onDone(false)}
+        {...(props.continueLabel ? { continueLabel: props.continueLabel } : {})}
       />
     );
   }

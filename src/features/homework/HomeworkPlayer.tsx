@@ -6,6 +6,7 @@ import type { AttemptInput } from '../../core/attempts';
 import {
   blockProblems,
   blockRng,
+  missedProblems,
   resultTotals,
   totalItems,
   type Block,
@@ -13,7 +14,8 @@ import {
   type HomeworkResult,
 } from '../../core/homework';
 import { createRng, deriveSeed } from '../../core/rng';
-import type { SupportLevel } from '../../core/types';
+import { roundMistakes, type Answer, type Mistake } from '../../core/review';
+import type { Problem, SupportLevel } from '../../core/types';
 import { GAME_LOADERS, LazyGame } from '../../games/registry';
 import { HudContext } from '../../games/shared/hudContext';
 import type { GameId, GameLevel } from '../../games/types';
@@ -30,6 +32,7 @@ import {
 } from '../../storage';
 import { Button } from '../../ui/Button';
 import { Companion } from '../companion/Companion';
+import { MistakeReview } from '../play/MistakeReview';
 import { useRecorder } from '../play/useRecorder';
 import { PracticeShell } from '../practice/PracticeShell';
 import { ProblemCard } from '../practice/ProblemCard';
@@ -54,7 +57,12 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
     result: HomeworkResult;
     gems: number;
     sticker: string | null;
+    /** For "Repasar fallos"; emptied once reviewed. */
+    mistakes: Mistake[];
   } | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  /** Answers inside game blocks, this sitting (exercise answers are in the progress). */
+  const gameAnswers = useRef<Answer[]>([]);
   const [sharing, setSharing] = useState(false);
   const itemStart = useRef(0);
   const last = useRef<{ correct: boolean; helped: boolean; response: number } | null>(null);
@@ -95,6 +103,20 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
     finishedAt: p.finishedAt ?? new Date().toISOString(),
   });
 
+  // ---------- review ----------
+  if (finished && reviewing) {
+    return (
+      <MistakeReview
+        timed={false}
+        mistakes={finished.mistakes}
+        onDone={() => {
+          setReviewing(false);
+          setFinished({ ...finished, mistakes: [] });
+        }}
+      />
+    );
+  }
+
   // ---------- done ----------
   if (finished || hw.progress.finishedAt) {
     const result = finished?.result ?? buildResult(hw.progress);
@@ -121,6 +143,14 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
           )}
           <p className="muted">{t('kid.score', sum)}</p>
           {name && <Companion mood="cheer" name={name} size={140} />}
+          {!!finished?.mistakes.length && (
+            <div className="summary__review">
+              <p>{t('games:review.offer', { count: finished.mistakes.length })}</p>
+              <Button variant="primary" size="lg" icon="🔍" onClick={() => setReviewing(true)}>
+                {t('games:review.start', { count: finished.mistakes.length })}
+              </Button>
+            </div>
+          )}
           {sharing ? (
             <ShareBox url={resultLink(result)} intro={t('share.result')} title={a.title} />
           ) : (
@@ -215,6 +245,14 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
     save(p);
     const result = buildResult(p);
     void saveResult(result);
+    const mistakes = roundMistakes([
+      ...missedProblems(result).map((m) => ({
+        problem: m.problem,
+        correct: false,
+        response: m.given,
+      })),
+      ...gameAnswers.current,
+    ]);
     // A rare homework sticker for the album (GAMIFICATION §3), seeded by the assignment.
     const pid = profile.id;
     rec.homeworkDone(a.reward, (gems) => {
@@ -223,7 +261,7 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
           const id = homeworkSticker(a.id, new Set(Object.keys(c.stickers)));
           return id && (await grantSticker(pid, id)) ? id : null;
         })
-        .then((sticker) => setFinished({ result, gems, sticker }));
+        .then((sticker) => setFinished({ result, gems, sticker, mistakes }));
     });
   };
 
@@ -241,6 +279,7 @@ export function HomeworkPlayer({ assignmentId }: { assignmentId: string }) {
         rec={rec}
         locale={i18n.language}
         onExit={exit}
+        onProblem={(x) => gameAnswers.current.push(x)}
         onEnd={(res) => closeBlock(block, res)}
       />
     );
@@ -365,6 +404,7 @@ function HomeworkGame(props: {
   rec: Recorder;
   locale: string;
   onExit(): void;
+  onProblem(x: Answer): void;
   onEnd(res: Omit<BlockResult, 'blockId'>): void;
 }) {
   const { block, rec } = props;
@@ -401,8 +441,9 @@ function HomeworkGame(props: {
           helpDelayMs={props.helpDelayMs}
           answerMode={rec.answerMode}
           locale={props.locale}
-          onAttempt={(a) => {
+          onAttempt={(a, problem?: Problem) => {
             if (a.support !== 'numbers') helped.current += 1;
+            if (problem) props.onProblem({ problem, correct: a.correct, response: a.response });
             rec.onAttempt(a);
           }}
           onReplayWatched={rec.onReplayWatched}

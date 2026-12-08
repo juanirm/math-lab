@@ -591,3 +591,28 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 **Context:** Every amount is kept in cm, g or ml, like money in cents, so checking, stars and the report need nothing new; "which unit" answers are unit codes. Spanish schools write the litre as *l* (1 l, 250 ml), so Spanish shows *l* and English *L*. Thousands carry the point as everywhere else (1.000 g). The things to choose a unit for are a short list with the value and the unit a 3º class would use; each unit is compared with something the kid knows, and the help never says the thing's unit until its last step.
 **Instead of:** Decimals (1,5 kg), which 3º does not use yet, or a free list of things with several right units.
 
+## 2026-12-08-001 After a round, the kid can review the mistakes, with the help at once
+**Status:** Accepted
+**Deciders:** both (the user asked for a way to review mistakes; Claude chose the form)
+**Context:** When a round of a game, or a homework, ends with problems missed at the first try, the summary offers "Repasar fallos". It replays those problems, at most five, one by one. Each problem shows what the kid answered before and puts the picture up straight away, even when the kid is at the numbers-only level for that skill. A wrong answer brings the usual step-by-step replay. The review is optional. Its answers are logged as `review` attempts, so they count as helped and earn gems like the boss reviews. The offer disappears once the review is done, and a new round starts fresh. Games now pass the problem along with each answer, so the session can keep the round's problems without asking the generators to rebuild them.
+**Instead of:** A list of the wrong answers with the right ones next to them (it only shows the result, not how to get there), or replaying every problem of the round.
+
+## 2026-12-08-002 Each skill has the school year where it is usually taught
+**Status:** Accepted
+**Deciders:** Claude (the user asked to filter by "age level")
+**Context:** Each skill gets a course from 1º to 4º of Spanish primary, with ages 6–7 to 9–10, from where the usual LOMLOE textbooks place it. For example, A1–A5 and D1 are 1º, doubles, the number line and the easy tables are 2º, and the hard tables, telling the time to five minutes, money with cents, geometry and changing units are 3º. It is a guide for the parent's homework table and changes nothing for the kid. The map, the unlocks and the stars still follow the prerequisites.
+**Instead of:** Ages per skill, or using the school year to unlock islands. Kids with gaps need the earlier years whatever their age.
+
+## 2026-12-08-003 The homework builder chooses skills from a table of the kid's progress
+**Status:** Accepted
+**Deciders:** both (the user asked for a filterable table; Claude chose the columns and the status rules)
+**Context:** The long list of skill names is replaced by a table. Its columns are the skill, the topic, the school year, the stars, the accuracy over the last 20 answers, the last time played, and a status:
+- **Le cuesta:** at least 5 answers, and under 70 % right, counting signs, "¡Me cuesta!" pressed, a repeated named slip, or slower than expected for the age.
+- **Puede empezar:** never played, and every prerequisite has a star.
+- **Aprendiendo:** played, not yet mastered.
+- **Dominado:** ⭐3, which shows no warnings.
+- **Aún pronto:** never played, and a prerequisite has no star yet.
+
+Every warning is written out, and colour is never the only cue. The parent can filter by kid, text (accents ignored), topic, year and status, and sort by learning order, hardest first, year, lowest accuracy or most recent. On upright tablets and phones each row becomes a card. A game block chooses the skill first, then one of that skill's games. The rules are pure functions in `core/skillTable.ts`, built on the report's numbers.
+**Instead of:** Grouping the long list by topic (still no progress shown), or putting the table in the report only.
+

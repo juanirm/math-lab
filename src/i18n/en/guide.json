@@ -15,7 +15,7 @@
     },
     "help": {
       "title": "🧮 Help that adapts",
-      "text": "Each problem starts with what the kid needs: counters, then pictures, then numbers only. The app moves up or down by itself as the kid goes.\n«Visual help» (in the profile) sets when the picture appears: at once, after a few seconds, or only when asked. Answering without help earns more gems.\nMistakes never take anything away. After a mistake, «Let's see it!» shows the strategy step by step; the kid moves on by tapping «Next step» and can hear it again."
+      "text": "Each problem starts with what the kid needs: counters, then pictures, then numbers only. The app moves up or down by itself as the kid goes.\n«Visual help» (in the profile) sets when the picture appears: at once, after a few seconds, or only when asked. Answering without help earns more gems.\nMistakes never take anything away. After a mistake, «Let's see it!» shows the strategy step by step; the kid moves on by tapping «Next step» and can hear it again.\nAt the end of each round (and of homework), if something went wrong, the kid can «Look at my mistakes»: those problems again, up to 5, with the earlier answer and the helping picture from the start. It's optional and earns gems too."
     },
     "places": {
       "title": "💪 What's hard for me, and the Lab",
@@ -35,7 +35,7 @@
     },
     "homework": {
       "title": "📚 Homework",
-      "text": "Make homework from specific exercises or from games. Give it to the kid on this tablet, or send it by link or QR code to another device.\nHomework doesn't use play time and works on rest days. The kid can pause and carry on another day, and finishing earns a rare sticker.\nResults show every mistake. Homework done on another device sends its results back by link."
+      "text": "Make homework from specific exercises or from games. To choose what it practises, «Change» opens a table of every skill: topic, usual school year, the kid's stars and status («Finds it hard», «Can start», «Learning», «Mastered», «Not yet»). Filter by kid, topic, year or status, or sort by what they find hardest. Give it to the kid on this tablet, or send it by link or QR code to another device.\nHomework doesn't use play time and works on rest days. The kid can pause and carry on another day, and finishing earns a rare sticker.\nResults show every mistake. Homework done on another device sends its results back by link."
     },
     "report": {
       "title": "📊 Report",

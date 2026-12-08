@@ -15,7 +15,7 @@
     },
     "help": {
       "title": "🧮 Ayuda que se adapta",
-      "text": "Cada problema empieza con lo que el niño necesita: fichas, luego dibujos, luego solo números. La app sube o baja el nivel según cómo va, sin que tengas que tocar nada.\n«Ayuda visual» (en el perfil) decide cuándo aparece el dibujo: al momento, tras unos segundos o solo si lo pide. Responder sin ayuda da más gemas.\nLos errores nunca restan. Tras un error, «¡Vamos a verlo!» enseña la estrategia paso a paso; el niño avanza tocando «Siguiente paso» y puede volver a oírlo."
+      "text": "Cada problema empieza con lo que el niño necesita: fichas, luego dibujos, luego solo números. La app sube o baja el nivel según cómo va, sin que tengas que tocar nada.\n«Ayuda visual» (en el perfil) decide cuándo aparece el dibujo: al momento, tras unos segundos o solo si lo pide. Responder sin ayuda da más gemas.\nLos errores nunca restan. Tras un error, «¡Vamos a verlo!» enseña la estrategia paso a paso; el niño avanza tocando «Siguiente paso» y puede volver a oírlo.\nAl final de cada ronda (y de los deberes), si algo salió mal, el niño puede «Repasar fallos»: vuelve a ver esos problemas, hasta 5, con su respuesta de antes y el dibujo de ayuda desde el principio. Es opcional y también da gemas."
     },
     "places": {
       "title": "💪 Lo que me cuesta y el Laboratorio",
@@ -35,7 +35,7 @@
     },
     "homework": {
       "title": "📚 Deberes",
-      "text": "Crea deberes con ejercicios concretos o con juegos. Puedes dárselos al niño en esta tableta o mandarlos por enlace o código QR a otro dispositivo.\nLos deberes no gastan tiempo de juego y se pueden hacer en días de descanso. El niño puede pausar y seguir otro día. Al terminar gana un cromo raro.\nLos resultados muestran los fallos uno a uno. Si se hicieron en otro dispositivo, llegan por un enlace."
+      "text": "Crea deberes con ejercicios concretos o con juegos. Para elegir qué practica, «Cambiar» abre una tabla con todas las habilidades: tema, curso habitual, estrellas del niño y su estado («Le cuesta», «Puede empezar», «Aprendiendo», «Dominado», «Aún pronto»). Filtra por niño, tema, curso o estado, u ordena por lo que más le cuesta. Puedes dárselos al niño en esta tableta o mandarlos por enlace o código QR a otro dispositivo.\nLos deberes no gastan tiempo de juego y se pueden hacer en días de descanso. El niño puede pausar y seguir otro día. Al terminar gana un cromo raro.\nLos resultados muestran los fallos uno a uno. Si se hicieron en otro dispositivo, llegan por un enlace."
     },
     "report": {
       "title": "📊 Informe",

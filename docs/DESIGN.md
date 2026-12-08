@@ -33,6 +33,8 @@ A short adaptive check per kid that finds where each track's ladder stops being 
 ### 3.2 Adventure (main path)
 The world map, where the islands are the skills of the ladder. Each island has 3–4 games and a boss. Islands unlock with stars (mastery). Every session also mixes in spaced reviews of earlier skills.
 
+At the end of a round (and of homework), when something went wrong, the summary offers **Repasar fallos**: the problems missed at the first try, up to five, each with the kid's earlier answer and the picture from the start; a wrong answer shows the step-by-step replay. It is optional and pays gems like a review.
+
 The first time a kid meets a topic (a skill), a short explanation, *¿Cómo va esto?*, comes before the game: the idea in a sentence or two, then a worked example with the game's own help, step by step (geometry instead shows each shape with its name and what makes it so). The 📖 button in the game bar opens it again at any time.
 
 ### 3.3 Free mode: *Explorar*
@@ -44,6 +46,7 @@ The kid tackles what's hard on their own ([GAMIFICATION §4](GAMIFICATION.md)):
 
 ### 3.4 Homework (*Deberes*)
 - **The parent builds an assignment** from *blocks*: a skill and its settings, a count, a mode, a support level and hints, or a game session at a level.
+  - **Choosing the skill**: a table of every skill instead of a long list: topic, usual school year in Spain (1º–4º), the kid's stars, accuracy and last time, and a status: *Le cuesta* (at least 5 answers and under 70 % right, counting on fingers, "¡Me cuesta!", a repeated slip, or slower than usual for the age), *Puede empezar*, *Aprendiendo*, *Dominado* (⭐3), *Aún pronto* (a prerequisite has no star yet). Filters by kid, text, topic, year and status; sorts by learning order, hardest first, year, accuracy or recency. A game block chooses the skill, then one of its games.
   - Modes: `practice` (answer only), `strategy` (fill in the steps, later: the replay after a mistake already shows the steps), `game`.
   - **Support level**: `adaptive` (default, follows the kid's current level), or fixed at `objects` / `picture` / `numbers`.
 - **Randomized but reproducible**: the assignment stores settings and a seed, never the problems. "Shuffle" picks a new seed. Each kid gets different numbers.

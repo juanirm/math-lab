@@ -23,6 +23,19 @@
   "newStar": "New star!",
   "playAgain": "Another round",
   "toMap": "To the map",
+  "review": {
+    "title": "Look at my mistakes",
+    "offer_one": "1 was tricky. Shall we look at it together? That's how we learn.",
+    "offer_other": "{{count}} were tricky. Shall we look at them together? That's how we learn.",
+    "start_one": "Look at the mistake",
+    "start_other": "Look at the {{count}} mistakes",
+    "before": "Before you said {{answer}}. Let's look at it with help!",
+    "done": "All looked at!",
+    "doneText": "This time {{right}} of {{total}} right first try. Mistakes help you learn.",
+    "back": "Done",
+    "next": "Next",
+    "finish": "Finish"
+  },
   "amigos": {
     "title": "Friends of 10",
     "prompt": "Who completes {{total}}?",

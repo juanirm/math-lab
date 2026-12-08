@@ -106,19 +106,22 @@ function MeasureProblem({
   const pick = (value: number) => {
     if (phase !== 'ask') return;
     const result = check(problem, value);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game,
-      response: value,
-      correct: result.correct,
-      ...(result.misconception ? { misconception: result.misconception } : {}),
-      latencyMs: since(shownAt.current),
-      ...help.usage(),
-      hints: beat,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game,
+        response: value,
+        correct: result.correct,
+        ...(result.misconception ? { misconception: result.misconception } : {}),
+        latencyMs: since(shownAt.current),
+        ...help.usage(),
+        hints: beat,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (result.correct) {
       round.markFirstTry();
       setPhase('right');

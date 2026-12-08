@@ -348,3 +348,308 @@
 .slow__problem {
   white-space: nowrap;
 }
+
+/* ---------- skill picker: the parent's table of skills ---------- */
+.hw__skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.hw__skillname {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+}
+.hw__skillchange {
+  flex: none;
+  color: var(--c-primary);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px var(--sp-2);
+  border-radius: 999px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Colour is never the only signal: every status has its icon and word. */
+.badge--struggling {
+  border-color: var(--c-attention);
+  background: color-mix(in srgb, var(--c-attention) 14%, var(--c-surface));
+}
+.badge--ready {
+  border-color: var(--c-success);
+  background: color-mix(in srgb, var(--c-success) 14%, var(--c-surface));
+}
+.badge--learning {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.badge--mastered {
+  border-color: var(--c-star);
+  background: color-mix(in srgb, var(--c-star) 18%, var(--c-surface));
+}
+.badge--early {
+  color: var(--c-text-muted);
+}
+
+.picker {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-4);
+  background: rgb(0 0 0 / 0.45);
+}
+.picker__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  outline: none;
+}
+.picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.picker__head .card__title {
+  margin: 0;
+}
+.picker__kids {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.picker__kids .field__label {
+  margin: 0;
+}
+.picker__kid {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 48px;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: 999px;
+  border: 2px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.picker__kid[aria-checked='true'] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.picker__filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+.picker__filters .field {
+  margin: 0;
+  min-width: 0;
+}
+.picker__filters .field__label {
+  margin: 0;
+}
+.picker__filters .field__input {
+  width: 100%;
+  min-width: 0;
+  font-size: var(--fs-md);
+}
+.picker__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.picker__chip {
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: 999px;
+  border: 2px solid var(--c-border);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  cursor: pointer;
+}
+.picker__chip[aria-pressed='true'] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  font-weight: 700;
+}
+.picker__chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.picker__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+}
+.picker__legend,
+.picker__empty {
+  margin: 0;
+}
+.picker__legend {
+  font-size: var(--fs-sm);
+}
+
+.skilltable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.skilltable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--c-surface-2);
+  text-align: left;
+  font-size: var(--fs-sm);
+  padding: var(--sp-2) var(--sp-3);
+  white-space: nowrap;
+}
+.skilltable th[scope='row'],
+.skilltable td {
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid var(--c-border);
+  vertical-align: top;
+  text-align: left;
+}
+.skilltable__row {
+  cursor: pointer;
+}
+.skilltable__row:hover {
+  background: var(--c-surface-2);
+}
+.skilltable__row[aria-selected='true'] {
+  background: var(--c-primary-soft);
+}
+.skilltable__name {
+  min-width: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 700;
+}
+.skilltable__track,
+.skilltable__missing {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+.skilltable__concerns {
+  list-style: none;
+  margin: var(--sp-1) 0 0;
+  padding: 0;
+  font-size: var(--fs-sm);
+}
+.skilltable__stars,
+.skilltable td .btn {
+  white-space: nowrap;
+}
+.skilltable__nostar {
+  color: var(--c-text-muted);
+}
+
+/* Upright tablets and phones: each skill is a card, labels from data-label. */
+@media (max-width: 900px) {
+  .picker {
+    padding: var(--sp-2);
+  }
+  .picker__panel {
+    height: 100%;
+  }
+  .picker__filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .picker__search {
+    grid-column: 1 / -1;
+  }
+  .skilltable thead {
+    display: none;
+  }
+  .skilltable,
+  .skilltable tbody,
+  .skilltable__row {
+    display: block;
+  }
+  .skilltable__row {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-3);
+    border-top: 1px solid var(--c-border);
+  }
+  .skilltable th[scope='row'],
+  .skilltable td {
+    padding: 0;
+    border: 0;
+  }
+  .skilltable th[scope='row'],
+  .skilltable__status {
+    grid-column: 1 / -1;
+  }
+  /* Name, then status, then the numbers in one line. */
+  .skilltable th[scope='row'] {
+    order: -2;
+  }
+  .skilltable__status {
+    order: -1;
+  }
+  .skilltable td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+  .skilltable__status::before {
+    display: none;
+  }
+  .skilltable td:last-child {
+    grid-column: 1 / -1;
+  }
+  .skilltable td:last-child .btn {
+    width: 100%;
+  }
+}
+@media (max-width: 599px) {
+  .picker {
+    padding: 0;
+  }
+  /* Little room: the whole panel scrolls, not just the list. */
+  .picker__panel {
+    border-radius: 0;
+    overflow-y: auto;
+  }
+  .picker__scroll {
+    flex: none;
+    overflow: visible;
+  }
+  .picker__filters {
+    grid-template-columns: 1fr;
+  }
+  .skilltable__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

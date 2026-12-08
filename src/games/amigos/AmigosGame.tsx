@@ -108,19 +108,22 @@ function AmigosProblem({
   const pick = (value: number) => {
     if (phase !== 'ask') return;
     const result = check(problem, value);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'amigos',
-      response: value,
-      correct: result.correct,
-      ...(result.misconception ? { misconception: result.misconception } : {}),
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      ...help.usage(),
-      hints: added > 0 ? 1 : 0,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'amigos',
+        response: value,
+        correct: result.correct,
+        ...(result.misconception ? { misconception: result.misconception } : {}),
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        ...help.usage(),
+        hints: added > 0 ? 1 : 0,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (result.correct) {
       if (firstTryOk.current) round.markFirstTry();
       setPhase('right');

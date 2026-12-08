@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { AttemptInput } from '../core/attempts';
 import type { Rng } from '../core/rng';
-import type { SkillId, StrategyId, SubtractionMethod, SupportLevel } from '../core/types';
+import type { Problem, SkillId, StrategyId, SubtractionMethod, SupportLevel } from '../core/types';
 
 export const GAME_IDS = [
   'amigos',
@@ -50,7 +50,8 @@ export interface GameProps {
   /** Tap one of several answers, or type the number. */
   answerMode: 'choices' | 'keypad';
   locale: string;
-  onAttempt(a: AttemptInput): void;
+  /** With the problem, so the session can offer a review of the mistakes. */
+  onAttempt(a: AttemptInput, problem?: Problem): void;
   onReplayWatched(skill: SkillId): void;
   onFlagHard(skill: SkillId): void;
   /** Exploration that isn't an answer (e.g. a new split found): small effort reward. */

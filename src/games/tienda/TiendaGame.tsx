@@ -105,19 +105,22 @@ function TiendaProblem(props: GameProps & { problem: Problem; round: Round }) {
   const finish = (response: number) => {
     if (phase !== 'ask') return;
     const r = check(problem, response);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'tienda',
-      response,
-      correct: r.correct,
-      ...(r.misconception ? { misconception: r.misconception } : {}),
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      ...help.usage(),
-      hints: hints.current,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'tienda',
+        response,
+        correct: r.correct,
+        ...(r.misconception ? { misconception: r.misconception } : {}),
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        ...help.usage(),
+        hints: hints.current,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (r.correct) {
       if (firstTryOk.current) round.markFirstTry();
       setPhase('right');

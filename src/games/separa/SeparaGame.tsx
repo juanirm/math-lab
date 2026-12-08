@@ -299,19 +299,22 @@ function QuizProblem({
   const pick = (value: number) => {
     if (phase !== 'ask') return;
     const r = check(problem, value);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'separa',
-      response: value,
-      correct: r.correct,
-      ...(r.misconception ? { misconception: r.misconception } : {}),
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      ...help.usage(),
-      hints: 0,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'separa',
+        response: value,
+        correct: r.correct,
+        ...(r.misconception ? { misconception: r.misconception } : {}),
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        ...help.usage(),
+        hints: 0,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (r.correct) {
       setPhase('right');
       setPraise(0);
