@@ -652,3 +652,33 @@ Every warning is written out, and colour is never the only cue. The parent can f
 **Deciders:** Claude (the parent asked that imported links be proven to come from the parent)
 **Context:** Family config, homework links, results links, backups and progress files all go through `src/codec/`: fresh objects from an allow-list, bounded numbers and string lengths, known IDs, no HTML or URLs in text, capped arrays. The current homework-link checks pass unknown fields through and don't cap strings. Once paired, the tablet can refuse unsigned homework links ("Aceptar solo deberes firmados", on by default). The signature, not the host, is what proves a file or link came from the parent.
 **Instead of:** Separate checks per importer, or trusting links by where they are hosted.
+
+## 2026-12-08-010 Phase 11 ships in two PRs: the family config first (11a), progress export and signed homework links next (11b)
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** 11a has the strict validator (`src/codec/`), the signing and encryption (`src/family/`), publishing, the link test, pairing by QR code with the fingerprint, checking and applying on the tablet, read-only managed settings, and a Content-Security-Policy. 11b has the PDF/CSV/`.mlab` progress export, signed homework links with «Aceptar solo deberes firmados», and moving backups and progress files onto the codec. Homework and results links already go through the codec in 11a.
+**Instead of:** One large PR, harder to review and to test on the two devices.
+
+## 2026-12-08-011 The signing key is non-extractable; the passphrase-locked backup is kept beside it
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** FAMILY-SYNC §3 wanted both a non-extractable private key and a «Guardar copia de las llaves» button at any time, which can't both hold: a non-extractable key can't be exported later. The keys are made extractable just long enough to write the backup (PBKDF2-SHA-256, 600 000 iterations → AES-GCM), then the signing key is imported again as non-extractable. The locked backup text is stored on the author record, so the button downloads that same file again. Reading it still needs the passphrase.
+**Instead of:** An extractable key in IndexedDB (dev tools could copy it), or a backup offered only once when the keys are made.
+
+## 2026-12-08-012 Config revisions come from the clock, and the parent sees dates
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** `rev = max(last + 1, minutes since 2026-01-01)`. Keys restored on another computer then always publish above anything published before, without remembering the last number, and the tablet's "older than what I have" check still holds. The numbers mean nothing to a parent, so the screens show "published on 8 Dec, 20:00".
+**Instead of:** A counter from 1 (a restored computer starts below the tablet and every file is refused as old), or showing revision numbers.
+
+## 2026-12-08-013 Family keys and the pairing never go into a backup, and a backup can't bring them in
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** `family:*` records are left out of the export, dropped when a backup is read, and skipped on import, which keeps the device's own. A backup shared or left in Downloads then can't leak the family key, and a crafted backup can't plant a fake author key or pairing on the tablet. After restoring, the tablet is paired again.
+**Instead of:** Backing them up like any other setting.
+
+## 2026-12-08-014 Google Drive links need an app API key, so they stay off until one is set
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** A Drive share link can't be read by a web app; the Drive API can, with a public API key restricted to the app's origin. The key is read from `VITE_DRIVE_API_KEY` at build time; without it, «Probar enlace» says Drive links aren't supported yet. Dropbox, GitHub Gists, S3-type buckets and the parent's own server work without it.
+**Instead of:** A Google sign-in on the devices, or a key committed to the repo.
