@@ -17,3 +17,4 @@ export { MoneyPiece, MoneyRow, Wallet } from './Money';
 export { useMoneyScale } from './useMoneyScale';
 export { Clock, DigitalClock } from './Clock';
 export { ShapeFigure, type GeoOverlay } from './Shape';
+export { Ruler, Jug, Balance, WeightRow, UnitBlocks, UnitCard, type UnitBlock } from './Measure';

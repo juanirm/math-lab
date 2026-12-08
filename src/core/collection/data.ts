@@ -37,6 +37,12 @@ export const ISLAND_IDS = [
   'polygons',
   'triangles',
   'quads',
+  // Track G (Phase 10)
+  'ruler',
+  'sizes',
+  'scales',
+  'units',
+  'fill',
 ] as const;
 export type IslandId = (typeof ISLAND_IDS)[number];
 
@@ -259,6 +265,41 @@ export const STICKERS: readonly Sticker[] = [
     ['gift', '🎁'],
     ['envelope', '✉️'],
     ['chocolate', '🍫'],
+  ]),
+  ...common('ruler', [
+    ['caterpillar', '🐛'],
+    ['snake', '🐍'],
+    ['scarf', '🧣'],
+    ['worm', '🪱'],
+    ['saw', '🪚'],
+  ]),
+  ...common('sizes', [
+    ['giraffe', '🦒'],
+    ['elephant', '🐘'],
+    ['mouse', '🐭'],
+    ['whale', '🐋'],
+    ['ant', '🐜'],
+  ]),
+  ...common('scales', [
+    ['cheese', '🧀'],
+    ['bread', '🥖'],
+    ['pumpkin', '🎃'],
+    ['feather', '🪶'],
+    ['magnet', '🧲'],
+  ]),
+  ...common('units', [
+    ['flour', '🌾'],
+    ['milk', '🥛'],
+    ['egg', '🥚'],
+    ['butter', '🧈'],
+    ['cake', '🎂'],
+  ]),
+  ...common('fill', [
+    ['jar', '🫙'],
+    ['teapot', '🫖'],
+    ['plant', '🪴'],
+    ['fountain', '⛲'],
+    ['drop', '💧'],
   ]),
   // One rare sticker per island: its boss, now a friend.
   ...ISLAND_IDS.map((set) => ({ id: `${set}-boss`, set, emoji: '🧌', rare: true })),

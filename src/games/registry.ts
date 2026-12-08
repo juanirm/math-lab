@@ -22,6 +22,8 @@ export const GAME_LOADERS: Record<GameId, () => Promise<GameModule>> = {
   falta: () => import('./falta').then((m) => m.falta),
   lapiz: () => import('./lapiz').then((m) => m.lapiz),
   formas: () => import('./formas').then((m) => m.formas),
+  taller: () => import('./taller').then((m) => m.taller),
+  cocina: () => import('./cocina').then((m) => m.cocina),
 };
 
 export const LazyGame = {
@@ -41,4 +43,6 @@ export const LazyGame = {
   falta: lazy(() => import('./falta').then((m) => ({ default: m.falta.Component }))),
   lapiz: lazy(() => import('./lapiz').then((m) => ({ default: m.lapiz.Component }))),
   formas: lazy(() => import('./formas').then((m) => ({ default: m.formas.Component }))),
+  taller: lazy(() => import('./taller').then((m) => ({ default: m.taller.Component }))),
+  cocina: lazy(() => import('./cocina').then((m) => ({ default: m.cocina.Component }))),
 } as const;

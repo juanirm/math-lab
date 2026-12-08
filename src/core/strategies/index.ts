@@ -1,6 +1,16 @@
 import { clockTime, hourOf, isClockTime, minuteMark, minuteOf, timeStops } from '../clock';
 import { isGeoCode } from '../geometry';
 import {
+  fillStops,
+  PAIR,
+  thingOf,
+  unitCode,
+  UNITS_OF,
+  WEIGHTS,
+  type Quantity,
+  type Unit,
+} from '../measure';
+import {
   EURO_PIECES,
   type Place,
   type StrategyStep,
@@ -671,6 +681,111 @@ export function timeLater(start: number, minutes: number): StrategyTrace {
   };
 }
 
+/**
+ * Measuring with a ruler (G1): where the thing starts, where it ends, and
+ * the centimetres between (subtraction as distance, A11). A thing that does
+ * not start at 0 is the point of the later levels.
+ */
+export function rulerCount(from: number, to: number): StrategyTrace {
+  return {
+    strategy: 'ruler-count',
+    steps: [
+      { t: 'mark', at: from, end: 'start' },
+      { t: 'mark', at: to, end: 'end' },
+      { t: 'span', from, to, length: to - from },
+    ],
+    result: to - from,
+  };
+}
+
+/**
+ * Choosing the unit (G2): each unit of the quantity against something the
+ * kid knows (a finger is about 1 cm, a big step 1 m), then the thing.
+ * The result is the unit's code.
+ */
+export function unitSense(thingId: string): StrategyTrace {
+  const thing = thingOf(thingId)!;
+  const refs: StrategyStep[] = UNITS_OF[thing.quantity].map((unit) => ({ t: 'unitRef', unit }));
+  return {
+    strategy: 'unit-sense',
+    steps: [...refs, { t: 'unitPick', thing: thing.id, value: thing.value, unit: thing.unit }],
+    result: unitCode(thing.unit),
+  };
+}
+
+/**
+ * Reading a jug (G3): the nearest number below the water, then the marks
+ * up to it. 700 ml with a number every 500 and a mark every 100: 500, then
+ * 600, 700.
+ */
+export function readJug(ml: number, step: number, label: number): StrategyTrace {
+  const base = Math.floor(ml / label) * label;
+  const steps: StrategyStep[] = [];
+  if (base > 0) steps.push({ t: 'mark', at: base, end: 'label' });
+  if (ml > base) {
+    const terms = Array.from({ length: (ml - base) / step }, (_, k) => base + step * (k + 1));
+    steps.push({ t: 'ticks', from: base, step, terms });
+  }
+  return { strategy: 'read-scale', steps, result: ml };
+}
+
+/** Weighing (G3): the weights on the scale, biggest first, with a running total (grams). */
+export function countWeights(items: readonly number[]): StrategyTrace {
+  const { steps, result } = countMoney(items);
+  return { strategy: 'read-scale', steps, result };
+}
+
+/**
+ * Changing units (G4). To the small unit: the big units first (1 m is
+ * 100 cm, so 2 m are 200 cm), then the small ones added (200 + 35 = 235);
+ * a half is half of 1.000 g, a quarter half of that. To the big unit:
+ * 300 cm are 3 m.
+ */
+export function convertUnits(
+  quantity: Quantity,
+  to: 'small' | 'big',
+  big: number,
+  small: number,
+  part?: 2 | 4,
+): StrategyTrace {
+  const { big: unit, factor } = PAIR[quantity];
+  if (to === 'big') {
+    const n = small / factor;
+    return {
+      strategy: 'convert-units',
+      steps: [{ t: 'per', big: n, unit, small, toBig: true }],
+      result: n,
+    };
+  }
+  if (part) {
+    const steps: StrategyStep[] = [{ t: 'half', n: factor, result: factor / 2 }];
+    if (part === 4) steps.push({ t: 'half', n: factor / 2, result: factor / 4 });
+    return { strategy: 'convert-units', steps, result: factor / part };
+  }
+  const whole = big * factor;
+  const steps: StrategyStep[] = [{ t: 'per', big, unit, small: whole, toBig: false }];
+  if (small > 0) steps.push({ t: 'add', a: whole, b: small, result: whole + small });
+  return { strategy: 'convert-units', steps, result: whole + small };
+}
+
+/**
+ * How much more to fill (G5), counting up like the change: 650 ml → 700 →
+ * 1.000, so 50 + 300 = 350 ml.
+ */
+export function fillUp(have: number, target: number, quantity: Quantity): StrategyTrace {
+  const stops = fillStops(have, target, quantity);
+  const gaps: StrategyStep[] = stops
+    .slice(1)
+    .map((to, i) => ({ t: 'gap', from: stops[i]!, to, gap: to - stops[i]! }));
+  const parts = gaps.map((g) => (g.t === 'gap' ? g.gap : 0));
+  const result = target - have;
+  const steps = parts.length > 1 ? [...gaps, { t: 'total' as const, parts, result }] : gaps;
+  return { strategy: 'fill-up', steps, result };
+}
+
+/** How many small units in one big one (m, kg, L); 0 for the others. */
+const factorOf = (unit: Unit) => Object.values(PAIR).find((p) => p.big === unit)?.factor ?? 0;
+
 /** The value a step produces (what the next step builds on). */
 export function stepOutput(step: StrategyStep): number | null {
   switch (step.t) {
@@ -725,6 +840,18 @@ export function stepOutput(step: StrategyStep): number | null {
     case 'meet':
     case 'closed':
       return null;
+    case 'mark':
+      return step.at;
+    case 'ticks':
+      return step.terms.at(-1) ?? null;
+    case 'span':
+      return step.length;
+    case 'unitRef':
+      return null;
+    case 'unitPick':
+      return unitCode(step.unit);
+    case 'per':
+      return step.toBig ? step.big : step.small;
   }
 }
 
@@ -840,6 +967,24 @@ export function verifyTrace(trace: StrategyTrace): string[] {
       case 'ends':
       case 'meet':
       case 'closed':
+        break;
+      case 'mark':
+        if (!nonNeg(s.at)) bad('mark');
+        break;
+      case 'ticks':
+        if (s.terms.length === 0 || s.terms.some((x, k) => x !== s.from + s.step * (k + 1)))
+          bad('terms');
+        break;
+      case 'span':
+        if (s.to - s.from !== s.length || s.length <= 0 || !nonNeg(s.from)) bad('span');
+        break;
+      case 'unitRef':
+        break;
+      case 'unitPick':
+        if (thingOf(s.thing)?.unit !== s.unit || s.value <= 0) bad('thing');
+        break;
+      case 'per':
+        if (s.small !== s.big * factorOf(s.unit) || !nonNeg(s.big) || s.big === 0) bad('units');
         break;
     }
   });
@@ -1008,6 +1153,60 @@ export function verifyTrace(trace: StrategyTrace): string[] {
       errors.push('unexpected step order');
     else if (g1.to !== g2.from || sum.a !== g1.gap || sum.b !== g2.gap)
       errors.push('jumps do not chain');
+  }
+  // Track G: measuring.
+  if (trace.strategy === 'ruler-count') {
+    const [a, b, span] = trace.steps;
+    if (a?.t !== 'mark' || b?.t !== 'mark' || span?.t !== 'span')
+      errors.push('unexpected step order');
+    else if (span.from !== a.at || span.to !== b.at) errors.push('the span is not the marks');
+  }
+  if (trace.strategy === 'unit-sense') {
+    const pick = trace.steps.at(-1);
+    const refs = trace.steps.slice(0, -1);
+    if (pick?.t !== 'unitPick' || refs.some((r) => r.t !== 'unitRef'))
+      errors.push('unexpected step order');
+    else if (!refs.some((r) => r.t === 'unitRef' && r.unit === pick.unit))
+      errors.push('the unit was not compared');
+  }
+  if (trace.strategy === 'read-scale') {
+    if (trace.steps.every((st) => st.t === 'take')) {
+      let total = 0;
+      trace.steps.forEach((st, i) => {
+        if (st.t !== 'take') return;
+        if (!(WEIGHTS as readonly number[]).includes(st.value)) errors.push('not a weight');
+        total += st.value;
+        if (st.total !== total) errors.push('the running total is wrong');
+        const prev = trace.steps[i - 1];
+        if (prev?.t === 'take' && prev.value < st.value) errors.push('not biggest first');
+      });
+    } else {
+      const [first, second] = trace.steps;
+      const ticks = first?.t === 'ticks' ? first : second;
+      const base = first?.t === 'mark' ? first.at : 0;
+      if (trace.steps.length > 2 || (ticks && ticks.t !== 'ticks'))
+        errors.push('unexpected step order');
+      else if (ticks?.t === 'ticks' && ticks.from !== base)
+        errors.push('the marks do not start at the number');
+    }
+  }
+  if (trace.strategy === 'convert-units') {
+    const [first, second] = trace.steps;
+    if (first?.t === 'per' && second?.t === 'add' && second.a !== first.small)
+      errors.push('the sum does not use the big units');
+    if (first?.t === 'half' && second?.t === 'half' && second.n !== first.result)
+      errors.push('a quarter is half of the half');
+  }
+  if (trace.strategy === 'fill-up') {
+    const gaps = trace.steps.filter((st) => st.t === 'gap');
+    gaps.forEach((g, i) => {
+      const prev = gaps[i - 1];
+      if (prev && prev.to !== g.from) errors.push('jumps do not chain');
+      if (g.to <= g.from) errors.push('filling goes up');
+    });
+    const sum = trace.steps.at(-1);
+    if (sum?.t === 'total' && sum.parts.join() !== gaps.map((g) => g.gap).join())
+      errors.push('the total does not use the jumps');
   }
   return errors;
 }

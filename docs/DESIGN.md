@@ -96,6 +96,8 @@ Each model supports the three CPA levels: **objects** (drag), **picture** (look)
 | **¿Cuánto Falta?** | E4 | Plans for the day on an open time line: how long from 4:40 to 6:15, counting up to 5:00, then the hours, then the minutes; or what time it will be after a while. |
 | **El Lápiz Mágico** | F1–F3 | A pencil draws lines and angles: say what kind of line it is, how two lines sit (the help stretches them until they meet or not), and what kind of angle (the help puts the corner of a sheet of paper on it). Later levels turn the drawing, and "find" levels ask the kid to tap the right picture. |
 | **La Ciudad de las Formas** | F4–F6 | A town of shapes: is it a polygon, how many sides and corners, what triangle (equal sides marked, then lengths in cm, then the angles) and what quadrilateral (parallel sides coloured, equal sides marked, right corners shown). Shapes come turned, so a turned square is still a square. |
+| **El Taller** | G1–G2 | A workshop: measure pencils on a school ruler, first from 0, then from anywhere on it (the help lights where it starts and ends and brackets the centimetres between); and choose the unit that fits a thing (15 cm, 15 m or 15 km?), comparing each unit with something known: a finger is about 1 cm, a long step 1 m. |
+| **La Cocina** | G3–G5 | A kitchen: read a measuring jug (the nearest number, then the marks) and a balance (weights biggest first, with a running total); change metres, kilos and litres into cm, g and ml, halves and quarters too, and back; and work out how much more fills the bottle or the bag, counting up like the change. |
 | **Boss: Trol de los Números** | any | Mixed review at the end of an island. You can't lose. |
 
 v1 builds the five most needed for crossing tens: **Flash de Puntos, Amigos del 10, Separa y Junta, Puente del Diez, Saltos de Rana**.
@@ -127,7 +129,7 @@ Tang Math: we use the general teaching ideas (number bonds, making ten, decompos
 | **7: Track D** | Money: euros and cents, paying exactly, the change (El Mercadillo, La Vuelta) |
 | **8: Track E** | Time: reading and setting the clock to five minutes, and how long things take (La Torre del Reloj, ¿Cuánto Falta?) |
 | **9: Track F** | Geometry: kinds of line, parallel and perpendicular lines, angles, polygons, triangles and quadrilaterals (El Lápiz Mágico, La Ciudad de las Formas) |
-| **10: Track G** | Measurement: length, weight and capacity, with everyday units (cm and m, g and kg, L) |
+| **10: Track G** | Measurement: length, weight and capacity, with everyday units (cm, m and km, g and kg, ml and l): the ruler, choosing the unit, the jug and the balance, changing units, how much more (El Taller, La Cocina) |
 | **11: Track H** | Simple fractions: halves, thirds and quarters, of a shape and of a quantity |
 | **12: Worksheets** | Printable worksheets from the homework builder |
 | **Later** | The 24-hour clock, optional cloud sync |

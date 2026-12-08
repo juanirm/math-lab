@@ -1,4 +1,5 @@
 import type { Figure, GeoQuestion } from './geometry';
+import type { Quantity, Unit } from './measure';
 import type { Rng } from './rng';
 
 /**
@@ -55,7 +56,12 @@ export type SkillId =
   | 'F3'
   | 'F4'
   | 'F5'
-  | 'F6';
+  | 'F6'
+  | 'G1'
+  | 'G2'
+  | 'G3'
+  | 'G4'
+  | 'G5';
 
 /**
  * A place in a number, counted from the units: 0 units, 1 tens
@@ -138,7 +144,17 @@ export type StrategyId =
   /** a triangle: its equal sides, or its biggest angle (F5) */
   | 'triangle-check'
   /** a quadrilateral: parallel sides, right angles, equal sides (F6) */
-  | 'quad-check';
+  | 'quad-check'
+  /** where the thing starts and ends on the ruler, and the cm between (G1) */
+  | 'ruler-count'
+  /** a unit against a thing we know: a finger is 1 cm, a big step 1 m (G2) */
+  | 'unit-sense'
+  /** the nearest number on the jug, then the marks; or the weights, biggest first (G3) */
+  | 'read-scale'
+  /** 1 m is 100 cm, 1 kg is 1.000 g, 1 L is 1.000 ml; halves and quarters (G4) */
+  | 'convert-units'
+  /** how much more to fill: up to the next ten, hundred, then the big unit (G5) */
+  | 'fill-up';
 
 /** How a quantity is shown when the problem is "how many?". */
 export type Arrangement = 'dots' | 'fingers' | 'dice' | 'tenFrame' | 'beads';
@@ -213,7 +229,41 @@ export type Expression =
       options: number[];
       find?: Figure[];
       decoy?: number;
-    };
+    }
+  /**
+   * "How long is it?" A thing on a ruler of `size` cm, from the mark `from`
+   * to the mark `to` (G1).
+   */
+  | { kind: 'ruler'; from: number; to: number; size: number }
+  /**
+   * "How long is a pencil?" with the same number in each unit of the
+   * quantity: 15 cm, 15 m, 15 km. The answer and `options` are unit codes
+   * (core/measure.ts). `thing` is a THINGS id (G2).
+   */
+  | { kind: 'unit'; thing: string; quantity: Quantity; value: number; options: number[] }
+  /**
+   * "How much water is in the jug?" A jug up to `max` ml with a mark every
+   * `step` ml and a number every `label` ml; the water is at `ml` (G3).
+   */
+  | { kind: 'jug'; ml: number; step: number; label: number; max: number }
+  /** "How much does it weigh?" The weights on the scale, in grams, in the order shown (G3). */
+  | { kind: 'weights'; items: number[] }
+  /**
+   * Change units (G4). To the small unit: `big` big units and `small` small
+   * ones (2 m 35 cm → cm), or `part` of one big unit (½ kg → g; big 1,
+   * small 0). To the big unit: `small` small units, a whole number of big
+   * ones (300 cm → m; big 0).
+   */
+  | {
+      kind: 'convert';
+      quantity: Quantity;
+      to: 'small' | 'big';
+      big: number;
+      small: number;
+      part?: 2 | 4;
+    }
+  /** "There are {have}. How much more to make {target}?" In the small unit (G5). */
+  | { kind: 'fill'; quantity: Quantity; have: number; target: number };
 
 export type DivideForm = 'share' | 'factor' | 'casita';
 
@@ -312,7 +362,23 @@ export type StrategyStep =
   /** The biggest group of equal sides: `n` of its `of` sides are equal. */
   | { t: 'equal'; n: number; of: number }
   /** So it is called… (a GEO code). */
-  | { t: 'name'; code: number };
+  | { t: 'name'; code: number }
+  // Track G: measuring.
+  /** "It starts at the 2" / "it ends at the 9" (a ruler), or "the 500 on the jug". */
+  | { t: 'mark'; at: number; end: 'start' | 'end' | 'label' }
+  /** "Marks of 100 ml: 600, 700": counting marks of `step` up from `from`. */
+  | { t: 'ticks'; from: number; step: number; terms: number[] }
+  /** "From the 2 to the 9 there are 7 cm" on a ruler. */
+  | { t: 'span'; from: number; to: number; length: number }
+  /** "1 cm is about the width of a finger" (a unit against something known). */
+  | { t: 'unitRef'; unit: Unit }
+  /** "A pencil is about 15 cm long." `thing` is a THINGS id. */
+  | { t: 'unitPick'; thing: string; value: number; unit: Unit }
+  /**
+   * "1 m is 100 cm, so 3 m are 300 cm" (`big` 3 in `unit`, `small` 300). With
+   * `toBig`, read the other way: 300 cm are 3 m.
+   */
+  | { t: 'per'; big: number; unit: Unit; small: number; toBig: boolean };
 
 export interface StrategyTrace {
   strategy: StrategyId;

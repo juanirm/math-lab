@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { check, choiceSets, choicesFor } from '../check';
 import { classify } from '../geometry';
+import { PAIR, thingOf, unitCode } from '../measure';
 import { createRng, deriveSeed } from '../rng';
 import { verifyTrace } from '../strategies';
 import type { Generator, Problem } from '../types';
@@ -51,6 +52,21 @@ function evaluate(p: Problem): number {
       return e.start + e.minutes;
     case 'shape':
       return classify(e.figure, e.ask);
+    case 'ruler':
+      return e.to - e.from;
+    case 'unit':
+      return unitCode(thingOf(e.thing)!.unit);
+    case 'jug':
+      return e.ml;
+    case 'weights':
+      return e.items.reduce((a, b) => a + b, 0);
+    case 'convert': {
+      const f = PAIR[e.quantity].factor;
+      if (e.to === 'big') return e.small / f;
+      return e.part ? f / e.part : e.big * f + e.small;
+    }
+    case 'fill':
+      return e.target - e.have;
   }
 }
 

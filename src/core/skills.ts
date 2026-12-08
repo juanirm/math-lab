@@ -4,7 +4,7 @@ import type { SkillId } from './types';
  * The skill graph (LEARNING §4): prerequisites decide map unlocks and the
  * placement order; thresholds feed the fluency star (LEARNING §5).
  */
-export type Track = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+export type Track = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
 
 export interface SkillDef {
   id: SkillId;
@@ -66,6 +66,15 @@ export const SKILLS: Record<SkillId, SkillDef> = {
   F4: { id: 'F4', track: 'F', prereqs: ['F1'], fluencyMs: 6000 },
   F5: { id: 'F5', track: 'F', prereqs: ['F3', 'F4'], fluencyMs: 8000 },
   F6: { id: 'F6', track: 'F', prereqs: ['F2', 'F3', 'F4'], fluencyMs: 9000 },
+  // Track G: measuring. A ruler is a number line (B3) and the length a
+  // distance (A11); the jug is counting in steps (C1), the weights are
+  // counted like coins (D1); units change by ×100 and ×1.000 (B8) and
+  // halves (A6); what is missing is counting up again (A11).
+  G1: { id: 'G1', track: 'G', prereqs: ['B3', 'A11'], fluencyMs: 6000 },
+  G2: { id: 'G2', track: 'G', prereqs: ['G1'], fluencyMs: 6000 },
+  G3: { id: 'G3', track: 'G', prereqs: ['G1', 'C1', 'D1'], fluencyMs: 10000 },
+  G4: { id: 'G4', track: 'G', prereqs: ['G2', 'G3', 'B8', 'A6'], fluencyMs: 10000 },
+  G5: { id: 'G5', track: 'G', prereqs: ['G4', 'A11'], fluencyMs: 15000 },
 };
 
 export const SKILL_IDS = Object.keys(SKILLS) as SkillId[];

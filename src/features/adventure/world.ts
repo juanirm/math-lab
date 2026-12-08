@@ -17,9 +17,10 @@ export interface Island {
   id: IslandId;
   /**
    * One sea per track: A (to 20), B (place value), C (× and ÷), D (money),
-   * E (time); geometry has two: F (lines and angles), F2 (polygons).
+   * E (time); geometry has two: F (lines and angles), F2 (polygons); G
+   * (measuring).
    */
-  sea: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'F2';
+  sea: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'F2' | 'G';
   emoji: string;
   /** Position on the map, in % of the map box. */
   x: number;
@@ -390,6 +391,74 @@ export const ISLANDS: Island[] = [
       { game: 'formas', level: 'parallelograms', skill: 'F6' },
       { game: 'formas', level: 'quads', skill: 'F6' },
       { game: 'formas', level: 'quadsFind', skill: 'F6' },
+    ],
+  },
+  // Track G (Phase 10): measuring, in the eighth sea.
+  {
+    id: 'ruler',
+    sea: 'G',
+    emoji: '📏',
+    x: 12,
+    y: 60,
+    stages: [
+      { game: 'taller', level: 'ruler0', skill: 'G1' },
+      { game: 'taller', level: 'ruler', skill: 'G1' },
+      { game: 'taller', level: 'ruler20', skill: 'G1' },
+    ],
+  },
+  {
+    id: 'sizes',
+    sea: 'G',
+    emoji: '🦒',
+    x: 32,
+    y: 32,
+    stages: [
+      { game: 'taller', level: 'unitLength', skill: 'G2' },
+      { game: 'taller', level: 'unitMass', skill: 'G2' },
+      { game: 'taller', level: 'unitCapacity', skill: 'G2' },
+      { game: 'taller', level: 'unitAll', skill: 'G2' },
+    ],
+  },
+  {
+    id: 'scales',
+    sea: 'G',
+    emoji: '⚖️',
+    x: 50,
+    y: 76,
+    stages: [
+      { game: 'cocina', level: 'jug', skill: 'G3' },
+      { game: 'cocina', level: 'jugFine', skill: 'G3' },
+      { game: 'cocina', level: 'weights', skill: 'G3' },
+      { game: 'cocina', level: 'weightsKg', skill: 'G3' },
+      { game: 'cocina', level: 'jugBig', skill: 'G3' },
+    ],
+  },
+  {
+    id: 'units',
+    sea: 'G',
+    emoji: '🧁',
+    x: 70,
+    y: 32,
+    stages: [
+      { game: 'cocina', level: 'metres', skill: 'G4' },
+      { game: 'cocina', level: 'whole', skill: 'G4' },
+      { game: 'cocina', level: 'halves', skill: 'G4' },
+      { game: 'cocina', level: 'mixedLength', skill: 'G4' },
+      { game: 'cocina', level: 'mixed', skill: 'G4' },
+      { game: 'cocina', level: 'back', skill: 'G4' },
+    ],
+  },
+  {
+    id: 'fill',
+    sea: 'G',
+    emoji: '🫗',
+    x: 88,
+    y: 62,
+    stages: [
+      { game: 'cocina', level: 'fillMetre', skill: 'G5' },
+      { game: 'cocina', level: 'fillKilo', skill: 'G5' },
+      { game: 'cocina', level: 'fillAll', skill: 'G5' },
+      { game: 'cocina', level: 'fillTwo', skill: 'G5' },
     ],
   },
 ];

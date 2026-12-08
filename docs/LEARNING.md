@@ -114,8 +114,20 @@ What 3º studies in Spain: kinds of line, how two lines sit, kinds of angle, and
 
 The help draws on the figure one step at a time: dots or arrows at the ends, the lines stretched, the corner of a sheet of paper, the sides numbered, equal sides ticked, parallel sides in the same colour, right corners marked. Two slips are named in the report: calling a turned shape by another name (a turned square called a rhombus), and miscounting sides.
 
+### Track G: Measurement (length, weight and capacity, Phase 10)
+Amounts are whole numbers in the small unit (cm, g, ml), so answers stay integers, and are written with their unit and the Spanish point for thousands (1.500 g); the litre is written *l*, as in Spanish schools. Choices always carry the unit.
+| ID | Skill | Example |
+|---|---|---|
+| G1 | Measure with a ruler, also when the thing does not start at 0 | a pencil from the 2 to the 9 → 7 cm (not 9) |
+| G2 | Choose the unit: cm, m or km; g or kg; ml or l | a pencil is about 15 cm; a bucket holds about 10 l |
+| G3 | Read a measuring jug (a mark every 100 or 50 ml) and a balance with weights | 500 on the jug, then two marks: 600, 700 ml; 1 kg + 500 g + 200 g = 1.700 g |
+| G4 | Change units: 1 m = 100 cm, 1 kg = 1.000 g, 1 l = 1.000 ml; half and a quarter; and back | 2 m 35 cm = 200 + 35 = 235 cm; ¼ kg = half of 500 = 250 g; 300 cm = 3 m |
+| G5 | How much more to fill: count up to the ten, the hundred, then the unit (A11 with units) | 650 ml → 700 → 1.000: 50 + 300 = 350 ml |
+
+The help draws on the picture one step at a time: the start and end of the pencil lit on the ruler, the numbered mark below the water and the marks counted up from it, the weights in a row biggest first with their running total, the big units as blocks with what each is worth, the jumps up to the unit on an open line. For choosing a unit, each unit is set against something the kid knows (a finger, a long step, a quarter of an hour's walk; a paper clip, a bag of rice; a few drops, a carton of milk). Three slips are named in the report: reading the end of the ruler when the thing did not start at 0, changing units with the wrong number (2 kg as 200 g, or 2 m 5 cm as 25 cm), and leaving a weight out.
+
 ### Later
-Measurement (Phase 10), simple fractions (Phase 11), the 24-hour clock.
+Simple fractions (Phase 11), the 24-hour clock.
 
 **Placement test** (*Mapa del tesoro*): a friendly 10–15 minute adaptive check the first time a kid plays. It goes down the ladder until it finds the first non-fluent skill in each track, and opens the map from there. The parent can override it.
 

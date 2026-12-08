@@ -527,3 +527,8 @@
   --sea-top: #f2c4a8;
   --sea-bottom: #c0694a;
 }
+/* The sea of measures: kitchen-tile butter yellow. */
+.sea--G {
+  --sea-top: #f3e2a2;
+  --sea-bottom: #b08a2e;
+}

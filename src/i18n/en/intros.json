@@ -45,7 +45,12 @@
     "F3": "To tell an angle, put the corner of a sheet of paper on it: if it fits it's right, smaller is acute, bigger is obtuse.",
     "F4": "A polygon is a closed shape with straight sides. Its name says how many sides it has.",
     "F5": "Triangles are named by their sides (equal or not) and by their biggest angle.",
-    "F6": "Quadrilaterals have four sides. Look at how many pairs of parallel sides they have, whether they have right corners, and whether the sides are equal."
+    "F6": "Quadrilaterals have four sides. Look at how many pairs of parallel sides they have, whether they have right corners, and whether the sides are equal.",
+    "G1": "Look where it starts and where it ends. If it does not start at 0, count the centimetres between the two numbers.",
+    "G2": "Compare with something you know: 1 cm is the width of a finger, 1 m a long step, 1 kg a bag of rice and 1 L a carton of milk.",
+    "G3": "On the jug, find the nearest number below the water and count the marks left. On the scale, add the weights, biggest first.",
+    "G4": "1 m is 100 cm, 1 kg is 1,000 g and 1 L is 1,000 ml. Half a kilo is half of it: 500 g.",
+    "G5": "To find how much more, count up: to the ten, to the hundred, then to the unit."
   },
   "geo": {
     "straight": "Straight line: always goes the same way.",

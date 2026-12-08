@@ -186,5 +186,58 @@
     "trapezium": "It's a trapezium",
     "trapezoid": "It's a trapezoid",
     "parallelogram": "It's a parallelogram"
+  },
+  "measureMark": {
+    "start": "The pencil starts at {{at}}",
+    "end": "It ends at {{at}}",
+    "label": "The nearest number below the water is {{at}}"
+  },
+  "measureTicks": "Marks of {{step}}: {{terms}}",
+  "measureSpan": "From {{from}} to {{to}} there are {{length}}",
+  "measureRef": {
+    "cm": "{{one}} is about the width of a finger",
+    "m": "{{one}} is a very long step",
+    "km": "{{one}} is a quarter of an hour’s walk",
+    "g": "{{one}} weighs about as much as a paper clip",
+    "kg": "{{one}} weighs about as much as a bag of rice",
+    "ml": "{{one}} is a few drops",
+    "L": "{{one}} is a carton of milk"
+  },
+  "measurePick": {
+    "length": "{{thing}} is about {{amount}} long",
+    "mass": "{{thing}} weighs about {{amount}}",
+    "capacity": "{{thing}} holds about {{amount}}"
+  },
+  "measurePer": "{{one}} is {{factor}}, so {{n}} are {{result}}",
+  "measurePerOne": "{{one}} is {{factor}}",
+  "measurePerBack": "{{factor}} are {{one}}, so {{n}} are {{result}}",
+  "measurePerOneBack": "{{factor}} are {{one}}",
+  "measureGap": "From {{from}} to {{to}} is {{gap}}",
+  "thing": {
+    "pencil": "a pencil",
+    "book": "a book",
+    "spoon": "a spoon",
+    "shoe": "a trainer",
+    "door": "a door",
+    "bed": "a bed",
+    "giraffe": "a giraffe",
+    "tree": "a tree",
+    "pool": "a swimming pool",
+    "road": "the road to the next village",
+    "river": "a river",
+    "apple": "an apple",
+    "egg": "an egg",
+    "chocolate": "a bar of chocolate",
+    "banana": "a banana",
+    "watermelon": "a watermelon",
+    "dog": "a dog",
+    "potatoes": "a sack of potatoes",
+    "bike": "a bike",
+    "glass": "a glass",
+    "juice": "a juice box",
+    "cup": "a cup",
+    "bucket": "a bucket",
+    "bath": "a bathtub",
+    "tank": "a fish tank"
   }
 }

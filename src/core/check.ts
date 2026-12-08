@@ -8,6 +8,7 @@ import {
   minuteOf,
   onDial,
 } from './clock';
+import { PAIR, rulerEndSlip, unitSlips } from './measure';
 import { EURO_PIECES, type Problem } from './types';
 
 export type Misconception =
@@ -40,7 +41,13 @@ export type Misconception =
   /** Geometry: a turned figure named by its look (a tilted square as a rhombus, F2, F6). */
   | 'turned-shape'
   /** Geometry: one side or corner more or less (a hexagon named a pentagon, F4). */
-  | 'miscounted-sides';
+  | 'miscounted-sides'
+  /** Measuring: the number at the end of the ruler read, though the thing did not start at 0 (G1). */
+  | 'ruler-zero'
+  /** Units: the wrong number of small units in a big one (2 kg as 200 g), or 2 m 5 cm as 25 cm (G4). */
+  | 'unit-slip'
+  /** Weighing: one weight left out or counted twice (G3). */
+  | 'missed-weight';
 
 export interface CheckResult {
   correct: boolean;
@@ -81,6 +88,22 @@ function detect(problem: Problem, r: number): Misconception | undefined {
     const counted = ['sides', 'countSides', 'countVertices'].includes(p.ask);
     return counted && Math.abs(r - problem.answer) === 1 ? 'miscounted-sides' : undefined;
   }
+  if (p.kind === 'unit') return undefined;
+  if (p.kind === 'ruler') {
+    if (r === rulerEndSlip(p.from, p.to)) return 'ruler-zero';
+  }
+  if (p.kind === 'weights' && p.items.includes(Math.abs(r - problem.answer)))
+    return 'missed-weight';
+  if (p.kind === 'convert') {
+    if (p.to === 'small' && !p.part && unitSlips(p.quantity, p.big, p.small).includes(r))
+      return 'unit-slip';
+    if (p.to === 'small' && p.part && convertPartSlips(p.quantity, p.part).includes(r))
+      return 'unit-slip';
+    if (p.to === 'big' && [p.small / 10, p.small / 100, p.small / 1000].includes(r))
+      return 'unit-slip';
+    if (p.to === 'big' && r === p.small) return 'echoed-number';
+  }
+  if (p.kind === 'fill' && (r === p.have || r === p.target)) return 'echoed-number';
   const f = factors(p);
   if (f) {
     if (r === f[0] + f[1]) return 'wrong-operation';
@@ -153,30 +176,34 @@ export function distractors(problem: Problem, range: [number, number] = [0, 20])
       ...new Set([...(p.decoy !== undefined ? [p.decoy] : []), ...near, ...p.options]),
     ].filter((o) => o !== a);
   }
-  const candidates = problem.skill.startsWith('E')
-    ? timeDistractors(problem)
-    : problem.skill.startsWith('D')
-      ? moneyDistractors(problem)
-      : problem.skill.startsWith('C')
-        ? timesDistractors(problem)
-        : a >= 20 || problem.skill.startsWith('B')
-          ? bigDistractors(problem)
-          : [
-              a + 1,
-              a - 1,
-              p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
-              problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
-              a + 2,
-              a - 2,
-              a + 3,
-              a - 3,
-              a + 4,
-              a - 4,
-              a + 5,
-              a - 5,
-              a + 6,
-              a - 6,
-            ];
+  // Units: the other units in play.
+  if (p.kind === 'unit') return p.options.filter((o) => o !== a);
+  const candidates = problem.skill.startsWith('G')
+    ? measureDistractors(problem)
+    : problem.skill.startsWith('E')
+      ? timeDistractors(problem)
+      : problem.skill.startsWith('D')
+        ? moneyDistractors(problem)
+        : problem.skill.startsWith('C')
+          ? timesDistractors(problem)
+          : a >= 20 || problem.skill.startsWith('B')
+            ? bigDistractors(problem)
+            : [
+                a + 1,
+                a - 1,
+                p.kind === 'binary' ? (p.op === '+' ? Math.abs(p.a - p.b) : p.a + p.b) : a + 2,
+                problem.skill === 'A8' || problem.skill === 'A9' ? a + 10 : a - 2,
+                a + 2,
+                a - 2,
+                a + 3,
+                a - 3,
+                a + 4,
+                a - 4,
+                a + 5,
+                a - 5,
+                a + 6,
+                a - 6,
+              ];
   const out: number[] = [];
   for (const c of candidates) {
     if (c >= range[0] && c <= range[1] && c !== a && !out.includes(c)) out.push(c);
@@ -269,6 +296,55 @@ function timeDistractors(problem: Problem): number[] {
   return out.filter((x) => minuteOf(x) % grain === 0);
 }
 
+/** ½ kg read with 100 g to the kg (50 g), or a quarter taken as a half (G4). */
+function convertPartSlips(quantity: keyof typeof PAIR, part: 2 | 4): number[] {
+  const { factor } = PAIR[quantity];
+  const other = [10, 100, 1000].filter((f) => f !== factor).map((f) => f / part);
+  return [...other, factor / (part === 2 ? 4 : 2)].filter(Number.isInteger);
+}
+
+/**
+ * Track G: the measuring slips first (the end of the ruler, the wrong number
+ * of small units in a big one, a weight left out), then amounts on the
+ * same grain, so a choice never gives itself away.
+ */
+function measureDistractors(problem: Problem): number[] {
+  const a = problem.answer;
+  const p = problem.prompt;
+  const out: number[] = [];
+  if (p.kind === 'ruler') {
+    if (p.from > 0) out.push(p.to);
+    out.push(a + 1, a - 1, a + 2, a - 2, p.from, a + 3, a - 3);
+  }
+  if (p.kind === 'jug') {
+    out.push(a + p.step, a - p.step, a + 2 * p.step, a - 2 * p.step, a + p.label, a - p.label);
+    out.push(a + 3 * p.step, a - 3 * p.step, a + 4 * p.step, a - 4 * p.step, a + 5 * p.step);
+    return out.filter((x) => x > 0 && x <= p.max);
+  }
+  if (p.kind === 'weights') {
+    const kinds = [...new Set(p.items)].sort((x, y) => y - x);
+    kinds.forEach((v) => out.push(a - v, a + v));
+    out.push(a + 100, a - 100, a + 50, a - 50, a + 200, a - 200, a + 1000);
+  }
+  if (p.kind === 'convert') {
+    if (p.to === 'big') out.push(p.small / 10, p.small / 100, a + 1, a - 1, a * 10, a + 2);
+    else if (p.part) {
+      const { factor } = PAIR[p.quantity];
+      out.push(...convertPartSlips(p.quantity, p.part), factor / 3, factor, factor / 5);
+    } else {
+      const { factor } = PAIR[p.quantity];
+      out.push(...unitSlips(p.quantity, p.big, p.small), a + factor, a - factor);
+      out.push(a + 10, a - 10, a + 100, a - 100);
+    }
+  }
+  if (p.kind === 'fill') {
+    const unit = a % 100 === 0 ? 100 : 10;
+    out.push(a + unit, a - unit, a + 100, a - 100, a + 2 * unit, a - 2 * unit, p.have);
+    out.push(a + 50, a - 50, a + 5 * unit, a - 5 * unit);
+  }
+  return out.filter((x) => Number.isInteger(x) && x > 0);
+}
+
 /**
  * The range answers and choices can come from: 0..20 for Track A, wider for
  * the bigger numbers of Track B, 0..9 for "which digit".
@@ -278,6 +354,8 @@ export function answerRange(problem: Problem): [number, number] {
   if (p.kind === 'missing') return [0, p.total];
   if (p.kind === 'digit') return [0, 9];
   if (p.kind === 'shape') return [0, 100];
+  if (p.kind === 'unit') return [0, 6];
+  if (problem.skill.startsWith('G')) return [1, 100000];
   if (problem.skill.startsWith('C')) return [0, 100];
   if (problem.skill.startsWith('D')) return [1, 10000];
   if (p.kind === 'duration') return [5, 720];

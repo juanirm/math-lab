@@ -14,6 +14,16 @@ describe('problem labels in the report', () => {
     expect(problemLabel('F6', 'countRight:2', g)).toBeNull();
   });
 
+  it('writes rulers, unit changes and fills; unit choices and jugs need their picture', () => {
+    expect(problemLabel('G1', 'r:2-9', f)).toBe('📏 2 → 9');
+    expect(problemLabel('G4', 'cv:length:small:2:35:', f)).toBe('2 m 35 cm → cm');
+    expect(problemLabel('G4', 'cv:mass:small:1:0:2', f)).toBe('½ kg → g');
+    expect(problemLabel('G4', 'cv:mass:big:0:3000:', f)).toBe('3.000 g → kg');
+    expect(problemLabel('G5', 'f:capacity:650/1000', f)).toBe('650 → 1.000 ml');
+    expect(problemLabel('G2', 'u:pencil', f)).toBeNull();
+    expect(problemLabel('G3', 'j:700/100/1000', f)).toBeNull();
+  });
+
   it('writes sums, differences and missing numbers', () => {
     expect(problemLabel('A5', '8+5', f)).toBe('8 + 5');
     expect(problemLabel('A6', '13-5:up', f)).toBe('13 − 5');
