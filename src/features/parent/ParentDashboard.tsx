@@ -6,7 +6,9 @@ import {
   backupFileName,
   BackupError,
   exportAll,
+  getAuthor,
   getKidSettings,
+  getReader,
   importAll,
   LOCALES,
   parseBackup,
@@ -35,6 +37,7 @@ export function ParentDashboard() {
     >
       <GuideCard />
       <ProfilesCard />
+      <FamilyCard />
       <HomeworkCard />
       <RewardsCard />
       <DeviceCard />
@@ -194,6 +197,35 @@ function VoiceTest({ locale }: { locale: string }) {
         </p>
       )}
     </div>
+  );
+}
+
+const day = (iso: string, locale: string) =>
+  new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+
+/** The family setup (FAMILY-SYNC): what this device is, and a way in. */
+function FamilyCard() {
+  const { t, i18n } = useTranslation('parent');
+  const [line, setLine] = useState<string | null>(null);
+  useEffect(() => {
+    void Promise.all([getAuthor(), getReader()]).then(([a, r]) =>
+      setLine(
+        a?.publishedAt
+          ? t('family.cardAuthor', { date: day(a.publishedAt, i18n.language) })
+          : r?.issuedAt
+            ? t('family.cardReader', { date: day(r.issuedAt, i18n.language) })
+            : t('family.card'),
+      ),
+    );
+  }, [t, i18n.language]);
+  return (
+    <section className="card guide-card">
+      <div>
+        <h2>🔗 {t('family.title')}</h2>
+        <p className="muted">{line}</p>
+      </div>
+      <Button onClick={() => navigate('/parent/family')}>{t('family.cardOpen')}</Button>
+    </section>
   );
 }
 
