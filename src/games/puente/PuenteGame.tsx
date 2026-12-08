@@ -169,20 +169,23 @@ function PuenteProblem({
   const pickAnswer = (value: number) => {
     if (phase === 'right' || phase === 'replay') return;
     const result = check(problem, value);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'puente',
-      response: value,
-      correct: result.correct,
-      ...(result.misconception ? { misconception: result.misconception } : {}),
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      ...help.usage(),
-      // moving counters is using the model as a hint
-      hints: progress > 0 ? 1 : 0,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'puente',
+        response: value,
+        correct: result.correct,
+        ...(result.misconception ? { misconception: result.misconception } : {}),
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        ...help.usage(),
+        // moving counters is using the model as a hint
+        hints: progress > 0 ? 1 : 0,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (result.correct) {
       if (firstTryOk.current) round.markFirstTry();
       setPhase('right');

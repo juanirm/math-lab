@@ -80,18 +80,21 @@ function DondeProblem({
   const submit = () => {
     if (drop === null || phase !== 'ask') return;
     const r = check(problem, drop);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'donde',
-      response: drop,
-      correct: r.correct,
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      ...help.usage(),
-      hints: 0,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'donde',
+        response: drop,
+        correct: r.correct,
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        ...help.usage(),
+        hints: 0,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     onDrop?.(problem.skill, Math.abs(drop - p.n));
     setPhase('shown');
     if (r.correct) {

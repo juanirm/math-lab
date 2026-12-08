@@ -121,19 +121,22 @@ function RanaProblem({
   const pick = (value: number) => {
     if (phase !== 'ask') return;
     const r = check(problem, value);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'rana',
-      response: value,
-      correct: r.correct,
-      ...(r.misconception ? { misconception: r.misconception } : {}),
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      ...help.usage(),
-      hints: jumps.length > 0 ? 1 : 0,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'rana',
+        response: value,
+        correct: r.correct,
+        ...(r.misconception ? { misconception: r.misconception } : {}),
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        ...help.usage(),
+        hints: jumps.length > 0 ? 1 : 0,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (r.correct) {
       if (firstTryOk.current) round.markFirstTry();
       setPhase('right');

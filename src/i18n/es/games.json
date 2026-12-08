@@ -23,6 +23,19 @@
   "newStar": "¡Nueva estrella!",
   "playAgain": "Otra ronda",
   "toMap": "Al mapa",
+  "review": {
+    "title": "Repasar fallos",
+    "offer_one": "Hay 1 que costó. ¿Lo miramos juntos? Así se aprende.",
+    "offer_other": "Hay {{count}} que costaron. ¿Los miramos juntos? Así se aprende.",
+    "start_one": "Repasar el fallo",
+    "start_other": "Repasar los {{count}} fallos",
+    "before": "Antes pusiste {{answer}}. ¡Vamos a verlo con ayuda!",
+    "done": "¡Repasado!",
+    "doneText": "Esta vez {{right}} de {{total}} a la primera. Los errores te ayudan a aprender.",
+    "back": "Listo",
+    "next": "Siguiente",
+    "finish": "Terminar"
+  },
   "amigos": {
     "title": "Amigos del 10",
     "prompt": "¿Quién completa el {{total}}?",

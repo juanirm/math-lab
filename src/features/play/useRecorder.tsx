@@ -350,11 +350,14 @@ export function RoundSummary({
   onMap,
   onAgain,
   title,
+  review,
 }: {
   summary: RoundSummaryData;
   onMap(): void;
   onAgain?: () => void;
   title?: ReactNode;
+  /** "Repasar fallos": shown when something went wrong and it wasn't reviewed yet. */
+  review?: { count: number; onStart(): void } | null;
 }) {
   const { t } = useTranslation('games');
   const profile = useActiveProfile();
@@ -370,12 +373,25 @@ export function RoundSummary({
           {t('roundCorrect', { correct: summary.correctFirstTry, total: summary.total })}
         </p>
         {name && <Companion mood="cheer" name={name} size={140} />}
+        {review && review.count > 0 && (
+          <div className="summary__review">
+            <p>{t('review.offer', { count: review.count })}</p>
+            <Button variant="primary" size="lg" icon="🔍" onClick={review.onStart}>
+              {t('review.start', { count: review.count })}
+            </Button>
+          </div>
+        )}
         <div className="row row--center">
           <Button size="lg" icon="🗺️" onClick={onMap}>
             {t('toMap')}
           </Button>
           {onAgain && (
-            <Button variant="primary" size="lg" icon="↻" onClick={onAgain}>
+            <Button
+              variant={review?.count ? 'secondary' : 'primary'}
+              size="lg"
+              icon="↻"
+              onClick={onAgain}
+            >
               {t('playAgain')}
             </Button>
           )}

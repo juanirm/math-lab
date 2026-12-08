@@ -368,6 +368,35 @@
   justify-content: center;
 }
 
+/* ---------- "Repasar fallos" ---------- */
+.summary__review {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--c-primary-soft);
+  max-width: 34rem;
+}
+.summary__review p {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+.review__end p:not(.summary__gems) {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+.review__before {
+  align-self: center;
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  color: var(--c-text-muted);
+  font-size: var(--fs-lg);
+}
+
 /* ---------- keypad (answer mode "type the number") ---------- */
 .numpad {
   display: grid;

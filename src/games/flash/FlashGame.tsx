@@ -93,23 +93,26 @@ function FlashProblem({
   const pick = (value: number) => {
     if (phase !== 'look' && phase !== 'ask') return;
     const result = check(problem, value);
-    onAttempt({
-      skill: problem.skill,
-      problemKey: problem.key,
-      game: 'flash',
-      response: value,
-      correct: result.correct,
-      ...(result.misconception ? { misconception: result.misconception } : {}),
-      latencyMs: Math.round(performance.now() - shownAt.current),
-      // Looking again is using the picture as help.
-      support:
-        looks > 1 || flashMs === null ? (support === 'numbers' ? 'picture' : support) : 'numbers',
-      offered: support,
-      peeked: looks > 1,
-      hints: looks - 1,
-      flaggedHard: flagged,
-      countingGap: problem.countingGap,
-    });
+    onAttempt(
+      {
+        skill: problem.skill,
+        problemKey: problem.key,
+        game: 'flash',
+        response: value,
+        correct: result.correct,
+        ...(result.misconception ? { misconception: result.misconception } : {}),
+        latencyMs: Math.round(performance.now() - shownAt.current),
+        // Looking again is using the picture as help.
+        support:
+          looks > 1 || flashMs === null ? (support === 'numbers' ? 'picture' : support) : 'numbers',
+        offered: support,
+        peeked: looks > 1,
+        hints: looks - 1,
+        flaggedHard: flagged,
+        countingGap: problem.countingGap,
+      },
+      problem,
+    );
     if (result.correct) {
       if (firstTryOk.current) round.markFirstTry();
       setPhase('right');
