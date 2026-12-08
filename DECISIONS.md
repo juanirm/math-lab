@@ -682,3 +682,9 @@ Every warning is written out, and colour is never the only cue. The parent can f
 **Deciders:** Claude
 **Context:** A Drive share link can't be read by a web app; the Drive API can, with a public API key restricted to the app's origin. The key is read from `VITE_DRIVE_API_KEY` at build time; without it, «Probar enlace» says Drive links aren't supported yet. Dropbox, GitHub Gists, S3-type buckets and the parent's own server work without it.
 **Instead of:** A Google sign-in on the devices, or a key committed to the repo.
+
+## 2026-12-08-015 The family config carries each kid's avatar and picture password
+**Status:** Accepted (reverses "never picture passwords" in FAMILY-SYNC §5.2)
+**Deciders:** both (the parent tried it with a Gist and found avatars and passwords missing on the tablet)
+**Context:** The desktop sends the avatar and the picture password's salted hash (the same `SecretHash` the profile stores), or null when the kid has none. The tablet applies them to the mapped profile and removes a password the desktop removed. On the tablet both are read-only, like the other managed settings. The hash travels only inside the encrypted file. With 84 possible picture sets it was never more than a sibling lock (ARCHITECTURE §6), and the file doesn't change that. Files published before this change have neither field, and the tablet then keeps its own. The parent PIN and the birth month and year still never travel.
+**Instead of:** Leaving passwords tablet-only (the parent sets them twice and the desktop shows the wrong state), or sending the pictures themselves rather than the hash.
