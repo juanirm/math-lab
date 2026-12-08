@@ -9,7 +9,9 @@ import {
   dayActivity,
   familyProgress,
   FAMILY_BUILDS,
+  homeItemScale,
   homeworkSticker,
+  itemById,
   playedDays,
   questProgress,
   SHOP,
@@ -51,6 +53,31 @@ describe('content', () => {
       true,
     );
     expect(BOSS.pieces).toBeGreaterThan(0);
+  });
+});
+
+describe('home scene sizes', () => {
+  const item = (id: string) => itemById(id)!;
+  it('gives every house and garden thing a size', () => {
+    expect(SHOP.filter((i) => i.slot === 'house' || i.slot === 'garden').every((i) => i.size)).toBe(
+      true,
+    );
+  });
+
+  it('draws a bed bigger than a picture or a teddy, and a tree bigger than a flower', () => {
+    const at = { y: 70 };
+    expect(homeItemScale(item('bed'), at)).toBeGreaterThan(homeItemScale(item('painting'), at));
+    expect(homeItemScale(item('painting'), at)).toBeGreaterThan(homeItemScale(item('teddy'), at));
+    expect(homeItemScale(item('tree'), at)).toBeGreaterThan(
+      2 * homeItemScale(item('sunflower'), at),
+    );
+  });
+
+  it('makes garden things smaller further back, but not house things', () => {
+    expect(homeItemScale(item('tree'), { y: 30 })).toBeLessThan(
+      homeItemScale(item('tree'), { y: 90 }),
+    );
+    expect(homeItemScale(item('bed'), { y: 30 })).toBe(homeItemScale(item('bed'), { y: 90 }));
   });
 });
 

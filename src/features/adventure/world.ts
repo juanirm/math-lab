@@ -468,6 +468,30 @@ const SEA_AFTER: Partial<Record<Island['sea'], Island['sea']>> = { F2: 'F' };
 
 export const islandsOfSea = (sea: Island['sea']) => ISLANDS.filter((i) => i.sea === sea);
 
+/** The island a game level belongs to, so a finished round goes back there. */
+export const islandOfStage = (game: string, level: string): Island | undefined =>
+  ISLANDS.find((i) => i.stages.some((s) => s.game === game && s.level === level));
+
+/**
+ * The sea the map last showed, per kid, for this browser tab: leaving the map
+ * (an island, the shop, a game) and coming back keeps the same sea.
+ */
+const SEA_KEY = (pid: string) => `math-lab:sea:${pid}`;
+export function rememberSea(pid: string, sea: Island['sea']): void {
+  try {
+    sessionStorage.setItem(SEA_KEY(pid), sea);
+  } catch {
+    // private mode: the map just opens on the newest sea
+  }
+}
+export function rememberedSea(pid: string): Island['sea'] | null {
+  try {
+    return sessionStorage.getItem(SEA_KEY(pid)) as Island['sea'] | null;
+  } catch {
+    return null;
+  }
+}
+
 export const islandSkills = (island: Island): SkillId[] => [
   ...new Set(island.stages.map((s) => s.skill)),
 ];

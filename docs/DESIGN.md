@@ -110,7 +110,7 @@ Tang Math: we use the general teaching ideas (number bonds, making ten, decompos
 ## 5. Experience principles
 1. **Structure over counting**: quantities always appear in 5s and 10s.
 2. **Visual first, then fade**: objects → picture → numbers, adapting per kid.
-3. **Mistakes teach**: a wrong answer leads to a replay and a similar problem. No lives, no red X.
+3. **Mistakes teach**: a wrong answer leads to a replay and a similar problem. No lives, no red X. The progress dot of a missed problem turns into an amber ring and the similar problem shows as a small extra dot; progress is never taken back (DECISIONS 2026-12-08-004).
 4. **About 80 % success**: adaptive difficulty keeps them winning.
 5. **Short sessions**: 10–20 minutes, with a gentle nudge at the parent-set limit.
 6. **Touch first**: targets ≥ 56 px for 8-year-olds, tap-to-place alternative to dragging.

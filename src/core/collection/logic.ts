@@ -2,7 +2,7 @@ import type { Attempt } from '../attempts';
 import { REWARD_RULES, type RewardRules } from '../rewards/rules';
 import { createRng, deriveSeed } from '../rng';
 import { dayKey, isPlayDay, type PlayDays } from '../time';
-import { FAMILY_BUILDS, STICKERS, type IslandId, type Sticker } from './data';
+import { FAMILY_BUILDS, STICKERS, type IslandId, type ShopItem, type Sticker } from './data';
 
 /**
  * Phase 4 rules (GAMIFICATION §3). Everything here is derived from the
@@ -228,4 +228,19 @@ export function familyProgress(totalXp: number, rules: RewardRules = REWARD_RULE
     done: FAMILY_BUILDS.length,
     allDone: true,
   };
+}
+
+// ---------- the home scene ----------
+
+/**
+ * How big a house or garden thing is drawn, as a multiple of the scene's
+ * base size: its own size, and in the garden a little smaller the further
+ * back (higher up) it stands, so the island has some depth
+ * (DECISIONS 2026-12-08-006).
+ */
+export function homeItemScale(item: ShopItem, at: { y: number }): number {
+  const size = item.size ?? 1;
+  if (item.slot !== 'garden') return size;
+  const y = Math.min(100, Math.max(0, at.y));
+  return Math.round(size * (0.75 + (0.4 * y) / 100) * 100) / 100;
 }

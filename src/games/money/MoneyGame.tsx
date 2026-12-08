@@ -155,6 +155,7 @@ function MoneyProblem({
       title={t(`${game}.title`)}
       current={round.position}
       total={round.total}
+      dots={round.dots}
       flagged={flagged}
       onFlagHard={() => {
         setFlagged(true);

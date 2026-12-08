@@ -45,9 +45,38 @@
   border-radius: 50%;
   border: 2px solid var(--c-border);
 }
-.game__dots li.is-done {
+.game__dots li.is-ok {
   background: var(--c-success);
   border-color: var(--c-success);
+}
+/* Missed at the first try: amber (never red), and a ring, not a solid dot,
+   so it reads without colour too (DECISIONS 2026-12-08-004). */
+.game__dots li.is-miss {
+  border-color: var(--c-star);
+  background: radial-gradient(circle, var(--c-surface) 0 30%, var(--c-star) 32%);
+}
+/* A second-chance problem added after a mistake: a smaller dot, dashed
+   while it's still to come, so the row reads as "one more", not "back". */
+.game__dots li.is-extra {
+  width: 10px;
+  height: 10px;
+  align-self: center;
+  margin-inline: -2px;
+}
+.game__dots li.is-extra.is-todo {
+  border-style: dashed;
+}
+/* A round that grew with extras keeps to one line where it can. */
+.game__dots--many {
+  gap: 4px;
+}
+.game__dots--many li {
+  width: 11px;
+  height: 11px;
+}
+.game__dots--many li.is-extra {
+  width: 8px;
+  height: 8px;
 }
 .game__dots li.is-now {
   border-color: var(--c-primary);

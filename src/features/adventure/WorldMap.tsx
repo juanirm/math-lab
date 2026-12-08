@@ -15,7 +15,15 @@ import { RestScreen, useTimeGate } from '../play/time';
 import { saveProgress } from '../../storage';
 import { HomeworkQuests } from '../homework/HomeworkQuests';
 import { useKidHomework } from '../homework/useKidHomework';
-import { ISLANDS, islandsOfSea, islandStars, openIslands, type Island } from './world';
+import {
+  ISLANDS,
+  islandsOfSea,
+  islandStars,
+  openIslands,
+  rememberedSea,
+  rememberSea,
+  type Island,
+} from './world';
 import { Segmented } from '../../ui/Segmented';
 import { IslandLand, SeaDecor } from './SeaArt';
 import { setSeenStage } from '../../storage';
@@ -36,7 +44,9 @@ export function WorldMap() {
   const look = useApp((s) => s.look);
   const { world } = useKidWorld(profile?.id);
   const [grew, setGrew] = useState(false);
-  const [sea, setSea] = useState<Island['sea'] | null>(null);
+  const [sea, setSea] = useState<Island['sea'] | null>(() =>
+    profile ? rememberedSea(profile.id) : null,
+  );
   const pid = profile?.id;
   // Each growth stage is celebrated once, on the map.
   useEffect(() => {
@@ -167,6 +177,7 @@ export function WorldMap() {
             onChange={(v) => {
               play('tap');
               setSea(v);
+              rememberSea(profile.id, v);
             }}
           />
         </div>
@@ -200,7 +211,10 @@ export function WorldMap() {
                 type="button"
                 className={`island ${unlocked ? '' : 'is-locked'}`}
                 disabled={!unlocked}
-                onClick={() => navigate(`/play/${profile.id}/island/${island.id}`)}
+                onClick={() => {
+                  rememberSea(profile.id, island.sea);
+                  navigate(`/play/${profile.id}/island/${island.id}`);
+                }}
                 aria-label={`${t(`islands.${island.id}`)}. ${t('stars', { count: stars.got, max: stars.max })}`}
               >
                 <IslandLand variant={i} />

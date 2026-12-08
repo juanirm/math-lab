@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GAME_LOADERS } from '../../games/registry';
 import {
   ISLANDS,
+  islandOfStage,
   islandsOfSea,
   islandStars,
   islandsForPlacement,
@@ -11,6 +12,13 @@ import {
 } from './world';
 
 describe('world map', () => {
+  it('finds the island of each game level, and each level has one island', () => {
+    expect(islandOfStage('amigos', 'ten')?.id).toBe('bay');
+    expect(islandOfStage('flash', 'nope')).toBeUndefined();
+    const stages = ISLANDS.flatMap((i) => i.stages.map((s) => `${s.game}/${s.level}`));
+    expect(new Set(stages).size).toBe(stages.length);
+  });
+
   it('opens islands with stars, in order', () => {
     expect([...unlockedIslands({})]).toEqual(['fingers']);
     expect([...unlockedIslands({ A1: 1 })]).toEqual(['fingers']);

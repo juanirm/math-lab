@@ -156,6 +156,7 @@ function AmigosProblem({
         title={t('amigos.title')}
         current={round.position}
         total={round.total}
+        dots={round.dots}
         flagged={flagged}
         onFlagHard={() => undefined}
         onExit={onExit}
@@ -187,6 +188,7 @@ function AmigosProblem({
       title={t('amigos.title')}
       current={round.position}
       total={round.total}
+      dots={round.dots}
       flagged={flagged}
       onFlagHard={() => {
         setFlagged(true);

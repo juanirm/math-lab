@@ -333,6 +333,11 @@ export interface ShopItem {
   level: number;
   /** Place in the home scene, in % (house and garden items). */
   at?: { x: number; y: number };
+  /**
+   * How big it is next to the other things (1 = a chair), so a bed is bigger
+   * than a teddy (house and garden items; DECISIONS 2026-12-08-006).
+   */
+  size?: number;
 }
 
 export const SHOP: readonly ShopItem[] = [
@@ -348,22 +353,94 @@ export const SHOP: readonly ShopItem[] = [
   { id: 'scarf', emoji: '🧣', slot: 'neck', price: 35, level: 2 },
   { id: 'medal', emoji: '🏅', slot: 'neck', price: 60, level: 4 },
   // the companion's house
-  { id: 'bed', emoji: '🛏️', slot: 'house', price: 30, level: 1, at: { x: 22, y: 72 } },
-  { id: 'chair', emoji: '🪑', slot: 'house', price: 15, level: 1, at: { x: 60, y: 74 } },
-  { id: 'teddy', emoji: '🧸', slot: 'house', price: 25, level: 2, at: { x: 40, y: 78 } },
-  { id: 'painting', emoji: '🖼️', slot: 'house', price: 30, level: 2, at: { x: 30, y: 40 } },
-  { id: 'lamp', emoji: '🪔', slot: 'house', price: 20, level: 3, at: { x: 78, y: 70 } },
-  { id: 'books', emoji: '📚', slot: 'house', price: 35, level: 3, at: { x: 70, y: 42 } },
-  { id: 'plant', emoji: '🪴', slot: 'house', price: 25, level: 4, at: { x: 86, y: 74 } },
+  { id: 'bed', emoji: '🛏️', slot: 'house', price: 30, level: 1, at: { x: 22, y: 72 }, size: 1.5 },
+  { id: 'chair', emoji: '🪑', slot: 'house', price: 15, level: 1, at: { x: 60, y: 74 }, size: 1 },
+  {
+    id: 'teddy',
+    emoji: '🧸',
+    slot: 'house',
+    price: 25,
+    level: 2,
+    at: { x: 40, y: 78 },
+    size: 0.55,
+  },
+  {
+    id: 'painting',
+    emoji: '🖼️',
+    slot: 'house',
+    price: 30,
+    level: 2,
+    at: { x: 30, y: 40 },
+    size: 0.75,
+  },
+  { id: 'lamp', emoji: '🪔', slot: 'house', price: 20, level: 3, at: { x: 78, y: 70 }, size: 0.7 },
+  { id: 'books', emoji: '📚', slot: 'house', price: 35, level: 3, at: { x: 70, y: 42 }, size: 0.6 },
+  {
+    id: 'plant',
+    emoji: '🪴',
+    slot: 'house',
+    price: 25,
+    level: 4,
+    at: { x: 86, y: 74 },
+    size: 0.85,
+  },
   // the garden on the home island
-  { id: 'sunflower', emoji: '🌻', slot: 'garden', price: 15, level: 1, at: { x: 14, y: 70 } },
-  { id: 'tree', emoji: '🌳', slot: 'garden', price: 25, level: 1, at: { x: 84, y: 52 } },
-  { id: 'kite', emoji: '🪁', slot: 'garden', price: 25, level: 2, at: { x: 70, y: 16 } },
-  { id: 'umbrella', emoji: '⛱️', slot: 'garden', price: 30, level: 2, at: { x: 30, y: 82 } },
-  { id: 'canoe', emoji: '🛶', slot: 'garden', price: 45, level: 3, at: { x: 90, y: 86 } },
-  { id: 'slide', emoji: '🛝', slot: 'garden', price: 50, level: 4, at: { x: 62, y: 78 } },
-  { id: 'fountain', emoji: '⛲', slot: 'garden', price: 70, level: 5, at: { x: 46, y: 86 } },
-  { id: 'carousel', emoji: '🎠', slot: 'garden', price: 90, level: 6, at: { x: 12, y: 46 } },
+  {
+    id: 'sunflower',
+    emoji: '🌻',
+    slot: 'garden',
+    price: 15,
+    level: 1,
+    at: { x: 14, y: 70 },
+    size: 0.6,
+  },
+  { id: 'tree', emoji: '🌳', slot: 'garden', price: 25, level: 1, at: { x: 84, y: 52 }, size: 1.7 },
+  { id: 'kite', emoji: '🪁', slot: 'garden', price: 25, level: 2, at: { x: 70, y: 16 }, size: 0.6 },
+  {
+    id: 'umbrella',
+    emoji: '⛱️',
+    slot: 'garden',
+    price: 30,
+    level: 2,
+    at: { x: 30, y: 82 },
+    size: 1.1,
+  },
+  {
+    id: 'canoe',
+    emoji: '🛶',
+    slot: 'garden',
+    price: 45,
+    level: 3,
+    at: { x: 90, y: 86 },
+    size: 1.2,
+  },
+  {
+    id: 'slide',
+    emoji: '🛝',
+    slot: 'garden',
+    price: 50,
+    level: 4,
+    at: { x: 62, y: 78 },
+    size: 1.3,
+  },
+  {
+    id: 'fountain',
+    emoji: '⛲',
+    slot: 'garden',
+    price: 70,
+    level: 5,
+    at: { x: 46, y: 86 },
+    size: 1.3,
+  },
+  {
+    id: 'carousel',
+    emoji: '🎠',
+    slot: 'garden',
+    price: 90,
+    level: 6,
+    at: { x: 12, y: 46 },
+    size: 1.6,
+  },
 ];
 
 export const itemById = (id: string) => SHOP.find((i) => i.id === id);

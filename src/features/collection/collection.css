@@ -251,6 +251,9 @@
 .home-scene {
   position: relative;
   overflow: hidden;
+  /* Things are sized from the scene's width (cqw), so they keep their sizes
+     next to each other on any screen. */
+  container-type: inline-size;
   border-radius: var(--radius-lg);
   border: 3px solid var(--c-border);
   aspect-ratio: 16 / 9;
@@ -279,7 +282,7 @@
   background: linear-gradient(180deg, #f6e7c8 0 66%, #c98f5a 66%);
 }
 .home-scene--house .home-scene__item {
-  font-size: clamp(44px, 9vw, 80px);
+  font-size: max(22px, calc(var(--s, 1) * 9cqw));
 }
 .home-scene__floor {
   position: absolute;
@@ -307,7 +310,7 @@
 .home-scene__item {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: clamp(32px, 7vw, 56px);
+  font-size: max(20px, calc(var(--s, 1) * 7cqw));
   line-height: 1;
   animation: pop var(--dur-slow) var(--ease-pop);
 }
@@ -340,8 +343,32 @@
 .home-scene__companion {
   position: absolute;
   left: 50%;
-  top: 60%;
+  top: 66%;
   transform: translate(-50%, -50%);
+}
+/* The companion's little house, on top of the island; tap it to see inside. */
+.home-scene__cottage {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 17cqw;
+  min-width: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -88%);
+  cursor: pointer;
+  z-index: 1;
+}
+.home-scene__cottage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.12));
+}
+.home-scene__cottage:focus-visible {
+  outline: 3px solid var(--c-focus);
+  border-radius: var(--radius-md, 12px);
 }
 .home__growth {
   margin: var(--sp-3) 0 0;

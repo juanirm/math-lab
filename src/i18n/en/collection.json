@@ -312,6 +312,7 @@
     "fill-boss": "Litre Troll"
   },
   "home": {
+    "toHouse": "Go into {{name}}'s house",
     "title": "My island",
     "house": "{{name}}'s house",
     "garden": "The garden",

@@ -616,3 +616,21 @@ Quick decisions for Math Lab. Records that need more space go in `decisions/`.
 Every warning is written out, and colour is never the only cue. The parent can filter by kid, text (accents ignored), topic, year and status, and sort by learning order, hardest first, year, lowest accuracy or most recent. On upright tablets and phones each row becomes a card. A game block chooses the skill first, then one of that skill's games. The rules are pure functions in `core/skillTable.ts`, built on the report's numbers.
 **Instead of:** Grouping the long list by topic (still no progress shown), or putting the table in the report only.
 
+## 2026-12-08-004 A missed problem turns its progress dot amber; progress is never taken back
+**Status:** Accepted
+**Deciders:** both (the user asked whether red or amber marks, or a roll back, work better; Claude recommended amber with no roll back)
+**Context:** The dots above a game were all green once done, whether the problem went right or not. Now a problem answered right at the first try is a green dot, and one missed at the first try is an amber ring: amber, not red, and a ring, not a full dot, so it reads without colour too. The similar problem a mistake already added to the round shows as a smaller dot right after the amber one, so the kid sees "one more chance", not "start again". Rounds that grow past 10 draw the dots a bit smaller to stay on one line. The rule is a pure function in `core/progressDots.ts`; `useRound` records how each problem went.
+**Instead of:** Red marks (red reads as failure and feeds maths anxiety, which matters for a kid with dyscalculia), or rolling the progress back after a mistake (it punishes the moment the kid needs help most, and teaches that guessing slowly is safer than trying). Keeping all dots green, as before, hid useful information from the kid.
+
+## 2026-12-08-005 A finished game goes back to its island, and the map keeps the sea the kid was on
+**Status:** Accepted
+**Deciders:** both (the user asked; Claude chose how)
+**Context:** The end of a round and the ✕ in a game now go back to the island the game belongs to, with its other games and the troll, instead of the map. The summary button says «A la isla». Every game level is on exactly one island (tested). The map remembers the last sea the kid looked at, per kid, for as long as the tab is open (`sessionStorage`). So coming back from an island, the shop, the album or anywhere else shows the same sea instead of jumping to the newest one.
+**Instead of:** Putting the sea in the map's URL (every link to the map would need it), or storing it in IndexedDB (a fresh day can start on the newest sea).
+
+## 2026-12-08-006 House and garden things have their own sizes, and the companion has a little house on its island
+**Status:** Accepted
+**Deciders:** both (the user asked; Claude chose the sizes)
+**Context:** Every house and garden item has a `size` next to a chair (bed 1.5, teddy 0.55, picture 0.75, tree 1.7, sunflower 0.6, carousel 1.6…). Garden things are also drawn a little smaller the further back they stand, which gives the island some depth. Sizes come from the scene's width (container units), so they keep their proportions on any screen. A small drawn house (original art) sits on top of the garden island. Tapping it scrolls down to the inside of the house.
+**Instead of:** Leaving one size for everything, or letting the kid resize things (one more control to learn, and a bed the size of a teddy again).
+
