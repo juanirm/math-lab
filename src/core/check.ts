@@ -11,43 +11,45 @@ import {
 import { PAIR, rulerEndSlip, unitSlips } from './measure';
 import { EURO_PIECES, type Problem } from './types';
 
-export type Misconception =
+export const MISCONCEPTIONS = [
   /** One off: typical slip when counting by ones. */
-  | 'off-by-one'
+  'off-by-one',
   /** Ten off on a bridging problem: lost the ten. */
-  | 'off-by-ten'
+  'off-by-ten',
   /** Added instead of subtracting, or the reverse. */
-  | 'wrong-operation'
+  'wrong-operation',
   /** Answered with a number already on screen (e.g. the known part). */
-  | 'echoed-number'
+  'echoed-number',
   /** The right digits in the wrong places: 74 for 47, 345 for 3.405. */
-  | 'place-slip'
+  'place-slip',
   /** A column sum without the carry, or a subtraction digit by digit "small from big". */
-  | 'lost-carry'
+  'lost-carry',
   /** The fact next door in the table: 7 × 6 answered as 7 × 7 or 6 × 6 (C). */
-  | 'neighbour-fact'
+  'neighbour-fact',
   /** Money: one coin or note left out, or counted twice (D1–D3). */
-  | 'missed-coin'
+  'missed-coin',
   /** Change one euro off: 5 € − 3,40 € as 2,60 € (euros and cents done apart, D4). */
-  | 'euro-off'
+  'euro-off',
   /** Time: the long hand read as the hour and the short one as the minutes (E1–E3). */
-  | 'hands-swapped'
+  'hands-swapped',
   /** Time: the right minutes an hour off, often 2:45 read as 3:45 (E1–E4). */
-  | 'hour-off'
+  'hour-off',
   /** Time: the number the long hand points at taken as the minutes (3:20 as 3:04). */
-  | 'minute-number'
+  'minute-number',
   /** Time: an hour taken as 100 minutes (4:15 − 3:40 = 75, E4). */
-  | 'hour-as-100'
+  'hour-as-100',
   /** Geometry: a turned figure named by its look (a tilted square as a rhombus, F2, F6). */
-  | 'turned-shape'
+  'turned-shape',
   /** Geometry: one side or corner more or less (a hexagon named a pentagon, F4). */
-  | 'miscounted-sides'
+  'miscounted-sides',
   /** Measuring: the number at the end of the ruler read, though the thing did not start at 0 (G1). */
-  | 'ruler-zero'
+  'ruler-zero',
   /** Units: the wrong number of small units in a big one (2 kg as 200 g), or 2 m 5 cm as 25 cm (G4). */
-  | 'unit-slip'
+  'unit-slip',
   /** Weighing: one weight left out or counted twice (G3). */
-  | 'missed-weight';
+  'missed-weight',
+] as const;
+export type Misconception = (typeof MISCONCEPTIONS)[number];
 
 export interface CheckResult {
   correct: boolean;

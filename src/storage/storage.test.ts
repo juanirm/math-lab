@@ -130,7 +130,23 @@ describe('backup', () => {
     const p = await createProfile(kid);
     await saveParentSettings({ pin: await hashSecret('4321') });
     const db = await getDb();
-    await db.put('attempts', { v: 1, id: 'a1', profileId: p.id, correct: true });
+    await db.put('attempts', {
+      v: 1,
+      id: 'a1',
+      profileId: p.id,
+      at: '2026-12-01T10:00:00.000Z',
+      skill: 'A4',
+      problemKey: '8+2',
+      source: 'adventure',
+      response: 10,
+      correct: true,
+      latencyMs: 2000,
+      support: 'numbers',
+      peeked: false,
+      hints: 0,
+      flaggedHard: false,
+      countingGap: 2,
+    });
 
     const json = JSON.stringify(await exportAll());
     const backup = parseBackup(json);
@@ -157,10 +173,10 @@ describe('backup', () => {
         app: 'math-lab',
         format: 1,
         dbVersion: 1,
-        stores: { profiles: [{ id: 'p', nickname: 'x' }], unknownStore: [{}] },
+        stores: { profiles: [{ id: 'p', nickname: 'x', avatar: 'fox' }], unknownStore: [{}] },
       }),
     );
-    expect(backup.stores.profiles).toEqual([{ id: 'p', nickname: 'x', v: 1 }]);
+    expect(backup.stores.profiles).toEqual([{ id: 'p', nickname: 'x', avatar: 'fox', v: 1 }]);
     expect(backup.stores).not.toHaveProperty('unknownStore');
   });
 
