@@ -2,7 +2,19 @@ import { HELP_PERCENTILES, type HelpPercentile } from '../core/helpTiming';
 import type { Assignment } from '../core/homework';
 import type { SubtractionMethod } from '../core/types';
 import { readAssignment } from './homework';
-import { attempt, b64, CodecError, id, int, isoTime, list, oneOf, record, text } from './validate';
+import {
+  attempt,
+  b64,
+  CodecError,
+  id,
+  int,
+  isoTime,
+  list,
+  oneOf,
+  opt,
+  record,
+  text,
+} from './validate';
 
 /**
  * The family config file and the pairing code (FAMILY-SYNC §4–5). Pure
@@ -22,6 +34,21 @@ export const CODEC_PLAY_DAYS = ['weekdays', 'everyday'] as const;
 export const CODEC_HELP_DELAYS = ['auto', 0, 3, 5, 8, 'ask'] as const;
 export const CODEC_ANSWER_MODES = ['choices', 'keypad'] as const;
 export const CODEC_SUB_METHODS: readonly SubtractionMethod[] = ['borrow', 'equal'];
+/** The avatar ids of `ui/art` (a test keeps the two lists equal). */
+export const CODEC_AVATARS = [
+  'fox',
+  'owl',
+  'turtle',
+  'octopus',
+  'cat',
+  'dog',
+  'panda',
+  'frog',
+  'lion',
+  'unicorn',
+  'dino',
+  'penguin',
+] as const;
 
 // ---------- pairing (QR code, once per device) ----------
 
@@ -136,6 +163,13 @@ export interface FamilyKid {
   /** The kid's profile id on the author's desktop. */
   id: string;
   nickname: string;
+  /** Missing in files published before avatars were sent: the tablet keeps its own. */
+  avatar?: (typeof CODEC_AVATARS)[number];
+  /**
+   * The picture password's salted hash, as the desktop stores it; null: no password.
+   * Missing in files published before passwords were sent: the tablet keeps its own.
+   */
+  picturePassword?: { hash: string; salt: string } | null;
   locale: (typeof CODEC_LOCALES)[number];
   dailyMinutes: (typeof CODEC_DAILY_MINUTES)[number];
   playDays: (typeof CODEC_PLAY_DAYS)[number];
@@ -173,6 +207,8 @@ function readKid(x: unknown, path: string): FamilyKid {
   const r = record(x, path, [
     'id',
     'nickname',
+    'avatar',
+    'picturePassword',
     'locale',
     'dailyMinutes',
     'playDays',
@@ -181,9 +217,16 @@ function readKid(x: unknown, path: string): FamilyKid {
     'answerMode',
     'subtractionMethod',
   ]);
+  const avatar = opt(r.avatar, (v) => oneOf(v, `${path}.avatar`, CODEC_AVATARS));
+  const picturePassword =
+    r.picturePassword === null
+      ? null
+      : opt(r.picturePassword, (v) => readSecretHash(v, `${path}.picturePassword`));
   return {
     id: id(r.id, `${path}.id`),
     nickname: text(r.nickname, `${path}.nickname`, NICKNAME_MAX, { min: 1 }),
+    ...(avatar ? { avatar } : {}),
+    ...(picturePassword !== undefined ? { picturePassword } : {}),
     locale: oneOf(r.locale, `${path}.locale`, CODEC_LOCALES),
     dailyMinutes: oneOf(r.dailyMinutes, `${path}.dailyMinutes`, CODEC_DAILY_MINUTES),
     playDays: oneOf(r.playDays, `${path}.playDays`, CODEC_PLAY_DAYS),
@@ -192,6 +235,18 @@ function readKid(x: unknown, path: string): FamilyKid {
     answerMode: oneOf(r.answerMode, `${path}.answerMode`, CODEC_ANSWER_MODES),
     subtractionMethod: oneOf(r.subtractionMethod, `${path}.subtractionMethod`, CODEC_SUB_METHODS),
   };
+}
+
+const HEX = (len: number) => new RegExp(`^[0-9a-f]{${len}}$`);
+
+/** A salted SHA-256 (storage/secret): 64 hex characters, salt 32. */
+function readSecretHash(x: unknown, path: string): { hash: string; salt: string } {
+  const r = record(x, path, ['hash', 'salt']);
+  const hex = (v: unknown, p: string, len: number) => {
+    if (typeof v !== 'string' || !HEX(len).test(v)) throw new CodecError(p);
+    return v;
+  };
+  return { hash: hex(r.hash, `${path}.hash`, 64), salt: hex(r.salt, `${path}.salt`, 32) };
 }
 
 function readReward(x: unknown, path: string): FamilyReward {
