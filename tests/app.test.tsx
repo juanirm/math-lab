@@ -160,7 +160,7 @@ describe('play session', () => {
     expect((await getProgress(p.id)).support.A4).toBe('objects');
 
     // Next problem: answer with a physical keyboard.
-    await waitFor(() => expect(document.querySelectorAll('.game__dots .is-done')).toHaveLength(1), {
+    await waitFor(() => expect(document.querySelectorAll('.game__dots .is-ok')).toHaveLength(1), {
       timeout: 3000,
     });
     const eq2 = document.querySelector('.equation')!.textContent!;

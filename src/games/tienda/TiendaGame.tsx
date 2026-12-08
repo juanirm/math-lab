@@ -146,6 +146,7 @@ function TiendaProblem(props: GameProps & { problem: Problem; round: Round }) {
       title={t('tienda.title')}
       current={round.position}
       total={round.total}
+      dots={round.dots}
       flagged={flagged}
       onFlagHard={() => {
         setFlagged(true);
