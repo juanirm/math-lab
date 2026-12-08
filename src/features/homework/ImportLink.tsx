@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
-import { decodeAssignment, decodeResult } from '../../core/homework';
+import { decodeAssignment, decodeResult } from '../../codec/homework';
 import { assignToKid, saveResult } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';

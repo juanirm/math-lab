@@ -7,7 +7,6 @@ import {
   BLOCK_SUPPORTS,
   blockProblems,
   COUNTS,
-  isAssignment,
   MAX_BLOCKS,
   REWARDS,
   ROUNDS,
@@ -19,6 +18,7 @@ import {
 import type { SkillRow } from '../../core/skillTable';
 import type { SkillId } from '../../core/types';
 import { useFormat, useMoney } from '../../games/shared/useFormat';
+import { parseAssignment } from '../../codec/homework';
 import { assignToKid, listSentAssignments, newId, saveSentAssignment } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
@@ -116,7 +116,7 @@ export function Builder({ id }: { id: string | null }) {
     if (!a.due) delete a.due;
     if (!a.title) return setError(t('builder.needTitle'));
     if (!a.blocks.length) return setError(t('builder.needBlock'));
-    if (!isAssignment(a)) return setError(t('builder.needTitle'));
+    if (!parseAssignment(a)) return setError(t('builder.needTitle'));
     await saveSentAssignment(a);
     setError(null);
     setSaved(a);

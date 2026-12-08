@@ -18,6 +18,14 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      // Text from outside is only ever rendered as text (FAMILY-SYNC §10).
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Never render HTML; text from outside is shown as text only.',
+        },
+      ],
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true },
@@ -25,8 +33,9 @@ export default tseslint.config(
     },
   },
   {
-    // ARCHITECTURE §3: core/ never imports React or the browser.
-    files: ['src/core/**/*.ts'],
+    // ARCHITECTURE §3: core/ never imports React or the browser; nor does the
+    // codec, which checks everything that comes from outside (FAMILY-SYNC §10).
+    files: ['src/core/**/*.ts', 'src/codec/**/*.ts'],
     languageOptions: { globals: {} },
     rules: {
       'no-restricted-imports': [
