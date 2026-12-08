@@ -1,5 +1,7 @@
 import type { FamilyPayload, Pairing, PublicKeyXY } from '../codec/family';
+import type { Attempt } from '../core/attempts';
 import { seedForKid } from '../core/homework';
+import type { SkillId, SupportLevel } from '../core/types';
 import { getDb } from './db';
 import type { KidAssignment, ParentReward } from './homework';
 import { DEFAULT_KID_SETTINGS, type KidSettings, type Profile } from './schema';
@@ -48,6 +50,8 @@ export interface ReaderRecord {
   pending?: { payload: FamilyPayload; rev: number; issuedAt: string };
   /** The last refusal, shown in the parent area (never to the kids). */
   lastError?: { reason: string; at: string };
+  /** «Aceptar solo deberes firmados»: missing means on (FAMILY-SYNC §10). */
+  onlySigned?: boolean;
 }
 
 export async function getAuthor(): Promise<AuthorRecord | undefined> {
@@ -67,6 +71,36 @@ export async function clearFamily(): Promise<void> {
   const db = await getDb();
   await db.delete('settings', AUTHOR_KEY);
   await db.delete('settings', READER_KEY);
+}
+
+/**
+ * A kid's progress as exported by the tablet, kept on the parents' computer as
+ * a read-only snapshot (FAMILY-SYNC §11). Under `family:` so backups leave it out.
+ */
+export interface SnapshotRecord {
+  v: 1;
+  key: `family:snapshot:${string}`;
+  profileId: string;
+  exportedAt: string;
+  importedAt: string;
+  nickname: string;
+  bestStars: Partial<Record<SkillId, 0 | 1 | 2 | 3>>;
+  support: Partial<Record<SkillId, SupportLevel>>;
+  days: { day: string; minutes: number }[];
+  attempts: Attempt[];
+}
+
+const snapshotKey = (profileId: string) => `family:snapshot:${profileId}` as const;
+
+export async function getSnapshot(profileId: string): Promise<SnapshotRecord | undefined> {
+  return (await (await getDb()).get('settings', snapshotKey(profileId))) as
+    SnapshotRecord | undefined;
+}
+export async function saveSnapshot(r: Omit<SnapshotRecord, 'v' | 'key'>): Promise<void> {
+  await (await getDb()).put('settings', { ...r, v: 1, key: snapshotKey(r.profileId) });
+}
+export async function deleteSnapshot(profileId: string): Promise<void> {
+  await (await getDb()).delete('settings', snapshotKey(profileId));
 }
 
 /** Local profiles whose settings come from the family config (read-only here). */
