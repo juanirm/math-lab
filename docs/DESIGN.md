@@ -56,7 +56,7 @@ The kid tackles what's hard on their own ([GAMIFICATION §4](GAMIFICATION.md)):
 - **Results**: they appear in the parent area on the tablet straight away. A results link sends them to the parent's phone.
 
 ### 3.5 Parent area
-Behind a PIN. Profiles (avatar, picture password, fluency thresholds, **daily time: 15/30/45/60 min**, **play days: weekdays or every day**), homework builder and results, **progress report** ([LEARNING §6](LEARNING.md)), real-world rewards, school's subtraction method, export/import and PDF report.
+Behind a PIN. Profiles (avatar, picture password, fluency thresholds, **daily time: 15/30/45/60 min**, **play days: weekdays or every day**), homework builder and results, **progress report** ([LEARNING §6](LEARNING.md)), real-world rewards, school's subtraction method, export/import and PDF report. From Phase 12: **family config** (set things up on the desktop, the tablet picks them up by link) and **progress export** per kid (PDF, CSV, encrypted file) ([FAMILY-SYNC.md](FAMILY-SYNC.md)).
 
 ### 3.6 Language
 - **Spanish (es-ES) by default**, English as an option per profile. Vocabulary, decimal comma and division layout follow Spain ([LEARNING §7](LEARNING.md)).
@@ -133,9 +133,10 @@ Tang Math: we use the general teaching ideas (number bonds, making ten, decompos
 | **8: Track E** | Time: reading and setting the clock to five minutes, and how long things take (La Torre del Reloj, ¿Cuánto Falta?) |
 | **9: Track F** | Geometry: kinds of line, parallel and perpendicular lines, angles, polygons, triangles and quadrilaterals (El Lápiz Mágico, La Ciudad de las Formas) |
 | **10: Track G** | Measurement: length, weight and capacity, with everyday units (cm, m and km, g and kg, ml and l): the ruler, choosing the unit, the jug and the balance, changing units, how much more (El Taller, La Cocina) |
-| **11: Track H** | Simple fractions: halves, thirds and quarters, of a shape and of a quantity |
-| **12: Worksheets** | Printable worksheets from the homework builder |
-| **Later** | The 24-hour clock, optional cloud sync |
+| **11: Family config and progress export** | The desktop's parent area publishes one signed, encrypted family config to any host the parent picks (Drive, Dropbox, S3, a Gist…); the tablet pairs once by QR code and picks up changes on its own. Progress export per kid: PDF, CSV and an encrypted file the desktop can open. One strict validator for everything imported ([FAMILY-SYNC.md](FAMILY-SYNC.md)) |
+| **12: Track H** | Simple fractions: halves, thirds and quarters, of a shape and of a quantity |
+| **13: Worksheets** | Printable worksheets from the homework builder |
+| **Later** | The 24-hour clock, optional two-way cloud sync (ARCHITECTURE §8) |
 
 Phase 1 already gives the kids something real to play with on the exact problem (crossing tens), so feedback from actual use shapes everything after.
 

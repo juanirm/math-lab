@@ -634,3 +634,21 @@ Every warning is written out, and colour is never the only cue. The parent can f
 **Context:** Every house and garden item has a `size` next to a chair (bed 1.5, teddy 0.55, picture 0.75, tree 1.7, sunflower 0.6, carousel 1.6…). Garden things are also drawn a little smaller the further back they stand, which gives the island some depth. Sizes come from the scene's width (container units), so they keep their proportions on any screen. A small drawn house (original art) sits on top of the garden island. Tapping it scrolls down to the inside of the house.
 **Instead of:** Leaving one size for everything, or letting the kid resize things (one more control to learn, and a bed the size of a teddy again).
 
+
+## 2026-12-08-007 The family config travels as a signed, encrypted file at a link the parent chooses
+**Status:** Accepted
+**Deciders:** both
+**Context:** Decision record: [decisions/2026-12-08-007-family-config-by-link.md](decisions/2026-12-08-007-family-config-by-link.md). The desktop signs and encrypts one family config; the parent stores it on any https host (Drive, Dropbox, S3, a Gist…); the tablet pairs once by QR code and applies only files signed by the parent's key. Phase 11, ahead of fractions (now Phase 12); design in `docs/FAMILY-SYNC.md`.
+**Instead of:** Links per change only, a GitHub token channel, Firebase, Google sign-in on the devices, or the kids' Google accounts.
+
+## 2026-12-08-008 The parent can export each kid's progress as a PDF, a CSV or an encrypted file the desktop opens
+**Status:** Accepted
+**Deciders:** both (the parent asked for the export; Claude chose the formats)
+**Context:** The tablet can't write to the parent's host without a sign-in, so progress comes back by export through the Android share sheet or a download. The PDF is the existing report. The CSV (answers and skills) is for spreadsheets, in plain text with a warning. The `.mlab` progress file is encrypted with the family key and opens on the desktop as a dated, read-only snapshot, so the desktop's report and homework skill table show the kids' real progress. It is separate from the full backup.
+**Instead of:** Automatic upload from the tablet (needs a sign-in or a token on the kids' device), or only the full backup.
+
+## 2026-12-08-009 One strict validator for everything imported; homework links from a paired desktop are signed
+**Status:** Accepted
+**Deciders:** Claude (the parent asked that imported links be proven to come from the parent)
+**Context:** Family config, homework links, results links, backups and progress files all go through `src/codec/`: fresh objects from an allow-list, bounded numbers and string lengths, known IDs, no HTML or URLs in text, capped arrays. The current homework-link checks pass unknown fields through and don't cap strings. Once paired, the tablet can refuse unsigned homework links ("Aceptar solo deberes firmados", on by default). The signature, not the host, is what proves a file or link came from the parent.
+**Instead of:** Separate checks per importer, or trusting links by where they are hosted.
