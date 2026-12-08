@@ -1,7 +1,6 @@
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { generateBlock, getGenerator } from './generators';
 import { createRng, deriveSeed, hashSeed, type Rng } from './rng';
-import { SKILL_IDS } from './skills';
 import { SUPPORT_LEVELS, type Problem, type Seed, type SkillId, type SupportLevel } from './types';
 
 /**
@@ -147,7 +146,7 @@ export function encode(value: unknown): string {
   return `${compressToEncodedURIComponent(json)}.${checksum(json)}`;
 }
 
-function decodeRaw(code: string): unknown {
+export function decodeRaw(code: string): unknown {
   const dot = code.lastIndexOf('.');
   if (dot < 1) return null;
   const json = decompressFromEncodedURIComponent(code.slice(0, dot));
@@ -161,84 +160,4 @@ function decodeRaw(code: string): unknown {
 
 const checksum = (s: string) => (hashSeed(s) % 36 ** 4).toString(36).padStart(4, '0');
 
-export function decodeAssignment(code: string): Assignment | null {
-  const raw = decodeRaw(code);
-  return isAssignment(raw) ? raw : null;
-}
-
-export function decodeResult(code: string): HomeworkResult | null {
-  const raw = decodeRaw(code);
-  if (!isObject(raw) || raw.v !== 1) return null;
-  const ok =
-    typeof raw.id === 'string' &&
-    typeof raw.assignmentId === 'string' &&
-    typeof raw.title === 'string' &&
-    typeof raw.kid === 'string' &&
-    typeof raw.seed === 'string' &&
-    typeof raw.startedAt === 'string' &&
-    typeof raw.finishedAt === 'string' &&
-    Array.isArray(raw.blocks) &&
-    raw.blocks.every(isBlock) &&
-    Array.isArray(raw.results) &&
-    raw.results.every(isBlockResult);
-  return ok ? (raw as unknown as HomeworkResult) : null;
-}
-
-// ---------- validation (links come from outside) ----------
-
-function isObject(x: unknown): x is Record<string, unknown> {
-  return typeof x === 'object' && x !== null && !Array.isArray(x);
-}
-const isCount = (n: unknown, max: number): n is number =>
-  typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= max;
-
-function isBlock(x: unknown): x is Block {
-  if (!isObject(x)) return false;
-  const base =
-    typeof x.id === 'string' &&
-    SKILL_IDS.includes(x.skill as SkillId) &&
-    BLOCK_SUPPORTS.includes(x.support as BlockSupport) &&
-    typeof x.hints === 'boolean';
-  if (!base) return false;
-  if (x.kind === 'exercise') return isCount(x.count, 50) && (x.count as number) > 0;
-  if (x.kind === 'game') {
-    return (
-      typeof x.game === 'string' &&
-      typeof x.level === 'string' &&
-      isCount(x.rounds, 20) &&
-      (x.rounds as number) > 0
-    );
-  }
-  return false;
-}
-
-function isBlockResult(x: unknown): x is BlockResult {
-  if (!isObject(x)) return false;
-  return (
-    typeof x.blockId === 'string' &&
-    isCount(x.correct, 1000) &&
-    isCount(x.total, 1000) &&
-    typeof x.ms === 'number' &&
-    isCount(x.helped, 1000) &&
-    (x.answers === undefined ||
-      (Array.isArray(x.answers) && x.answers.every((a) => a === null || typeof a === 'number')))
-  );
-}
-
-export function isAssignment(x: unknown): x is Assignment {
-  if (!isObject(x) || x.v !== 1) return false;
-  return (
-    typeof x.id === 'string' &&
-    typeof x.title === 'string' &&
-    x.title.length <= 120 &&
-    (x.message === undefined || (typeof x.message === 'string' && x.message.length <= 500)) &&
-    (x.due === undefined || (typeof x.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.due))) &&
-    typeof x.seed === 'string' &&
-    isCount(x.reward, 100) &&
-    typeof x.createdAt === 'string' &&
-    Array.isArray(x.blocks) &&
-    x.blocks.length > 0 &&
-    x.blocks.length <= MAX_BLOCKS &&
-    x.blocks.every(isBlock)
-  );
-}
+// Checking what a link holds is the codec's job (src/codec/homework.ts).

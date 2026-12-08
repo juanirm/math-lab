@@ -32,6 +32,8 @@ export interface KidAssignment {
   assignment: Assignment;
   assignedAt: string;
   progress: HomeworkProgress;
+  /** Came from the family config; withdrawn with it if not started (FAMILY-SYNC §5.3). */
+  family?: true;
 }
 
 /** Store `assignments`: one the parent built, kept to share again. */

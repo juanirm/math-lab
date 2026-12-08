@@ -14,8 +14,10 @@ import {
   getKidSettings,
   getProgress,
   saveProgress,
+  getReader,
   hashSecret,
   LOCALES,
+  managedProfiles,
   picturePasswordSecret,
   PLAY_DAYS,
   saveKidSettings,
@@ -68,6 +70,8 @@ export function ProfileForm({ id }: { id: string }) {
   const [error, setError] = useState(false);
   const [allIslands, setAllIslands] = useState(false);
   const [redone, setRedone] = useState(false);
+  // Settings that come from the family config are read-only here (FAMILY-SYNC §3).
+  const [managed, setManaged] = useState(false);
 
   useEffect(() => {
     if (isNew) return;
@@ -82,6 +86,7 @@ export function ProfileForm({ id }: { id: string }) {
       setSubMethod(s.subtractionMethod);
     });
     void getProgress(id).then((p) => setAllIslands(!!p.parentOpenedAll));
+    void getReader().then((r) => setManaged(managedProfiles(r).has(id)));
   }, [id, isNew]);
 
   if (!isNew && !existing) {
@@ -152,6 +157,7 @@ export function ProfileForm({ id }: { id: string }) {
           <input
             className="field__input"
             value={nickname}
+            readOnly={managed}
             maxLength={MAX_NICKNAME}
             autoComplete="off"
             onChange={(e) => {
@@ -182,28 +188,35 @@ export function ProfileForm({ id }: { id: string }) {
           </div>
         </fieldset>
 
-        <Segmented
-          label={t('profiles.language')}
-          value={locale}
-          options={LOCALES.map((l) => ({ value: l, label: `${FLAGS[l]} ${t(`languages.${l}`)}` }))}
-          onChange={setLocale}
-        />
-        <Segmented
-          label={t('profiles.dailyTime')}
-          value={dailyMinutes}
-          options={DAILY_MINUTES.map((m) => ({
-            value: m,
-            label: t('profiles.minutes', { count: m }),
-          }))}
-          onChange={setDailyMinutes}
-        />
-        <Segmented
-          label={t('profiles.playDays')}
-          value={playDays}
-          options={PLAY_DAYS.map((d) => ({ value: d, label: t(`profiles.${d}`) }))}
-          onChange={setPlayDays}
-        />
+        {managed && <p className="msg msg--ok">🔒 {t('family.managed')}</p>}
+        <fieldset className="pform__managed" disabled={managed}>
+          <Segmented
+            label={t('profiles.language')}
+            value={locale}
+            options={LOCALES.map((l) => ({
+              value: l,
+              label: `${FLAGS[l]} ${t(`languages.${l}`)}`,
+            }))}
+            onChange={setLocale}
+          />
+          <Segmented
+            label={t('profiles.dailyTime')}
+            value={dailyMinutes}
+            options={DAILY_MINUTES.map((m) => ({
+              value: m,
+              label: t('profiles.minutes', { count: m }),
+            }))}
+            onChange={setDailyMinutes}
+          />
+          <Segmented
+            label={t('profiles.playDays')}
+            value={playDays}
+            options={PLAY_DAYS.map((d) => ({ value: d, label: t(`profiles.${d}`) }))}
+            onChange={setPlayDays}
+          />
+        </fieldset>
 
+        {/* Birth month stays on this device: never in the family config. */}
         <fieldset className="field">
           <legend className="field__label">{t('profiles.birth')}</legend>
           <div className="pform__birth">
@@ -237,61 +250,63 @@ export function ProfileForm({ id }: { id: string }) {
           <span className="muted">{t('profiles.birthHint')}</span>
         </fieldset>
 
-        <Segmented
-          label={t('profiles.helpDelay')}
-          value={helpDelay}
-          options={HELP_DELAYS.map((d) => ({
-            value: d,
-            label:
-              d === 'auto'
-                ? t('profiles.helpAuto')
-                : d === 'ask'
-                  ? t('profiles.helpAsk')
-                  : d === 0
-                    ? t('profiles.helpNow')
-                    : t('profiles.helpAfter', { s: d }),
-          }))}
-          onChange={setHelpDelay}
-        />
-        <p className="muted pform__hint">{t('profiles.helpDelayHint')}</p>
-        {helpDelay === 'auto' && (
-          <>
-            <Segmented
-              label={t('profiles.helpPercentile')}
-              value={helpPercentile}
-              options={HELP_PERCENTILES.map((p) => ({
-                value: p,
-                label: t(`profiles.helpP${p}`),
-              }))}
-              onChange={setHelpPercentile}
-            />
-            <p className="muted pform__hint">
-              {t('profiles.helpPercentileHint', { p: helpPercentile })}
-            </p>
-          </>
-        )}
-        <p className="pform__local" role="note">
-          {t('profiles.localOnly')}
-        </p>
-        <Segmented
-          label={t('profiles.answerMode')}
-          value={answerMode}
-          options={ANSWER_MODES.map((m) => ({
-            value: m,
-            label: m === 'choices' ? t('profiles.answerChoices') : t('profiles.answerKeypad'),
-          }))}
-          onChange={setAnswerMode}
-        />
-        <Segmented
-          label={t('profiles.subMethod')}
-          value={subMethod}
-          options={[
-            { value: 'borrow' as const, label: t('profiles.subBorrow') },
-            { value: 'equal' as const, label: t('profiles.subEqual') },
-          ]}
-          onChange={setSubMethod}
-        />
-        <p className="muted pform__hint">{t('profiles.subMethodHint')}</p>
+        <fieldset className="pform__managed" disabled={managed}>
+          <Segmented
+            label={t('profiles.helpDelay')}
+            value={helpDelay}
+            options={HELP_DELAYS.map((d) => ({
+              value: d,
+              label:
+                d === 'auto'
+                  ? t('profiles.helpAuto')
+                  : d === 'ask'
+                    ? t('profiles.helpAsk')
+                    : d === 0
+                      ? t('profiles.helpNow')
+                      : t('profiles.helpAfter', { s: d }),
+            }))}
+            onChange={setHelpDelay}
+          />
+          <p className="muted pform__hint">{t('profiles.helpDelayHint')}</p>
+          {helpDelay === 'auto' && (
+            <>
+              <Segmented
+                label={t('profiles.helpPercentile')}
+                value={helpPercentile}
+                options={HELP_PERCENTILES.map((p) => ({
+                  value: p,
+                  label: t(`profiles.helpP${p}`),
+                }))}
+                onChange={setHelpPercentile}
+              />
+              <p className="muted pform__hint">
+                {t('profiles.helpPercentileHint', { p: helpPercentile })}
+              </p>
+            </>
+          )}
+          <p className="pform__local" role="note">
+            {t('profiles.localOnly')}
+          </p>
+          <Segmented
+            label={t('profiles.answerMode')}
+            value={answerMode}
+            options={ANSWER_MODES.map((m) => ({
+              value: m,
+              label: m === 'choices' ? t('profiles.answerChoices') : t('profiles.answerKeypad'),
+            }))}
+            onChange={setAnswerMode}
+          />
+          <Segmented
+            label={t('profiles.subMethod')}
+            value={subMethod}
+            options={[
+              { value: 'borrow' as const, label: t('profiles.subBorrow') },
+              { value: 'equal' as const, label: t('profiles.subEqual') },
+            ]}
+            onChange={setSubMethod}
+          />
+          <p className="muted pform__hint">{t('profiles.subMethodHint')}</p>
+        </fieldset>
 
         <div className="field">
           <Toggle label={t('profiles.unlockAll')} checked={allIslands} onChange={setAllIslands} />

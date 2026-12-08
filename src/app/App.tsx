@@ -23,6 +23,8 @@ import { PicturePasswordUnlock } from '../features/profiles/PicturePasswordUnloc
 import { ProfilePicker } from '../features/profiles/ProfilePicker';
 import { ParentGuide } from '../features/parent/ParentGuide';
 import { ParentDashboard } from '../features/parent/ParentDashboard';
+import { FamilyScreen } from '../features/parent/FamilyScreen';
+import { useFamilyCheck } from '../family/useFamilyCheck';
 import { ParentGate } from '../features/parent/ParentGate';
 import { ProfileForm } from '../features/parent/ProfileForm';
 import { VisualsGallery } from '../visuals/VisualsGallery';
@@ -56,6 +58,7 @@ function Routes() {
   const lockParent = useApp((s) => s.lockParent);
   const activeProfileId = useApp((s) => s.activeProfileId);
   const inParent = path.startsWith('/parent');
+  useFamilyCheck(path);
 
   // Leaving the parent area always locks it again.
   useEffect(() => {
@@ -73,6 +76,7 @@ function Routes() {
     const report = matchRoute('/parent/report/:id', path);
     if (report) return <Report key={report.id} profileId={report.id!} />;
     if (path === '/parent/guide') return <ParentGuide />;
+    if (path === '/parent/family') return <FamilyScreen />;
     return <ParentDashboard />;
   }
 

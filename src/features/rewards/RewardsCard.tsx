@@ -4,6 +4,7 @@ import { useApp } from '../../app/store';
 import {
   decideRedemption,
   deleteParentReward,
+  getReader,
   listParentRewards,
   listRedemptions,
   saveParentReward,
@@ -17,6 +18,7 @@ const REWARD_EMOJI = ['🎁', '📱', '🍕', '🛝', '🎬', '🍦', '🎲', '�
 /** Parent area: real-world rewards with a gem price, and requests to approve (GAMIFICATION §3). */
 export function RewardsCard() {
   const { t } = useTranslation('homework');
+  const tp = useTranslation('parent').t;
   const profiles = useApp((s) => s.profiles);
   const [rewards, setRewards] = useState<ParentReward[]>([]);
   const [requests, setRequests] = useState<Redemption[]>([]);
@@ -24,13 +26,16 @@ export function RewardsCard() {
   const [emoji, setEmoji] = useState<string>(REWARD_EMOJI[0]);
   const [price, setPrice] = useState(50);
   const [tick, setTick] = useState(0);
+  // A linked tablet gets its rewards from the parents' computer (FAMILY-SYNC §5.2).
+  const [managed, setManaged] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.all([listParentRewards(), listRedemptions()]).then(([r, q]) => {
+    void Promise.all([listParentRewards(), listRedemptions(), getReader()]).then(([r, q, f]) => {
       if (cancelled) return;
       setRewards(r);
       setRequests(q);
+      setManaged(!!f && f.rev > 0);
     });
     return () => {
       cancelled = true;
@@ -87,70 +92,75 @@ export function RewardsCard() {
               <strong>{r.title}</strong>
               <span className="muted">💎 {r.price}</span>
             </div>
-            <Button
-              variant="ghost"
-              icon="🗑️"
-              aria-label={t('rewards.delete')}
-              onClick={() => void deleteParentReward(r.id).then(reload)}
-            />
+            {!managed && (
+              <Button
+                variant="ghost"
+                icon="🗑️"
+                aria-label={t('rewards.delete')}
+                onClick={() => void deleteParentReward(r.id).then(reload)}
+              />
+            )}
           </li>
         ))}
       </ul>
 
-      <form
-        className="rw__form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!title.trim()) return;
-          void saveParentReward({ title, emoji, price }).then(() => {
-            setTitle('');
-            reload();
-          });
-        }}
-      >
-        <label className="field">
-          <span className="field__label">{t('rewards.name')}</span>
-          <input
-            className="field__input"
-            value={title}
-            maxLength={60}
-            placeholder={t('rewards.namePlaceholder')}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </label>
-        <fieldset className="field">
-          <legend className="field__label">{t('rewards.emoji')}</legend>
-          <div className="rw__emojis" role="radiogroup">
-            {REWARD_EMOJI.map((em) => (
-              <button
-                key={em}
-                type="button"
-                role="radio"
-                aria-checked={em === emoji}
-                className="rw__pick"
-                onClick={() => setEmoji(em)}
-              >
-                {em}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <label className="field">
-          <span className="field__label">{t('rewards.price')}</span>
-          <input
-            className="field__input"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={9999}
-            value={price}
-            onChange={(e) => setPrice(Math.max(1, Number(e.target.value) || 1))}
-          />
-        </label>
-        <Button type="submit" variant="primary" icon="＋" disabled={!title.trim()}>
-          {t('rewards.add')}
-        </Button>
-      </form>
+      {managed && <p className="msg msg--ok">🔒 {tp('family.managedRewards')}</p>}
+      {!managed && (
+        <form
+          className="rw__form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!title.trim()) return;
+            void saveParentReward({ title, emoji, price }).then(() => {
+              setTitle('');
+              reload();
+            });
+          }}
+        >
+          <label className="field">
+            <span className="field__label">{t('rewards.name')}</span>
+            <input
+              className="field__input"
+              value={title}
+              maxLength={60}
+              placeholder={t('rewards.namePlaceholder')}
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </label>
+          <fieldset className="field">
+            <legend className="field__label">{t('rewards.emoji')}</legend>
+            <div className="rw__emojis" role="radiogroup">
+              {REWARD_EMOJI.map((em) => (
+                <button
+                  key={em}
+                  type="button"
+                  role="radio"
+                  aria-checked={em === emoji}
+                  className="rw__pick"
+                  onClick={() => setEmoji(em)}
+                >
+                  {em}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <label className="field">
+            <span className="field__label">{t('rewards.price')}</span>
+            <input
+              className="field__input"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={9999}
+              value={price}
+              onChange={(e) => setPrice(Math.max(1, Number(e.target.value) || 1))}
+            />
+          </label>
+          <Button type="submit" variant="primary" icon="＋" disabled={!title.trim()}>
+            {t('rewards.add')}
+          </Button>
+        </form>
+      )}
 
       {history.length > 0 && (
         <>

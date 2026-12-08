@@ -2,10 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Attempt } from './attempts';
 import {
   blockProblems,
-  decodeAssignment,
-  decodeResult,
   encode,
-  isAssignment,
   missedProblems,
   resultTotals,
   seedForKid,
@@ -14,6 +11,7 @@ import {
   type ExerciseBlock,
   type HomeworkResult,
 } from './homework';
+import { decodeAssignment, decodeResult, parseAssignment } from '../codec/homework';
 import { applyEvent, NEW_COMBO } from './rewards';
 import { kidReport, lastDays, skillReport, weekStart } from './report';
 
@@ -68,13 +66,13 @@ describe('homework links', () => {
   });
 
   it('validates blocks', () => {
-    expect(isAssignment({ ...assignment, blocks: [] })).toBe(false);
-    expect(isAssignment({ ...assignment, blocks: [{ ...ex('b', 'A4', 10), skill: 'Z9' }] })).toBe(
-      false,
-    );
-    expect(isAssignment({ ...assignment, blocks: [{ ...ex('b', 'A4', 0) }] })).toBe(false);
-    expect(isAssignment({ ...assignment, due: 'tomorrow' })).toBe(false);
-    expect(isAssignment(assignment)).toBe(true);
+    expect(!!parseAssignment({ ...assignment, blocks: [] })).toBe(false);
+    expect(
+      !!parseAssignment({ ...assignment, blocks: [{ ...ex('b', 'A4', 10), skill: 'Z9' }] }),
+    ).toBe(false);
+    expect(!!parseAssignment({ ...assignment, blocks: [{ ...ex('b', 'A4', 0) }] })).toBe(false);
+    expect(!!parseAssignment({ ...assignment, due: 'tomorrow' })).toBe(false);
+    expect(!!parseAssignment(assignment)).toBe(true);
   });
 });
 

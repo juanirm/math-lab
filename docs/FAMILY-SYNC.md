@@ -2,6 +2,8 @@
 
 Status: Draft v0.1 (2026-12-08). Planned for **Phase 11** ([DESIGN §6](DESIGN.md)). Decision record: [decisions/2026-12-08-007-family-config-by-link.md](../decisions/2026-12-08-007-family-config-by-link.md).
 
+> **Built so far (2026-12-08):** Phase 11a, §3–§10 (keys, pairing, the config file, publishing, "Probar enlace", fetching, checks, the codec for config, pairing and homework links). Revisions come from the clock (DECISIONS 2026-12-08-012) and family records never go into backups (2026-12-08-013). Phase 11b is next: §11 progress export, signed homework links, and backups and progress files through the codec.
+
 ## 1. The problem
 
 The parent wants to set things up from a **desktop computer** (homework, daily time, play days, rewards…) and have the **shared tablet** pick the changes up, without carrying files between devices and without importing anything per kid. Both kids use the same tablet with separate profiles.
@@ -33,7 +35,7 @@ The desktop's parent area becomes the **author** of a single **family config** f
 | Cannot | — | Sign a config, so a reader can never forge one, even with dev tools |
 
 - Keys are made with the browser's built-in Web Crypto when the parent turns on **"Configuración familiar"** on the desktop. The private key is stored as a **non-extractable** `CryptoKey` in IndexedDB.
-- **Key backup**: the parent area offers "Guardar copia de las llaves", a file with the keys wrapped by a passphrase (PBKDF2-SHA-256, 600 000 iterations → AES-GCM). With it the parent can move authoring to another computer. Without it, a lost desktop means making new keys and pairing again. The tablet keeps working with its last good config in the meantime.
+- **Key backup** (DECISIONS 2026-12-08-011): the keys are extractable only while the backup is written, then the signing key is stored non-extractable and the locked backup text is kept beside it. The parent area offers "Guardar copia de las llaves", a file with the keys wrapped by a passphrase (PBKDF2-SHA-256, 600 000 iterations → AES-GCM). With it the parent can move authoring to another computer. Without it, a lost desktop means making new keys and pairing again. The tablet keeps working with its last good config in the meantime.
 - There is **one author at a time**. The tablet's parent area stays fully usable (PIN, local homework, reports), but the settings that come from the family config show "Gestionado desde el ordenador" and are read-only there.
 
 ## 4. Pairing (once per reader device)
@@ -123,7 +125,7 @@ After uploading, the parent pastes the link and presses "Probar enlace". The des
 ## 8. Fetching a link safely
 
 **Normalizer** (known share links → direct file links):
-- **Drive:** `drive.google.com/file/d/<ID>/…` or `…?id=<ID>` → `https://www.googleapis.com/drive/v3/files/<ID>?alt=media&key=<APP_KEY>`. The app's API key is public by nature; it is restricted in Google Cloud to the Drive API and to the app's origin. *To verify at implementation:* that a link-shared file can be read this way from the browser.
+- **Drive:** `drive.google.com/file/d/<ID>/…` or `…?id=<ID>` → `https://www.googleapis.com/drive/v3/files/<ID>?alt=media&key=<APP_KEY>`. The app's API key is public by nature; it is restricted in Google Cloud to the Drive API and to the app's origin. The key comes from `VITE_DRIVE_API_KEY` at build time; until it is set, Drive links are refused with a clear message (DECISIONS 2026-12-08-014). *Still to verify with a real key:* that a link-shared file can be read this way from the browser.
 - **Dropbox:** `www.dropbox.com/scl/fi/…?…&dl=0` → the same link with `dl=1` or `raw=1`, or the `dl.dropboxusercontent.com` host. *To verify:* CORS on the result.
 - **GitHub:** `gist.github.com/<user>/<id>` → `gist.githubusercontent.com/<user>/<id>/raw/<file>`; `github.com/…/blob/…` → `raw.githubusercontent.com/…`.
 - **Anything else:** used as it is.
