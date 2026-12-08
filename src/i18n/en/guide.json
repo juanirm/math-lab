@@ -11,11 +11,11 @@
     },
     "map": {
       "title": "🗺️ The map and the islands",
-      "text": "Each island works on one idea (counting on fingers, friends of 10, doubles, bridging ten, the number line) through several games.\nEach game gives up to 3 stars. An island opens once every game on the one before has at least one star. The «Your turn» label marks what's best to play now.\nOn day one, the «Treasure map» asks a few questions to find where to start. You can repeat it or open every island from the kid's profile."
+      "text": "Each island works on one idea (counting on fingers, friends of 10, doubles, bridging ten, the number line) through several games.\nEach game gives up to 3 stars. An island opens once every game on the one before has at least one star. The «Your turn» label marks what's best to play now.\nOn day one, the «Treasure map» asks a few questions to find where to start. You can repeat it or open every island from the kid's profile.\nWhen a game ends, the kid goes back to its island; and back on the map, it shows the same sea they were on."
     },
     "help": {
       "title": "🧮 Help that adapts",
-      "text": "Each problem starts with what the kid needs: counters, then pictures, then numbers only. The app moves up or down by itself as the kid goes.\n«Visual help» (in the profile) sets when the picture appears: at once, after a few seconds, or only when asked. Answering without help earns more gems.\nMistakes never take anything away. After a mistake, «Let's see it!» shows the strategy step by step; the kid moves on by tapping «Next step» and can hear it again.\nAt the end of each round (and of homework), if something went wrong, the kid can «Look at my mistakes»: those problems again, up to 5, with the earlier answer and the helping picture from the start. It's optional and earns gems too."
+      "text": "Each problem starts with what the kid needs: counters, then pictures, then numbers only. The app moves up or down by itself as the kid goes.\n«Visual help» (in the profile) sets when the picture appears: at once, after a few seconds, or only when asked. Answering without help earns more gems.\nMistakes never take anything away: the dot of a missed problem turns amber and a small extra dot adds another try, but progress is never lost. After a mistake, «Let's see it!» shows the strategy step by step; the kid moves on by tapping «Next step» and can hear it again.\nAt the end of each round (and of homework), if something went wrong, the kid can «Look at my mistakes»: those problems again, up to 5, with the earlier answer and the helping picture from the start. It's optional and earns gems too."
     },
     "places": {
       "title": "💪 What's hard for me, and the Lab",

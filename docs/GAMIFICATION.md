@@ -48,7 +48,7 @@ An original world: the **Archipiélago de los Números**. The kid is an explorer
 - **Sticker album** (*álbum de cromos*): collectible creatures and objects by island; the empty spots show what's missing. Rare stickers come from bosses and homework.
 - **Weekly target** instead of a daily streak: the play days the parent picked (**weekdays** = 5, or **every day** = 7) show as 5 or 7 slots to fill this week. A missed day leaves a slot empty and breaks nothing; filling the week earns a chest.
 - **Companion evolution** at milestones (7, 21, 50 days played).
-- **Home base**: a little island the kid decorates with things bought from the shop.
+- **Home base**: a little island the kid decorates with things bought from the shop. The companion's little house stands on top; each thing has its own size (a bed is bigger than a teddy), and garden things further back look smaller (DECISIONS 2026-12-08-006).
 - **The companion's house and wardrobe**: gems buy furniture for its house and clothes and accessories for the creature (hats, scarves, glasses…). Cosmetic only; nothing bought changes the maths.
 
 ### Family
