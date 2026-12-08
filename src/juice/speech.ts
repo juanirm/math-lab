@@ -114,14 +114,18 @@ export async function speak(text: string, locale: string): Promise<void> {
   const s = synth();
   if (!enabled || !s || typeof SpeechSynthesisUtterance === 'undefined') return;
   await voicesReady();
+  // The same sentence asked for again while it is still being read: let it
+  // finish instead of starting it over (a restart sounds like a loop).
+  if (current && current.text === text && (s.speaking || s.pending)) return;
   // Chrome drops an utterance spoken right after cancel(); only cancel when
   // something is playing, and give the engine a moment before speaking.
   if (s.speaking || s.pending) {
     s.cancel();
     await new Promise((r) => window.setTimeout(r, 80));
   }
-  // Android Chrome can stay paused after the tab was in the background.
-  s.resume();
+  // Android Chrome can stay paused after the tab was in the background. Only
+  // then: Firefox on Android reads the last sentence again on resume().
+  if (s.paused) s.resume();
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = locale === 'en' ? 'en-GB' : locale;
@@ -137,9 +141,16 @@ export async function speak(text: string, locale: string): Promise<void> {
       resolve();
     };
     started = false;
+    let starts = 0;
     u.onstart = () => {
       lastError = null;
       started = true;
+      // An engine that starts the same utterance again is replaying it on its
+      // own (seen on Firefox for Android): stop it rather than loop.
+      if (++starts > 1) {
+        s.cancel();
+        done();
+      }
     };
     u.onend = done;
     u.onerror = (e) => {

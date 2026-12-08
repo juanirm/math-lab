@@ -28,7 +28,7 @@ describe('voice choice', () => {
 });
 
 describe('speak with a fake engine', () => {
-  it('does not cancel when idle, resumes, picks the es-ES voice and reports errors', async () => {
+  it('does not cancel or resume when idle, picks the es-ES voice and reports errors', async () => {
     const { speak, speechStatus } = await import('./speech');
     const spoken: SpeechSynthesisUtterance[] = [];
     const calls: string[] = [];
@@ -36,6 +36,7 @@ describe('speak with a fake engine', () => {
     const fake = {
       speaking: false,
       pending: false,
+      paused: false,
       getVoices: () => voices,
       cancel: () => calls.push('cancel'),
       resume: () => calls.push('resume'),
@@ -61,7 +62,7 @@ describe('speak with a fake engine', () => {
     Object.assign(globalThis, { SpeechSynthesisUtterance: FakeUtterance });
 
     await speak('Ocho y dos hacen diez', 'es-ES');
-    expect(calls).toEqual(['resume', 'speak']);
+    expect(calls).toEqual(['speak']);
     expect(spoken[0]!.lang).toBe('es-ES');
     expect(spoken[0]!.voice).toBe(voices[0]);
     expect(speechStatus('es-ES')).toMatchObject({
@@ -69,5 +70,57 @@ describe('speak with a fake engine', () => {
       voice: 'Google español (es-ES, online)',
       lastError: 'synthesis-failed',
     });
+  });
+
+  it('resumes only when paused, never restarts the sentence being read, and stops a replay', async () => {
+    const { speak } = await import('./speech');
+    const calls: string[] = [];
+    let last: SpeechSynthesisUtterance | null = null;
+    const fake = {
+      speaking: false,
+      pending: false,
+      paused: true,
+      getVoices: () => [{ name: 'es', lang: 'es-ES', localService: true }],
+      cancel: () => {
+        calls.push('cancel');
+        fake.speaking = false;
+      },
+      resume: () => {
+        calls.push('resume');
+        fake.paused = false;
+      },
+      speak: (u: SpeechSynthesisUtterance) => {
+        calls.push(`speak:${u.text}`);
+        last = u;
+        fake.speaking = true;
+        u.onstart?.({} as SpeechSynthesisEvent);
+      },
+      addEventListener: () => undefined,
+    };
+    class FakeUtterance {
+      lang = '';
+      voice: unknown = null;
+      rate = 1;
+      onend: (() => void) | null = null;
+      onerror: ((e: SpeechSynthesisErrorEvent) => void) | null = null;
+      onstart: (() => void) | null = null;
+      constructor(public text: string) {}
+    }
+    Object.assign(window, { speechSynthesis: fake });
+    Object.assign(globalThis, { SpeechSynthesisUtterance: FakeUtterance });
+
+    const first = speak('¿Cuántos hay?', 'es-ES');
+    await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(calls).toEqual(['resume', 'speak:¿Cuántos hay?']);
+
+    // Asked again while it is still being read: no restart.
+    await speak('¿Cuántos hay?', 'es-ES');
+    expect(calls).toEqual(['resume', 'speak:¿Cuántos hay?']);
+
+    // The engine starts it a second time by itself: stopped, and the promise ends.
+    last!.onstart?.({} as SpeechSynthesisEvent);
+    await first;
+    expect(calls.at(-1)).toBe('cancel');
   });
 });
