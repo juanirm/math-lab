@@ -167,7 +167,7 @@ Opening the link imports the assignment into the active kid profile. Opening it 
 
 Problems are regenerated from `seed + settings`, so the results only need the kid's *answers*, not the problems. A whole homework fits easily in one link.
 
-*Integrity:* a tech-savvy kid could fake a results link. That is acceptable for family use. A checksum can make casual tampering obvious; it is not security.
+*Integrity:* a tech-savvy kid could fake a results link. That is acceptable for family use. A checksum can make casual tampering obvious; it is not security. Homework links made on a paired desktop are **signed** from Phase 11, and the tablet can refuse unsigned ones ([FAMILY-SYNC §10](FAMILY-SYNC.md)).
 
 ### 5.4 Pre-made assignments (optional)
 Ready-made assignment sets can live as JSON in `public/assignments/*.json` (in git), for reusable curricula like "Week 1: Make Ten". They contain no personal data.
@@ -178,7 +178,8 @@ Ready-made assignment sets can live as JSON in `public/assignments/*.json` (in g
 - **Profiles are isolated**: every query is scoped by `profileId`. Picture passwords and the parent PIN keep kids out of each other's profiles; they are not security against an adult.
 - Every record has a schema version and migrations run at startup.
 - **Backup**: export/import everything as one JSON file from the parent area. Browser storage can be wiped (Safari evicts after ~7 days of no use for non-installed sites; installing as a PWA avoids that), so the export matters. Call `navigator.storage.persist()`.
-- No analytics, no third-party requests at runtime (fonts bundled locally).
+- No analytics, no third-party requests at runtime (fonts bundled locally). The one exception, from Phase 11: the family config is fetched from the https host **the parent chose** ([FAMILY-SYNC §8](FAMILY-SYNC.md)).
+- **Progress export** per kid (PDF, CSV, encrypted `.mlab`) from Phase 11 ([FAMILY-SYNC §11](FAMILY-SYNC.md)).
 
 ## 7. Internationalization
 - **es-ES is the default locale**; `en` is optional per profile.
@@ -188,8 +189,10 @@ Ready-made assignment sets can live as JSON in `public/assignments/*.json` (in g
 - Numbers go through `Intl.NumberFormat(locale)`. Spoken numbers use `speechSynthesis` with `lang` set.
 - A CI check fails the build when one language is missing keys that the other has.
 
-## 8. Future: optional cloud sync
-If link sharing turns out to be too much friction, add an **optional** sync adapter behind a `SyncProvider` interface:
+## 8. Family config by link (Phase 11), and future cloud sync
+**Phase 11** adds a one-way, no-sign-in channel: the parent's desktop publishes a signed and encrypted family config to any https host, and paired devices read it. Full design: [FAMILY-SYNC.md](FAMILY-SYNC.md).
+
+If two-way sync is ever needed (automatic results, progress backup off the tablet), add an **optional** sync adapter behind a `SyncProvider` interface:
 - **Supabase** (free tier: Postgres + auth + row-level security) or **Firebase** (Firestore free tier).
 - The parent signs in, and kids' devices are paired with a code. Assignments are pushed and results pulled automatically.
 - The site itself stays on GitHub Pages; only data goes to the backend. It is off by default.
@@ -215,7 +218,8 @@ math-lab/
 │  │  ├─ review.ts           spaced-review scheduler
 │  │  ├─ placement.ts        adaptive placement test
 │  │  └─ rewards/            event → reward rules, quests, chests (rules in JSON)
-│  ├─ codec/                 assignment & results link encode/decode + schema validation
+│  ├─ codec/                 one strict validator for everything imported (links, backups, family config, progress)
+│  ├─ family/                pairing, keys, sign/verify, encrypt/decrypt, link normalizer and fetcher (FAMILY-SYNC)
 │  ├─ storage/               IndexedDB repos + migrations + export/import
 │  ├─ i18n/                  setup + es/ en/
 │  ├─ ui/                    design tokens, Button, Keypad, Card...
@@ -275,7 +279,10 @@ Games are **lazy-loaded** (`React.lazy`), which keeps the first load small. A ne
 | Risk | Mitigation |
 |---|---|
 | Browser storage wiped, progress lost | PWA install, `storage.persist()`, export reminder in the parent area |
-| Link sharing is clunky | QR codes, Web Share; cloud sync is the fallback (§8) |
+| Link sharing is clunky | QR codes, Web Share; the family config by link (§8, Phase 11) |
+| A forged or tampered family config | Signed by the parent's desktop key and checked before anything is parsed; strict validator; all-or-nothing apply (FAMILY-SYNC §9–10) |
+| The pairing QR code leaks (it carries the family key) | Shown only on screen, never saved; new keys and a new pairing if in doubt; the emoji fingerprint check at pairing |
+| The desktop's signing key is lost | Passphrase-protected key backup; otherwise new keys and a new pairing, while the tablet keeps its last good config |
 | Drag and drop on small phones | Tap-to-place fallback for every drag interaction |
 | Scope creep (too many games) | Phase 1 ships 2 games on the crossing-tens problem; others follow real use (DESIGN §6) |
 | Copyright (Tang) | Original names, art and rules; teaching ideas only (DESIGN §4.3) |

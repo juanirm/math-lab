@@ -8,6 +8,7 @@ Status: **Phase 10 (Track G: measurement)**. Eighteen games (Flash de Puntos, Am
 - [Learning design](docs/LEARNING.md): dyscalculia-first approach, skill ladder, mastery and counting detection, Spain specifics
 - [Gamification](docs/GAMIFICATION.md): progress tracking, rewards, world, free mode, guardrails
 - [Architecture](docs/ARCHITECTURE.md): stack, problem engine, attempt log, rewards engine, homework links, storage, deploy
+- [Family config and progress export](docs/FAMILY-SYNC.md): the desktop sets things up, the tablet picks them up by a signed link (Phase 11)
 - [Decisions](DECISIONS.md)
 
 ## Development

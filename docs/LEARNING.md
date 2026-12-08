@@ -127,7 +127,7 @@ Amounts are whole numbers in the small unit (cm, g, ml), so answers stay integer
 The help draws on the picture one step at a time: the start and end of the pencil lit on the ruler, the numbered mark below the water and the marks counted up from it, the weights in a row biggest first with their running total, the big units as blocks with what each is worth, the jumps up to the unit on an open line. For choosing a unit, each unit is set against something the kid knows (a finger, a long step, a quarter of an hour's walk; a paper clip, a bag of rice; a few drops, a carton of milk). Three slips are named in the report: reading the end of the ruler when the thing did not start at 0, changing units with the wrong number (2 kg as 200 g, or 2 m 5 cm as 25 cm), and leaving a weight out.
 
 ### Later
-Simple fractions (Phase 11), the 24-hour clock.
+Simple fractions (Phase 12), the 24-hour clock.
 
 **Placement test** (*Mapa del tesoro*): a friendly 10–15 minute adaptive check the first time a kid plays. It goes down the ladder until it finds the first non-fluent skill in each track, and opens the map from there. The parent can override it.
 
