@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
+import { ExportCard } from './ExportCard';
 import {
   backupFileName,
   BackupError,
@@ -41,6 +42,7 @@ export function ParentDashboard() {
       <HomeworkCard />
       <RewardsCard />
       <DeviceCard />
+      <ExportCard />
       <BackupCard />
     </Screen>
   );

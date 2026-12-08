@@ -8,7 +8,8 @@ import { SKILLS } from '../../core/skills';
 import type { Stars } from '../../core/mastery';
 import { resultTotals, type HomeworkResult } from '../../core/homework';
 import { formatter, moneyFormatter } from '../../games/shared/useFormat';
-import { getDayTime, getKidSettings, getProgress, listAttempts, listResults } from '../../storage';
+import { progressSource } from '../../family/progress';
+import { getDayTime, getKidSettings, listResults } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
@@ -22,6 +23,8 @@ interface Data {
   slow: SlowArea[];
   /** Whether the parent set the birth month (otherwise a reference age is used). */
   hasAge: boolean;
+  /** When the numbers are the tablet's exported progress (on the parents' computer). */
+  snapshotAt: string | null;
 }
 
 /** The parent report (LEARNING §6): evidence, not a diagnosis. Printable as a PDF. */
@@ -35,26 +38,28 @@ export function Report({ profileId }: { profileId: string }) {
     let cancelled = false;
     void (async () => {
       const now = new Date();
-      const [attempts, progress, results, kid] = await Promise.all([
-        listAttempts(profileId),
-        getProgress(profileId),
+      const [src, results, kid] = await Promise.all([
+        progressSource(profileId),
         listResults(),
         getKidSettings(profileId),
       ]);
       const age = kid.birth ? ageInMonths(kid.birth, now) : null;
-      const days = await Promise.all(
-        lastDays(now, 14).map(async (day) => ({
-          day,
-          minutes: Math.round((await getDayTime(profileId, day)).usedMs / 60_000),
-        })),
-      );
+      const days =
+        src.days?.slice(-14) ??
+        (await Promise.all(
+          lastDays(now, 14).map(async (day) => ({
+            day,
+            minutes: Math.round((await getDayTime(profileId, day)).usedMs / 60_000),
+          })),
+        ));
       if (cancelled) return;
       setData({
-        skills: kidReport(attempts, progress.bestStars as Partial<Record<string, Stars>>, now),
+        skills: kidReport(src.attempts, src.bestStars as Partial<Record<string, Stars>>, now),
         days,
         homework: results.filter((r) => r.kid === profile?.nickname),
-        slow: slowAreas(attempts, age),
+        slow: slowAreas(src.attempts, age),
         hasAge: age !== null,
+        snapshotAt: src.snapshotAt,
       });
     })();
     return () => {
@@ -105,6 +110,19 @@ export function Report({ profileId }: { profileId: string }) {
             {t('report.json')}
           </Button>
         </div>
+        {data?.snapshotAt && (
+          <p className="msg msg--ok">
+            📱{' '}
+            {t('report.fromTablet', {
+              date: new Date(data.snapshotAt).toLocaleString(i18n.language, {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              }),
+            })}
+          </p>
+        )}
         <p className="muted">{t('report.note')}</p>
 
         <section className="card">
