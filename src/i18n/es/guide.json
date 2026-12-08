@@ -51,7 +51,11 @@
     },
     "backup": {
       "title": "💾 Copias de seguridad",
-      "text": "Como todo vive en esta tableta, descarga una copia de vez en cuando. Con «Restaurar copia» la pasas a otra tableta o recuperas los datos."
+      "text": "Como todo vive en esta tableta, descarga una copia de vez en cuando. Con «Restaurar copia» la pasas a otra tableta o recuperas los datos.\nLa copia no lleva la vinculación con el ordenador ni las llaves de la familia: después de restaurar, vincula la tableta otra vez."
+    },
+    "family": {
+      "title": "🔗 Configurar desde el ordenador",
+      "text": "Si prefieres preparar los perfiles, los tiempos, los deberes y los premios en el ordenador, abre «Configuración familiar» allí y crea las llaves (guarda la copia de las llaves y su contraseña en un sitio seguro).\n«Publicar» descarga el archivo «familia.mlab». Súbelo a Dropbox, a un Gist de GitHub o a tu propio servidor, pega el enlace y pulsa «Probar enlace». Cada vez que cambies algo, publica y reemplaza el archivo en el mismo enlace.\nEn la tableta, abre «Configuración familiar» → «Vincular esta tableta con el ordenador», escanea el código del ordenador y comprueba que salen los mismos 4 dibujos. La tableta mira si hay cambios al abrirse y al entrar en la zona de padres, nunca en mitad de un juego.\nEl archivo va cifrado y firmado: la tableta solo acepta los que vienen de tu ordenador. Lo que llega así se ve en la tableta pero solo se cambia en el ordenador. El progreso de los niños se queda en la tableta."
     }
   }
 }
