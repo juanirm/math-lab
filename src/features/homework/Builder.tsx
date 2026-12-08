@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
@@ -16,6 +16,7 @@ import {
   type Block,
   type BlockSupport,
 } from '../../core/homework';
+import type { SkillRow } from '../../core/skillTable';
 import type { SkillId } from '../../core/types';
 import { useFormat, useMoney } from '../../games/shared/useFormat';
 import { assignToKid, listSentAssignments, newId, saveSentAssignment } from '../../storage';
@@ -28,10 +29,15 @@ import { ISLANDS } from '../adventure/world';
 import { problemText, stageName } from './format';
 import { homeworkLink } from './links';
 import { ShareBox } from './ShareBox';
+import { SkillPicker } from './SkillPicker';
+import { STATUS_ICON, useSkillRows } from './skillRows';
 
-const SKILLS = Object.keys(GENERATORS) as SkillId[];
 /** Game blocks pick one of the map's stages (game + level + its skill). */
 const STAGES = ISLANDS.flatMap((i) => i.stages);
+/** Skills that have a game on the map. */
+const GAME_SKILLS = [...new Set(STAGES.map((s) => s.skill))];
+/** Skills that have exercises. */
+const EXERCISE_SKILLS = Object.keys(GENERATORS) as SkillId[];
 const stageKey = (s: { game: string; level: string }) => `${s.game}/${s.level}`;
 const freshSeed = () => Math.floor(Math.random() * 2 ** 32).toString(36);
 
@@ -60,6 +66,14 @@ export function Builder({ id }: { id: string | null }) {
   const [draft, setDraft] = useState<Assignment | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<Assignment | null>(null);
+  const profiles = useApp((s) => s.profiles);
+  /** Whose progress the skill table shows. */
+  const [kidId, setKidId] = useState<string | null>(null);
+  const kid = kidId ?? profiles[0]?.id ?? null;
+  const rows = useSkillRows(kid);
+  /** The block whose skill is being chosen in the table. */
+  const [picking, setPicking] = useState<number | null>(null);
+  const closePicker = useCallback(() => setPicking(null), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -157,7 +171,13 @@ export function Builder({ id }: { id: string | null }) {
         <ol className="hw__blocks">
           {draft.blocks.map((b, i) => (
             <li key={b.id} className="card hw__block">
-              <BlockEditor seed={draft.seed} block={b} onChange={(nb) => setBlock(i, nb)} />
+              <BlockEditor
+                seed={draft.seed}
+                block={b}
+                row={rows?.find((r) => r.skill === b.skill) ?? null}
+                onChange={(nb) => setBlock(i, nb)}
+                onChoose={() => setPicking(i)}
+              />
               <div className="row">
                 <Button variant="ghost" icon="↑" disabled={i === 0} onClick={() => move(i, -1)}>
                   {t('builder.up')}
@@ -212,6 +232,24 @@ export function Builder({ id }: { id: string | null }) {
           </Button>
         </div>
       </div>
+      {picking !== null && draft.blocks[picking] && (
+        <SkillPicker
+          value={draft.blocks[picking].skill}
+          only={draft.blocks[picking].kind === 'game' ? GAME_SKILLS : EXERCISE_SKILLS}
+          kidId={kid}
+          onKid={setKidId}
+          onClose={closePicker}
+          onPick={(skill) => {
+            const b = draft.blocks[picking]!;
+            if (b.kind === 'exercise') setBlock(picking, { ...b, skill });
+            else {
+              const s = STAGES.find((x) => x.skill === skill)!;
+              setBlock(picking, { ...b, game: s.game, level: s.level, skill });
+            }
+            setPicking(null);
+          }}
+        />
+      )}
     </Screen>
   );
 }
@@ -219,11 +257,16 @@ export function Builder({ id }: { id: string | null }) {
 function BlockEditor({
   seed,
   block,
+  row,
   onChange,
+  onChoose,
 }: {
   seed: string;
   block: Block;
+  /** The kid's progress on the block's skill (null while loading). */
+  row: SkillRow | null;
   onChange(b: Block): void;
+  onChoose(): void;
 }) {
   const { t } = useTranslation(['homework', 'games']);
   const fmt = useFormat();
@@ -243,6 +286,23 @@ function BlockEditor({
       onChange={(s: BlockSupport) => onChange({ ...block, support: s })}
     />
   );
+  const skill = (
+    <div className="field">
+      <span className="field__label">{t('builder.skill')}</span>
+      <button type="button" className="field__input hw__skill" onClick={onChoose}>
+        <span className="hw__skillname">
+          {t(`skills.${block.skill}`)}
+          {row && (
+            <span className={`badge badge--${row.status}`}>
+              {STATUS_ICON[row.status]} {t(`picker.statuses.${row.status}`)}
+            </span>
+          )}
+        </span>
+        <span className="hw__skillchange">{t('builder.choose')} ▸</span>
+      </button>
+    </div>
+  );
+  const stages = STAGES.filter((s) => s.skill === block.skill);
   const hints = (
     <Toggle
       label={t('builder.hints')}
@@ -255,6 +315,7 @@ function BlockEditor({
     return (
       <>
         <p className="hw__kind">🎮 {t('builder.game')}</p>
+        {skill}
         <label className="field">
           <span className="field__label">{t('builder.stage')}</span>
           <select
@@ -265,7 +326,7 @@ function BlockEditor({
               onChange({ ...block, game: s.game, level: s.level, skill: s.skill });
             }}
           >
-            {STAGES.map((s) => (
+            {stages.map((s) => (
               <option key={stageKey(s)} value={stageKey(s)}>
                 {stageName(t, s)}
               </option>
@@ -286,20 +347,7 @@ function BlockEditor({
   return (
     <>
       <p className="hw__kind">✏️ {t('builder.exercise')}</p>
-      <label className="field">
-        <span className="field__label">{t('builder.skill')}</span>
-        <select
-          className="field__input"
-          value={block.skill}
-          onChange={(e) => onChange({ ...block, skill: e.target.value as SkillId })}
-        >
-          {SKILLS.map((s) => (
-            <option key={s} value={s}>
-              {t(`skills.${s}`)}
-            </option>
-          ))}
-        </select>
-      </label>
+      {skill}
       <Segmented
         label={t('builder.count')}
         value={block.count}

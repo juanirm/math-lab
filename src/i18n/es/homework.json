@@ -105,7 +105,61 @@
     "tooMany": "Máximo {{max}} bloques.",
     "assignTo": "Asignar a",
     "assigned": "Asignados a {{name}}",
-    "orShare": "O comparte el enlace"
+    "orShare": "O comparte el enlace",
+    "choose": "Cambiar"
+  },
+  "picker": {
+    "title": "¿Qué quieres que practique?",
+    "close": "Cerrar",
+    "kid": "Progreso de",
+    "search": "Buscar",
+    "searchHint": "Ej. monedas, tablas, hora…",
+    "track": "Tema",
+    "course": "Curso",
+    "all": "Todos",
+    "courseAge": "{{course}}º de primaria ({{from}}–{{to}} años)",
+    "courseShort": "{{course}}º",
+    "sort": "Ordenar por",
+    "status": "Estado",
+    "sorts": {
+      "ladder": "Orden de aprendizaje",
+      "status": "Lo que más le cuesta primero",
+      "course": "Curso",
+      "accuracy": "Menos aciertos primero",
+      "last": "Practicado hace poco"
+    },
+    "statuses": {
+      "struggling": "Le cuesta",
+      "ready": "Puede empezar",
+      "learning": "Aprendiendo",
+      "mastered": "Dominado",
+      "early": "Aún pronto"
+    },
+    "concerns": {
+      "accuracy": "Muchos fallos",
+      "counting": "Parece contar con los dedos",
+      "flagged": "Ha pulsado «¡Me cuesta!»",
+      "slip": "Repite el mismo error",
+      "slow": "Más lento de lo normal para su edad"
+    },
+    "cols": {
+      "skill": "Habilidad",
+      "course": "Curso",
+      "status": "Estado",
+      "stars": "Estrellas",
+      "accuracy": "Aciertos",
+      "last": "Última vez"
+    },
+    "needs": "Antes: {{list}}",
+    "starsOf_one": "{{count}} estrella de 3",
+    "starsOf_other": "{{count}} estrellas de 3",
+    "answers_one": "{{count}} respuesta",
+    "answers_other": "{{count}} respuestas",
+    "pick": "Elegir",
+    "chosen": "Elegido",
+    "none": "Nada coincide con estos filtros.",
+    "noKid": "Elige un niño para ver su progreso.",
+    "legend": "El curso es orientativo (dónde suele enseñarse en España). «Le cuesta» sale con al menos 5 respuestas: menos del 70 % de aciertos, contar con los dedos, «¡Me cuesta!», un error repetido o más lento de lo normal. «Aún pronto»: le falta una estrella en algo que va antes."
   },
   "share": {
     "title": "Compartir",

@@ -105,7 +105,61 @@
     "tooMany": "At most {{max}} blocks.",
     "assignTo": "Assign to",
     "assigned": "Assigned to {{name}}",
-    "orShare": "Or share the link"
+    "orShare": "Or share the link",
+    "choose": "Change"
+  },
+  "picker": {
+    "title": "What should they practise?",
+    "close": "Close",
+    "kid": "Progress of",
+    "search": "Search",
+    "searchHint": "E.g. coins, tables, time…",
+    "track": "Topic",
+    "course": "School year",
+    "all": "All",
+    "courseAge": "Year {{course}} of primary ({{from}}–{{to}} years)",
+    "courseShort": "Year {{course}}",
+    "sort": "Sort by",
+    "status": "Status",
+    "sorts": {
+      "ladder": "Learning order",
+      "status": "Hardest first",
+      "course": "School year",
+      "accuracy": "Lowest accuracy first",
+      "last": "Practised recently"
+    },
+    "statuses": {
+      "struggling": "Finds it hard",
+      "ready": "Can start",
+      "learning": "Learning",
+      "mastered": "Mastered",
+      "early": "Not yet"
+    },
+    "concerns": {
+      "accuracy": "Many mistakes",
+      "counting": "Seems to count on fingers",
+      "flagged": "Pressed “I find this hard!”",
+      "slip": "Repeats the same mistake",
+      "slow": "Slower than usual for their age"
+    },
+    "cols": {
+      "skill": "Skill",
+      "course": "Year",
+      "status": "Status",
+      "stars": "Stars",
+      "accuracy": "Accuracy",
+      "last": "Last time"
+    },
+    "needs": "First: {{list}}",
+    "starsOf_one": "{{count}} star of 3",
+    "starsOf_other": "{{count}} stars of 3",
+    "answers_one": "{{count}} answer",
+    "answers_other": "{{count}} answers",
+    "pick": "Choose",
+    "chosen": "Chosen",
+    "none": "Nothing matches these filters.",
+    "noKid": "Choose a kid to see their progress.",
+    "legend": "The school year is a guide (where it is usually taught in Spain). “Finds it hard” needs at least 5 answers: under 70 % right, counting on fingers, “I find this hard!”, a repeated mistake or slower than usual. “Not yet”: something that comes before has no star yet."
   },
   "share": {
     "title": "Share",
