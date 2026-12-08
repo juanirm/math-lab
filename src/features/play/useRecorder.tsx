@@ -351,9 +351,12 @@ export function RoundSummary({
   onAgain,
   title,
   review,
+  backTo = 'map',
 }: {
   summary: RoundSummaryData;
   onMap(): void;
+  /** Where onMap goes: a game's round goes back to its island. */
+  backTo?: 'map' | 'island';
   onAgain?: () => void;
   title?: ReactNode;
   /** "Repasar fallos": shown when something went wrong and it wasn't reviewed yet. */
@@ -382,8 +385,8 @@ export function RoundSummary({
           </div>
         )}
         <div className="row row--center">
-          <Button size="lg" icon="🗺️" onClick={onMap}>
-            {t('toMap')}
+          <Button size="lg" icon={backTo === 'island' ? '🏝️' : '🗺️'} onClick={onMap}>
+            {backTo === 'island' ? t('toIsland') : t('toMap')}
           </Button>
           {onAgain && (
             <Button

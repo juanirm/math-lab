@@ -11,6 +11,7 @@ import { HudContext } from '../../games/shared/hudContext';
 import { GAME_LOADERS, LazyGame } from '../../games/registry';
 import type { GameId, GameLevel } from '../../games/types';
 import type { Problem } from '../../core/types';
+import { islandOfStage } from '../adventure/world';
 import { MistakeReview } from './MistakeReview';
 import { RestScreen } from './time';
 import { TopicIntro } from './TopicIntro';
@@ -70,7 +71,10 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
   if (!profile) return null;
   if (rec.timeUp) return <RestScreen />;
   if (!level || !rec.ready || intro === 'checking') return <div className="screen" />;
-  const exit = () => navigate(`/play/${profile.id}`);
+  // Back to the island the game is on (its other games and the boss), not the map.
+  const island = islandOfStage(gameId, level.id);
+  const exit = () =>
+    navigate(island ? `/play/${profile.id}/island/${island.id}` : `/play/${profile.id}`);
   const closeIntro = () => {
     void markIntroSeen(profile.id, level.skill);
     setIntro(null);
@@ -101,6 +105,7 @@ export function PlaySession({ gameId, levelId }: { gameId: GameId; levelId: stri
       <RoundSummary
         summary={summary}
         onMap={exit}
+        backTo={island ? 'island' : 'map'}
         review={{ count: mistakes.length, onStart: () => setReviewing(true) }}
         onAgain={() => {
           rec.newRound();
