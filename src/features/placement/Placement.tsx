@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Rng } from '../../core/rng';
 import type { Problem, SkillId } from '../../core/types';
+import { sameLook } from '../../core/sameLook';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile } from '../../app/store';
@@ -36,7 +37,7 @@ export function Placement() {
   const [result, setResult] = useState<string[] | null>(null);
   const last = useRef({ latency: 0, correct: false });
   const [problem, setProblem] = useState<Problem | null>(() =>
-    makeProblem(rng, currentSkill(startPlacement()), ''),
+    makeProblem(rng, currentSkill(startPlacement()), undefined),
   );
   const skill = currentSkill(state);
 
@@ -114,7 +115,7 @@ export function Placement() {
           });
           setState(next);
           // A fresh problem every time, never the same one twice in a row.
-          setProblem(makeProblem(rng, currentSkill(next), problem.key));
+          setProblem(makeProblem(rng, currentSkill(next), problem));
           setN(n + 1);
           if (next.done) void finish(next);
         }}
@@ -124,10 +125,10 @@ export function Placement() {
   );
 }
 
-function makeProblem(rng: Rng, skill: SkillId | null, avoidKey: string): Problem | null {
+function makeProblem(rng: Rng, skill: SkillId | null, last: Problem | undefined): Problem | null {
   if (!skill) return null;
   const gen = getGenerator(skill)!;
   let p = gen.generate(rng, gen.defaults);
-  for (let i = 0; i < 20 && p.key === avoidKey; i++) p = gen.generate(rng, gen.defaults);
+  for (let i = 0; i < 20 && sameLook(p, last); i++) p = gen.generate(rng, gen.defaults);
   return p;
 }

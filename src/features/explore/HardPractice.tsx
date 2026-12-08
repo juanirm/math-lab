@@ -7,6 +7,7 @@ import { weakSkills } from '../../core/explore';
 import { getGenerator } from '../../core/generators';
 import type { Stars } from '../../core/mastery';
 import { createRng, seedFrom } from '../../core/rng';
+import { problemLook } from '../../core/sameLook';
 import type { Problem, SkillId } from '../../core/types';
 import { getProgress, listAttempts } from '../../storage';
 import { ISLANDS, islandSkills, openIslands } from '../adventure/world';
@@ -56,8 +57,8 @@ export function HardPractice() {
         const gen = getGenerator(skills[i % skills.length]!);
         if (!gen) continue;
         const p = gen.generate(rng, gen.defaults);
-        if (!seen.has(p.key)) {
-          seen.add(p.key);
+        if (!seen.has(problemLook(p))) {
+          seen.add(problemLook(p));
           problems.push(p);
         }
       }

@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { generateBlock } from '../../core/generators';
 import { insertAfter, progressDots, type Outcome } from '../../core/progressDots';
 import { seedFrom } from '../../core/rng';
+import { sameLook } from '../../core/sameLook';
 import type { Rng } from '../../core/rng';
 import type { Generator, Problem } from '../../core/types';
 
@@ -31,7 +32,8 @@ export function useRound<P>(gen: Generator<P>, params: P, rng: Rng, rounds: numb
   const firstTry = useRef(0);
   const okNow = useRef(false);
 
-  const similar = (p: Problem): Problem | null => {
+  /** A problem like `p`, but never one that looks the same as `p` or as the one after it. */
+  const similar = (p: Problem, after: Problem | undefined): Problem | null => {
     if (extras.current >= MAX_EXTRA) return null;
     for (let i = 0; i < 40; i++) {
       const q = gen.generate(rng, params);
@@ -40,7 +42,7 @@ export function useRound<P>(gen: Generator<P>, params: P, rng: Rng, rounds: numb
         (q.prompt.kind !== 'missing' ||
           p.prompt.kind !== 'missing' ||
           q.prompt.total === p.prompt.total);
-      if (q.key !== p.key && sameShape) return q;
+      if (sameShape && !sameLook(q, p) && !sameLook(q, after)) return q;
     }
     return null;
   };
@@ -75,7 +77,7 @@ export function useRound<P>(gen: Generator<P>, params: P, rng: Rng, rounds: numb
     },
     /** After a mistake: insert a similar problem right after this one. */
     insertSimilar: (p: Problem) => {
-      const q = similar(p);
+      const q = similar(p, queue[index + 1]?.problem);
       if (!q) return;
       extras.current += 1;
       setQueue((qs) => insertAfter(qs, index, { problem: q, extra: true }));
