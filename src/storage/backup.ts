@@ -30,7 +30,9 @@ export async function exportAll(): Promise<Backup> {
   const db = await getDb();
   const stores: Backup['stores'] = {};
   for (const name of STORE_NAMES) {
-    stores[name] = (await db.getAll(name)) as Record<string, unknown>[];
+    stores[name] = ((await db.getAll(name)) as Record<string, unknown>[]).filter(
+      (r) => !isFamilyRecord(name, r),
+    );
   }
   return {
     app: 'math-lab',
@@ -66,16 +68,18 @@ export function parseBackup(text: string): Backup {
     const store = name as StoreName;
     if (!Array.isArray(records)) throw new BackupError(`"${store}" is not a list`, 'invalid');
     const keyPath = STORES[store].keyPath;
-    stores[store] = records.map((record) => {
-      if (!isObject(record) || typeof record[keyPath] !== 'string') {
-        throw new BackupError(`A record in "${store}" has no ${keyPath}`, 'invalid');
-      }
-      try {
-        return migrateRecord(store, record) ?? record;
-      } catch {
-        throw new BackupError(`A record in "${store}" is from a newer version`, 'tooNew');
-      }
-    });
+    stores[store] = records
+      .filter((r) => !isFamilyRecord(store, r))
+      .map((record) => {
+        if (!isObject(record) || typeof record[keyPath] !== 'string') {
+          throw new BackupError(`A record in "${store}" has no ${keyPath}`, 'invalid');
+        }
+        try {
+          return migrateRecord(store, record) ?? record;
+        } catch {
+          throw new BackupError(`A record in "${store}" is from a newer version`, 'tooNew');
+        }
+      });
   }
   return {
     app: 'math-lab',
@@ -91,10 +95,17 @@ export function parseBackup(text: string): Backup {
 export async function importAll(backup: Backup): Promise<void> {
   const db = await getDb();
   const tx = db.transaction(STORE_NAMES, 'readwrite');
+  // This device's own pairing and keys stay as they are.
+  const own = ((await tx.objectStore('settings').getAll()) as Record<string, unknown>[]).filter(
+    (r) => isFamilyRecord('settings', r),
+  );
   for (const name of STORE_NAMES) {
     const store = tx.objectStore(name);
     await store.clear();
-    for (const record of backup.stores[name] ?? []) await store.put(record);
+    if (name === 'settings') for (const r of own) await store.put(r);
+    for (const record of backup.stores[name] ?? []) {
+      if (!isFamilyRecord(name, record)) await store.put(record);
+    }
   }
   await tx.done;
 }
@@ -105,4 +116,14 @@ export function backupFileName(date = new Date()): string {
 
 function isObject(x: unknown): x is Record<string, unknown> {
   return typeof x === 'object' && x !== null && !Array.isArray(x);
+}
+
+/**
+ * The family pairing and keys (FAMILY-SYNC §3) belong to this device: never
+ * in a backup file, and never taken from one.
+ */
+function isFamilyRecord(store: string, r: unknown): boolean {
+  return (
+    store === 'settings' && isObject(r) && typeof r.key === 'string' && r.key.startsWith('family:')
+  );
 }
