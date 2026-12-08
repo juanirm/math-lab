@@ -5,6 +5,7 @@ import { useActiveProfile } from '../../app/store';
 import { BOSS, chestId, type IslandId } from '../../core/collection';
 import { getGenerator } from '../../core/generators';
 import { createRng, seedFrom } from '../../core/rng';
+import { problemLook } from '../../core/sameLook';
 import type { Problem } from '../../core/types';
 import { Burst } from '../../juice/Hud';
 import { buzz, play } from '../../juice/sound';
@@ -41,8 +42,8 @@ export function BossBattle({ islandId }: { islandId: string }) {
       const gen = getGenerator(skills[i % skills.length]!);
       if (!gen) continue;
       const p = gen.generate(rng, gen.defaults);
-      if (!seen.has(p.key)) {
-        seen.add(p.key);
+      if (!seen.has(problemLook(p))) {
+        seen.add(problemLook(p));
         out.push(p);
       }
     }

@@ -5,6 +5,7 @@ import { PAIR, thingOf, unitCode } from '../measure';
 import { createRng, deriveSeed } from '../rng';
 import { verifyTrace } from '../strategies';
 import type { Generator, Problem } from '../types';
+import { problemLook, sameLook } from '../sameLook';
 import { generateBlock, GENERATORS } from './index';
 
 const SEEDS = 1000;
@@ -95,18 +96,35 @@ describe.each(Object.values(GENERATORS) as Generator<unknown>[])('generator $id'
   );
 
   it.each(levels.map((params, i) => [i, params] as const))(
-    'level %i: a block has no duplicates while distinct problems last',
+    'level %i: a block has no repeats while distinct looks last',
     (_i, params) => {
       const distinct = new Set<string>();
-      for (let s = 0; s < SEEDS; s++) distinct.add(gen.generate(createRng(`d-${s}`), params).key);
+      for (let s = 0; s < SEEDS; s++)
+        distinct.add(problemLook(gen.generate(createRng(`d-${s}`), params)));
       for (let s = 0; s < 50; s++) {
         const count = Math.min(10, distinct.size);
-        const keys = generateBlock(gen, `block-${s}`, params, count).map((p) => p.key);
-        expect(new Set(keys).size, `block-${s}`).toBe(count);
+        const looks = generateBlock(gen, `block-${s}`, params, count).map(problemLook);
+        expect(new Set(looks).size, `block-${s}`).toBe(count);
       }
       // Longer than the space: no back-to-back repeats.
-      const long = generateBlock(gen, 'long', params, distinct.size + 5).map((p) => p.key);
-      long.forEach((k, i) => i > 0 && expect(k).not.toBe(long[i - 1]));
+      const long = generateBlock(gen, 'long', params, distinct.size + 5).map(problemLook);
+      if (distinct.size > 1) long.forEach((k, i) => i > 0 && expect(k).not.toBe(long[i - 1]));
+    },
+  );
+
+  it.each(levels.map((params, i) => [i, params] as const))(
+    'level %i: never two problems in a row that look the same to the kid',
+    (_i, params) => {
+      const looks = new Set<string>();
+      for (let s = 0; s < SEEDS; s++)
+        looks.add(problemLook(gen.generate(createRng(`l-${s}`), params)));
+      if (looks.size < 2) return;
+      for (let s = 0; s < 50; s++) {
+        const block = generateBlock(gen, `look-${s}`, params, 12);
+        block.forEach((p, i) => {
+          if (i > 0) expect(sameLook(p, block[i - 1]), `look-${s} #${i} ${p.key}`).toBe(false);
+        });
+      }
     },
   );
 
@@ -114,6 +132,27 @@ describe.each(Object.values(GENERATORS) as Generator<unknown>[])('generator $id'
     const a = generateBlock(gen, 'same', gen.defaults, 10);
     const b = generateBlock(gen, 'same', gen.defaults, 10);
     expect(a).toEqual(b);
+  });
+});
+
+describe('what a problem looks like to the kid', () => {
+  const base = GENERATORS.A1.generate(createRng('x'), GENERATORS.A1.defaults);
+  const count = (n: number, arrangement: 'dots' | 'fingers'): Problem => ({
+    ...base,
+    key: `count:${n}:${arrangement}`,
+    prompt: { kind: 'count', n, arrangement },
+    answer: n,
+  });
+  it('ignores how it is drawn and the order of the numbers', () => {
+    expect(sameLook(count(5, 'dots'), count(5, 'fingers'))).toBe(true);
+    expect(sameLook(count(5, 'dots'), count(4, 'dots'))).toBe(false);
+    const add = (a: number, b: number) => ({
+      ...count(1, 'dots'),
+      prompt: { kind: 'binary' as const, op: '+' as const, a, b },
+      answer: a + b,
+    });
+    expect(sameLook(add(3, 5), add(5, 3))).toBe(true);
+    expect(sameLook(add(2, 6), add(3, 5))).toBe(false);
   });
 });
 
