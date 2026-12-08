@@ -16,8 +16,7 @@ import {
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
 import { doneItems } from './doneItems';
-import { homeworkLink } from './links';
-import { ShareBox } from './ShareBox';
+import { HomeworkShare } from './ShareBox';
 
 /** Parent dashboard: homework built, given out on this tablet, and results back. */
 export function HomeworkCard() {
@@ -92,7 +91,7 @@ export function HomeworkCard() {
             </div>
             {open?.id === a.id && open.what === 'share' && (
               <div className="hw__panel">
-                <ShareBox url={homeworkLink(a)} intro={t('share.hw')} title={a.title} />
+                <HomeworkShare assignment={a} />
               </div>
             )}
             {open?.id === a.id && open.what === 'assign' && (

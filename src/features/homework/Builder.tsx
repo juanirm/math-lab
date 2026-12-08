@@ -27,8 +27,7 @@ import { Segmented } from '../../ui/Segmented';
 import { Toggle } from '../../ui/Toggle';
 import { ISLANDS } from '../adventure/world';
 import { problemText, stageName } from './format';
-import { homeworkLink } from './links';
-import { ShareBox } from './ShareBox';
+import { HomeworkShare } from './ShareBox';
 import { SkillPicker } from './SkillPicker';
 import { STATUS_ICON, useSkillRows } from './skillRows';
 
@@ -392,7 +391,7 @@ function AfterSave({ assignment, onEdit }: { assignment: Assignment; onEdit(): v
         </section>
         <section className="card">
           <h2 className="card__title">{t('builder.orShare')}</h2>
-          <ShareBox url={homeworkLink(assignment)} intro={t('share.hw')} title={assignment.title} />
+          <HomeworkShare assignment={assignment} />
         </section>
         <div className="row row--end">
           <Button variant="ghost" icon="✏️" onClick={onEdit}>

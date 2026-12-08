@@ -178,7 +178,10 @@
     "done": "Done! {{name}} will see it on their map.",
     "noKids": "Create a profile in the parent area first.",
     "toStart": "Go to start",
-    "resultSaved": "{{name}}'s results saved."
+    "resultSaved": "{{name}}'s results saved.",
+    "unsigned": "This homework doesn’t come from the parents’ computer, and this tablet only accepts signed homework (Family setup).",
+    "badSignature": "This homework’s signature isn’t valid: it doesn’t come from your computer or the link was changed.",
+    "signed": "Signed by the parents’ computer"
   },
   "kid": {
     "quest": "Homework: {{title}}",
@@ -258,7 +261,8 @@
     "trackD": "Money",
     "trackE": "Time",
     "trackF": "Geometry",
-    "trackG": "Measurement"
+    "trackG": "Measurement",
+    "fromTablet": "Tablet progress from {{date}}. To bring it up to date, export the progress on the tablet again («For the computer»)."
   },
   "rewards": {
     "title": "Real rewards",

@@ -178,7 +178,10 @@
     "done": "¡Listo! {{name}} los verá en su mapa.",
     "noKids": "Primero crea un perfil en la zona de padres.",
     "toStart": "Ir al inicio",
-    "resultSaved": "Resultados de {{name}} guardados."
+    "resultSaved": "Resultados de {{name}} guardados.",
+    "unsigned": "Estos deberes no vienen del ordenador de los padres, y esta tableta solo acepta deberes firmados (Configuración familiar).",
+    "badSignature": "La firma de estos deberes no es válida: no vienen de tu ordenador o el enlace se ha cambiado.",
+    "signed": "Firmados por el ordenador de los padres"
   },
   "kid": {
     "quest": "Deberes: {{title}}",
@@ -258,7 +261,8 @@
     "trackD": "Dinero",
     "trackE": "La hora",
     "trackF": "Geometría",
-    "trackG": "Medidas"
+    "trackG": "Medidas",
+    "fromTablet": "Progreso de la tableta del {{date}}. Para verlo al día, exporta otra vez el progreso en la tableta («Para el ordenador»)."
   },
   "rewards": {
     "title": "Premios de verdad",

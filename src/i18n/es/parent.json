@@ -199,6 +199,67 @@
       "future": "El archivo tiene una fecha del futuro; revisa la hora del ordenador.",
       "cantDecrypt": "No se puede descifrar con la llave de esta tableta.",
       "badContent": "El contenido no pasa las comprobaciones y no se ha aplicado."
+    },
+    "signedTitle": "Deberes",
+    "onlySigned": "Aceptar solo deberes firmados",
+    "onlySignedHint": "Así la tableta solo acepta los enlaces de deberes hechos en el ordenador de los padres. Desactívalo para aceptar los de otra persona, como un profesor."
+  },
+  "export": {
+    "title": "Exportar progreso",
+    "hint": "Para verlo en el ordenador, imprimirlo o abrirlo en una hoja de cálculo.",
+    "all": "Todos",
+    "pdf": "Informe (PDF)",
+    "csv": "Datos (CSV)",
+    "mlab": "Para el ordenador",
+    "open": "Abrir progreso de la tableta",
+    "pdfHint": "«Informe» abre el informe; desde ahí, «Imprimir o guardar PDF».",
+    "pdfPick": "Para el informe, elige un niño.",
+    "csvWarn": "Los datos (CSV) llevan el apodo y las respuestas sin cifrar: guárdalos en un sitio tuyo.",
+    "mlabHint": "«Para el ordenador» guarda un archivo cifrado con la llave de tu familia; ábrelo en el ordenador de los padres, en esta misma tarjeta.",
+    "mlabNeedsLink": "Para mandar el progreso al ordenador de los padres, vincula antes esta tableta (Configuración familiar).",
+    "openHint": "«Abrir progreso de la tableta»: elige el archivo «progreso-….mlab» que exportaste en la tableta. El informe y la tabla de habilidades de los deberes lo usarán.",
+    "saved": "Listo: «{{name}}».",
+    "opened": "Progreso de la tableta del {{date}}:",
+    "answersFile": "respuestas.csv",
+    "skillsFile": "habilidades.csv",
+    "answerCols": [
+      "Niño",
+      "Fecha",
+      "Habilidad",
+      "Problema",
+      "Respuesta",
+      "¿Bien?",
+      "Segundos",
+      "Ayuda",
+      "Pistas",
+      "«¡Me cuesta!»"
+    ],
+    "skillCols": [
+      "Niño",
+      "Habilidad",
+      "Curso",
+      "Estrellas",
+      "Respuestas",
+      "Aciertos %",
+      "Estado",
+      "Por qué"
+    ],
+    "yes": "sí",
+    "no": "no",
+    "errors": {
+      "tooBig": "El archivo es demasiado grande.",
+      "notMathLab": "No es un archivo de progreso de Math Lab.",
+      "otherFamily": "Este progreso es de otra familia (otras llaves).",
+      "cantDecrypt": "No se puede abrir: el archivo está dañado o se ha cambiado.",
+      "badContent": "El archivo tiene datos que Math Lab no acepta.",
+      "notAuthor": "Solo el ordenador de los padres (Configuración familiar) abre el progreso de la tableta."
+    },
+    "kidLabel": "De quién",
+    "kid": {
+      "saved_one": "{{name}}: {{count}} respuesta guardada",
+      "saved_other": "{{name}}: {{count}} respuestas guardadas",
+      "older": "{{name}}: ya tenías este progreso o uno más nuevo",
+      "unknown": "{{name}}: no está en este ordenador"
     }
   }
 }
