@@ -56,6 +56,10 @@
     "family": {
       "title": "🔗 Configurar desde el ordenador",
       "text": "Si prefieres preparar los perfiles (apodo, avatar y contraseña con dibujos), los tiempos, los deberes y los premios en el ordenador, abre «Configuración familiar» allí y crea las llaves (guarda la copia de las llaves y su contraseña en un sitio seguro).\n«Publicar» descarga el archivo «familia.mlab». Súbelo a Dropbox, a un Gist de GitHub o a tu propio servidor, pega el enlace y pulsa «Probar enlace». Cada vez que cambies algo, publica y reemplaza el archivo en el mismo enlace.\nEn la tableta, abre «Configuración familiar» → «Vincular esta tableta con el ordenador», escanea el código del ordenador y comprueba que salen los mismos 4 dibujos. La tableta mira si hay cambios al abrirse y al entrar en la zona de padres, nunca en mitad de un juego.\nEl archivo va cifrado y firmado: la tableta solo acepta los que vienen de tu ordenador. Lo que llega así se ve en la tableta pero solo se cambia en el ordenador. El progreso de los niños se queda en la tableta."
+    },
+    "export": {
+      "title": "📤 Ver el progreso en el ordenador",
+      "text": "En «Exportar progreso» (zona de padres) puedes sacar el progreso de cada niño de tres formas: el informe para imprimir o guardar como PDF, los datos en CSV para una hoja de cálculo (sin cifrar: guárdalos en un sitio tuyo) y, si la tableta está vinculada, un archivo cifrado «Para el ordenador».\nEn el ordenador de los padres, «Abrir progreso de la tableta» carga ese archivo: el informe y la tabla de habilidades de los deberes muestran entonces cómo va el niño en la tableta, con la fecha de la exportación. Nada cambia en la tableta.\nLos deberes hechos en el ordenador van firmados. Una tableta vinculada solo acepta deberes firmados; si un profesor te manda un enlace, desactiva «Aceptar solo deberes firmados» en Configuración familiar."
     }
   }
 }

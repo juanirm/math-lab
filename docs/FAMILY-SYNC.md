@@ -2,7 +2,7 @@
 
 Status: Draft v0.1 (2026-12-08). Planned for **Phase 11** ([DESIGN §6](DESIGN.md)). Decision record: [decisions/2026-12-08-007-family-config-by-link.md](../decisions/2026-12-08-007-family-config-by-link.md).
 
-> **Built so far (2026-12-08):** Phase 11a, §3–§10 (keys, pairing, the config file, publishing, "Probar enlace", fetching, checks, the codec for config, pairing and homework links). Revisions come from the clock (DECISIONS 2026-12-08-012) and family records never go into backups (2026-12-08-013). Phase 11b is next: §11 progress export, signed homework links, and backups and progress files through the codec.
+> **Built (2026-12-09):** all of it. Phase 11a covered §3–§10: keys, pairing, the config file, publishing, "Probar enlace", fetching and checks. Revisions come from the clock (DECISIONS 2026-12-08-012), and family records never go into backups (2026-12-08-013). Phase 11b covered §11, the progress export, which needs a linked tablet and arrives as a snapshot (2026-12-09-001). It also added signed homework links (2026-12-09-002), backups through the codec (2026-12-09-003) and the CSV zip (2026-12-09-004).
 
 ## 1. The problem
 
@@ -172,10 +172,10 @@ In the parent area, **"Exportar progreso"**, for one kid or all, in three format
 |---|---|---|---|
 | **Informe (PDF)** | Reading, printing, school or an assessment | The existing report (LEARNING §6), printed through the browser | No |
 | **Datos (CSV)** | Spreadsheets | `answers.csv` (date, skill, problem, answer, right?, time, support level, help, "¡Me cuesta!") and `skills.csv` (skill, school year, stars, accuracy, status, flags), zipped | No: the parent area warns that it shows the nickname and answers in plain text |
-| **Progreso Math Lab (`.mlab`)** | Seeing the kids' progress on the desktop | Profiles, attempts, stars and the report's numbers, as of the export date | **Yes**, with the family key when paired (otherwise the parent picks a passphrase) |
+| **Progreso Math Lab (`.mlab`)** | Seeing the kids' progress on the desktop | Every linked kid's answers, stars, support levels and the last 30 days of play time, as of the export date | **Yes**, with the family key. Needs a linked tablet (DECISIONS 2026-12-09-001) |
 
 - **Getting it off the tablet:** the Android **share sheet** (Web Share with files): "Guardar en Drive", Dropbox, email… or a plain download. Nothing to sign in to.
-- **On the desktop:** opening a progress `.mlab` (as a file, or from a link through the same fetcher) loads a **read-only snapshot** per kid, labelled "Progreso del 8 dic". The desktop's report and the homework builder's **skill table** (DECISIONS 2026-12-08-003) then show real data, so homework can be chosen from the desktop with the kids' actual progress in view.
+- **On the desktop:** opening a progress `.mlab` file (in the same «Exportar progreso» card) loads a **read-only snapshot** per kid, labelled "Progreso del 8 dic". The desktop's report and the homework builder's **skill table** (DECISIONS 2026-12-08-003) then show real data, so homework can be chosen from the desktop with the kids' actual progress in view.
 - A snapshot never changes anything on the tablet. Newer snapshots replace older ones.
 - This is separate from the full **backup** (already built), which remains the way to move or restore the whole tablet.
 
