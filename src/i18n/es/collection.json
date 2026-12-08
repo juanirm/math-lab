@@ -312,6 +312,7 @@
     "fill-boss": "Trol del Litro"
   },
   "home": {
+    "toHouse": "Entrar en la casa de {{name}}",
     "title": "Mi isla",
     "house": "La casa de {{name}}",
     "garden": "El jardín",

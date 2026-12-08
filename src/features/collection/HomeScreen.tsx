@@ -1,8 +1,8 @@
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useActiveProfile, useApp } from '../../app/store';
-import { itemById, WEAR_SLOTS, type ShopItem } from '../../core/collection';
+import { homeItemScale, itemById, WEAR_SLOTS, type ShopItem } from '../../core/collection';
 import { GemCounter } from '../../juice/Hud';
 import { play } from '../../juice/sound';
 import { placeItem, setWorn, toggleShown } from '../../storage';
@@ -51,6 +51,19 @@ export function HomeScreen() {
         <section className="home-scene home-scene--garden" aria-label={t('home.garden')}>
           <div className="home-scene__sea" aria-hidden="true" />
           <div className="home-scene__island" aria-hidden="true" />
+          <button
+            type="button"
+            className="home-scene__cottage"
+            aria-label={t('home.toHouse', { name })}
+            onClick={() => {
+              play('tap');
+              document
+                .getElementById('home-house')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }}
+          >
+            <Cottage />
+          </button>
           {shown('garden').map((i) => (
             <Movable
               key={i.id}
@@ -70,7 +83,11 @@ export function HomeScreen() {
           {g.next ? t('home.nextGrowth', { next: g.next }) : t('home.grown', { name })}
         </p>
 
-        <section className="home-scene home-scene--house" aria-label={t('home.house', { name })}>
+        <section
+          id="home-house"
+          className="home-scene home-scene--house"
+          aria-label={t('home.house', { name })}
+        >
           <h2 className="home-scene__label">{t('home.house', { name })}</h2>
           <div className="home-scene__floor" aria-hidden="true" />
           {shown('house').map((i) => (
@@ -188,7 +205,13 @@ function Movable({
     <button
       type="button"
       className={`home-scene__item home-scene__item--movable ${drag ? 'is-dragging' : ''}`}
-      style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+      style={
+        {
+          left: `${pos.x}%`,
+          top: `${pos.y}%`,
+          '--s': homeItemScale(item, pos),
+        } as CSSProperties
+      }
       aria-label={label}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -232,5 +255,54 @@ function Movable({
     >
       {item.emoji}
     </button>
+  );
+}
+
+/** The companion's little house on top of the island (original drawing). */
+function Cottage() {
+  return (
+    <svg viewBox="0 0 100 90" aria-hidden="true" focusable="false">
+      <rect x="66" y="12" width="10" height="22" rx="1" fill="#9a5b3c" />
+      <rect
+        x="18"
+        y="42"
+        width="64"
+        height="44"
+        rx="3"
+        fill="#fbe7c6"
+        stroke="#8a5a36"
+        strokeWidth="3"
+      />
+      <path
+        d="M8 46 L50 10 L92 46 Z"
+        fill="#d9644a"
+        stroke="#8a3a2a"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <rect x="42" y="58" width="16" height="28" rx="7" fill="#7a4a2c" />
+      <circle cx="54" cy="73" r="1.8" fill="#f3c34a" />
+      <rect
+        x="24"
+        y="54"
+        width="13"
+        height="13"
+        rx="2"
+        fill="#bfe6fb"
+        stroke="#8a5a36"
+        strokeWidth="2.5"
+      />
+      <rect
+        x="63"
+        y="54"
+        width="13"
+        height="13"
+        rx="2"
+        fill="#bfe6fb"
+        stroke="#8a5a36"
+        strokeWidth="2.5"
+      />
+      <circle cx="50" cy="32" r="5" fill="#fff7e0" stroke="#8a3a2a" strokeWidth="2" />
+    </svg>
   );
 }
