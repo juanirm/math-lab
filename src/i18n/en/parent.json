@@ -206,18 +206,18 @@
   },
   "export": {
     "title": "Export progress",
-    "hint": "To see it on the computer, print it or open it in a spreadsheet.",
+    "hint": "Two different things: see or print progress here, and move the tablet’s progress to the parents’ computer.",
     "all": "Everyone",
     "pdf": "Report (PDF)",
-    "csv": "Data (CSV)",
+    "csv": "Spreadsheet (CSV)",
     "mlab": "For the computer",
     "open": "Open the tablet’s progress",
     "pdfHint": "«Report» opens the report; from there, «Print or save PDF».",
     "pdfPick": "For the report, choose a kid.",
-    "csvWarn": "The data (CSV) holds the nickname and answers unencrypted: keep it somewhere of your own.",
-    "mlabHint": "«For the computer» saves a file encrypted with your family key; open it on the parents’ computer, in this same card.",
+    "csvWarn": "The spreadsheet is a zip with two CSV files for Excel or LibreOffice: Math Lab doesn’t open it. It holds the nickname and answers unencrypted: keep it somewhere of your own.",
+    "mlabHint": "«For the computer» saves the file «progreso-….mlab», encrypted, with every linked kid (no need to pick one). Take it to the parents’ computer and open it there, in this card, with «Open the tablet’s progress».",
     "mlabNeedsLink": "To send progress to the parents’ computer, link this tablet first (Family setup).",
-    "openHint": "«Open the tablet’s progress»: choose the «progreso-….mlab» file you exported on the tablet. The report and the homework skill table will use it.",
+    "openHint": "Choose the «progreso-….mlab» file you saved on the tablet with «For the computer». The report and the homework skill table will use it. The spreadsheet (CSV) and backups don’t work here.",
     "saved": "Done: «{{name}}».",
     "opened": "Tablet progress from {{date}}:",
     "answersFile": "answers.csv",
@@ -243,7 +243,13 @@
       "otherFamily": "This progress is from another family (other keys).",
       "cantDecrypt": "Can’t open it: the file is damaged or was changed.",
       "badContent": "The file has data Math Lab doesn’t accept.",
-      "notAuthor": "Only the parents’ computer (Family setup) opens the tablet’s progress."
+      "notAuthor": "Only the parents’ computer (Family setup) opens the tablet’s progress.",
+      "other": {
+        "spreadsheet": "This is the spreadsheet (CSV): it’s for Excel or LibreOffice, not for Math Lab. On the tablet, use «For the computer» and open the «progreso-….mlab» file here.",
+        "backup": "This is a backup: it opens with «Restore backup» and replaces all the data. To see the tablet’s progress here, use «For the computer» on the tablet.",
+        "familyConfig": "This is the family setup, not progress. On the tablet, use «For the computer» and open the «progreso-….mlab» file here.",
+        "familyKeys": "This is the family key backup, not progress. On the tablet, use «For the computer» and open the «progreso-….mlab» file here."
+      }
     },
     "kidLabel": "Whose",
     "kid": {
@@ -251,6 +257,8 @@
       "saved_other": "{{name}}: {{count}} answers saved",
       "older": "{{name}}: you already had this progress or a newer one",
       "unknown": "{{name}}: not on this computer"
-    }
+    },
+    "viewTitle": "👀 To see or print",
+    "moveTitle": "💻 Move progress to the computer"
   }
 }

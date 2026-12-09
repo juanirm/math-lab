@@ -5,7 +5,7 @@ import { useApp } from '../../app/store';
 import { answersCsv, csvStyle, skillsCsv } from '../../core/exportCsv';
 import { dayKey } from '../../core/time';
 import { zipFiles } from '../../core/zip';
-import { importProgress, progressFile, progressSource } from '../../family/progress';
+import { importProgress, otherFileKind, progressFile, progressSource } from '../../family/progress';
 import { getAuthor, getReader } from '../../storage';
 import { Button } from '../../ui/Button';
 import { saveFile } from '../../ui/saveFile';
@@ -95,10 +95,15 @@ export function ExportCard() {
   const open = async (f: File) => {
     setBusy(true);
     setMessage(undefined);
-    const res = await importProgress(await f.text());
+    const text = await f.text();
+    const res = await importProgress(text);
     setBusy(false);
     if (!res.ok) {
-      setMessage({ ok: false, lines: [t(`export.errors.${res.reason}`)] });
+      const other = res.reason === 'notMathLab' ? otherFileKind(f.name, text) : null;
+      setMessage({
+        ok: false,
+        lines: [other ? t(`export.errors.other.${other}`) : t(`export.errors.${res.reason}`)],
+      });
       return;
     }
     const date = new Date(res.exportedAt).toLocaleString(i18n.language, {
@@ -120,6 +125,7 @@ export function ExportCard() {
     <section className="card">
       <h2 className="card__title">📤 {t('export.title')}</h2>
       <p className="muted">{t('export.hint')}</p>
+      <h3 className="card__sub">{t('export.viewTitle')}</h3>
       <label className="field">
         <span className="field__label">{t('export.kidLabel')}</span>
         <select className="field__input" value={kid} onChange={(e) => setKid(e.target.value)}>
@@ -138,37 +144,42 @@ export function ExportCard() {
         <Button icon="📊" disabled={busy} onClick={() => void csv()}>
           {t('export.csv')}
         </Button>
-        {role === 'reader' && (
+      </div>
+      <p className="muted">
+        {kid === ALL ? t('export.pdfPick') : t('export.pdfHint')} {t('export.csvWarn')}
+      </p>
+      <h3 className="card__sub">{t('export.moveTitle')}</h3>
+      {role === 'reader' && (
+        <div className="row">
           <Button variant="primary" icon="💻" disabled={busy} onClick={() => void mlab()}>
             {t('export.mlab')}
           </Button>
-        )}
-        {role === 'author' && (
-          <>
-            <Button
-              variant="primary"
-              icon="📱"
-              disabled={busy}
-              onClick={() => fileInput.current?.click()}
-            >
-              {t('export.open')}
-            </Button>
-            <input
-              ref={fileInput}
-              type="file"
-              accept=".mlab,application/octet-stream,application/json"
-              hidden
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                e.target.value = '';
-                if (f) void open(f);
-              }}
-            />
-          </>
-        )}
-      </div>
+        </div>
+      )}
+      {role === 'author' && (
+        <div className="row">
+          <Button
+            variant="primary"
+            icon="📱"
+            disabled={busy}
+            onClick={() => fileInput.current?.click()}
+          >
+            {t('export.open')}
+          </Button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept=".mlab,application/octet-stream,application/json"
+            hidden
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = '';
+              if (f) void open(f);
+            }}
+          />
+        </div>
+      )}
       <p className="muted">
-        {kid === ALL ? t('export.pdfPick') : t('export.pdfHint')} {t('export.csvWarn')}{' '}
         {role === 'reader'
           ? t('export.mlabHint')
           : role === 'author'

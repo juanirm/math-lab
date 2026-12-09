@@ -171,7 +171,7 @@ In the parent area, **"Exportar progreso"**, for one kid or all, in three format
 | Format | For | Contents | Encrypted? |
 |---|---|---|---|
 | **Informe (PDF)** | Reading, printing, school or an assessment | The existing report (LEARNING §6), printed through the browser | No |
-| **Datos (CSV)** | Spreadsheets | `answers.csv` (date, skill, problem, answer, right?, time, support level, help, "¡Me cuesta!") and `skills.csv` (skill, school year, stars, accuracy, status, flags), zipped | No: the parent area warns that it shows the nickname and answers in plain text |
+| **Hoja de cálculo (CSV)** | Spreadsheets only: the app never opens it, and «Abrir progreso» says so if it is picked | `answers.csv` (date, skill, problem, answer, right?, time, support level, help, "¡Me cuesta!") and `skills.csv` (skill, school year, stars, accuracy, status, flags), zipped | No: the parent area warns that it shows the nickname and answers in plain text |
 | **Progreso Math Lab (`.mlab`)** | Seeing the kids' progress on the desktop | Every linked kid's answers, stars, support levels and the last 30 days of play time, as of the export date | **Yes**, with the family key. Needs a linked tablet (DECISIONS 2026-12-09-001) |
 
 - **Getting it off the tablet:** the Android **share sheet** (Web Share with files): "Guardar en Drive", Dropbox, email… or a plain download. Nothing to sign in to.

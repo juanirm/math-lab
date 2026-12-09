@@ -18,7 +18,7 @@ import {
 } from '../storage';
 import { resetDbForTests } from '../storage/db';
 import { checkHomeworkCode, homeworkCode, setOnlySigned } from './links';
-import { importProgress, progressFile, progressSource } from './progress';
+import { importProgress, otherFileKind, progressFile, progressSource } from './progress';
 import { becomeAuthor } from './sync';
 
 beforeEach(resetDbForTests);
@@ -199,5 +199,24 @@ describe('backups through the codec', () => {
     }
     const ok = parseBackup(backup({ attempts: [attempt('p', 1)] }));
     expect(ok.stores.attempts).toHaveLength(1);
+  });
+});
+
+describe('files picked by mistake', () => {
+  it('names the CSV zip, a backup and the family files', () => {
+    expect(otherFileKind('math-lab-datos-2026-12-09.zip', 'PK\u0003\u0004…')).toBe('spreadsheet');
+    expect(otherFileKind('respuestas.csv', 'Niño;Fecha')).toBe('spreadsheet');
+    expect(otherFileKind('copia.json', '{"app":"math-lab","format":1,"stores":{}}')).toBe('backup');
+    expect(otherFileKind('familia.mlab', '{"app":"math-lab","kind":"family-config","v":1}')).toBe(
+      'familyConfig',
+    );
+    expect(otherFileKind('llaves.json', '{"app":"math-lab","kind":"family-keys"}')).toBe(
+      'familyKeys',
+    );
+  });
+  it('says nothing about other files', () => {
+    expect(otherFileKind('notes.txt', 'hello')).toBeNull();
+    expect(otherFileKind('x.json', '{"app":"other","format":1}')).toBeNull();
+    expect(otherFileKind('x.json', 'null')).toBeNull();
   });
 });
