@@ -59,7 +59,7 @@
     },
     "export": {
       "title": "📤 Seeing progress on the computer",
-      "text": "In «Export progress» (parent area) you can take each kid's progress out three ways: the report to print or save as a PDF, the data as CSV for a spreadsheet (unencrypted: keep it somewhere of your own) and, if the tablet is linked, an encrypted file «For the computer».\nOn the parents' computer, «Open the tablet’s progress» loads that file: the report and the homework skill table then show how the kid is doing on the tablet, with the export date. Nothing changes on the tablet.\nHomework made on the computer is signed. A linked tablet only accepts signed homework; if a teacher sends you a link, turn off «Accept signed homework only» in Family setup."
+      "text": "In «Export progress» (parent area) you can take each kid's progress out three ways: the report to print or save as a PDF, a spreadsheet (CSV) for Excel or LibreOffice (Math Lab doesn’t open it; it’s unencrypted: keep it somewhere of your own) and, if the tablet is linked, an encrypted file «For the computer».\nOn the parents' computer, «Open the tablet’s progress» loads that file: the report and the homework skill table then show how the kid is doing on the tablet, with the export date. Nothing changes on the tablet.\nHomework made on the computer is signed. A linked tablet only accepts signed homework; if a teacher sends you a link, turn off «Accept signed homework only» in Family setup."
     }
   }
 }

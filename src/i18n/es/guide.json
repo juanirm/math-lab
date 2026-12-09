@@ -59,7 +59,7 @@
     },
     "export": {
       "title": "📤 Ver el progreso en el ordenador",
-      "text": "En «Exportar progreso» (zona de padres) puedes sacar el progreso de cada niño de tres formas: el informe para imprimir o guardar como PDF, los datos en CSV para una hoja de cálculo (sin cifrar: guárdalos en un sitio tuyo) y, si la tableta está vinculada, un archivo cifrado «Para el ordenador».\nEn el ordenador de los padres, «Abrir progreso de la tableta» carga ese archivo: el informe y la tabla de habilidades de los deberes muestran entonces cómo va el niño en la tableta, con la fecha de la exportación. Nada cambia en la tableta.\nLos deberes hechos en el ordenador van firmados. Una tableta vinculada solo acepta deberes firmados; si un profesor te manda un enlace, desactiva «Aceptar solo deberes firmados» en Configuración familiar."
+      "text": "En «Exportar progreso» (zona de padres) puedes sacar el progreso de cada niño de tres formas: el informe para imprimir o guardar como PDF, una hoja de cálculo (CSV) para Excel o LibreOffice (Math Lab no la abre; va sin cifrar: guárdala en un sitio tuyo) y, si la tableta está vinculada, un archivo cifrado «Para el ordenador».\nEn el ordenador de los padres, «Abrir progreso de la tableta» carga ese archivo: el informe y la tabla de habilidades de los deberes muestran entonces cómo va el niño en la tableta, con la fecha de la exportación. Nada cambia en la tableta.\nLos deberes hechos en el ordenador van firmados. Una tableta vinculada solo acepta deberes firmados; si un profesor te manda un enlace, desactiva «Aceptar solo deberes firmados» en Configuración familiar."
     }
   }
 }

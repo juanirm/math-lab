@@ -144,3 +144,28 @@ export async function progressSource(profileId: string): Promise<ProgressSource>
     snapshotAt: null,
   };
 }
+
+/** A file that isn't a progress file, but that parents may pick by mistake. */
+export type OtherFile = 'spreadsheet' | 'backup' | 'familyConfig' | 'familyKeys';
+
+/**
+ * What a refused file is, when we can tell: the CSV zip, a backup or the family
+ * files. The card then says which file to bring instead of "not a progress file".
+ */
+export function otherFileKind(name: string, text: string): OtherFile | null {
+  const lower = name.toLowerCase();
+  if (text.startsWith('PK') || /\.(zip|csv)$/.test(lower)) return 'spreadsheet';
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as { app?: unknown; kind?: unknown; format?: unknown };
+  if (r.app !== 'math-lab') return null;
+  if (r.kind === 'family-config') return 'familyConfig';
+  if (r.kind === 'family-keys') return 'familyKeys';
+  if (r.format !== undefined && r.kind === undefined) return 'backup';
+  return null;
+}

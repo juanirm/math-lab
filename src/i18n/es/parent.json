@@ -206,18 +206,18 @@
   },
   "export": {
     "title": "Exportar progreso",
-    "hint": "Para verlo en el ordenador, imprimirlo o abrirlo en una hoja de cálculo.",
+    "hint": "Dos cosas distintas: ver o imprimir el progreso aquí, y pasar el progreso de la tableta al ordenador de los padres.",
     "all": "Todos",
     "pdf": "Informe (PDF)",
-    "csv": "Datos (CSV)",
+    "csv": "Hoja de cálculo (CSV)",
     "mlab": "Para el ordenador",
     "open": "Abrir progreso de la tableta",
     "pdfHint": "«Informe» abre el informe; desde ahí, «Imprimir o guardar PDF».",
     "pdfPick": "Para el informe, elige un niño.",
-    "csvWarn": "Los datos (CSV) llevan el apodo y las respuestas sin cifrar: guárdalos en un sitio tuyo.",
-    "mlabHint": "«Para el ordenador» guarda un archivo cifrado con la llave de tu familia; ábrelo en el ordenador de los padres, en esta misma tarjeta.",
+    "csvWarn": "La hoja de cálculo es un zip con dos archivos CSV para Excel o LibreOffice: Math Lab no la abre. Lleva el apodo y las respuestas sin cifrar: guárdala en un sitio tuyo.",
+    "mlabHint": "«Para el ordenador» guarda el archivo «progreso-….mlab», cifrado, con todos los niños vinculados (no hace falta elegir niño). Llévalo al ordenador de los padres y ábrelo allí, en esta tarjeta, con «Abrir progreso de la tableta».",
     "mlabNeedsLink": "Para mandar el progreso al ordenador de los padres, vincula antes esta tableta (Configuración familiar).",
-    "openHint": "«Abrir progreso de la tableta»: elige el archivo «progreso-….mlab» que exportaste en la tableta. El informe y la tabla de habilidades de los deberes lo usarán.",
+    "openHint": "Elige el archivo «progreso-….mlab» que guardaste en la tableta con «Para el ordenador». El informe y la tabla de habilidades de los deberes lo usarán. La hoja de cálculo (CSV) y las copias de seguridad no sirven aquí.",
     "saved": "Listo: «{{name}}».",
     "opened": "Progreso de la tableta del {{date}}:",
     "answersFile": "respuestas.csv",
@@ -252,7 +252,13 @@
       "otherFamily": "Este progreso es de otra familia (otras llaves).",
       "cantDecrypt": "No se puede abrir: el archivo está dañado o se ha cambiado.",
       "badContent": "El archivo tiene datos que Math Lab no acepta.",
-      "notAuthor": "Solo el ordenador de los padres (Configuración familiar) abre el progreso de la tableta."
+      "notAuthor": "Solo el ordenador de los padres (Configuración familiar) abre el progreso de la tableta.",
+      "other": {
+        "spreadsheet": "Esto es la hoja de cálculo (CSV): sirve para Excel o LibreOffice, no para Math Lab. En la tableta, usa «Para el ordenador» y abre aquí el archivo «progreso-….mlab».",
+        "backup": "Esto es una copia de seguridad: se abre con «Restaurar copia» y reemplaza todos los datos. Para ver aquí el progreso de la tableta, usa en ella «Para el ordenador».",
+        "familyConfig": "Esto es la configuración familiar, no el progreso. En la tableta, usa «Para el ordenador» y abre aquí el archivo «progreso-….mlab».",
+        "familyKeys": "Esto es la copia de las llaves de la familia, no el progreso. En la tableta, usa «Para el ordenador» y abre aquí el archivo «progreso-….mlab»."
+      }
     },
     "kidLabel": "De quién",
     "kid": {
@@ -260,6 +266,8 @@
       "saved_other": "{{name}}: {{count}} respuestas guardadas",
       "older": "{{name}}: ya tenías este progreso o uno más nuevo",
       "unknown": "{{name}}: no está en este ordenador"
-    }
+    },
+    "viewTitle": "👀 Para verlo o imprimirlo",
+    "moveTitle": "💻 Pasar el progreso al ordenador"
   }
 }
