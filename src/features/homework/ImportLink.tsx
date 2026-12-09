@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '../../app/router';
 import { useApp } from '../../app/store';
-import { decodeAssignment, decodeResult } from '../../codec/homework';
+import { decodeResult } from '../../codec/homework';
+import { checkHomeworkCode, type HomeworkCheck } from '../../family/links';
 import { assignToKid, saveResult } from '../../storage';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
@@ -16,21 +17,36 @@ export function ImportHomework({ code }: { code: string }) {
   const { t } = useTranslation('homework');
   const profiles = useApp((s) => s.profiles);
   const activeId = useApp((s) => s.activeProfileId);
-  const assignment = useMemo(() => decodeAssignment(code), [code]);
+  const [checked, setChecked] = useState<{ code: string; result: HomeworkCheck } | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const toStart = () => navigate(activeId ? `/play/${activeId}` : '/', { replace: true });
+  useEffect(() => {
+    let cancelled = false;
+    void checkHomeworkCode(code).then((result) => {
+      if (!cancelled) setChecked({ code, result });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [code]);
 
-  if (!assignment) {
+  if (!checked || checked.code !== code) return <div className="screen" />;
+  const { result } = checked;
+  if (!result.ok) {
     return (
       <Screen title={t('import.title')} onBack={toStart}>
-        <p className="hw__center">⚠️ {t('import.bad')}</p>
+        <p className="hw__center">
+          ⚠️ {t(result.reason === 'bad' ? 'import.bad' : `import.${result.reason}`)}
+        </p>
       </Screen>
     );
   }
+  const { assignment } = result;
   return (
     <Screen title={t('import.title')} onBack={toStart}>
       <div className="hw hw__center">
         <h2>📚 {assignment.title}</h2>
+        {result.signed && <p className="msg msg--ok">✓ {t('import.signed')}</p>}
         {assignment.message && <p className="hw__note">“{assignment.message}”</p>}
         {done ? (
           <>

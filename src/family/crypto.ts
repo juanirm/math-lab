@@ -10,6 +10,14 @@ import {
   type Pairing,
   type PublicKeyXY,
 } from '../codec/family';
+import {
+  parseProgress,
+  progressHeader,
+  PROGRESS_MAX_BYTES,
+  readProgressEnvelope,
+  type ProgressEnvelope,
+  type ProgressPayload,
+} from '../codec/progress';
 import { attempt, b64, CodecError, id, int, record } from '../codec/validate';
 
 /**
@@ -287,6 +295,100 @@ export async function openConfig(
   const payload = parsePayload(inner);
   if (!payload) return { ok: false, reason: 'badContent' };
   return { ok: true, payload, rev: int(env.rev, 'rev', 1, 1e9), issuedAt: env.issuedAt };
+}
+
+// ---------- the progress file (tablet → computer, FAMILY-SYNC §11) ----------
+
+/**
+ * Encrypts a progress export with the family key. The tablet can't sign (it
+ * has no private key); AES-GCM still proves the file was made with the family
+ * key and wasn't changed, and the header is bound to it as additional data.
+ */
+export async function sealProgress(
+  family: Pick<Pairing, 'familyId' | 'enc'>,
+  payload: ProgressPayload,
+): Promise<string> {
+  const head = { familyId: family.familyId, exportedAt: payload.exportedAt };
+  const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+  const cipher = await subtle().encrypt(
+    { name: 'AES-GCM', iv: buf(iv), additionalData: enc.encode(progressHeader(head)) },
+    await aesKey(family.enc, 'encrypt'),
+    enc.encode(JSON.stringify(payload)),
+  );
+  const file: ProgressEnvelope = {
+    app: 'math-lab',
+    kind: 'progress',
+    v: 1,
+    ...head,
+    iv: bytesToB64Url(iv),
+    ciphertext: bytesToB64Url(new Uint8Array(cipher)),
+  };
+  return JSON.stringify(file);
+}
+
+export type ProgressRefused =
+  'tooBig' | 'notMathLab' | 'otherFamily' | 'cantDecrypt' | 'badContent';
+
+export async function openProgress(
+  text: string,
+  family: Pick<Pairing, 'familyId' | 'enc'>,
+): Promise<{ ok: true; payload: ProgressPayload } | { ok: false; reason: ProgressRefused }> {
+  if (text.length > (PROGRESS_MAX_BYTES * 4) / 3 + 4096) return { ok: false, reason: 'tooBig' };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: 'notMathLab' };
+  }
+  const env = attempt(() => readProgressEnvelope(raw));
+  if (!env) return { ok: false, reason: 'notMathLab' };
+  if (env.familyId !== family.familyId) return { ok: false, reason: 'otherFamily' };
+  let plain: string;
+  try {
+    const bytes = await subtle().decrypt(
+      {
+        name: 'AES-GCM',
+        iv: buf(b64UrlToBytes(env.iv)),
+        additionalData: enc.encode(progressHeader(env)),
+      },
+      await aesKey(family.enc, 'decrypt'),
+      buf(b64UrlToBytes(env.ciphertext)),
+    );
+    plain = dec.decode(bytes);
+  } catch {
+    return { ok: false, reason: 'cantDecrypt' };
+  }
+  let inner: unknown;
+  try {
+    inner = JSON.parse(plain);
+  } catch {
+    return { ok: false, reason: 'badContent' };
+  }
+  const payload = parseProgress(inner);
+  if (!payload || payload.exportedAt !== env.exportedAt) return { ok: false, reason: 'badContent' };
+  return { ok: true, payload };
+}
+
+// ---------- signed homework links (FAMILY-SYNC §10) ----------
+
+/** Signs a homework link's code with the author key: the part after `~` in the link. */
+export async function signCode(privateKey: CryptoKey, code: string): Promise<string> {
+  const sig = await subtle().sign(SIGN, privateKey, enc.encode(`math-lab:hw:1:${code}`));
+  return bytesToB64Url(new Uint8Array(sig));
+}
+
+export async function verifyCode(pub: PublicKeyXY, code: string, sig: string): Promise<boolean> {
+  if (!/^[A-Za-z0-9_-]{80,90}$/.test(sig)) return false;
+  try {
+    return await subtle().verify(
+      SIGN,
+      await publicKey(pub),
+      buf(b64UrlToBytes(sig)),
+      enc.encode(`math-lab:hw:1:${code}`),
+    );
+  } catch {
+    return false;
+  }
 }
 
 // ---------- fingerprint ----------

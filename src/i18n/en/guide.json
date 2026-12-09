@@ -56,6 +56,10 @@
     "family": {
       "title": "🔗 Set things up from the computer",
       "text": "If you'd rather prepare profiles (nickname, avatar and picture password), play time, homework and rewards on the computer, open «Family setup» there and create the keys (keep the key backup and its passphrase somewhere safe).\n«Publish» downloads the file «familia.mlab». Upload it to Dropbox, a GitHub Gist or your own server, paste the link and press «Test link». Each time you change something, publish and replace the file at the same link.\nOn the tablet, open «Family setup» → «Link this tablet to the computer», scan the computer's code and check the same 4 pictures appear. The tablet looks for changes when it opens and when you enter the parent area, never in the middle of a game.\nThe file is encrypted and signed: the tablet only accepts files from your computer. What arrives this way shows on the tablet but is changed only on the computer. The kids' progress stays on the tablet."
+    },
+    "export": {
+      "title": "📤 Seeing progress on the computer",
+      "text": "In «Export progress» (parent area) you can take each kid's progress out three ways: the report to print or save as a PDF, the data as CSV for a spreadsheet (unencrypted: keep it somewhere of your own) and, if the tablet is linked, an encrypted file «For the computer».\nOn the parents' computer, «Open the tablet’s progress» loads that file: the report and the homework skill table then show how the kid is doing on the tablet, with the export date. Nothing changes on the tablet.\nHomework made on the computer is signed. A linked tablet only accepts signed homework; if a teacher sends you a link, turn off «Accept signed homework only» in Family setup."
     }
   }
 }

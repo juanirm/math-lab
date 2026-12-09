@@ -199,6 +199,58 @@
       "future": "The file is dated in the future; check the computer's clock.",
       "cantDecrypt": "It can't be decrypted with this tablet's key.",
       "badContent": "The content doesn't pass the checks and wasn't applied."
+    },
+    "signedTitle": "Homework",
+    "onlySigned": "Accept signed homework only",
+    "onlySignedHint": "The tablet then only accepts homework links made on the parents’ computer. Turn it off to accept someone else’s, such as a teacher’s."
+  },
+  "export": {
+    "title": "Export progress",
+    "hint": "To see it on the computer, print it or open it in a spreadsheet.",
+    "all": "Everyone",
+    "pdf": "Report (PDF)",
+    "csv": "Data (CSV)",
+    "mlab": "For the computer",
+    "open": "Open the tablet’s progress",
+    "pdfHint": "«Report» opens the report; from there, «Print or save PDF».",
+    "pdfPick": "For the report, choose a kid.",
+    "csvWarn": "The data (CSV) holds the nickname and answers unencrypted: keep it somewhere of your own.",
+    "mlabHint": "«For the computer» saves a file encrypted with your family key; open it on the parents’ computer, in this same card.",
+    "mlabNeedsLink": "To send progress to the parents’ computer, link this tablet first (Family setup).",
+    "openHint": "«Open the tablet’s progress»: choose the «progreso-….mlab» file you exported on the tablet. The report and the homework skill table will use it.",
+    "saved": "Done: «{{name}}».",
+    "opened": "Tablet progress from {{date}}:",
+    "answersFile": "answers.csv",
+    "skillsFile": "skills.csv",
+    "answerCols": [
+      "Kid",
+      "Date",
+      "Skill",
+      "Problem",
+      "Answer",
+      "Right?",
+      "Seconds",
+      "Help",
+      "Hints",
+      "«I find it hard!»"
+    ],
+    "skillCols": ["Kid", "Skill", "School year", "Stars", "Answers", "Right %", "Status", "Why"],
+    "yes": "yes",
+    "no": "no",
+    "errors": {
+      "tooBig": "The file is too big.",
+      "notMathLab": "It isn’t a Math Lab progress file.",
+      "otherFamily": "This progress is from another family (other keys).",
+      "cantDecrypt": "Can’t open it: the file is damaged or was changed.",
+      "badContent": "The file has data Math Lab doesn’t accept.",
+      "notAuthor": "Only the parents’ computer (Family setup) opens the tablet’s progress."
+    },
+    "kidLabel": "Whose",
+    "kid": {
+      "saved_one": "{{name}}: {{count}} answer saved",
+      "saved_other": "{{name}}: {{count}} answers saved",
+      "older": "{{name}}: you already had this progress or a newer one",
+      "unknown": "{{name}}: not on this computer"
     }
   }
 }

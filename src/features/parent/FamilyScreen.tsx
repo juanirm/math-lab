@@ -28,6 +28,8 @@ import {
   type ReaderRecord,
 } from '../../storage';
 import { Button } from '../../ui/Button';
+import { Toggle } from '../../ui/Toggle';
+import { onlySigned, setOnlySigned } from '../../family/links';
 import { QrCode } from '../../ui/QrCode';
 import { Screen } from '../../ui/Screen';
 
@@ -564,6 +566,15 @@ function ReaderView({ reader, reload }: { reader: ReaderRecord; reload: () => Pr
             {t('family.saveLink')}
           </Button>
         </div>
+      </section>
+      <section className="card">
+        <h2 className="card__title">📚 {t('family.signedTitle')}</h2>
+        <Toggle
+          label={t('family.onlySigned')}
+          checked={onlySigned(reader)}
+          onChange={(on) => void setOnlySigned(on).then(reload)}
+        />
+        <p className="muted">{t('family.onlySignedHint')}</p>
       </section>
       <Forget reload={reload} label={t('family.forgetReader')} />
     </>

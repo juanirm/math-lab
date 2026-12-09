@@ -1,3 +1,5 @@
+import { readBackupRecord } from '../codec/backup';
+import { CodecError } from '../codec/validate';
 import { getDb } from './db';
 import { migrateRecord } from './migrations';
 import { DB_VERSION, RECORD_VERSION, STORES, STORE_NAMES, type StoreName } from './schema';
@@ -70,14 +72,22 @@ export function parseBackup(text: string): Backup {
     const keyPath = STORES[store].keyPath;
     stores[store] = records
       .filter((r) => !isFamilyRecord(store, r))
-      .map((record) => {
+      .map((record, i) => {
         if (!isObject(record) || typeof record[keyPath] !== 'string') {
           throw new BackupError(`A record in "${store}" has no ${keyPath}`, 'invalid');
         }
+        let upgraded: Record<string, unknown>;
         try {
-          return migrateRecord(store, record) ?? record;
+          upgraded = migrateRecord(store, record) ?? record;
         } catch {
           throw new BackupError(`A record in "${store}" is from a newer version`, 'tooNew');
+        }
+        // The strict codec (FAMILY-SYNC §10): plain data in bounds, real nicknames and answers.
+        try {
+          return readBackupRecord(store, upgraded, `${store}[${i}]`);
+        } catch (e) {
+          if (e instanceof CodecError) throw new BackupError(`Invalid ${e.path}`, 'invalid');
+          throw e;
         }
       });
   }

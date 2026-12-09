@@ -694,3 +694,27 @@ Every warning is written out, and colour is never the only cue. The parent can f
 **Deciders:** Claude (the parent saw "¿Cuántos hay? 5" twice in a row)
 **Context:** Problems were deduplicated by `key`, which includes the drawing, so 5 dots and then 5 fingers counted as different problems. The extra problem added after a mistake only had to have a different key, so it was often the same count drawn another way. `core/sameLook.ts` now compares the kind, the answer and the numbers in any order, and ignores drawing-only fields (arrangement, words or digits, division layout). 3 + 5 and 5 + 3 look the same, and so does naming the same shape twice. A round uses every distinct look before repeating one, and never puts the same look twice in a row. The same rule covers the extra problem after a mistake, placement, the boss and hard practice. Homework links keep their seeds, but the same seed can now give slightly different problems than before.
 **Instead of:** Comparing answers only (a counting game would then forbid any repeated number, and a choice between two answers would become predictable), or removing the drawing from the key (the attempt log uses it).
+
+## 2026-12-09-001 The progress file needs a linked tablet, and arrives as a read-only snapshot under the computer's profile ids
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** FAMILY-SYNC §11 offered a passphrase for tablets that aren't linked. Only the parents' computer opens the file, and it can only place a kid through the link's kid mapping. So the `.mlab` progress export needs a linked tablet, and an unlinked tablet says so. The tablet files every linked kid under the computer's profile id. The computer keeps one snapshot per kid (`family:snapshot:<id>`, never in backups) and replaces it only with a newer export. While a snapshot exists, the computer's report and the homework builder's skill table read it instead of the computer's own answers, and the report says "Progreso de la tableta del 9 dic". The file is AES-GCM encrypted with the family key, with the header as additional data. The tablet holds no signing key, so the file isn't signed. The computer opens it from a file only, not from a link.
+**Instead of:** A passphrase per export (one more secret for something only the computer reads), merging the tablet's answers into the computer's (mixing two devices' histories), or signing with a tablet key (a second key to pair).
+
+## 2026-12-09-002 Homework links from the computer are signed; a linked tablet accepts only signed ones unless the parent turns that off
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** The computer adds `~<ECDSA signature>` to the link code. The signature covers `math-lab:hw:1:<code>`, and the code keeps its checksum, so old links still read. A linked tablet checks the signature against the paired key. «Aceptar solo deberes firmados» is on by default, and the parent can turn it off in Configuración familiar, for example for a teacher's homework. A signed link shows "Firmados por el ordenador de los padres". Tablets that aren't linked take any valid link, as before.
+**Instead of:** Always refusing unsigned links (a teacher's link would never work), or signing on every device (a tablet has no signing key).
+
+## 2026-12-09-003 Backups go through the codec in two layers
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** Every backup record is rebuilt as plain JSON data within bounds (depth 8, arrays ≤ 60 000, strings ≤ 20 000, no `__proto__`, `constructor` or `prototype` keys). Profiles (id, nickname, avatar) and every answer are then read strictly, with the same reader the progress file uses. A backup that fails is refused as a whole, with "the file isn't valid".
+**Instead of:** A strict reader for every store (a lot of code for records only this app writes), or keeping the old shape-only check.
+
+## 2026-12-09-004 The data export is a zip with two CSV files, written for the parent's spreadsheet
+**Status:** Accepted
+**Deciders:** Claude
+**Context:** `respuestas.csv` (one row per answer, local time) and `habilidades.csv` (the homework skill table), both with a byte-order mark. They use `;` and a decimal comma in Spanish, `,` and a point in English, so Excel and LibreOffice open them straight away. A cell that starts with `= + - @` gets a leading `'`, so a spreadsheet never runs it as a formula. The zip stores the files uncompressed, written by a small pure function (no dependency). On the computer, the CSV uses the tablet's snapshot when there is one.
+**Instead of:** Two separate downloads (two share sheets on Android), or always commas (Spanish Excel puts everything in one column).

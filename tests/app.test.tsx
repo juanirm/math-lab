@@ -60,7 +60,7 @@ describe('app (es-ES)', () => {
     await user.click(screen.getByRole('radio', { name: 'Todos los días' }));
     await user.click(screen.getByRole('button', { name: /Guardar/ }));
 
-    await screen.findByText('Explorer');
+    await screen.findByText('Explorer', { selector: 'strong' });
     const [p] = await listProfiles();
     expect(p).toMatchObject({ nickname: 'Explorer', avatar: 'owl', locale: 'es-ES' });
     expect(await getKidSettings(p!.id)).toMatchObject({ dailyMinutes: 45, playDays: 'everyday' });
