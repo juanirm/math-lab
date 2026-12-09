@@ -109,14 +109,25 @@ function voicesReady(ms = 1000): Promise<void> {
   });
 }
 
+/**
+ * Text as the voice should read it. "Saltos de 5: 5, 10, 15" has a number, a
+ * colon and a number: Spanish voices read that as a ratio ("cinco por cinco")
+ * or a time ("quince de la mañana"). A full stop keeps the pause and drops the
+ * clock. Times written on purpose ("3:15", no space) are left alone.
+ */
+export function speakable(text: string): string {
+  return text.replace(/(\d)\s*:\s+(?=\d)/g, '$1. ');
+}
+
 /** Speaks text; resolves when done (or at once if speech is off or unavailable). */
 export async function speak(text: string, locale: string): Promise<void> {
   const s = synth();
   if (!enabled || !s || typeof SpeechSynthesisUtterance === 'undefined') return;
   await voicesReady();
+  const said = speakable(text);
   // The same sentence asked for again while it is still being read: let it
   // finish instead of starting it over (a restart sounds like a loop).
-  if (current && current.text === text && (s.speaking || s.pending)) return;
+  if (current && current.text === said && (s.speaking || s.pending)) return;
   // Chrome drops an utterance spoken right after cancel(); only cancel when
   // something is playing, and give the engine a moment before speaking.
   if (s.speaking || s.pending) {
@@ -127,7 +138,7 @@ export async function speak(text: string, locale: string): Promise<void> {
   // then: Firefox on Android reads the last sentence again on resume().
   if (s.paused) s.resume();
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(said);
     u.lang = locale === 'en' ? 'en-GB' : locale;
     const list = voices();
     const i = pickVoice(u.lang, list);
