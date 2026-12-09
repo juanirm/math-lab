@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pickVoice } from './speech';
+import { pickVoice, speakable } from './speech';
 
 const v = (name: string, lang: string) => ({ name, lang, localService: true });
 
@@ -122,5 +122,18 @@ describe('speak with a fake engine', () => {
     last!.onstart?.({} as SpeechSynthesisEvent);
     await first;
     expect(calls.at(-1)).toBe('cancel');
+  });
+});
+
+describe('speakable text', () => {
+  it('turns "number: number" into a pause, so it is not read as a time or a ratio', () => {
+    expect(speakable('Saltos de 5: 5, 10, 15')).toBe('Saltos de 5. 5, 10, 15');
+    expect(speakable('La aguja larga está en el 3: 5, 10, 15 minutos')).toBe(
+      'La aguja larga está en el 3. 5, 10, 15 minutos',
+    );
+  });
+  it('leaves words before a colon and written times alone', () => {
+    expect(speakable('Unidades: 3 y 4 son 7.')).toBe('Unidades: 3 y 4 son 7.');
+    expect(speakable('Son las 3:15')).toBe('Son las 3:15');
   });
 });
