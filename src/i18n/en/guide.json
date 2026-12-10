@@ -60,6 +60,10 @@
     "export": {
       "title": "📤 Seeing progress on the computer",
       "text": "In «Export progress» (parent area) you can take each kid's progress out three ways: the report to print or save as a PDF, the data as CSV for a spreadsheet (unencrypted: keep it somewhere of your own) and, if the tablet is linked, an encrypted file «For the computer».\nOn the parents' computer, «Open the tablet’s progress» loads that file: the report and the homework skill table then show how the kid is doing on the tablet, with the export date. Nothing changes on the tablet.\nHomework made on the computer is signed. A linked tablet only accepts signed homework; if a teacher sends you a link, turn off «Accept signed homework only» in Family setup."
+    },
+    "disclaimer": {
+      "title": "⚖️ Disclaimer",
+      "text": "Math Lab is a family project, shared free of charge in case it helps someone. It is provided «as is», without warranty of any kind, and its author accepts no liability for any loss or damage from its use: lost progress or data, problems with the device, with files or with the services you choose to use with it (Google Drive, Dropbox, S3…), or learning outcomes.\nIt is not a diagnosis. The «counting on fingers» flags and the report are hints, not a diagnosis of dyscalculia or any other difficulty. If you are worried, talk to a professional (the school's counsellor or a specialist).\nIt does not replace school or a teacher.\nYour data stays on your device. You decide where you keep backups, exported files and the family config, and you are responsible for them: they can contain information about your kids.\nAn adult should supervise the use of the app and the device.\nUsing Math Lab means accepting these terms."
     }
   }
 }

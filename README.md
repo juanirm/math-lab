@@ -11,6 +11,21 @@ Status: **Phase 10 (Track G: measurement)**. Eighteen games (Flash de Puntos, Am
 - [Family config and progress export](docs/FAMILY-SYNC.md): the desktop sets things up, the tablet picks them up by a signed link (Phase 11)
 - [Decisions](DECISIONS.md)
 
+## Disclaimer
+
+Math Lab is a personal family project, shared free of charge in the hope that it is useful. It is provided **"as is", without warranty of any kind**, express or implied, including fitness for a particular purpose. **The author accepts no liability** for any loss or damage arising from its use, including lost progress or data, problems with devices, with files or with the services you choose to use with it (Google Drive, Dropbox, S3…), or learning outcomes.
+
+- **Not a diagnosis.** The "counting suspected" flags and the progress report are hints for parents, not a diagnosis of dyscalculia or any other learning difficulty. If you are worried, consult a qualified professional (in Spain, the school's *orientador/a* or a specialist).
+- **Not a substitute** for school or a teacher.
+- **Your data, your responsibility.** Data stays on your device. You choose where to keep backups, exported files and the family config, which can contain information about your children.
+- **Adult supervision.** An adult should supervise children's use of the app and of the device.
+
+Using Math Lab means accepting these terms. The same notice is in the app's parent guide (*Guía para padres → Aviso legal*).
+
+## License
+
+[MIT](LICENSE): free to use, copy, modify and share, with the copyright notice kept. The license includes the same "as is", no-warranty and no-liability terms.
+
 ## Development
 
 Requires Node 22.

@@ -60,6 +60,10 @@
     "export": {
       "title": "📤 Ver el progreso en el ordenador",
       "text": "En «Exportar progreso» (zona de padres) puedes sacar el progreso de cada niño de tres formas: el informe para imprimir o guardar como PDF, los datos en CSV para una hoja de cálculo (sin cifrar: guárdalos en un sitio tuyo) y, si la tableta está vinculada, un archivo cifrado «Para el ordenador».\nEn el ordenador de los padres, «Abrir progreso de la tableta» carga ese archivo: el informe y la tabla de habilidades de los deberes muestran entonces cómo va el niño en la tableta, con la fecha de la exportación. Nada cambia en la tableta.\nLos deberes hechos en el ordenador van firmados. Una tableta vinculada solo acepta deberes firmados; si un profesor te manda un enlace, desactiva «Aceptar solo deberes firmados» en Configuración familiar."
+    },
+    "disclaimer": {
+      "title": "⚖️ Aviso legal",
+      "text": "Math Lab es un proyecto familiar que se comparte gratis por si le sirve a alguien. Se ofrece «tal cual», sin garantías de ningún tipo, y su autor no se hace responsable de ningún daño o pérdida que pueda causar su uso: progreso o datos perdidos, problemas con el dispositivo, con los archivos o con los servicios que elijas usar con él (Google Drive, Dropbox, S3…), ni de los resultados en el aprendizaje.\nNo es un diagnóstico. Los avisos de «cuenta con los dedos» y el informe son pistas, no un diagnóstico de discalculia ni de ninguna otra dificultad. Si te preocupa, consulta a un profesional (el orientador del colegio o un especialista).\nNo sustituye al colegio ni a un profesor.\nTus datos se quedan en tu dispositivo. Tú decides dónde guardas las copias, los archivos exportados y la configuración familiar, y eres responsable de ellos: pueden llevar información de tus hijos.\nUn adulto debe supervisar el uso de la app y del dispositivo.\nUsar Math Lab supone aceptar estas condiciones."
     }
   }
 }
