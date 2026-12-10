@@ -22,6 +22,10 @@ Math Lab is a personal family project, shared free of charge in the hope that it
 
 Using Math Lab means accepting these terms. The same notice is in the app's parent guide (*Guía para padres → Aviso legal*).
 
+## License
+
+[MIT](LICENSE): free to use, copy, modify and share, with the copyright notice kept. The license includes the same "as is", no-warranty and no-liability terms.
+
 ## Development
 
 Requires Node 22.
